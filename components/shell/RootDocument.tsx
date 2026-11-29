@@ -412,6 +412,13 @@ export const metadata: Metadata = {
   verification: {
     google: "6kLRIW93R57H8plgXE89uhsXyry7uFCtqTEj8SVVVQ4",
     other: {
+      // msvalidate.01 (29 Nov 2026): verifies bipe.ac.in in Bing Webmaster
+      // Tools. The new domain was never added there after the 6 Sep move —
+      // Bing's account held only bipevns.org and bitevns.ac.in, so there was
+      // no Bing/DuckDuckGo/ChatGPT-Search view of the live site at all. Bing
+      // has no Site Move tool any more; the 301s do that job, this tag just
+      // lets us see it. Keep it after verification or the property lapses.
+      "msvalidate.01": "9BC861865DB489F71F72839BE32519A5",
       "facebook-domain-verification": [
         "vqexpc0p3rypws1kc89ryreec3rydg",
         "ssks90718djt8yzmo4m5lt085ohv7l",
