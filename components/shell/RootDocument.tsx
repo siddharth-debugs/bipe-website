@@ -262,7 +262,14 @@ function buildOrgJsonLd(branches: Branch[], contact: PublicContact): Record<stri
           "@type": "PropertyValue",
           name: "Google Knowledge Graph ID",
           propertyID: "Google Knowledge Graph ID",
-          value: "/g/11b7y7yyyn",
+          // 29 Nov 2026 — `value` used to be the bare MID "/g/11b7y7yyyn".
+          // Googlebot read that slash-prefixed string as a relative path and
+          // crawled https://bipe.ac.in/g/11b7y7yyyn → 404 (Search Console
+          // Pages report, last crawled 12 Nov; it was the only self-inflicted
+          // entry among the site's 404s). The MID now appears only inside the
+          // dereferenceable URL, which is what Google's entity reconciliation
+          // reads anyway (the kgmid= parameter). Same binding, no phantom URL.
+          value: "https://www.google.com/search?kgmid=/g/11b7y7yyyn",
           url: "https://www.google.com/search?kgmid=/g/11b7y7yyyn",
         },
       ],
