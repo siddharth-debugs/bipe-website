@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  const data = jeecupResourceBySlug("jeecup-admit-card-2026");
+  const data = jeecupResourceBySlug("jeecup-admit-card");
   if (!data) return null;
   return <JeecupResourceTemplate data={data} />;
 }

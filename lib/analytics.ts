@@ -32,6 +32,8 @@
  * - Never throws — analytics MUST NOT crash the page.
  */
 
+import { ANALYTICS_SESSION } from "@/lib/admissionSeason";
+
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
@@ -92,7 +94,12 @@ const CLARITY_EVENT_NAME: Record<string, string> = {
 export function track(eventName: string, params: AnalyticsParams = {}): void {
   if (typeof window === "undefined") return;
 
-  // GA4 (unchanged) — short-circuits if gtag isn't loaded.
+  // Every event carries the admission session it counts toward (30 Nov
+  // 2026). The GA beacon also 'set's it globally; this covers events fired
+  // before that script runs. An explicit param still wins.
+  params = { admission_session: ANALYTICS_SESSION, ...params };
+
+  // GA4 — short-circuits if gtag isn't loaded.
   const gtag = window.gtag;
   if (typeof gtag === "function") {
     try {
@@ -107,6 +114,7 @@ export function track(eventName: string, params: AnalyticsParams = {}): void {
   // so you can pull replays of, e.g., people who applied for Computer
   // Science. Both calls are independent no-ops without Clarity.
   clarityEvent(CLARITY_EVENT_NAME[eventName] ?? eventName);
+  clarityTag("admission_session", ANALYTICS_SESSION);
   const programme = params.branch ?? params.programme;
   if (typeof programme === "string" && programme.trim()) {
     clarityTag("programme", programme);

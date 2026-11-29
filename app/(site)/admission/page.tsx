@@ -37,12 +37,12 @@ const STEPS: { n: string; title: string; body: string }[] = [
   {
     n: "05",
     title: "Pay tuition fees",
-    body: "Annual tuition ₹30,150 — AFRC-approved, identical for all 4 branches. UPI · NetBanking · DD · or cash at the Accounts Office.",
+    body: "Annual tuition was ₹30,150 in 2026-27 — AFRC-approved, identical for all 4 branches; AFRC notifies the 2027-28 figure. UPI · NetBanking · DD · or cash at the Accounts Office.",
   },
   {
     n: "06",
     title: "Begin classes",
-    body: "Orientation, mentor allocation, hostel allotment — that is how the 2026-27 session began on 1 August 2026. Three years that change your career trajectory and your family's expectations.",
+    body: "Orientation, mentor allocation, hostel allotment. The 2026-27 session began on 1 August 2026; session 2027-28 starts on the BTEUP calendar. Three years that change your career trajectory and your family's expectations.",
   },
 ];
 
@@ -128,7 +128,7 @@ export default async function Page() {
         <div className="container" style={{ position: "relative" }}>
           <div className="bipe-split" style={{ display: "grid", gridTemplateColumns: "1.25fr 1fr", gap: 56, alignItems: "center" }}>
             <div>
-              <div className="eyebrow">Admission · 2026-27 closed</div>
+              <div className="eyebrow">Admission · Session 2027-28</div>
               <h1 className="bipe-h1" style={{ marginTop: 18, maxWidth: "18ch" }}>
                 Admission is{" "}
                 <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
@@ -137,7 +137,7 @@ export default async function Page() {
                 JEECUP code 4455.
               </h1>
               <p className="lead" style={{ marginTop: 22, maxWidth: "54ch" }}>
-                Admission for session 2026-27 is closed — classes began on 1 August 2026 and JEECUP counselling ended with Round 5 in mid-August. What follows is the route into the next session, 2027-28. BIPE is an AICTE-approved polytechnic in Varanasi, BTEUP-affiliated. Polytechnic admissions in Varanasi are exclusively through JEECUP counselling under college code <strong style={{ color: "var(--brand)" }}>4455</strong>. AFRC-published tuition from <strong>₹30,150 / year</strong> — identical for every branch.
+                Every enquiry now is for session 2027-28, through JEECUP 2027. BIPE is an AICTE-approved polytechnic in Varanasi, BTEUP-affiliated. Polytechnic admissions in Varanasi are exclusively through JEECUP counselling under college code <strong style={{ color: "var(--brand)" }}>4455</strong>. AFRC-published tuition was <strong>₹30,150 / year</strong> in 2026-27 — identical for every branch. Session 2026-27 is closed: classes began on 1 August 2026.
               </p>
               <div className="row" style={{ marginTop: 28, gap: 12, flexWrap: "wrap" }}>
                 {/* Bilingual CTAs — Hindi sub-label under English action.
@@ -190,8 +190,8 @@ export default async function Page() {
                 filter: "blur(80px)", pointerEvents: "none",
               }} />
               <div style={{ position: "relative" }}>
-                <div className="eyebrow" style={{ color: "var(--brand)" }}>Three dates · 2026-27 cycle</div>
-                <h3 className="bipe-h3" style={{ marginTop: 8, fontSize: 20 }}>How this cycle ran.</h3>
+                <div className="eyebrow" style={{ color: "var(--brand)" }}>JEECUP 2027 · official dates awaited</div>
+                <h2 className="bipe-h3" style={{ marginTop: 8, fontSize: 20 }}>How the 2026 cycle ran.</h2>
                 <div style={{ marginTop: 22, display: "grid", gap: 14 }}>
                   {[
                     ["01", "Jan 2026", "Application opened", "Registration · closed 20 May"],
@@ -301,7 +301,7 @@ export default async function Page() {
         <div className="container" style={{ maxWidth: 980 }}>
           <div className="bipe-split" style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: 56, alignItems: "start" }}>
             <div>
-              <div className="eyebrow">Calendar · 2026-27 cycle</div>
+              <div className="eyebrow">Calendar · the 2026 cycle, as a guide</div>
               <h2 className="bipe-h2" style={{ marginTop: 14, maxWidth: "14ch" }}>
                 How it ran, in{" "}
                 <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
@@ -309,7 +309,7 @@ export default async function Page() {
                 </span>
               </h2>
               <p style={{ color: "var(--ink-2)", marginTop: 18, fontSize: 15.5, lineHeight: 1.7 }}>
-                JEECUP publishes its calendar in January. The dates below are how the 2026 cycle ran — the typical shape of a year. Confirm exact days on the JEECUP portal once the 2027 calendar is published.
+                The JEECUP council has not yet published the 2027 calendar. The dates below are how the 2026 cycle ran — the typical shape of a year. Confirm exact days on the JEECUP portal once the 2027 calendar is out; this page is updated the same day.
               </p>
               <a href={`https://${DATA.contact.jeecup === "4455" ? "jeecup.admissions.nic.in" : "jeecup.admissions.nic.in"}`} target="_blank" rel="noopener noreferrer" style={{
                 marginTop: 22, display: "inline-flex", alignItems: "center", gap: 8,

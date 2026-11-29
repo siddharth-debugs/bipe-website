@@ -61,14 +61,14 @@ const ROUNDS: { n: string; title: string; window: string; body: string }[] = [
     title: "Final main-round allotment",
     window: "Approximately late July",
     body:
-      "The 2026 cycle ran five main rounds across two phases — Rounds 1-3 for UP-domicile candidates, then Rounds 4-5 open to every state. Round 5 was the last centrally-run allotment — the round for candidates whose rank hadn't secured a seat in Rounds 1-4, or who were still trying for an upgrade. It has now closed, and with it the 2026 counselling cycle.",
+      "The 2026 cycle ran five main rounds across two phases — Rounds 1-3 for UP-domicile candidates, then Rounds 4-5 open to every state. Round 5 was the last centrally-run allotment — the round for candidates whose rank hadn't secured a seat in Rounds 1-4, or who were still trying for an upgrade. Expect the same structure in 2027 unless the JEECUP 2027 bulletin says otherwise.",
   },
   {
     n: "Spot Round",
     title: "Institute-level seat filling",
     window: "Approximately August",
     body:
-      "In a normal cycle, seats left vacant after Round 5 are filled by the institutes themselves under JEECUP supervision — you apply directly to the institute (BIPE) rather than through the central portal, and rank still matters though the rules are looser. For 2026-27 that stage is over: admission to BIPE for this session is closed and there are no seats left to offer.",
+      "In a normal cycle, seats left vacant after Round 5 are filled by the institutes themselves under JEECUP supervision — you apply directly to the institute (BIPE) rather than through the central portal, and rank still matters though the rules are looser. For session 2026-27 that stage is over and BIPE is full; for session 2027-28 it comes after Round 5, and only where seats remain.",
   },
 ];
 
@@ -120,7 +120,7 @@ const MISTAKES: { title: string; body: string }[] = [
   {
     title: "Assuming an institute spot round will always mop up",
     body:
-      "Common: candidate doesn't get a seat in Rounds 1–5 and assumes an institute-level spot round will pick them up. It only helps where seats are actually left — and for session 2026-27 none are: admission at BIPE is closed for this session. Check with the institute before travelling, in any cycle.",
+      "Common: candidate doesn't get a seat in Rounds 1–5 and assumes an institute-level spot round will pick them up. It only helps where seats are actually left — in session 2026-27 none were left at BIPE. Check with the institute before travelling, in any cycle.",
   },
 ];
 
@@ -134,7 +134,7 @@ export default function Page() {
             breadcrumbJsonLd([
               { name: "Home", path: "/" },
               { name: "Admission", path: "/admission" },
-              { name: "JEECUP 2026", path: "/jeecup" },
+              { name: "JEECUP 2027", path: "/jeecup" },
               { name: "Counselling", path: "/jeecup-counselling" },
             ]),
           ),
@@ -189,9 +189,9 @@ export default function Page() {
         />
 
         <div className="container" style={{ position: "relative" }}>
-          <div className="eyebrow">JEECUP 2026 · COUNSELLING GUIDE · BIPE 4455</div>
+          <div className="eyebrow">JEECUP 2027 · COUNSELLING GUIDE · BIPE 4455</div>
           <h1 className="bipe-h1" style={{ marginTop: 18, maxWidth: "22ch" }}>
-            JEECUP counselling 2026.{" "}
+            JEECUP counselling 2027.{" "}
             <span
               className="serif"
               style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}
@@ -200,8 +200,8 @@ export default function Page() {
             </span>
           </h1>
           <p className="lead" style={{ marginTop: 22, maxWidth: "60ch" }}>
-            JEECUP counselling is the bridge between your rank and your seat. Five rounds across two
-            phases for the 2026 cycle, one institute code (BIPE Varanasi is{" "}
+            JEECUP counselling is the bridge between your rank and your seat for session 2027-28. Five
+            rounds across two phases in the 2026 cycle — the 2027 schedule is awaited — one institute code (BIPE Varanasi is{" "}
             <strong>4455</strong>) — and a choice-filling order that decides whether you actually
             land at BIPE or somewhere unintended. This page covers all of it, in order.
           </p>
@@ -237,19 +237,18 @@ export default function Page() {
       <section className="section">
         <div className="container">
           <div className="row" style={{ alignItems: "center", gap: 10, marginBottom: 4 }}>
-            <span className="live-dot" />
-            <span className="eyebrow" style={{ color: "var(--brand)", margin: 0 }}>JEECUP 2026 · Official counselling schedule</span>
+            <span className="eyebrow" style={{ color: "var(--brand)", margin: 0 }}>JEECUP 2026 · the last official schedule, as a guide</span>
           </div>
           <h2 className="bipe-h1" style={{ marginTop: 14, maxWidth: "28ch" }}>
-            The 2026 dates are{" "}
+            How the 2026 dates{" "}
             <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
-              out.
+              ran.
             </span>
           </h2>
           <p style={{ marginTop: 18, color: "var(--ink-2)", maxWidth: "64ch", lineHeight: 1.7 }}>
             JEECUP counselling ran in two phases. <strong>Phase 1 (Rounds 1–3) was UP-domicile only</strong> —
             the schedule below is on record. <strong>Phase 2 (Rounds 4–5) opened to all states</strong>, including candidates
-            who missed the earlier rounds. <strong>Round 5 was the final round, and counselling has now concluded</strong> — classes are already under way. Counselling runs fully online at{" "}
+            who missed the earlier rounds. <strong>Round 5 was the final round.</strong> The JEECUP 2027 counselling schedule is published by the council after the exam, and this table is updated the day it is. Counselling runs fully online at{" "}
             <a href="https://jeecup.admissions.nic.in" target="_blank" rel="noopener noreferrer">
               jeecup.admissions.nic.in
             </a>
@@ -291,7 +290,7 @@ export default function Page() {
             </table>
           </div>
           <p style={{ marginTop: 14, color: "var(--ink-3)", fontSize: 13, lineHeight: 1.6, maxWidth: "70ch" }}>
-            Counselling fee is ₹3,250 (₹3,000 seat-acceptance, adjusted into tuition, + ₹250 counselling), paid online. Document verification is at any district Help Center (Freeze candidates). The full cycle runs in two phases across five rounds; out-of-UP candidates join from Round 4. <strong>Classes for Session 2026-27 begin 1 August 2026.</strong> Source: JEECUP official notification.
+            In 2026 the counselling fee was ₹3,250 (₹3,000 seat-acceptance, adjusted into tuition, + ₹250 counselling), paid online. Document verification is at any district Help Center (Freeze candidates). The full cycle runs in two phases across five rounds; out-of-UP candidates join from Round 4. <strong>Classes for Session 2026-27 begin 1 August 2026.</strong> Source: JEECUP official notification.
           </p>
           <div className="row" style={{ marginTop: 22, gap: 12, flexWrap: "wrap" }}>
             <a href="https://jeecup.admissions.nic.in" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
@@ -309,7 +308,7 @@ export default function Page() {
       {/* ====================================================================== */}
       <section className="section" style={{ background: "var(--paper-2)" }}>
         <div className="container">
-          <div className="eyebrow">The 5 rounds · 2026 cycle</div>
+          <div className="eyebrow">The 5 rounds · how the 2026 cycle ran</div>
           <h2 className="bipe-h1" style={{ marginTop: 14, maxWidth: "26ch" }}>
             What happens in{" "}
             <span
@@ -376,8 +375,8 @@ export default function Page() {
               fontStyle: "italic",
             }}
           >
-            The official Phase-1 (Round 1–3) dates for 2026 are published — see the schedule at the
-            top of this page. JEECUP can still revise dates between rounds; always cross-check{" "}
+            The table at the top of this page shows the official 2026 Phase-1 (Round 1–3) dates; the 2027
+            dates follow the JEECUP 2027 exam. JEECUP can revise dates between rounds; always cross-check{" "}
             <a
               href="https://jeecup.admissions.nic.in"
               target="_blank"
@@ -619,7 +618,7 @@ export default function Page() {
                 href: "/blog/how-to-fill-jeecup-2026-application-form-step-by-step",
                 eyebrow: "Application form",
                 title: "How to fill the JEECUP 2026 application form",
-                body: "Screenshot-by-screenshot walkthrough of the official portal — registration to fee payment.",
+                body: "Screenshot-by-screenshot walkthrough of the 2026 portal, registration to fee payment — the 2027 form usually follows the same steps.",
               },
               {
                 href: "/jeecup",
@@ -752,7 +751,7 @@ export default function Page() {
                   }}
                 >
                   Counselling rules change year to year. If you&apos;re a real-time candidate during a
-                  2026 round window, talk to the admissions team — Hindi or English, on
+                  JEECUP 2027 round window, talk to the admissions team — Hindi or English, on
                   WhatsApp or phone — before you submit choices. Free, no obligation.
                 </p>
               </div>

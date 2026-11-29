@@ -4,10 +4,10 @@
  * Phase 2 of the JEECUP/BTEUP content sprint. These pages target the
  * high-volume procedural keyword cluster around JEECUP 2026:
  *
- *   /jeecup-registration-2026               registration / online registration
- *   /jeecup-admit-card-2026                 admit card download + troubleshoot
- *   /jeecup-result-2026                     result + rank card check
- *   /jeecup-seat-allotment-2026             round-wise allotment
+ *   /jeecup-registration               registration / online registration
+ *   /jeecup-admit-card                 admit card download + troubleshoot
+ *   /jeecup-result                     result + rank card check
+ *   /jeecup-seat-allotment             round-wise allotment
  *   /jeecup-document-verification-checklist document checklist
  *   /jeecup-helpline-contact                contacts + emergency support
  *
@@ -21,6 +21,14 @@
  *     means editing this one file, not 6 page files
  *   - The catchment-pages pattern (lib/catchments.ts +
  *     components/catchment/CatchmentTemplate.tsx) proved this works
+ *
+ * 30 Nov 2026 roll-over: session 2026-27 is full, so the copy now leads
+ * with JEECUP 2027 / session 2027-28. The official JEECUP 2027 schedule,
+ * fee and pattern are NOT published yet, so every 2027 statement says
+ * "awaited" and every concrete date or fee is labelled as the 2026
+ * cycle's. Slugs still carry "2026" (renaming the URLs is a separate
+ * pass). The Round 4 page is a record of the 2026 round (cycleLabel
+ * "JEECUP 2026") and sits last so it no longer leads the cross-link grid.
  *
  * Editorial stance:
  *   - Every claim about JEECUP dates / process verified against the
@@ -52,6 +60,11 @@ export interface ResourceQuickStat {
 
 export interface JeecupResource {
   slug: string;
+  /** Which JEECUP cycle this page's content describes. Shown in the
+   *  "At a glance" eyebrow and on this page's card in the cross-link
+   *  grid. Omit it for pages about the upcoming cycle (the template's
+   *  default); set it only on records of a past cycle, e.g. "JEECUP 2026". */
+  cycleLabel?: string;
   /** Used in route metadata + breadcrumb */
   shortTitle: string;
   /** SEO title for <title> */
@@ -114,175 +127,37 @@ export interface JeecupResource {
 
 export const JEECUP_RESOURCES: JeecupResource[] = [
   // ─────────────────────────────────────────────────────────────────
-  // JEECUP Round 4 (Phase 2) — the strategic re-opening. Placed first so it
-  // leads the cross-link grid on every resource page while it's the live round.
-  // Dates for Round 4/5 release progressively on the portal, so the copy avoids
-  // hard dates and points to jeecup.admissions.nic.in. Verified July 2026:
-  // Phase 1 (Rounds 1–3) is UP-domicile only; Phase 2 (Round 4+) opens to all
-  // states in the open/general category (no UP reservation for other-state).
   {
-    slug: "jeecup-round-4-2026",
-    shortTitle: "JEECUP Round 4 · Phase 2",
-    title: "JEECUP Round 4 2026 · Phase 2 Opened for ALL States (Bihar too) | BIPE 4455",
-    description: "JEECUP 2026 Round 4 (Phase 2) — the big re-opening after Round 1, open to other-state candidates (Bihar, Jharkhand, MP) and anyone who missed Rounds 1–3. Round-by-round eligibility, what closed when, and where the 2026-27 cycle ended — code 4455.",
-    keywords: [
-      "JEECUP round 4",
-      "JEECUP round 4 2026",
-      "JEECUP round 4 eligibility",
-      "JEECUP round 4 other state",
-      "JEECUP phase 2 counselling",
-      "JEECUP round 4 choice filling",
-      "JEECUP counselling for Bihar students",
-      "JEECUP round 4 me kaun apply kar sakta hai",
-    ],
-    eyebrow: "JEECUP 2026 · ROUND 4 · PHASE 2",
-    headline: "JEECUP Round 4 is the big re-opening —",
-    headlineAccent: "and this time, every state is in.",
-    heroAlert: {
-      badge: "Counselling concluded · classes under way",
-      text: "Phase 1 (Rounds 1–3) was UP-domicile only. Round 4 opened Phase 2 to other-state candidates and anyone who missed the first rounds, and Round 5 was the final round — JEECUP counselling has now concluded. Classes began 1 August and admission to BIPE for session 2026-27 is closed, so there are no seats left to offer this session; if you are planning for session 2027-28 through JEECUP 2027, talk to BIPE admissions (code 4455).",
-      primary: { label: "Talk to admissions →", href: "/early-registration" },
-      secondary: { label: "Open JEECUP portal →", href: "https://jeecup.admissions.nic.in" },
-    },
-    lead: "JEECUP 2026 counselling runs in two phases. Rounds 1–3 (Phase 1) were open only to Uttar Pradesh domicile candidates. Round 4 begins Phase 2 — the single biggest opening after Round 1 — because three groups become eligible at once: candidates from other states (Bihar, Jharkhand, MP and beyond); UP candidates who did not register, were not allotted, or missed Rounds 1–3; and candidates whose earlier allotment lapsed — allotted a seat in Round 1 or 2 but didn't verify documents or pay in time. That last group was barred from Rounds 2–3, and JEECUP's official notification re-admits them from Round 4. Other-state candidates are admitted in the open / general category (no UP reservation), and those open seats concentrate in private polytechnics — which is exactly what BIPE is (code 4455). Round 4 and Round 5 have both closed and classes began 1 August; admission to BIPE for session 2026-27 is closed, so there are no seats left to offer this session. If you are planning for session 2027-28 through JEECUP 2027, talk to BIPE admissions (code 4455).",
-    quickStats: [
-      { label: "Who was eligible", value: "All states", sub: "Bihar, Jharkhand, MP + missed R1–3" },
-      { label: "Category", value: "Open / General", sub: "no UP domicile certificate needed" },
-      { label: "BIPE code", value: "4455", sub: "4 BTEUP diploma branches" },
-      { label: "Classes began", value: "1 August", sub: "late joiners catch up with support" },
-    ],
-    tables: [
-      {
-        eyebrow: "The full round map",
-        heading: "Every JEECUP 2026 round, explained",
-        intro: "JEECUP 2026 ran two phases across its main rounds. This is who each round was for — and why Round 4 was the round that reopened the cycle if you're from another state or missed the earlier rounds.",
-        columns: ["Round", "Phase & window", "Who can participate", "At BIPE (4455)"],
-        rows: [
-          ["Round 1", "Phase 1 · 25–30 Jun (done)", "UP-domicile candidates — the first, largest round", "Seats moved fast"],
-          ["Round 2", "Phase 1 · 7–9 Jul (done)", "UP-domicile · upgrade / fresh allotment", "160+ admitted so far this season"],
-          ["Round 3", "Phase 1 · 16–19 Jul · allotment 20 Jul", "UP-domicile · last Phase-1 round", "Allottees report by ~25 Jul"],
-          ["Round 4", "Phase 2 · closed", "ALL STATES eligible — Bihar, Jharkhand, MP — plus anyone who missed Rounds 1–3", "Round closed — no 2026-27 seats left"],
-          ["Round 5", "Phase 2 · the final round · closed", "All states · last centrally-run allotment", "Round closed — no seats left for 2026-27"],
-        ],
-        note: "Rounds 4 and 5 have both closed — Round 5 was the final round of the cycle — and classes began 1 August. Admission to BIPE for session 2026-27 is closed, so there is no portal date left to wait on; the next opportunity is JEECUP 2027, for session 2027-28:",
-        noteLink: { label: "From Bihar? See the state-by-state guide", href: "/jeecup-from-bihar" },
-      },
-      {
-        eyebrow: "Who could join Round 4?",
-        heading: "Round 4 eligibility, situation by situation",
-        intro: "Round 4 (Phase 2) has closed — and Round 5, the final round, closed in mid-August. This is a record of who Round 4 was open to. Admission to BIPE for session 2026-27 is now closed, so if one of these was you, the next opportunity is JEECUP 2027, for session 2027-28.",
-        columns: ["Your situation", "Round 4?"],
-        rows: [
-          ["From UP but missed Rounds 1–3", "Yes — Round 4 was your entry point back in"],
-          ["From UP, applied but not allotted a seat yet", "Yes — Round 4 allowed fresh choice-filling"],
-          ["Allotted a seat in R1/R2 but didn't pay or report (Freeze/Float lapsed)", "Yes — barred from Rounds 2–3, but the official notification let you rejoin in Round 4"],
-          ["From Bihar / Jharkhand / MP / any other state", "Yes — Phase 2 (Round 4+) was the FIRST round you were eligible for"],
-          ["Froze a seat AND completed admission (fee paid + verified + reported)", "No — your seat is locked (upgrade only if you chose to Float)"],
-          ["Want a private polytechnic like BIPE", "Yes — other-state / open seats concentrate in private colleges"],
-        ],
-        note: "Two rules to know: other-state candidates compete in the open / general category (no UP reservation), and a candidate whose earlier allotment lapsed — allotted a seat but didn't verify documents or pay in time — is re-admitted to counselling from Round 4. Both are straight from JEECUP's official counselling notification.",
-      },
-    ],
-    steps: [
-      {
-        n: "01",
-        title: "Registration and re-registration have closed",
-        body: "Round 4 (Phase 2) required candidates who had not registered earlier — especially other-state candidates — to register or re-register on jeecup.admissions.nic.in, and that registration window has passed. Round 4 and Round 5 have both closed, counselling concluded in mid-August, and admission to BIPE for session 2026-27 is closed — the next registration window will be JEECUP 2027, for session 2027-28.",
-      },
-      {
-        n: "02",
-        title: "Register your interest for session 2027-28",
-        body: "Admission to BIPE for session 2026-27 is closed — the counselling cycle is over, classes began 1 August, and there are no seats left to offer this session. If you are planning for session 2027-28 through JEECUP 2027, call or WhatsApp BIPE admissions (code 4455) and register that interest now.",
-      },
-      {
-        n: "03",
-        title: "How choice-filling worked — code 4455",
-        body: "In JEECUP choice-filling you searched for BIPE Phoolpur, Varanasi or entered institute code 4455 directly, and listed it against every branch you would accept — CSE, Mechanical (Production), Electrical, Civil. Single-choice filling was the most common reason candidates missed a seat.",
-      },
-      {
-        n: "04",
-        title: "How seat allotment and acceptance worked",
-        body: "After each round's choice-filling closed, JEECUP published that round's allotment. If BIPE 4455 was allotted, you accepted the seat and paid the seat-acceptance fee within the round window (typically 3–5 days). The counselling fee for the cycle was ₹3,250. All five rounds have now been allotted and closed.",
-      },
-      {
-        n: "05",
-        title: "Report to campus + document verification",
-        body: "Reporting to BIPE means bringing originals plus two self-attested copies — Class 10 marksheet, rank card, ID, and (for reserved-category claims) a valid certificate. Other-state candidates do NOT need a UP domicile certificate. The counselling reporting windows have passed, so agree a date with admissions directly. Our team handles Bihar and other-state admissions every season.",
-      },
-      {
-        n: "06",
-        title: "Joining after 1 August",
-        body: "Classes began 1 August, and late joiners catch up with support. Confirm your seat and hostel slot at the time of fee payment — out-of-state applicants are prioritised for hostel allotment. Counselling has concluded — Round 5 was the final round — and admission to BIPE for session 2026-27 is closed, so if the rounds didn't land your branch, the next opportunity is JEECUP 2027, for session 2027-28.",
-      },
-    ],
-    faqs: [
-      {
-        q: "Can Bihar / other-state students join JEECUP Round 4?",
-        a: "Round 4 was the first round other-state candidates could join. Phase 1 (Rounds 1–3) is reserved for UP-domicile candidates; Phase 2 began at Round 4 and opened to candidates from every state (Bihar, Jharkhand, MP and others). Other-state candidates are admitted in the open / general category — no UP domicile certificate needed — and BIPE is a private polytechnic (code 4455). Round 4 and Round 5 have both closed, the 2026-27 counselling cycle is over, and admission to BIPE for session 2026-27 is closed — the next opportunity is JEECUP 2027, for session 2027-28. See our /jeecup-from-bihar guide for the state-specific steps.",
-      },
-      {
-        q: "I missed Rounds 1–3 — can I still get in through Round 4?",
-        a: "Round 4 was the big re-opening — whether you didn't register in time, weren't allotted a seat, or simply sat the earlier rounds out, it let you fill fresh choices. That round has now closed, Round 5 — the final round — closed in mid-August, and classes began 1 August. The counselling cycle is over and admission to BIPE for session 2026-27 is closed, so the next opportunity is JEECUP 2027, for session 2027-28.",
-      },
-      {
-        q: "I was allotted a seat earlier but didn't take admission — can I join Round 4?",
-        a: "Yes. JEECUP's official counselling notification (Point 5) is explicit: a candidate allotted a seat in Round 1 or 2 who did NOT complete admission — chose Freeze but didn't get documents verified or didn't pay the admission fee in time, or chose Float but didn't deposit the security + counselling fee — is not eligible for Rounds 2 and 3, but CAN participate again in Round 4. So a lapsed earlier allotment does not shut you out; Round 4 reopens for you. (Candidates who actually completed their Freeze — paid, verified and reported — are admitted and locked in.) Round 4 and Round 5 have since closed and admission to BIPE for session 2026-27 is closed, so if that was you, the next opportunity is JEECUP 2027, for session 2027-28.",
-      },
-      {
-        q: "Do I need to register again for Round 4?",
-        a: "It depends on your Phase-1 status. Candidates who never registered — often other-state candidates — usually need to register in the Phase-2 window that JEECUP publishes on the portal. Candidates already registered in Phase 1 normally continue with the same login. The official Round-4 notice on jeecup.admissions.nic.in spelled out each case; that round has now closed.",
-      },
-      {
-        q: "What are the exact JEECUP Round 4 dates?",
-        a: "JEECUP released Round-4 and Round-5 choice-filling and allotment dates progressively on the official portal rather than all at once, so we never published a fixed date here — a wrong date could cost you a seat. Round 4 ran after Round-3 reporting and has closed; Round 5, the final round, closed in mid-August, and classes began 1 August. Admission to BIPE for session 2026-27 is closed, so there is no 2026-27 date left to wait on — the next set of dates comes with JEECUP 2027, for session 2027-28.",
-      },
-      {
-        q: "Do other-state candidates get UP reservation in Round 4?",
-        a: "No — and that's the only real difference. Other-state candidates are admitted in the open / general category and are not eligible for UP's SC/ST/OBC/EWS reserved-category seats or UP state scholarships. Everything else — choice-filling, allotment, the ₹3,250 counselling fee, reporting — works the same as for UP candidates.",
-      },
-      {
-        q: "Which BIPE branches are open in Round 4?",
-        a: "Four BTEUP diploma branches at BIPE (code 4455) — Computer Science & Engineering, Mechanical (Production), Electrical and Civil — take part in JEECUP counselling. Availability by branch depended on how Phase-1 seats filled; admission to BIPE for session 2026-27 is now closed and there are no seats left to offer. WhatsApp +91-7310077788 if you would like a branch-by-branch read ahead of the 2027-28 cycle.",
-      },
-      {
-        q: "Round 4 me kaun apply kar sakta hai?",
-        a: "Round 4 (Phase 2) me sabhi state ke candidates apply kar sakte the — Bihar, Jharkhand, MP sab. Jo UP se hain lekin Rounds 1–3 me register nahi kar paye ya seat nahi mili, wo bhi Round 4 me fresh choices bhar sakte the. Other-state candidates open / general category me admit hote hain (UP domicile certificate zaroori nahi). Round 4 aur Round 5 dono band ho chuke hain aur classes 1 August se shuru ho chuki hain. Session 2026-27 ke liye BIPE mein admission band hai — agla mauka JEECUP 2027 hai, session 2027-28 ke liye.",
-      },
-    ],
-    ctaTitle: "2026-27 is closed — plan for session 2027-28",
-    ctaBody: "Round 4 and Round 5 have closed, classes began 1 August, and admission to BIPE for session 2026-27 is closed (code 4455). If you are planning for session 2027-28 through JEECUP 2027, leave your details — free, two minutes. Admissions will call you back in Hindi or English, whichever state you're from.",
-  },
-  // ─────────────────────────────────────────────────────────────────
-  {
-    slug: "jeecup-registration-2026",
-    shortTitle: "JEECUP Registration 2026",
-    title: "JEECUP Registration 2026 · Step-by-step Online Application Guide | BIPE 4455",
-    description: "Complete JEECUP 2026 registration guide — online application at jeecup.admissions.nic.in, fee structure, documents needed, deadline (closed 20 May), common errors. Apply to BIPE under code 4455.",
+    slug: "jeecup-registration",
+    shortTitle: "JEECUP Registration 2027",
+    title: "JEECUP Registration 2027 · Online Application Guide | BIPE 4455",
+    description: "JEECUP 2027 registration guide for session 2027-28 — official dates awaited at jeecup.admissions.nic.in. How the 2026 form worked: fee, documents, deadline, common errors. Apply to BIPE under code 4455.",
     keywords: [
       "JEECUP registration",
       "JEECUP online registration",
-      "JEECUP 2026 application form",
+      "JEECUP 2027 application form",
+      "JEECUP 2027 registration date",
       "JEECUP form fill kaise kare",
       "JEECUP application status",
       "UPJEE Polytechnic registration",
-      "JEECUP रजिस्ट्रेशन 2026",
+      "JEECUP रजिस्ट्रेशन 2027",
       "JEECUP फॉर्म कैसे भरें",
     ],
-    eyebrow: "JEECUP 2026 · ONLINE REGISTRATION GUIDE",
-    headline: "JEECUP 2026 registration —",
+    eyebrow: "JEECUP 2027 · ONLINE REGISTRATION GUIDE",
+    headline: "JEECUP 2027 registration —",
     headlineAccent: "step-by-step from form to fee.",
-    lead: "JEECUP 2026 registration ran from 15 January to 20 May 2026 at jeecup.admissions.nic.in (extended once from the original 30 April deadline). This page walks through the full application flow — eligibility, form sections, document upload, fee payment, what to do if you hit errors — for the 2026 cycle and as a reference template for future years.",
+    lead: "JEECUP 2027 registration is the route into session 2027-28. The official JEECUP 2027 dates are awaited — check jeecup.admissions.nic.in, and trust only dates published there. For reference, JEECUP 2026 registration ran from 15 January to 20 May 2026 (extended once from the original 30 April deadline). This page walks through the full application flow — eligibility, form sections, document upload, fee payment, what to do if you hit errors — as it worked in 2026; the 2027 steps are expected to follow the same process.",
     quickStats: [
       { label: "Portal", value: "jeecup.admissions.nic.in", sub: "Official · UPJEE" },
-      { label: "Window", value: "15 Jan – 20 May 2026", sub: "Closed for 2026 cycle" },
-      { label: "Fee · General", value: "₹300", sub: "Online · UPI / card / netbanking" },
-      { label: "Fee · SC/ST/PH", value: "₹200", sub: "Same payment methods" },
+      { label: "2027 window", value: "Dates awaited", sub: "2026 ran 15 Jan – 20 May" },
+      { label: "Fee · General (2026)", value: "₹300", sub: "2027 fee awaited · paid online" },
+      { label: "Fee · SC/ST/PH (2026)", value: "₹200", sub: "Same payment methods" },
     ],
     steps: [
       {
         n: "01",
         title: "Visit the JEECUP portal and start a new registration",
-        body: "Go to jeecup.admissions.nic.in. Click the 'New Registration' link. You will enter your name (matching your Class 10 marksheet exactly), date of birth, mobile number, email address, and create a password. Save the application number that the portal generates — you will need it for the admit card download and every subsequent step.",
+        body: "Once the JEECUP 2027 form opens (official dates awaited), go to jeecup.admissions.nic.in. Click the 'New Registration' link. You will enter your name (matching your Class 10 marksheet exactly), date of birth, mobile number, email address, and create a password. Save the application number that the portal generates — you will need it for the admit card download and every subsequent step.",
       },
       {
         n: "02",
@@ -307,7 +182,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       {
         n: "06",
         title: "Pay the application fee online",
-        body: "Pay ₹300 (General / OBC) or ₹200 (SC / ST / Physically Handicapped) via UPI, debit / credit card, or net banking. Save the payment receipt. If your fee shows 'pending' for more than 24 hours, raise a ticket via the JEECUP helpline — do not pay twice (the portal will record the double payment but refund processing takes weeks).",
+        body: "Pay the fee via UPI, debit / credit card, or net banking — in 2026 it was ₹300 (General / OBC) or ₹200 (SC / ST / Physically Handicapped); the 2027 fee will be confirmed in the official notification. Save the payment receipt. If your fee shows 'pending' for more than 24 hours, raise a ticket via the JEECUP helpline — do not pay twice (the portal will record the double payment but refund processing takes weeks).",
       },
       {
         n: "07",
@@ -333,8 +208,8 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     },
     faqs: [
       {
-        q: "I missed the 20 May 2026 deadline — can I still register?",
-        a: "No. JEECUP 2026 registration closed on 20 May after an extension from the original 30 April deadline. The next opportunity is JEECUP 2027 (typically opens January 2027). Admission to BIPE for session 2026-27 is closed as well, so there is no direct route into this session — register your interest for session 2027-28 via /apply, or call +91-9415202879 to talk through the next cycle.",
+        q: "When does JEECUP 2027 registration open?",
+        a: "Official JEECUP 2027 dates are awaited — check jeecup.admissions.nic.in, and trust only the dates published there. For reference, JEECUP 2026 registration opened on 15 January and closed on 20 May 2026, after an extension from the original 30 April deadline. JEECUP 2027 is the route into session 2027-28 (session 2026-27 is closed) — register your interest for session 2027-28 via /apply, or call +91-9415202879 to talk through the next cycle.",
       },
       {
         q: "I made an error in my form. Can I correct it?",
@@ -342,11 +217,11 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
       {
         q: "Can I apply for BIPE without sitting JEECUP?",
-        a: "Not for session 2026-27. JEECUP-route admission is the standard path and gets you a guaranteed allotment through the counselling rounds. JEECUP 2026 counselling has concluded and admission to BIPE for session 2026-27 is closed — there are no seats left to offer this session, through the portal or directly. For session 2027-28 the route is JEECUP 2027; WhatsApp +91-7310077788 to register your interest for the next cycle.",
+        a: "For session 2027-28 the route is JEECUP 2027. JEECUP-route admission is the standard path and gets you a guaranteed allotment through the counselling rounds. WhatsApp +91-7310077788 to register your interest for the next cycle. Session 2026-27 is closed: JEECUP 2026 counselling has concluded and there are no seats left to offer, through the portal or directly.",
       },
       {
         q: "What is the JEECUP application fee?",
-        a: "₹300 for General / OBC / Minority candidates and ₹200 for SC / ST / Physically Handicapped candidates. Payable online via UPI, debit / credit card, or net banking. The portal accepts payment in INR only.",
+        a: "In the 2026 cycle it was ₹300 for General / OBC / Minority candidates and ₹200 for SC / ST / Physically Handicapped candidates. The JEECUP 2027 fee will be confirmed in the official notification on jeecup.admissions.nic.in. Payable online via UPI, debit / credit card, or net banking. The portal accepts payment in INR only.",
       },
       {
         q: "I'm a Bihar resident — can I apply via JEECUP for BIPE?",
@@ -357,19 +232,19 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
         a: "Yes. WhatsApp +91-7310077788 with your specific question — common ones include exam-centre choice, group selection, category certificate format, and fee payment troubleshooting. We don't charge for application counselling; the conversation is free and we'll answer in English or Hindi.",
       },
     ],
-    ctaTitle: "Registration closed for 2026?",
-    ctaBody: "JEECUP 2026 counselling has concluded and admission to BIPE for session 2026-27 is closed. WhatsApp the admissions office or use the BIPE enquiry form to register your interest in session 2027-28.",
+    ctaTitle: "Planning for JEECUP 2027?",
+    ctaBody: "Register your interest in session 2027-28 now — WhatsApp the admissions office or use the BIPE enquiry form, and we'll help with your JEECUP 2027 form once the official dates are out. Session 2026-27 is closed.",
   },
 
   // ─────────────────────────────────────────────────────────────────
   {
-    slug: "jeecup-admit-card-2026",
-    shortTitle: "JEECUP Admit Card 2026",
-    title: "JEECUP Admit Card 2026 · Download Guide + Troubleshooting | BIPE 4455",
-    description: "Download your JEECUP 2026 admit card from jeecup.admissions.nic.in — step-by-step guide, login process, troubleshooting common errors (missing photo, wrong centre, password issues). Exam window 02–09 June 2026.",
+    slug: "jeecup-admit-card",
+    shortTitle: "JEECUP Admit Card 2027",
+    title: "JEECUP Admit Card 2027 · Download + Troubleshooting | BIPE 4455",
+    description: "How to download your JEECUP 2027 admit card from jeecup.admissions.nic.in — step-by-step guide, login process, troubleshooting common errors (missing photo, wrong centre, password issues). 2027 exam dates awaited; the 2026 exam ran 02–09 June.",
     keywords: [
       "JEECUP admit card",
-      "JEECUP admit card 2026",
+      "JEECUP admit card 2027",
       "JEECUP admit card download",
       "JEECUP hall ticket",
       "UPJEE admit card",
@@ -377,13 +252,13 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       "JEECUP admit card login",
       "JEECUP admit card kaise download kare",
     ],
-    eyebrow: "JEECUP 2026 · ADMIT CARD DOWNLOAD GUIDE",
-    headline: "JEECUP 2026 admit card —",
+    eyebrow: "JEECUP 2027 · ADMIT CARD DOWNLOAD GUIDE",
+    headline: "JEECUP 2027 admit card —",
     headlineAccent: "download, verify, troubleshoot.",
-    lead: "JEECUP 2026 admit cards are released on the JEECUP portal approximately 10 days before the exam window (02–09 June 2026). You'll need your application number and password to download. This page covers the download flow, the details to verify, and what to do if something looks wrong.",
+    lead: "JEECUP 2027 admit cards will be released on the JEECUP portal ahead of the exam — official JEECUP 2027 dates are awaited, so check jeecup.admissions.nic.in. Admit cards typically come out about 10 days before the exam window; in the 2026 cycle the exam ran 02–09 June. You'll need your application number and password to download. This page covers the download flow, the details to verify, and what to do if something looks wrong.",
     quickStats: [
       { label: "Released", value: "~10 days pre-exam", sub: "Watch jeecup.admissions.nic.in" },
-      { label: "Exam window", value: "02–09 June 2026", sub: "Multiple shifts" },
+      { label: "2027 exam window", value: "Dates awaited", sub: "2026 ran 02–09 June · multiple shifts" },
       { label: "Login fields", value: "Application no. + password", sub: "From registration" },
       { label: "Format", value: "PDF · printable", sub: "Take 2 hard copies" },
     ],
@@ -436,8 +311,8 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     },
     faqs: [
       {
-        q: "When will the JEECUP 2026 admit card be released?",
-        a: "Approximately 10 days before the exam window opens. The 2026 exam window is 02–09 June, so admit cards typically release around 22–25 May. Watch the jeecup.admissions.nic.in homepage banner for the official release announcement, or follow JEECUP's social handles.",
+        q: "When will the JEECUP 2027 admit card be released?",
+        a: "Typically about 10 days before the exam window opens. The official JEECUP 2027 exam dates are awaited, so there is no admit-card date yet; for reference, the 2026 exam window was 02–09 June. Watch the jeecup.admissions.nic.in homepage banner for the official release announcement, or follow JEECUP's social handles.",
       },
       {
         q: "I forgot my application password — how do I get my admit card?",
@@ -461,46 +336,46 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
     ],
     ctaTitle: "After your JEECUP exam",
-    ctaBody: "Once you have your rank card, fill the choice-filling form with BIPE Varanasi (code 4455) as a priority. Read our 5-round counselling guide and book a campus visit to see the branch workshops for yourself.",
+    ctaBody: "Once you have your JEECUP 2027 rank card, fill the choice-filling form for session 2027-28 with BIPE Varanasi (code 4455) as a priority. Read our round-by-round counselling guide and book a campus visit to see the branch workshops for yourself.",
   },
 
   // ─────────────────────────────────────────────────────────────────
   {
-    slug: "jeecup-result-2026",
-    shortTitle: "JEECUP Result 2026",
-    title: "JEECUP Result 2026 · Rank Card Check + What to Do Next | BIPE 4455",
-    description: "JEECUP 2026 result is OUT — check your rank at jeecup.admissions.nic.in, download the rank card and understand your category rank. All five counselling rounds have closed and BIPE admission for session 2026-27 is closed — enquiries now welcome for session 2027-28 (code 4455).",
+    slug: "jeecup-result",
+    shortTitle: "JEECUP Result 2027",
+    title: "JEECUP Result 2027 · Rank Card + What to Do Next | BIPE 4455",
+    description: "JEECUP 2027 result guide — how to check your rank at jeecup.admissions.nic.in, download the rank card and understand your category rank. Official 2027 dates awaited; enquiries open now for session 2027-28 (code 4455).",
     keywords: [
       "JEECUP result",
-      "JEECUP result 2026",
+      "JEECUP result 2027",
       "JEECUP rank card download",
-      "JEECUP 2026 marks",
+      "JEECUP 2027 marks",
       "JEECUP merit list",
       "UPJEE Polytechnic result",
-      "JEECUP रिजल्ट 2026",
+      "JEECUP रिजल्ट 2027",
       "JEECUP result kaise check kare",
     ],
-    eyebrow: "JEECUP 2026 · RESULT IS OUT",
-    headline: "JEECUP 2026 result is out —",
-    headlineAccent: "check your rank card now.",
+    eyebrow: "JEECUP 2027 · RESULT GUIDE",
+    headline: "JEECUP 2027 result —",
+    headlineAccent: "how to check your rank card.",
     heroAlert: {
-      badge: "Result declared",
-      text: "JEECUP 2026 results are out. Check your rank on the official portal — then, with all five counselling rounds closed and classes under way, admission to BIPE for session 2026-27 is closed. Talk to admissions (code 4455) about session 2027-28 through JEECUP 2027.",
+      badge: "JEECUP 2027 · result awaited",
+      text: "The JEECUP 2027 result will be published on jeecup.admissions.nic.in after the exam — official JEECUP 2027 dates are awaited. Planning for session 2027-28? Talk to BIPE admissions (code 4455) now. JEECUP 2026 results were declared in mid-June 2026, and session 2026-27 is closed.",
       primary: { label: "Check on JEECUP portal →", href: "https://jeecup.admissions.nic.in" },
       secondary: { label: "Admissions enquiry →", href: "/early-registration" },
     },
-    lead: "JEECUP 2026 results are out. Log in at jeecup.admissions.nic.in to see your raw marks, percentile, all-India rank, category rank (if applicable), and to download your rank card. This page walks through the check process and explains what each number means for counselling — and what your rank means for planning the JEECUP 2027 cycle, now that session 2026-27 has closed.",
+    lead: "The JEECUP 2027 result will be published at jeecup.admissions.nic.in after the exam — official JEECUP 2027 dates are awaited. When it is out, log in to see your raw marks, percentile, all-India rank, category rank (if applicable), and to download your rank card. This page walks through the check process as it worked for the JEECUP 2026 result (declared mid-June 2026) and explains what each number means for counselling into session 2027-28.",
     quickStats: [
-      { label: "Status", value: "Result declared", sub: "Out now — check the portal" },
+      { label: "2027 result", value: "Date awaited", sub: "2026 result: declared mid-June" },
       { label: "Where", value: "jeecup.admissions.nic.in", sub: "Result tab" },
       { label: "What you get", value: "Marks · Rank · Card", sub: "Downloadable PDF" },
-      { label: "Counselling", value: "Concluded", sub: "All 5 rounds closed · classes began 1 Aug" },
+      { label: "Counselling", value: "JEECUP 2027", sub: "Session 2027-28 · 2026 rounds closed" },
     ],
     steps: [
       {
         n: "01",
         title: "Go to the JEECUP portal on result day",
-        body: "Visit jeecup.admissions.nic.in. Look for the prominent 'Result 2026' link on the homepage. The portal often crashes for the first 2-4 hours on result day due to traffic — be patient and try off-peak (late evening / very early morning).",
+        body: "Visit jeecup.admissions.nic.in. Look for the prominent Result link on the homepage. The portal often crashes for the first 2-4 hours on result day due to traffic — be patient and try off-peak (late evening / very early morning).",
       },
       {
         n: "02",
@@ -525,7 +400,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       {
         n: "06",
         title: "Plan your counselling choices before you log in",
-        body: "Counselling Round 1 opened in late June 2026 and Round 5, the final round, closed in mid-August. Never use the choice-filling window itself to decide which branches at which institutes you want — make a ranked list first, talk to family, talk to BIPE counsellors (free, +91-9415202879), and have your 10-20 choice combinations ready before the form opens.",
+        body: "In the 2026 cycle counselling Round 1 opened in late June and Round 5, the final round, closed in mid-August; the JEECUP 2027 counselling schedule is awaited. Never use the choice-filling window itself to decide which branches at which institutes you want — make a ranked list first, talk to family, talk to BIPE counsellors (free, +91-9415202879), and have your 10-20 choice combinations ready before the form opens.",
       },
     ],
     faqs: [
@@ -546,8 +421,8 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
         a: "JEECUP typically opens an Answer Key challenge window 2-3 days after the exam (before the result). If you flagged answers during that window, those challenges are factored into the final result. After result day, no further marks revision is possible — the rank is final.",
       },
       {
-        q: "Can I still do JEECUP choice filling for the 2026 cycle?",
-        a: "No — choice filling for the 2026 cycle is over. Round 1 opened in late June 2026, Round 5 (the final round) closed in mid-August, and classes began 1 August. There is no remaining round to catch. From here, talk to BIPE admissions directly — call +91-9415202879 and quote institute code 4455. See /jeecup-counselling for how the 2026 rounds ran.",
+        q: "When is JEECUP 2027 choice filling?",
+        a: "The JEECUP 2027 counselling schedule is awaited — check jeecup.admissions.nic.in. For reference, in the 2026 cycle Round 1 opened in late June 2026 and Round 5 (the final round) closed in mid-August; that cycle is over and session 2026-27 is closed. To plan your 2027 choices, talk to BIPE admissions directly — call +91-9415202879 and quote institute code 4455. See /jeecup-counselling for how the 2026 rounds ran.",
       },
       {
         q: "Where can I get my BIPE seat-allotment confirmation help?",
@@ -555,32 +430,32 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
     ],
     ctaTitle: "Got your JEECUP rank?",
-    ctaBody: "Send us your JEECUP rank. We'll weigh it against your preferred branch and your home district and give you an honest read on whether government or BIPE fits best — and, with counselling now concluded, what is realistic from here.",
+    ctaBody: "Send us your JEECUP rank when the 2027 result is out. We'll weigh it against your preferred branch and your home district and give you an honest read on whether government or BIPE fits best for session 2027-28.",
   },
 
   // ─────────────────────────────────────────────────────────────────
   {
-    slug: "jeecup-rank-predictor-2026",
-    shortTitle: "JEECUP Rank Predictor 2026",
-    title: "JEECUP Rank Predictor 2026 · What Your Rank Opens + BIPE Cutoffs | 4455",
-    description: "JEECUP 2026 rank guide — what each rank band realistically opens, and BIPE 4455's actual filed closing ranks by branch. Honest rank reading — no fake marks-to-rank calculator.",
+    slug: "jeecup-rank-predictor",
+    shortTitle: "JEECUP Rank Predictor 2027",
+    title: "JEECUP Rank Predictor 2027 · What Your Rank Opens | BIPE 4455",
+    description: "JEECUP 2027 rank guide — what each rank band realistically opens, and BIPE 4455's actual filed closing ranks from past cycles, by branch. Honest rank reading — no fake marks-to-rank calculator.",
     keywords: [
       "JEECUP rank predictor",
-      "JEECUP rank predictor 2026",
+      "JEECUP rank predictor 2027",
       "JEECUP rank wise college",
       "JEECUP marks vs rank",
       "JEECUP college predictor",
       "JEECUP rank for BIPE",
-      "JEECUP rank list 2026",
+      "JEECUP rank list 2027",
       "JEECUP rank kitni honi chahiye",
     ],
-    eyebrow: "JEECUP 2026 · RANK PREDICTOR",
-    headline: "JEECUP 2026 rank predictor —",
+    eyebrow: "JEECUP 2027 · RANK PREDICTOR",
+    headline: "JEECUP 2027 rank predictor —",
     headlineAccent: "what your rank actually opens.",
     heroAlert: {
-      badge: "Result declared",
-      text: "JEECUP 2026 results are out and the counselling cycle has since closed. See what your rank realistically opened at BIPE (code 4455) — admission for session 2026-27 is closed, so use this to plan for JEECUP 2027.",
-      primary: { label: "Check your rank card →", href: "https://jeecup.admissions.nic.in" },
+      badge: "Planning for JEECUP 2027",
+      text: "Preparing for JEECUP 2027 and session 2027-28? Use the rank bands and BIPE's real past closing ranks below to set a target rank — official JEECUP 2027 dates are awaited on jeecup.admissions.nic.in. The 2026 cycle has closed and session 2026-27 is full.",
+      primary: { label: "Open JEECUP portal →", href: "https://jeecup.admissions.nic.in" },
       secondary: { label: "Admissions enquiry →", href: "/early-registration" },
     },
     lead: "There is no honest way to convert raw marks into an exact JEECUP rank — your rank depends on each year's normalisation (how many candidates sat the exam and how hard the paper was). What we CAN show you, from BIPE's actual filed admission rank lists, is the part that matters: what each rank band realistically opens, and the real closing ranks for every branch at BIPE 4455. Use it to read your rank card — not to guess a number off a calculator.",
@@ -594,7 +469,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       {
         eyebrow: "Rank-wise outcome",
         heading: "Your Group A rank → what opens",
-        intro: "Indicative bands for the 2026 cycle, based on Eastern UP government closing ranks and BIPE's filed cutoffs. Government cutoffs vary by district, branch and category — treat these as direction, not a guarantee.",
+        intro: "Indicative bands for planning JEECUP 2027, based on past-cycle Eastern UP government closing ranks and BIPE's filed cutoffs. Government cutoffs vary by district, branch and category — treat these as direction, not a guarantee.",
         columns: ["Your Group A All-India rank", "What typically opens", "BIPE 4455"],
         rows: [
           ["Under 5,000", "Top-tier government polytechnics (Lucknow / Kanpur band)", "Any branch — well inside"],
@@ -646,7 +521,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       {
         n: "05",
         title: "Plan for JEECUP 2027 and session 2027-28",
-        body: "Admission to BIPE for session 2026-27 is closed — counselling concluded and there are no seats left to offer this session. Send an admissions enquiry to register your interest in session 2027-28, and visit campus whenever you like before the next cycle opens.",
+        body: "Send an admissions enquiry to register your interest in session 2027-28, and visit campus whenever you like before JEECUP 2027 opens — official dates are awaited. Session 2026-27 is closed, with no seats left to offer.",
       },
     ],
     faqs: [
@@ -668,7 +543,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
       {
         q: "My rank is above 1,50,000 — do I still have options?",
-        a: "Yes. BIPE's 2025-26 closing ranks ran up to ~1,69,000, so ranks in the 1,50,000s were admitted last cycle. Apply early and keep BIPE 4455 in your choice list across rounds. WhatsApp +91-7310077788 with your rank and we'll give you an honest, branch-by-branch read.",
+        a: "Yes. BIPE's 2025-26 closing ranks ran up to ~1,69,000, so ranks in the 1,50,000s were admitted in 2025-26. Apply early and keep BIPE 4455 in your choice list across rounds. WhatsApp +91-7310077788 with your rank and we'll give you an honest, branch-by-branch read.",
       },
       {
         q: "Are these the official cutoffs?",
@@ -680,33 +555,33 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
     ],
     ctaTitle: "Know your rank — now place it right.",
-    ctaBody: "Send us your JEECUP rank and we'll give you an honest read on which branches at BIPE your band reaches. JEECUP 2026 counselling has concluded and admission for session 2026-27 is closed — treat this as a reference for ordering your choices in the JEECUP 2027 cycle, for session 2027-28. Free, in English or Hindi.",
+    ctaBody: "Send us your JEECUP rank — or the rank you are aiming for in JEECUP 2027 — and we'll give you an honest read on which branches at BIPE your band reaches for session 2027-28. Free, in English or Hindi.",
   },
 
   // ─────────────────────────────────────────────────────────────────
   {
-    slug: "jeecup-seat-allotment-2026",
-    shortTitle: "JEECUP Seat Allotment 2026",
-    title: "JEECUP Seat Allotment 2026 · 5-Round Cycle + How to Check | BIPE 4455",
-    description: "JEECUP 2026 seat allotment guide — 5 counselling rounds across two phases, how to check allotment, what 'freeze / float / withdraw' means, when to switch to spot round. BIPE participates under code 4455.",
+    slug: "jeecup-seat-allotment",
+    shortTitle: "JEECUP Seat Allotment 2027",
+    title: "JEECUP Seat Allotment 2027 · Rounds + How to Check | BIPE 4455",
+    description: "JEECUP 2027 seat allotment guide — how the 2026 cycle's 5 rounds ran across two phases, how to check allotment, what 'freeze / float / withdraw' means, when to switch to spot round. BIPE participates under code 4455.",
     keywords: [
       "JEECUP seat allotment",
       "JEECUP seat allotment result",
-      "JEECUP allotment 2026",
+      "JEECUP allotment 2027",
       "JEECUP online counselling",
       "JEECUP round 1 allotment",
       "JEECUP seat allotment kaise check kare",
-      "JEECUP seat allotment result 2026",
+      "JEECUP seat allotment result 2027",
       "JEECUP काउंसलिंग सीट अलॉटमेंट",
     ],
-    eyebrow: "JEECUP 2026 · SEAT ALLOTMENT GUIDE",
-    headline: "JEECUP 2026 seat allotment —",
+    eyebrow: "JEECUP 2027 · SEAT ALLOTMENT GUIDE",
+    headline: "JEECUP 2027 seat allotment —",
     headlineAccent: "round-wise · freeze, float, or withdraw.",
-    lead: "JEECUP 2026 ran 5 counselling rounds across two phases, from late June through August 2026. This page covers how seat allotment works at each round, when to freeze your seat, when to float for an upgrade, and how the institute-level spot round works at BIPE.",
+    lead: "JEECUP 2027 seat allotment will fill the session 2027-28 seats, and its official counselling schedule is awaited on jeecup.admissions.nic.in. For reference, JEECUP 2026 ran 5 counselling rounds across two phases, from late June through August 2026, and the 2027 rounds are expected to follow a similar process. This page covers how seat allotment works at each round, when to freeze your seat, when to float for an upgrade, and how the institute-level spot round works at BIPE.",
     quickStats: [
-      { label: "Total rounds", value: "5", sub: "Two phases · Round 5 final" },
-      { label: "Counselling", value: "Concluded", sub: "Late June – mid-Aug 2026 · all 5 rounds" },
-      { label: "Spot round", value: "After Round 5 · August", sub: "Institute-level at BIPE" },
+      { label: "2027 counselling", value: "Dates awaited", sub: "2026 ran late June – mid-Aug" },
+      { label: "Rounds in 2026", value: "5", sub: "Two phases · Round 5 final" },
+      { label: "Spot round", value: "After the final round", sub: "2026: August · institute-level at BIPE" },
       { label: "BIPE code", value: "4455", sub: "Single institute code · 4 branches" },
     ],
     steps: [
@@ -728,12 +603,12 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       {
         n: "04",
         title: "Round 5 · Final main-round allotment",
-        body: "Last centrally-administered round, and it closed in mid-August 2026. After it, the only path to a JEECUP-allotted seat is the institute-level spot round. Round 5 was the last chance to upgrade through the central portal; the 2026 cycle has now finished.",
+        body: "In 2026, Round 5 was the last centrally-administered round, and it closed in mid-August 2026. After it, the only path to a JEECUP-allotted seat is the institute-level spot round. Whether JEECUP 2027 also runs five rounds will be confirmed in the official 2027 notification.",
       },
       {
         n: "05",
-        title: "Institute-level spot round (after Round 5)",
-        body: "In a normal cycle, seats left vacant after Round 5 are filled by institutes (BIPE) directly under JEECUP supervision — an on-campus application rather than the central portal. For 2026-27 that stage is over: admission to BIPE for this session is closed and there are no seats left to offer, so do not travel to Phoolpur expecting a spot-round seat.",
+        title: "Institute-level spot round (after the final round)",
+        body: "In a normal cycle, seats left vacant after the final round are filled by institutes (BIPE) directly under JEECUP supervision — an on-campus application rather than the central portal. For session 2027-28 that stage will follow the JEECUP 2027 rounds. The 2026-27 spot round is over and that session is full, so do not travel to Phoolpur expecting a seat now.",
       },
       {
         n: "06",
@@ -760,7 +635,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
       {
         q: "How does BIPE's spot round work?",
-        a: "In a normal cycle BIPE's spot round follows Round 5 — typically in August — with candidates coming to BIPE Phoolpur in person, rank card and documents in hand, and the desk reading the rank against whatever seats are left. For session 2026-27 that stage has passed: admission is closed and there are no seats left to offer, so please do not travel for a spot-round seat. WhatsApp +91-7310077788 to register your interest in session 2027-28 instead.",
+        a: "In a normal cycle BIPE's spot round follows the final counselling round — in 2026 that was August — with candidates coming to BIPE Phoolpur in person, rank card and documents in hand, and the desk reading the rank against whatever seats are left. For session 2027-28 it will follow the JEECUP 2027 rounds, whose dates are awaited. The 2026-27 spot round has passed, so please do not travel for a seat now — WhatsApp +91-7310077788 to register your interest in session 2027-28 instead.",
       },
       {
         q: "What if I'm allotted BIPE but I want to upgrade?",
@@ -768,15 +643,15 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
     ],
     ctaTitle: "Allotted BIPE — what's next?",
-    ctaBody: "Once your seat is allotted and confirmed, the next step is document verification at our Phoolpur campus within the JEECUP deadline. Bring originals + 2 self-attested copies. Our placement cell helps you settle in and review your branch curriculum.",
+    ctaBody: "Once your JEECUP 2027 seat is allotted and confirmed, the next step is document verification at our Phoolpur campus within the JEECUP deadline. Bring originals + 2 self-attested copies. Our placement cell helps you settle in and review your branch curriculum.",
   },
 
   // ─────────────────────────────────────────────────────────────────
   {
     slug: "jeecup-document-verification-checklist",
     shortTitle: "JEECUP Document Verification",
-    title: "JEECUP Document Verification Checklist 2026 · Complete List | BIPE 4455",
-    description: "Complete document checklist for JEECUP 2026 seat allotment + reporting at BIPE Phoolpur — originals, photocopies, certificates, what to do if a document is delayed.",
+    title: "JEECUP Document Verification Checklist 2027 | BIPE 4455",
+    description: "Complete document checklist for JEECUP 2027 seat allotment + reporting at BIPE Phoolpur — originals, photocopies, certificates, what to do if a document is delayed.",
     keywords: [
       "JEECUP document",
       "JEECUP document verification",
@@ -784,12 +659,12 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       "JEECUP reporting documents",
       "JEECUP काउंसलिंग के लिए डॉक्यूमेंट",
       "JEECUP seat reporting checklist",
-      "JEECUP document list 2026",
+      "JEECUP document list 2027",
     ],
-    eyebrow: "JEECUP 2026 · DOCUMENT CHECKLIST",
-    headline: "JEECUP 2026 document checklist —",
+    eyebrow: "JEECUP 2027 · DOCUMENT CHECKLIST",
+    headline: "JEECUP 2027 document checklist —",
     headlineAccent: "originals, copies, and the timeline.",
-    lead: "Document verification is the final step between allotment and a confirmed BIPE seat. Most rejected candidates fail not on rank but on missing or incorrect documents at reporting. This page lists every document you'll need, when you'll need it, and what to do if any are delayed.",
+    lead: "Document verification is the final step between your JEECUP 2027 allotment and a confirmed BIPE seat for session 2027-28. Most rejected candidates fail not on rank but on missing or incorrect documents at reporting. This page lists every document you'll need, when you'll need it, and what to do if any are delayed.",
     quickStats: [
       { label: "When you need them", value: "At BIPE reporting", sub: "Within JEECUP's window" },
       { label: "Where", value: "BIPE Phoolpur", sub: "In person · originals required" },
@@ -877,7 +752,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
       {
         q: "Do I need to bring documents for the JEECUP exam itself?",
-        a: "For the exam: only your admit card + photo ID (Aadhaar / passport / driving licence). All the documents above are for AFTER allotment, at the reporting / verification stage. See /jeecup-admit-card-2026 for the exam-day packing list.",
+        a: "For the exam: only your admit card + photo ID (Aadhaar / passport / driving licence). All the documents above are for AFTER allotment, at the reporting / verification stage. See /jeecup-admit-card for the exam-day packing list.",
       },
     ],
     ctaTitle: "Documents in order — ready to report?",
@@ -888,22 +763,22 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
   {
     slug: "jeecup-helpline-contact",
     shortTitle: "JEECUP Helpline",
-    title: "JEECUP Helpline 2026 · Official Contact, Email, Support | BIPE 4455",
-    description: "JEECUP 2026 helpline contacts — official phone numbers, email IDs, support windows for registration, admit card, result, and counselling issues. Plus BIPE counsellor support.",
+    title: "JEECUP Helpline 2027 · Official Contact + Support | BIPE 4455",
+    description: "JEECUP 2027 helpline contacts — official phone numbers, email IDs, support windows for registration, admit card, result, and counselling issues. Plus BIPE counsellor support.",
     keywords: [
       "JEECUP helpline",
       "JEECUP helpline number",
       "JEECUP contact",
       "JEECUP customer care",
       "JEECUP support",
-      "JEECUP helpline 2026",
+      "JEECUP helpline 2027",
       "JEECUP हेल्पलाइन नंबर",
       "UPJEE Polytechnic helpline",
     ],
-    eyebrow: "JEECUP 2026 · OFFICIAL HELPLINE + SUPPORT",
-    headline: "JEECUP 2026 helpline —",
+    eyebrow: "JEECUP 2027 · OFFICIAL HELPLINE + SUPPORT",
+    headline: "JEECUP 2027 helpline —",
     headlineAccent: "where to call when something breaks.",
-    lead: "Most JEECUP 2026 issues — payment failures, admit-card download errors, result-portal crashes, allotment confusion — resolve via the official JEECUP helpline. This page lists the verified contact channels, expected response times, and an honest assessment of when to call which channel. BIPE counsellor support is also listed at the bottom for issues that need institute-side help.",
+    lead: "Most JEECUP 2027 issues — payment failures, admit-card download errors, result-portal crashes, allotment confusion — resolve via the official JEECUP helpline. This page lists the verified contact channels, expected response times, and an honest assessment of when to call which channel. BIPE counsellor support is also listed at the bottom for issues that need institute-side help.",
     quickStats: [
       { label: "Official portal", value: "jeecup.admissions.nic.in", sub: "All official notices" },
       { label: "Helpline hours", value: "Mon-Sat · 10am-5pm", sub: "Closed Sundays + holidays" },
@@ -981,28 +856,28 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
   // ─────────────────────────────────────────────────────────────────
 
   {
-    slug: "jeecup-syllabus-2026",
-    shortTitle: "JEECUP Syllabus 2026",
-    title: "JEECUP Syllabus 2026 · Group-wise Topics + Weightage | BIPE 4455",
-    description: "Complete JEECUP 2026 syllabus — Group A (Class 10 Maths/Physics/Chemistry) and all other groups, topic-by-topic breakdown, weightage, recommended books, NCERT-mapping. From BIPE.",
+    slug: "jeecup-syllabus",
+    shortTitle: "JEECUP Syllabus 2027",
+    title: "JEECUP Syllabus 2027 · Group-wise Topics + Weightage | BIPE 4455",
+    description: "JEECUP 2027 syllabus guide — Group A (Class 10 Maths/Physics/Chemistry) and all other groups, topic-by-topic breakdown, weightage, recommended books, NCERT-mapping. Based on the 2026 syllabus; official 2027 PDF awaited.",
     keywords: [
       "JEECUP syllabus",
-      "JEECUP syllabus 2026",
+      "JEECUP syllabus 2027",
       "JEECUP Group A syllabus",
       "UPJEE Polytechnic syllabus",
       "JEECUP topics weightage",
       "JEECUP सिलेबस",
-      "JEECUP सिलेबस 2026",
+      "JEECUP सिलेबस 2027",
     ],
-    eyebrow: "JEECUP 2026 · SYLLABUS BREAKDOWN",
-    headline: "JEECUP 2026 syllabus —",
+    eyebrow: "JEECUP 2027 · SYLLABUS BREAKDOWN",
+    headline: "JEECUP 2027 syllabus —",
     headlineAccent: "topic-by-topic, group-by-group.",
-    lead: "JEECUP 2026 is conducted across 12 groups (A through L) — each with a distinct syllabus. BIPE's 3-year diploma uses Group A — Class 10 Maths, Physics, Chemistry. This page covers Group A in full detail, plus a brief on the other 11 groups so you can pick the right one if you're considering a non-diploma path.",
+    lead: "JEECUP 2026 was conducted across 12 groups (A through L) — each with a distinct syllabus — and JEECUP 2027 is expected to keep the same structure; the official 2027 syllabus is awaited. BIPE's 3-year diploma uses Group A — Class 10 Maths, Physics, Chemistry. This page covers Group A in full detail, plus a brief on the other 11 groups so you can pick the right one if you're considering a non-diploma path.",
     quickStats: [
       { label: "Total groups", value: "12 (A–L)", sub: "Different syllabi per group" },
       { label: "Group A · BIPE", value: "Class 10 syllabus", sub: "Maths · Physics · Chemistry" },
-      { label: "Questions", value: "100", sub: "Multiple-choice · CBT format" },
-      { label: "Duration", value: "2.5 hours", sub: "150 minutes · single shift" },
+      { label: "Questions", value: "100", sub: "Multiple-choice · CBT · 2026 pattern" },
+      { label: "Duration", value: "2.5 hours", sub: "150 minutes · single shift · 2026 pattern" },
     ],
     steps: [
       {
@@ -1039,15 +914,15 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     faqs: [
       {
         q: "Is JEECUP syllabus the same every year?",
-        a: "Structurally yes — Class 10 NCERT-based for Group A — but JEECUP authority publishes the official syllabus PDF each cycle (sometimes with minor topic-emphasis updates). For 2026, the syllabus is broadly identical to 2025 and 2024. Always cross-check the current-cycle official PDF on jeecup.admissions.nic.in before deep prep.",
+        a: "Structurally yes — Class 10 NCERT-based for Group A — but JEECUP authority publishes the official syllabus PDF each cycle (sometimes with minor topic-emphasis updates). The 2026 syllabus was broadly identical to 2025 and 2024, and the official JEECUP 2027 syllabus PDF is awaited. Always cross-check the current-cycle official PDF on jeecup.admissions.nic.in before deep prep.",
       },
       {
         q: "Where can I download the official JEECUP syllabus PDF?",
-        a: "Only on jeecup.admissions.nic.in → 'Information Bulletin' or 'Syllabus' tab during the active cycle (Jan-May for 2026). Third-party sites republish it but can lag. For authoritative current cycle, go to the source.",
+        a: "Only on jeecup.admissions.nic.in → 'Information Bulletin' or 'Syllabus' tab during the active cycle (January–May in 2026; 2027 dates awaited). Third-party sites republish it but can lag. For authoritative current cycle, go to the source.",
       },
       {
         q: "How much weightage does each subject carry in Group A?",
-        a: "Group A is split half and half: Mathematics 50 questions, Physics and Chemistry 50 between them. 100 questions in total, 4 marks each, so 400 marks. There is no negative marking — the official brochure states that no negative mark is given for any wrong answer, so attempt all 100.",
+        a: "In the 2026 pattern Group A was split half and half: Mathematics 50 questions, Physics and Chemistry 50 between them. 100 questions in total, 4 marks each, so 400 marks. There was no negative marking — the official 2026 brochure states that no negative mark is given for any wrong answer, so attempt all 100. Confirm the split in the JEECUP 2027 brochure when it is published.",
       },
       {
         q: "Do I need to study Class 11-12 Maths/Physics/Chemistry for JEECUP Group A?",
@@ -1062,7 +937,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
         a: "Available on /jeecup-previous-year-papers (BIPE's analysis page) — we break down each past year's paper by topic and identify high-yield areas. Concept-level depth analysis isn't on the official syllabus PDF, which only lists topics.",
       },
     ],
-    ctaTitle: "Need a study plan for JEECUP Group A?",
+    ctaTitle: "Need a study plan for JEECUP 2027 Group A?",
     ctaBody: "BIPE's admissions team has helped 1,000+ students through JEECUP prep. WhatsApp +91-7310077788 with your current preparation level (started · midway · pre-exam) and we'll send a free 30/60/90-day study plan tailored to your timeline.",
   },
 
@@ -1081,7 +956,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       "JEECUP solved papers",
       "JEECUP previous year question paper",
     ],
-    eyebrow: "JEECUP 2026 · PAST PAPERS",
+    eyebrow: "JEECUP 2027 · PAST PAPERS",
     headline: "JEECUP previous year papers —",
     headlineAccent: "what repeats, what shifts.",
     lead: "Previous-year question papers are the single most reliable JEECUP prep tool. They show you topic weightage, question difficulty patterns, and the specific subtopics JEECUP favours year after year. This page covers where to download official JEECUP past papers (2020-2025), how to use them, and the patterns BIPE's mentors have noticed across cycles.",
@@ -1100,7 +975,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       {
         n: "02",
         title: "Identify the years that matter for your prep",
-        body: "Most recent 3 years (2023, 2024, 2025) reflect the current question style and topic emphasis. Years 2020-2022 show longer-term patterns. Prioritise the most recent 3 — solve all 3 thoroughly. The older 3 are for additional practice if time permits, but don't over-invest there.",
+        body: "Most recent 3 years (2023, 2024, 2025) reflect the current question style and topic emphasis — and if the 2026 paper is available on the portal, solve it first. Years 2020-2022 show longer-term patterns. Prioritise the most recent 3 — solve all 3 thoroughly. The older 3 are for additional practice if time permits, but don't over-invest there.",
       },
       {
         n: "03",
@@ -1138,7 +1013,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
       {
         q: "Should I solve past papers in chronological order or shuffled?",
-        a: "Recommended order: start with the MOST RECENT paper first (2025) — shows you current standard. Then work backwards. Reason: you want to gauge your current performance against the most recent benchmark before doing older papers. Reverse-chronological order also keeps motivation up (modern questions feel more 'real').",
+        a: "Recommended order: start with the MOST RECENT paper first (2025, or 2026 if you have it) — shows you current standard. Then work backwards. Reason: you want to gauge your current performance against the most recent benchmark before doing older papers. Reverse-chronological order also keeps motivation up (modern questions feel more 'real').",
       },
       {
         q: "Are JEECUP mock tests as good as previous year papers?",
@@ -1156,23 +1031,23 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
   // ─────────────────────────────────────────────────────────────────
   {
     slug: "jeecup-eligibility-criteria",
-    shortTitle: "JEECUP Eligibility 2026",
-    title: "JEECUP Eligibility Criteria 2026 · Group-wise + Age Limits | BIPE 4455",
-    description: "Complete JEECUP 2026 eligibility — Group-by-Group requirements (Class 10 pass for diploma, Class 12 / ITI for others), age limits, domicile, reserved category. Honest from BIPE.",
+    shortTitle: "JEECUP Eligibility 2027",
+    title: "JEECUP Eligibility 2027 · Group-wise + Age Limits | BIPE 4455",
+    description: "JEECUP 2027 eligibility guide — Group-by-Group requirements (Class 10 pass for diploma, Class 12 / ITI for others), age limits, domicile, reserved category. Based on the 2026 rules. Honest from BIPE.",
     keywords: [
       "JEECUP eligibility",
       "JEECUP eligibility criteria",
-      "JEECUP eligibility 2026",
+      "JEECUP eligibility 2027",
       "JEECUP age limit",
       "JEECUP Group A eligibility",
       "UPJEE Polytechnic eligibility",
       "JEECUP एलिजिबिलिटी",
       "JEECUP कौन apply कर सकता है",
     ],
-    eyebrow: "JEECUP 2026 · ELIGIBILITY GUIDE",
-    headline: "JEECUP 2026 eligibility —",
+    eyebrow: "JEECUP 2027 · ELIGIBILITY GUIDE",
+    headline: "JEECUP 2027 eligibility —",
     headlineAccent: "kaun apply kar sakta hai.",
-    lead: "JEECUP 2026 is open to candidates from any state (not just UP), with different eligibility criteria for each of the 12 groups. This page covers Group A (BIPE's 3-year diploma · Class 10 pass) in full detail plus a quick summary of the other 11 groups, age limits, domicile rules, and reserved-category considerations.",
+    lead: "JEECUP 2027 is the entrance route into session 2027-28. Under the 2026 rules it is open to candidates from any state (not just UP), with different eligibility criteria for each of the 12 groups — confirm the details in the official 2027 notification when it is published. This page covers Group A (BIPE's 3-year diploma · Class 10 pass) in full detail plus a quick summary of the other 11 groups, age limits, domicile rules, and reserved-category considerations.",
     quickStats: [
       { label: "Group A eligibility", value: "Class 10 pass", sub: "Maths + Science compulsory" },
       { label: "Minimum marks", value: "35% aggregate", sub: "General · lower for reserved" },
@@ -1213,8 +1088,8 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     ],
     faqs: [
       {
-        q: "I'm in Class 10 right now — can I apply for JEECUP 2026?",
-        a: "Yes IF you're appearing for Class 10 board exam in 2026 (results expected May-June 2026). You can apply for JEECUP 2026 (registration Jan-May 2026) with provisional eligibility. Your final eligibility confirms only after you pass Class 10. If you fail Class 10, your JEECUP rank is voided. So make sure your Class 10 prep is solid alongside JEECUP prep.",
+        q: "I'm in Class 10 right now — can I apply for JEECUP 2027?",
+        a: "Yes IF you're appearing for the Class 10 board exam in 2027 — that has been the rule in past cycles; confirm it in the official JEECUP 2027 notification. In the 2026 cycle, Class 10 candidates applied with provisional eligibility while registration ran January–May; official JEECUP 2027 dates are awaited. Your final eligibility confirms only after you pass Class 10. If you fail Class 10, your JEECUP rank is voided. So make sure your Class 10 prep is solid alongside JEECUP prep.",
       },
       {
         q: "Can I apply for JEECUP from outside Uttar Pradesh?",
@@ -1243,28 +1118,28 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
 
   // ─────────────────────────────────────────────────────────────────
   {
-    slug: "jeecup-exam-pattern-2026",
+    slug: "jeecup-exam-pattern",
     shortTitle: "JEECUP Exam Pattern",
-    title: "JEECUP Exam Pattern 2026 · CBT Format + Marking Scheme | BIPE 4455",
-    description: "JEECUP 2026 exam pattern — Computer-Based Test format, 100 questions in 150 minutes, marking scheme, no negative marking, section weighting, navigation interface tips.",
+    title: "JEECUP Exam Pattern 2027 · CBT Format + Marking | BIPE 4455",
+    description: "JEECUP 2027 exam pattern guide, based on the 2026 Computer-Based Test format — 100 questions in 150 minutes, marking scheme, no negative marking, section weighting, navigation interface tips.",
     keywords: [
       "JEECUP exam pattern",
-      "JEECUP exam pattern 2026",
+      "JEECUP exam pattern 2027",
       "JEECUP question format",
       "JEECUP marking scheme",
       "JEECUP negative marking",
       "UPJEE Polytechnic exam pattern",
       "JEECUP CBT format",
     ],
-    eyebrow: "JEECUP 2026 · EXAM PATTERN",
-    headline: "JEECUP 2026 exam pattern —",
+    eyebrow: "JEECUP 2027 · EXAM PATTERN",
+    headline: "JEECUP 2027 exam pattern —",
     headlineAccent: "format, timing, marking.",
-    lead: "JEECUP 2026 is a Computer-Based Test (CBT) — multiple-choice questions across Maths, Physics and Chemistry for Group A. 100 questions, 150 minutes, 4 marks each, no negative marking. This page covers the exam format, marking scheme, what the CBT interface actually looks like, and tips for navigating it efficiently.",
+    lead: "JEECUP 2026 was a Computer-Based Test (CBT) — multiple-choice questions across Maths, Physics and Chemistry for Group A. 100 questions, 150 minutes, 4 marks each, no negative marking. JEECUP 2027 is expected to follow the same pattern, but the official 2027 brochure is awaited — confirm on jeecup.admissions.nic.in. This page covers the exam format, marking scheme, what the CBT interface actually looks like, and tips for navigating it efficiently.",
     quickStats: [
-      { label: "Format", value: "Computer-Based Test", sub: "All questions on screen · click-to-answer" },
+      { label: "Format", value: "Computer-Based Test", sub: "As in 2026 · click-to-answer on screen" },
       { label: "Questions", value: "100", sub: "Multiple-choice · 4 options each" },
       { label: "Duration", value: "150 min", sub: "2.5 hours · no break" },
-      { label: "Marking", value: "+4 / no negative", sub: "Per correct answer · nothing deducted" },
+      { label: "Marking", value: "+4 / no negative", sub: "2026 brochure · nothing deducted" },
     ],
     steps: [
       {
@@ -1275,7 +1150,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       {
         n: "02",
         title: "Marking scheme — positive vs negative",
-        body: "Correct answer: +4 marks. Wrong answer: 0 — the official brochure states no negative mark is given for any wrong answer. Unattempted: 0. Total possible: 400 across 100 questions. Practical strategy: attempt every question. With nothing deducted for a wrong answer, leaving a blank can only cost you marks, so make your best guess on anything you cannot solve.",
+        body: "Correct answer: +4 marks. Wrong answer: 0 — the official 2026 brochure states no negative mark is given for any wrong answer. Unattempted: 0. Total possible: 400 across 100 questions. Practical strategy: attempt every question. With nothing deducted for a wrong answer, leaving a blank can only cost you marks, so make your best guess on anything you cannot solve.",
       },
       {
         n: "03",
@@ -1305,7 +1180,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
       {
         q: "Is there negative marking in JEECUP?",
-        a: "No. The official UPJEE information brochure states plainly that no negative mark is given for any wrong answer, and it says so for every computer-based group including Group A. A correct answer earns 4 marks and a wrong one earns nothing — it does not cost you anything. If a question is later found to be defective, or two of its options are correct, every candidate who attempted it is awarded the full 4 marks. Verify against the current-cycle brochure before each cycle.",
+        a: "No. The official UPJEE 2026 information brochure states plainly that no negative mark is given for any wrong answer, and it says so for every computer-based group including Group A. A correct answer earns 4 marks and a wrong one earns nothing — it does not cost you anything. If a question is later found to be defective, or two of its options are correct, every candidate who attempted it is awarded the full 4 marks. Check the JEECUP 2027 brochure when it is published.",
       },
       {
         q: "Can I use a calculator during the exam?",
@@ -1332,8 +1207,8 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
   {
     slug: "jeecup-after-results-action-plan",
     shortTitle: "After JEECUP Results · Action Plan",
-    title: "After JEECUP Result 2026 · What to Do Next | BIPE 4455",
-    description: "JEECUP 2026 counselling has concluded — all 5 rounds closed by mid-August. The post-result action plan, on record: interpret your rank, ready your documents, reach BIPE 4455 admissions.",
+    title: "After JEECUP Result 2027 · What to Do Next | BIPE 4455",
+    description: "Your plan for after the JEECUP 2027 result, for session 2027-28 — interpret your rank, ready your documents, draft your choices, reach BIPE 4455 admissions. Timeline based on how the 2026 cycle ran.",
     keywords: [
       "JEECUP result kya kare",
       "JEECUP after result action",
@@ -1343,21 +1218,21 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       "JEECUP रिजल्ट के बाद",
       "JEECUP next steps after result",
     ],
-    eyebrow: "JEECUP 2026 · POST-RESULT ACTION PLAN",
+    eyebrow: "JEECUP 2027 · POST-RESULT ACTION PLAN",
     headline: "Result aa gaya —",
     headlineAccent: "ab kya karein?",
-    lead: "JEECUP 2026 results were declared mid-June. Counselling Round 1 opened late June and Round 5, the final round, closed mid-August 2026 — choice filling is over for this cycle, and classes began on 1 August. Admission to BIPE for session 2026-27 is closed and there are no seats left to offer this session. This page keeps the full post-result action plan on record for candidates preparing for the JEECUP 2027 cycle — WhatsApp +91-7310077788 (code 4455) to register your interest for session 2027-28.",
+    lead: "This is the post-result action plan for JEECUP 2027 and session 2027-28. Official JEECUP 2027 dates are awaited — check jeecup.admissions.nic.in — so the timeline below follows the 2026 cycle: results were declared mid-June 2026, counselling Round 1 opened late June, and Round 5, the final round, closed mid-August. Expect a similar sequence in 2027. WhatsApp +91-7310077788 (code 4455) to register your interest for session 2027-28 now; session 2026-27 is closed.",
     quickStats: [
-      { label: "Window", value: "Mid-June 2026", sub: "Result declared" },
-      { label: "Counselling", value: "Concluded", sub: "All 5 rounds closed · classes began 1 Aug" },
-      { label: "Total rounds", value: "5", sub: "Two phases · Round 5 final" },
+      { label: "2027 result", value: "Date awaited", sub: "2026 result: mid-June" },
+      { label: "Counselling", value: "Late June – mid-Aug", sub: "2026 timing · 2027 awaited" },
+      { label: "Total rounds", value: "5", sub: "2026 cycle · two phases" },
       { label: "Critical decision points", value: "3-5", sub: "Choice filling · seat confirm · float vs freeze" },
     ],
     steps: [
       {
         n: "01",
         title: "Day 1-3 · Download rank card + understand your number",
-        body: "The 2026 rank card went live on jeecup.admissions.nic.in within a day of the mid-June result. If you sat JEECUP 2026 and still have not saved yours, log in, download the rank card PDF, print 2 copies and email one to yourself and a parent — you need it for any admissions conversation from here on. Then interpret it: total marks, percentile, all-India rank, category rank (if applicable). Cross-check against /jeecup-cutoff-2026-bipe-vs-government to see where your rank sat: top-tier government, Eastern UP government, BIPE band, or below-cutoff (re-attempt in the 2027 cycle).",
+        body: "When the JEECUP 2027 result is out, log in at jeecup.admissions.nic.in, download the rank card PDF, print 2 copies and email one to yourself and a parent — you need it for every admissions conversation from here on. (In 2026 the rank card went live within a day of the mid-June result.) Then interpret it: total marks, percentile, all-India rank, category rank (if applicable). Cross-check against /jeecup-cutoff-2026-bipe-vs-government to see where your rank sits against past cut-offs: top-tier government, Eastern UP government, BIPE band, or below-cutoff (re-attempt in the next cycle).",
       },
       {
         n: "02",
@@ -1367,12 +1242,12 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       {
         n: "03",
         title: "Week 2 · Gather all counselling documents",
-        body: "Gather every document on the /jeecup-document-verification-checklist page: Class 10 marksheet + certificate (originals + 2 copies each), Aadhaar, JEECUP rank card, domicile (UP residents), caste certificate (if applicable), income certificate (EWS / scholarship), passport-size photos (8-10 copies), character + transfer certificate from school. With the 2026 counselling rounds closed and admission to BIPE for session 2026-27 closed as well, this file is not for a campus visit now — it is the one the next cycle will ask for. If you are preparing for JEECUP 2027, assemble it well ahead of that cycle's counselling window: late paperwork = missed allotment.",
+        body: "Gather every document on the /jeecup-document-verification-checklist page: Class 10 marksheet + certificate (originals + 2 copies each), Aadhaar, JEECUP rank card, domicile (UP residents), caste certificate (if applicable), income certificate (EWS / scholarship), passport-size photos (8-10 copies), character + transfer certificate from school. Start assembling this file now, well ahead of the JEECUP 2027 counselling window — tehsil certificates can take weeks, and late paperwork = missed allotment.",
       },
       {
         n: "04",
         title: "Week 2-3 · Draft your choice list (15-25 entries, ranked)",
-        body: "JEECUP 2026 counselling Round 1 opened late June and Round 5, the final round, closed mid-August — choice filling is over for this cycle. The ranked-shortlist exercise still earns its keep: list institute + branch pairs in priority order, dream combinations at the top, realistic-for-your-rank in the middle, safety options at the bottom, with BIPE 4455 and your top-3 preferred branches as separate entries. Bring that shortlist to the admissions call so the counsellor knows exactly which branches you want, and reuse the same method when you plan for JEECUP 2027. Talk to your family before settling on it.",
+        body: "Draft your JEECUP 2027 choice list before the choice-filling window opens — don't build it inside the form. List institute + branch pairs in priority order, dream combinations at the top, realistic-for-your-rank in the middle, safety options at the bottom, with BIPE 4455 and your top-3 preferred branches as separate entries. Bring that shortlist to the admissions call so the counsellor knows exactly which branches you want. Talk to your family before settling on it.",
       },
       {
         n: "05",
@@ -1392,7 +1267,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
       {
         q: "My JEECUP rank is lower than I hoped — what are my options?",
-        a: "Two paths, now that the 2026-27 cycle has closed. (1) JEECUP 2027, for session 2027-28: a one-year gap and focused prep — admission to BIPE for session 2026-27 is closed, so this is the route back to BIPE, and you can WhatsApp us to register your interest for the next cycle. (2) Alternate diploma routes: B.Voc, ITI, polytechnic from other states' entrance exams (Bihar BCECE, MP DET, etc.). Don't make a decision under panic — talk to advisors first.",
+        a: "Two paths. (1) Keep BIPE 4455 in your choice list across every round — BIPE's wider rank band means a rank that disappoints you may still land a seat here; if it doesn't, the next JEECUP cycle is a one-year gap with focused prep, and you can WhatsApp us to register your interest. (2) Alternate diploma routes: B.Voc, ITI, polytechnic from other states' entrance exams (Bihar BCECE, MP DET, etc.). Don't make a decision under panic — talk to advisors first.",
       },
       {
         q: "How quickly do I need to decide after allotment?",
@@ -1404,15 +1279,157 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
       {
         q: "Can I attend BIPE without going through JEECUP counselling?",
-        a: "Not for session 2026-27. JEECUP 2026 counselling closed with Round 5 in mid-August, and admission to BIPE for session 2026-27 is closed — there are no seats left to offer this session, through the portal or directly. For session 2027-28 the route is JEECUP 2027; WhatsApp +91-7310077788 to register your interest for the next cycle.",
+        a: "For session 2027-28 the route is JEECUP 2027 counselling — WhatsApp +91-7310077788 to register your interest for the next cycle. Session 2026-27 is closed: JEECUP 2026 counselling ended with Round 5 in mid-August and there are no seats left, through the portal or directly.",
       },
       {
         q: "Will my parents need to come to BIPE during reporting?",
         a: "Strongly recommended but not strictly required. BIPE's verification process is straightforward — you can do it solo if needed. But for first-time students, parent presence helps with: campus orientation, hostel walk-through (if applicable), face-to-face Q&A with academic + placement office. Most BIPE first-years come with at least one parent.",
       },
     ],
-    ctaTitle: "Still unplaced after JEECUP 2026?",
-    ctaBody: "JEECUP 2026 counselling has concluded — classes began 1 August and Round 5, the final round, closed mid-August — and admission to BIPE for session 2026-27 is closed. If you are still without a seat, WhatsApp +91-7310077788 with your rank, branch preferences and home district: BIPE's admissions counsellor gives a free 10-minute honest reading of where you stand and of the route into session 2027-28 through JEECUP 2027.",
+    ctaTitle: "Planning your JEECUP 2027 next steps?",
+    ctaBody: "WhatsApp +91-7310077788 with your rank (or target rank), branch preferences and home district: BIPE's admissions counsellor gives a free 10-minute honest reading of where you stand and of the route into session 2027-28 through JEECUP 2027. Still without a seat after the 2026 rounds? Session 2026-27 is closed, and JEECUP 2027 is your next cycle.",
+  },
+
+  // ─────────────────────────────────────────────────────────────────
+  // JEECUP Round 4 (Phase 2) 2026 — a record of a past round. It led the
+  // cross-link grid while it was the live round; since the 30 Nov 2026
+  // roll-over to JEECUP 2027 it sits last in the array.
+  // Dates for Round 4/5 release progressively on the portal, so the copy avoids
+  // hard dates and points to jeecup.admissions.nic.in. Verified July 2026:
+  // Phase 1 (Rounds 1–3) is UP-domicile only; Phase 2 (Round 4+) opens to all
+  // states in the open/general category (no UP reservation for other-state).
+  {
+    slug: "jeecup-round-4-2026",
+    cycleLabel: "JEECUP 2026",
+    shortTitle: "JEECUP Round 4 · Phase 2",
+    title: "JEECUP Round 4 2026 · Phase 2 Opened for ALL States (Bihar too) | BIPE 4455",
+    description: "JEECUP 2026 Round 4 (Phase 2) — the big re-opening after Round 1, open to other-state candidates (Bihar, Jharkhand, MP) and anyone who missed Rounds 1–3. Round-by-round eligibility, what closed when, and the route into session 2027-28 via JEECUP 2027 — code 4455.",
+    keywords: [
+      "JEECUP round 4",
+      "JEECUP round 4 2026",
+      "JEECUP round 4 eligibility",
+      "JEECUP round 4 other state",
+      "JEECUP phase 2 counselling",
+      "JEECUP round 4 choice filling",
+      "JEECUP counselling for Bihar students",
+      "JEECUP round 4 me kaun apply kar sakta hai",
+    ],
+    eyebrow: "JEECUP 2026 · ROUND 4 · PHASE 2 · ON RECORD",
+    headline: "JEECUP Round 4 was the big re-opening —",
+    headlineAccent: "and in 2026, every state was in.",
+    heroAlert: {
+      badge: "Planning for 2027-28 · JEECUP 2027",
+      text: "Planning for session 2027-28? Your route is JEECUP 2027 — official dates are awaited, so check jeecup.admissions.nic.in — and you can talk to BIPE admissions (code 4455) now. This page is the record of JEECUP 2026 Round 4: Phase 1 (Rounds 1–3) was UP-domicile only, Round 4 opened Phase 2 to other-state candidates and anyone who missed the first rounds, and Round 5 was the final round. Session 2026-27 is closed.",
+      primary: { label: "Talk to admissions →", href: "/early-registration" },
+      secondary: { label: "Open JEECUP portal →", href: "https://jeecup.admissions.nic.in" },
+    },
+    lead: "JEECUP 2026 counselling ran in two phases. Rounds 1–3 (Phase 1) were open only to Uttar Pradesh domicile candidates. Round 4 began Phase 2 — the single biggest opening after Round 1 — because three groups became eligible at once: candidates from other states (Bihar, Jharkhand, MP and beyond); UP candidates who did not register, were not allotted, or missed Rounds 1–3; and candidates whose earlier allotment lapsed — allotted a seat in Round 1 or 2 but didn't verify documents or pay in time. That last group was barred from Rounds 2–3, and JEECUP's official notification re-admitted them from Round 4. Other-state candidates are admitted in the open / general category (no UP reservation), and those open seats concentrate in private polytechnics — which is exactly what BIPE is (code 4455). Round 4 and Round 5 have both closed and session 2026-27 is full. If you are planning for session 2027-28, JEECUP 2027 counselling is expected to follow a similar pattern — confirm it in the official 2027 notification on jeecup.admissions.nic.in — and talk to BIPE admissions (code 4455) now.",
+    quickStats: [
+      { label: "Who was eligible", value: "All states", sub: "Bihar, Jharkhand, MP + missed R1–3" },
+      { label: "Category", value: "Open / General", sub: "no UP domicile certificate needed" },
+      { label: "BIPE code", value: "4455", sub: "4 BTEUP diploma branches" },
+      { label: "Next intake", value: "Session 2027-28", sub: "via JEECUP 2027 · dates awaited" },
+    ],
+    tables: [
+      {
+        eyebrow: "The full round map",
+        heading: "Every JEECUP 2026 round, explained",
+        intro: "JEECUP 2026 ran two phases across its main rounds. This is who each round was for — and why Round 4 was the round that reopened the cycle if you're from another state or missed the earlier rounds. Until the official JEECUP 2027 notification is out, it is the best guide to how the 2027 rounds are likely to run.",
+        columns: ["Round", "Phase & window", "Who can participate", "At BIPE (4455)"],
+        rows: [
+          ["Round 1", "Phase 1 · 25–30 Jun (done)", "UP-domicile candidates — the first, largest round", "Seats moved fast"],
+          ["Round 2", "Phase 1 · 7–9 Jul (done)", "UP-domicile · upgrade / fresh allotment", "160+ admitted by Round 2"],
+          ["Round 3", "Phase 1 · 16–19 Jul · allotment 20 Jul", "UP-domicile · last Phase-1 round", "Allottees reported by ~25 Jul"],
+          ["Round 4", "Phase 2 · closed", "ALL STATES eligible — Bihar, Jharkhand, MP — plus anyone who missed Rounds 1–3", "Round closed — no 2026-27 seats left"],
+          ["Round 5", "Phase 2 · the final round · closed", "All states · last centrally-run allotment", "Round closed — no seats left for 2026-27"],
+        ],
+        note: "Rounds 4 and 5 have both closed — Round 5 was the final round of the 2026 cycle — and session 2026-27 is full. The next opportunity is JEECUP 2027, for session 2027-28; its official dates are awaited on jeecup.admissions.nic.in.",
+        noteLink: { label: "From Bihar? See the state-by-state guide", href: "/jeecup-from-bihar" },
+      },
+      {
+        eyebrow: "Who could join Round 4?",
+        heading: "Round 4 eligibility, situation by situation",
+        intro: "This is a record of who JEECUP 2026 Round 4 was open to — Round 4 (Phase 2) and Round 5, the final round, closed by mid-August 2026. If one of these is you, the next opportunity is JEECUP 2027, for session 2027-28: expect similar rules, but confirm them in the official 2027 counselling notification.",
+        columns: ["Your situation", "Round 4?"],
+        rows: [
+          ["From UP but missed Rounds 1–3", "Yes — Round 4 was your entry point back in"],
+          ["From UP, applied but not allotted a seat yet", "Yes — Round 4 allowed fresh choice-filling"],
+          ["Allotted a seat in R1/R2 but didn't pay or report (Freeze/Float lapsed)", "Yes — barred from Rounds 2–3, but the official notification let you rejoin in Round 4"],
+          ["From Bihar / Jharkhand / MP / any other state", "Yes — Phase 2 (Round 4+) was the FIRST round you were eligible for"],
+          ["Froze a seat AND completed admission (fee paid + verified + reported)", "No — your seat is locked (upgrade only if you chose to Float)"],
+          ["Want a private polytechnic like BIPE", "Yes — other-state / open seats concentrate in private colleges"],
+        ],
+        note: "Two rules to know: other-state candidates compete in the open / general category (no UP reservation), and a candidate whose earlier allotment lapsed — allotted a seat but didn't verify documents or pay in time — is re-admitted to counselling from Round 4. Both are straight from JEECUP's official 2026 counselling notification — check the 2027 notification when it is published.",
+      },
+    ],
+    steps: [
+      {
+        n: "01",
+        title: "2026 registration and re-registration have closed",
+        body: "Round 4 (Phase 2) required candidates who had not registered earlier — especially other-state candidates — to register or re-register on jeecup.admissions.nic.in, and that registration window has passed. Round 4 and Round 5 have both closed, counselling concluded in mid-August, and session 2026-27 is full — the next registration window will be JEECUP 2027, for session 2027-28, on dates still awaited from jeecup.admissions.nic.in.",
+      },
+      {
+        n: "02",
+        title: "Register your interest for session 2027-28",
+        body: "If you are planning for session 2027-28 through JEECUP 2027, call or WhatsApp BIPE admissions (code 4455) and register that interest now — every enquiry from here on counts toward 2027-28. Session 2026-27 is full: the 2026 counselling cycle is over and classes began 1 August.",
+      },
+      {
+        n: "03",
+        title: "How choice-filling worked — code 4455",
+        body: "In JEECUP choice-filling you searched for BIPE Phoolpur, Varanasi or entered institute code 4455 directly, and listed it against every branch you would accept — CSE, Mechanical (Production), Electrical, Civil. Single-choice filling was the most common reason candidates missed a seat.",
+      },
+      {
+        n: "04",
+        title: "How seat allotment and acceptance worked",
+        body: "After each round's choice-filling closed, JEECUP published that round's allotment. If BIPE 4455 was allotted, you accepted the seat and paid the seat-acceptance fee within the round window (typically 3–5 days). The counselling fee for the 2026 cycle was ₹3,250. All five 2026 rounds have been allotted and closed.",
+      },
+      {
+        n: "05",
+        title: "Report to campus + document verification",
+        body: "Reporting to BIPE means bringing originals plus two self-attested copies — Class 10 marksheet, rank card, ID, and (for reserved-category claims) a valid certificate. Other-state candidates do NOT need a UP domicile certificate. The 2026 reporting windows have passed; for session 2027-28 you will report after your JEECUP 2027 allotment. Our team handles Bihar and other-state admissions every year.",
+      },
+      {
+        n: "06",
+        title: "Joining for session 2027-28",
+        body: "Session 2026-27 classes began 1 August 2026 and that session is full. For session 2027-28, confirm your seat and hostel slot at the time of fee payment — out-of-state applicants are prioritised for hostel allotment. If the 2026 rounds didn't land your branch, the next opportunity is JEECUP 2027, for session 2027-28.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can Bihar / other-state students join JEECUP Round 4?",
+        a: "In 2026, Round 4 was the first round other-state candidates could join. Phase 1 (Rounds 1–3) was reserved for UP-domicile candidates; Phase 2 began at Round 4 and opened to candidates from every state (Bihar, Jharkhand, MP and others). Other-state candidates are admitted in the open / general category — no UP domicile certificate needed — and BIPE is a private polytechnic (code 4455). Round 4 and Round 5 have both closed and session 2026-27 is full — the next opportunity is JEECUP 2027, for session 2027-28. Expect a similar phase structure, but confirm it in the official 2027 notification. See our /jeecup-from-bihar guide for the state-specific steps.",
+      },
+      {
+        q: "I missed Rounds 1–3 — can I still get in through Round 4?",
+        a: "Round 4 was the big re-opening — whether you didn't register in time, weren't allotted a seat, or simply sat the earlier rounds out, it let you fill fresh choices. That round has now closed, Round 5 — the final round — closed in mid-August, and classes began 1 August. The counselling cycle is over and admission to BIPE for session 2026-27 is closed, so the next opportunity is JEECUP 2027, for session 2027-28.",
+      },
+      {
+        q: "I was allotted a seat earlier but didn't take admission — can I join Round 4?",
+        a: "Yes. JEECUP's official 2026 counselling notification (Point 5) is explicit: a candidate allotted a seat in Round 1 or 2 who did NOT complete admission — chose Freeze but didn't get documents verified or didn't pay the admission fee in time, or chose Float but didn't deposit the security + counselling fee — is not eligible for Rounds 2 and 3, but CAN participate again in Round 4. So a lapsed earlier allotment does not shut you out; Round 4 reopens for you. (Candidates who actually completed their Freeze — paid, verified and reported — are admitted and locked in.) Round 4 and Round 5 have since closed and admission to BIPE for session 2026-27 is closed, so if that was you, the next opportunity is JEECUP 2027, for session 2027-28.",
+      },
+      {
+        q: "Do I need to register again for Round 4?",
+        a: "It depends on your Phase-1 status. Candidates who never registered — often other-state candidates — usually need to register in the Phase-2 window that JEECUP publishes on the portal. Candidates already registered in Phase 1 normally continue with the same login. The official Round-4 notice on jeecup.admissions.nic.in spelled out each case; that round has now closed. For JEECUP 2027, check that cycle's counselling notice when it is published.",
+      },
+      {
+        q: "What are the exact JEECUP Round 4 dates?",
+        a: "JEECUP released Round-4 and Round-5 choice-filling and allotment dates progressively on the official portal rather than all at once, so we never published a fixed date here — a wrong date could cost you a seat. Round 4 ran after Round-3 reporting and has closed; Round 5, the final round, closed in mid-August, and classes began 1 August. Session 2026-27 is closed, so there is no 2026 date left to wait on — the next set of dates comes with JEECUP 2027, for session 2027-28, and those official dates are still awaited on jeecup.admissions.nic.in.",
+      },
+      {
+        q: "Do other-state candidates get UP reservation in Round 4?",
+        a: "No — and that's the only real difference. Other-state candidates are admitted in the open / general category and are not eligible for UP's SC/ST/OBC/EWS reserved-category seats or UP state scholarships. Everything else — choice-filling, allotment, the counselling fee (₹3,250 in 2026), reporting — works the same as for UP candidates.",
+      },
+      {
+        q: "Which BIPE branches are open in Round 4?",
+        a: "Four BTEUP diploma branches at BIPE (code 4455) — Computer Science & Engineering, Mechanical (Production), Electrical and Civil — take part in JEECUP counselling. In 2026, availability by branch depended on how Phase-1 seats filled; session 2026-27 is now full. WhatsApp +91-7310077788 if you would like a branch-by-branch read ahead of JEECUP 2027 and session 2027-28.",
+      },
+      {
+        q: "Round 4 me kaun apply kar sakta hai?",
+        a: "2026 me Round 4 (Phase 2) me sabhi state ke candidates apply kar sakte the — Bihar, Jharkhand, MP sab. Jo UP se hain lekin Rounds 1–3 me register nahi kar paye ya seat nahi mili, wo bhi Round 4 me fresh choices bhar sakte the. Other-state candidates open / general category me admit hote hain (UP domicile certificate zaroori nahi). Round 4 aur Round 5 dono band ho chuke hain aur session 2026-27 bhar chuka hai. Agla mauka JEECUP 2027 hai, session 2027-28 ke liye — JEECUP 2027 ki official dates abhi aani baaki hain, jeecup.admissions.nic.in dekhte rahein.",
+      },
+    ],
+    ctaTitle: "Session 2027-28 · enquiries open",
+    ctaBody: "Planning for session 2027-28 through JEECUP 2027? Leave your details — free, two minutes — and BIPE admissions (code 4455) will call you back in Hindi or English, whichever state you're from. The 2026 rounds, Round 4 and Round 5 included, are closed and session 2026-27 is full.",
   },
 ];
 

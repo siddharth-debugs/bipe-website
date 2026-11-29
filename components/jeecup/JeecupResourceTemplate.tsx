@@ -5,6 +5,11 @@ import { ArrowIcon, WhatsAppIcon } from "@/components/shell/Icons";
 import type { JeecupResource } from "@/lib/jeecup-resources";
 import { otherJeecupResources } from "@/lib/jeecup-resources";
 
+/** The JEECUP cycle a resource page describes unless its data sets
+ *  cycleLabel (only past-cycle records do, e.g. the 2026 Round 4 page).
+ *  Roll this forward when the next cycle becomes the one visitors plan for. */
+const DEFAULT_CYCLE_LABEL = "JEECUP 2027";
+
 /**
  * Shared template for every /jeecup-* procedural-resource route.
  *
@@ -255,7 +260,9 @@ export default function JeecupResourceTemplate({
       {/* ====================================================================== */}
       <section className="section" style={{ background: "var(--paper-2)" }}>
         <div className="container">
-          <div className="eyebrow">At a glance · 2026 cycle</div>
+          <div className="eyebrow">
+            At a glance · {data.cycleLabel ?? DEFAULT_CYCLE_LABEL} cycle
+          </div>
           <h2 className="bipe-h1" style={{ marginTop: 14, maxWidth: "26ch" }}>
             The{" "}
             <span
@@ -749,7 +756,7 @@ export default function JeecupResourceTemplate({
       {/* ====================================================================== */}
       <section className="section">
         <div className="container">
-          <div className="eyebrow">Other JEECUP 2026 resources</div>
+          <div className="eyebrow">Other {DEFAULT_CYCLE_LABEL} resources</div>
           <h2 className="bipe-h1" style={{ marginTop: 14, maxWidth: "30ch" }}>
             The rest of the{" "}
             <span
@@ -793,7 +800,7 @@ export default function JeecupResourceTemplate({
                     color: "var(--brand)",
                   }}
                 >
-                  JEECUP 2026
+                  {r.cycleLabel ?? DEFAULT_CYCLE_LABEL}
                 </div>
                 <div
                   className="serif"
@@ -913,7 +920,9 @@ export default function JeecupResourceTemplate({
                   Start application <ArrowIcon size={16} />
                 </Link>
                 <a
-                  href={`https://wa.me/917310077788?text=Hi%20BIPE%20%E2%80%94%20I%20have%20a%20JEECUP%202026%20question%20about%20${encodeURIComponent(
+                  href={`https://wa.me/917310077788?text=Hi%20BIPE%20%E2%80%94%20I%20have%20a%20${encodeURIComponent(
+                    DEFAULT_CYCLE_LABEL
+                  )}%20question%20about%20${encodeURIComponent(
                     data.shortTitle
                   )}.`}
                   target="_blank"

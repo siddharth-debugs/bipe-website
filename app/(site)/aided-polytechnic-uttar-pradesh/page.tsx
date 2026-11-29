@@ -108,7 +108,7 @@ export default function Page() {
         <div aria-hidden="true" style={{ position: "absolute", left: -180, top: -120, width: 460, height: 460, borderRadius: "50%", background: "color-mix(in oklab, var(--brand) 26%, transparent)", filter: "blur(120px)", pointerEvents: "none" }} />
         <div aria-hidden="true" style={{ position: "absolute", right: -160, bottom: -160, width: 420, height: 420, borderRadius: "50%", background: "color-mix(in oklab, var(--accent) 28%, transparent)", filter: "blur(120px)", pointerEvents: "none" }} />
         <div className="container" style={{ position: "relative" }}>
-          <div className="eyebrow">The rare third lane · 2026-27</div>
+          <div className="eyebrow">The rare third lane · 2027-28</div>
           <h1 className="bipe-h1" style={{ marginTop: 18, maxWidth: "30ch" }}>
             Aided polytechnic in UP —{" "}
             <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>

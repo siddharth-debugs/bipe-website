@@ -133,6 +133,13 @@ export function Nav() {
     document.body.style.overflow = drawerOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [drawerOpen]);
+  // Escape closes the drawer, as it does every other overlay on the site.
+  React.useEffect(() => {
+    if (!drawerOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setDrawerOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [drawerOpen]);
 
   return (
     <>
@@ -215,8 +222,8 @@ export function Nav() {
             <div className="nav-mega-grid">
               <MegaItem to="/admission" title="Overview" desc="JEECUP Group A · key dates" icon="M3 8h18M5 8V5h14v3M3 8v10h18V8M9 12h6" />
               <MegaItem to="/apply" title="Apply now" desc="Single-step form · callback in 24 hrs" icon="M14 3l7 7-11 11H3v-7L14 3z" />
-              <MegaItem to="/early-registration" title="Admissions Enquiry" desc="JEECUP 2026 counselling concluded · classes on" icon="M9 11l3 3L20 5M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" />
-              <MegaItem to="/jeecup" title="JEECUP Guidance" desc="6-step counselling explainer" icon="M12 2v20M5 8l7-6 7 6M5 16l7 6 7-6" />
+              <MegaItem to="/early-registration" title="Admissions Enquiry" desc="Session 2027-28 · callback in Hindi or English" icon="M9 11l3 3L20 5M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" />
+              <MegaItem to="/jeecup" title="JEECUP 2027 Guidance" desc="Form, exam, counselling · code 4455" icon="M12 2v20M5 8l7-6 7 6M5 16l7 6 7-6" />
               <MegaItem to="/fees" title="Fees" desc="₹30,150/year — AFRC-approved" icon="M3 7h18v10H3zM7 12h2M14 12h3" />
               <MegaItem to="/scholarships" title="Scholarships" desc="UP post-matric & EWS support" icon="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7l3-7z" />
               <MegaItem to="/documents" title="Documents" desc="Required certificates checklist" icon="M6 2h9l5 5v15H6zM15 2v5h5" />
@@ -224,7 +231,7 @@ export function Nav() {
             <div className="nav-mega-footer">
               <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--accent)" }} />
-                2026-27 admissions closed
+                Admissions 2027-28 · enquiries open
               </span>
               <Link href="/apply" style={{ color: "var(--brand)", textDecoration: "none", fontWeight: 600 }}>Enquire for 2027-28 →</Link>
             </div>
@@ -312,12 +319,11 @@ export function Nav() {
         </div>
 
         <div className="nav-drawer-cta">
+          {/* 30 Nov 2026: one enquiry button, not two stacked ones going to
+              two different forms ("Enquire for 2027-28" and "Admissions
+              enquiry") — the drawer opened with a choice nobody needed. */}
           <Link href="/apply" className="btn btn-primary" style={{ justifyContent: "center" }} onClick={() => setDrawerOpen(false)}>
             Enquire for 2027-28 <ArrowIcon size={14} />
-          </Link>
-          <Link href="/early-registration" className="btn btn-sm" onClick={() => setDrawerOpen(false)}
-            style={{ justifyContent: "center", marginTop: 8, background: "var(--accent)", color: "var(--ink)", border: "none", fontWeight: 600 }}>
-            Admissions enquiry →
           </Link>
           <div className="nav-drawer-lang">
             <button onClick={() => setLang("en")} data-on={lang === "en"} aria-pressed={lang === "en"}>EN</button>

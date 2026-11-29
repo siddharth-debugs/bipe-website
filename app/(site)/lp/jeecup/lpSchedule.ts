@@ -41,8 +41,9 @@ export const LP_PHASES: Array<LpPhase & { until: number }> = [
     until: at("2026-08-04T00:00:00+05:30"),
   },
   {
-    badge: "2026-27 closed · plan 2027-28",
-    text: "JEECUP 2026 counselling has concluded — Round 5 was the final round and it closed in mid-August — and admission to BIPE for session 2026-27 is now closed. Classes began on 1 August. If you are planning session 2027-28, leave your number and BIPE admissions will guide you through JEECUP 2027 at code 4455.",
+    // 30 Nov 2026: leads with the session every enquiry now counts toward.
+    badge: "Session 2027-28 · enquiries open",
+    text: "Planning session 2027-28? Leave your number and BIPE admissions will guide you through JEECUP 2027 at code 4455 — branches, fees, hostel and the form itself once the council opens registration. (Session 2026-27 is closed; classes began on 1 August 2026.)",
     until: Number.POSITIVE_INFINITY,
   },
 ];

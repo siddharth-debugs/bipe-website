@@ -102,7 +102,7 @@ const SECTIONS: Section[] = [
           BIPE is approved for <strong>5 BTEUP-affiliated diploma branches</strong> at JEECUP college code 4455, all 3-year programmes admitted via JEECUP Group A counselling.
         </p>
         <p>
-          Total sanctioned intake (2026-27): <strong>480 seats</strong> — Civil 120, Electrical 120, Mechanical Engineering (Production) 120, Computer Science &amp; Engineering 60, Dairy Engineering 60. Admission for session 2026-27 is closed — JEECUP 2026 counselling concluded and classes began on 1 August 2026; the next intake is session 2027-28. Annual tuition is <strong>₹30,150</strong>, AFRC-approved and identical across branches.
+          Total sanctioned intake (2026-27): <strong>480 seats</strong> — Civil 120, Electrical 120, Mechanical Engineering (Production) 120, Computer Science &amp; Engineering 60, Dairy Engineering 60. Enquiries are now for session 2027-28, through JEECUP 2027; session 2026-27 is closed — classes began on 1 August 2026. Annual tuition for 2026-27 is <strong>₹30,150</strong>, AFRC-approved and identical across branches.
         </p>
         <p>See the <Link href="/courses">Courses page</Link> for the full branch catalogue and the <Link href="/fees">Fees page</Link> for the AFRC-approved fee structure.</p>
       </>

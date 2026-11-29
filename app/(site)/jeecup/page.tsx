@@ -20,17 +20,17 @@ const STEPS: { n: string; title: string; body: string }[] = [
   {
     n: "02",
     title: "Pay application fee",
-    body: "₹300 for General / OBC / Minority and ₹200 for SC / ST / PH candidates — paid online during registration.",
+    body: "In the 2026 cycle the fee was ₹300 for General / OBC / Minority and ₹200 for SC / ST / PH candidates, paid online during registration. The JEECUP 2027 bulletin confirms this year's fee.",
   },
   {
     n: "03",
     title: "Sit the entrance exam",
-    body: "Computer-based test 02–09 June 2026, multiple shifts (rescheduled from the original 15–22 May window). BIPE&rsquo;s 3-year diploma uses Group A — Class-10-pass with Maths and Science. Syllabus is Class-10 Maths and Science.",
+    body: "A computer-based test in multiple shifts — in the 2026 cycle it ran 02–09 June; the JEECUP 2027 exam dates are awaited. BIPE&rsquo;s 3-year diploma uses Group A — Class-10-pass with Maths and Science. Syllabus is Class-10 Maths and Science.",
   },
   {
     n: "04",
     title: "Get your rank card",
-    body: "JEECUP 2026 results were declared in June and that cycle has since closed. In the next cycle, log in at jeecup.admissions.nic.in as soon as results are declared and download your rank card. Save it: the rank card is the single document that decides everything that follows in counselling.",
+    body: "Results usually follow the exam within about ten days. Log in at jeecup.admissions.nic.in as soon as JEECUP 2027 results are declared and download your rank card. Save it: the rank card is the single document that decides everything that follows in counselling.",
   },
   {
     n: "05",
@@ -94,7 +94,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "When does the JEECUP application typically open?",
-    a: "JEECUP runs an annual cycle. Application registration typically opens in January, the entrance exam follows in May or June, results come about ten days later, and counselling runs from late June through August across two phases and five rounds. In the 2026 cycle registration ran 15 January to 20 May and the exam ran 02–09 June, rescheduled from the original 15–22 May window. The exact dates change each year — check jeecup.admissions.nic.in for the current notification. If you tell admissions which JEECUP cycle you're targeting, BIPE can share the latest published dates on WhatsApp.",
+    a: "JEECUP runs an annual cycle. Application registration typically opens in January, the entrance exam follows in May or June, results come about ten days later, and counselling runs from late June through August across two phases and five rounds. In the 2026 cycle registration ran 15 January to 20 May and the exam ran 02–09 June, rescheduled from the original 15–22 May window. The official JEECUP 2027 schedule has not been published yet — check jeecup.admissions.nic.in, and BIPE updates this page the day it is. If you tell admissions which JEECUP cycle you're targeting, BIPE can share the latest published dates on WhatsApp.",
   },
   {
     q: "What does the JEECUP Group A exam actually cover?",
@@ -110,7 +110,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   // ─── Hindi vernacular Q&As — same audience cluster as /fees page ───
   {
-    q: "JEECUP 2026 के लिए कौन apply कर सकता है?",
+    q: "JEECUP 2027 के लिए कौन apply कर सकता है?",
     a: "JEECUP Group A (Polytechnic Engineering) के लिए Class 10 pass with Math + Science चाहिए। कोई upper age limit नहीं। UP domicile आवश्यक नहीं — Bihar, Jharkhand, MP और बाकी राज्यों से भी open / general category में apply कर सकते हैं (BIPE जैसे private polytechnic में admission के लिए UP domicile certificate ज़रूरी नहीं)। BIPE की admission JEECUP institute code 4455 से होती है — चार BTEUP branches के लिए: Civil, Electrical, Mechanical (Production) और Computer Science & Engineering।",
   },
   {
@@ -143,7 +143,7 @@ export default function Page() {
             breadcrumbJsonLd([
               { name: "Home", path: "/" },
               { name: "Admission", path: "/admission" },
-              { name: "JEECUP 2026", path: "/jeecup" },
+              { name: "JEECUP 2027", path: "/jeecup" },
             ]),
           ),
         }}
@@ -169,15 +169,15 @@ export default function Page() {
         <div className="container" style={{ position: "relative" }}>
           <div className="bipe-split" style={{ display: "grid", gridTemplateColumns: "1.1fr 1fr", gap: 56, alignItems: "center" }}>
             <div>
-              <div className="eyebrow">JEECUP 2026 · Complete Guide</div>
+              <div className="eyebrow">JEECUP 2027 · Complete Guide · Session 2027-28</div>
               <h1 className="bipe-h1" style={{ marginTop: 18, maxWidth: "18ch" }}>
-                JEECUP 2026 —{" "}
+                JEECUP 2027 —{" "}
                 <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
                   your step-by-step map.
                 </span>
               </h1>
               <p className="lead" style={{ marginTop: 22, maxWidth: "54ch" }}>
-                JEECUP 2026 — the UP Joint Entrance Examination for Polytechnic — is the single state-wide counselling route to BIPE. Six steps from your kitchen table to a confirmed seat in Phoolpur.
+                JEECUP 2027 — the UP Joint Entrance Examination for Polytechnic — is the single state-wide counselling route to BIPE for session 2027-28. Six steps from your kitchen table to a confirmed seat in Phoolpur. The official 2027 dates are awaited; the steps below follow how the 2026 cycle ran.
               </p>
               <div className="row" style={{ marginTop: 28, gap: 12, flexWrap: "wrap" }}>
                 <a href="https://jeecup.admissions.nic.in" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
@@ -194,7 +194,7 @@ export default function Page() {
               }}>
                 <span style={{ fontSize: 22 }} aria-hidden="true">🎓</span>
                 <span style={{ fontSize: 14, lineHeight: 1.55 }}>
-                  <strong>Planning session 2027-28?</strong> Admission for 2026-27 is closed — leave your details and BIPE admissions (code 4455) will walk you through the next JEECUP cycle.
+                  <strong>Planning session 2027-28?</strong> Leave your details and BIPE admissions (code 4455) will walk you through JEECUP 2027 — and tell you the day the form opens.
                 </span>
                 <ArrowIcon size={16} />
               </Link>
@@ -357,7 +357,7 @@ export default function Page() {
                   ["Eligibility", "Class 10 pass with Maths & Science"],
                   ["Branches", "CS&E · Civil · Electrical · Mech (Prod.)"],
                   ["Duration", "3 years · 6 semesters"],
-                  ["Best for", "Students leaving Class 10 in 2026"],
+                  ["Best for", "Students leaving Class 10 in 2027"],
                 ].map(([k, v]) => (
                   <div key={k} style={{ paddingBottom: 12, borderBottom: "1px solid color-mix(in oklab, var(--paper) 12%, transparent)" }}>
                     <div className="eyebrow" style={{ color: "var(--accent)" }}>{k}</div>
@@ -516,7 +516,7 @@ export default function Page() {
       {/* ====================================================================== */}
       <section className="section" style={{ background: "var(--paper-2)" }}>
         <div className="container">
-          <div className="eyebrow">JEECUP 2026 · procedural deep-dives</div>
+          <div className="eyebrow">JEECUP 2027 · procedural deep-dives</div>
           <h2 className="bipe-h1" style={{ marginTop: 14, maxWidth: "26ch" }}>
             Need detail on{" "}
             <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
@@ -537,21 +537,21 @@ export default function Page() {
             }}
           >
             {[
-              // Phase 2 batch · procedural sequence (Jan → Aug 2026)
-              ["JEECUP Round 4 2026 · Phase 2", "Phase 2 recap · counselling now concluded", "/jeecup-round-4-2026"],
-              ["JEECUP Registration 2026", "Form, fee, documents, errors", "/jeecup-registration-2026"],
-              ["JEECUP Admit Card 2026", "Download · verify · troubleshoot", "/jeecup-admit-card-2026"],
-              ["JEECUP Result 2026", "Rank card · what to do next", "/jeecup-result-2026"],
-              ["JEECUP Rank Predictor 2026", "What your rank opens · real cutoffs", "/jeecup-rank-predictor-2026"],
-              ["JEECUP Seat Allotment 2026", "5-round cycle · freeze / float", "/jeecup-seat-allotment-2026"],
+              // Procedural sequence for the 2027 cycle (rolled 30 Nov 2026)
+              ["JEECUP Registration 2027", "Form, fee, documents, errors", "/jeecup-registration"],
+              ["JEECUP Admit Card 2027", "Download · verify · troubleshoot", "/jeecup-admit-card"],
+              ["JEECUP Result 2027", "Rank card · what to do next", "/jeecup-result"],
+              ["JEECUP Rank Predictor 2027", "What your rank opens · real cutoffs", "/jeecup-rank-predictor"],
+              ["JEECUP Seat Allotment 2027", "5-round cycle · freeze / float", "/jeecup-seat-allotment"],
               ["Document Verification Checklist", "Originals · copies · timeline", "/jeecup-document-verification-checklist"],
               ["JEECUP Helpline Contact", "Official channels · BIPE support", "/jeecup-helpline-contact"],
               // Phase 5 expansion · reference + preparation pages
-              ["JEECUP Syllabus 2026", "Group A topics · weightage · books", "/jeecup-syllabus-2026"],
+              ["JEECUP Syllabus 2027", "Group A topics · weightage · books", "/jeecup-syllabus"],
               ["JEECUP Previous Year Papers", "Download · analysis · patterns", "/jeecup-previous-year-papers"],
               ["JEECUP Eligibility Criteria", "Group-wise · age · domicile", "/jeecup-eligibility-criteria"],
-              ["JEECUP Exam Pattern 2026", "CBT · 100 questions · marking", "/jeecup-exam-pattern-2026"],
+              ["JEECUP Exam Pattern 2027", "CBT · 100 questions · marking", "/jeecup-exam-pattern"],
               ["After Results · Action Plan", "Rank interpretation · next steps", "/jeecup-after-results-action-plan"],
+              ["JEECUP Round 4 2026 · Phase 2", "2026 recap · how Phase 2 worked", "/jeecup-round-4-2026"],
             ].map(([title, sub, href]) => (
               <Link
                 key={href}
@@ -573,7 +573,7 @@ export default function Page() {
                     color: "var(--brand)",
                   }}
                 >
-                  JEECUP 2026
+                  JEECUP guide
                 </div>
                 <div
                   className="serif"
@@ -642,7 +642,7 @@ export default function Page() {
                   </span>
                 </h2>
                 <p style={{ marginTop: 14, fontSize: 15, lineHeight: 1.7, color: "color-mix(in oklab, var(--paper) 78%, transparent)", maxWidth: "44ch" }}>
-                  Forms confusing? Choice-filling intimidating? Read the <Link href="/jeecup-counselling" style={{ color: "var(--accent)", textDecoration: "underline" }}>JEECUP counselling 2026 guide</Link> for the 5 rounds, choice-filling order, documents and common mistakes — or call us. There is no fee for the conversation; we will walk you through your options branch-by-branch.
+                  Forms confusing? Choice-filling intimidating? Read the <Link href="/jeecup-counselling" style={{ color: "var(--accent)", textDecoration: "underline" }}>JEECUP counselling guide</Link> for the 5 rounds, choice-filling order, documents and common mistakes — or call us. There is no fee for the conversation; we will walk you through your options branch-by-branch.
                 </p>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>

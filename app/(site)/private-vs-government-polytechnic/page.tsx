@@ -271,7 +271,7 @@ export default function Page() {
         />
 
         <div className="container" style={{ position: "relative" }}>
-          <div className="eyebrow">Honest comparison · 2026 · Varanasi</div>
+          <div className="eyebrow">Honest comparison · 2027-28 · Varanasi</div>
           <h1 className="bipe-h1" style={{ marginTop: 18, maxWidth: "26ch" }}>
             Government Polytechnic Varanasi or BIPE?{" "}
             <span
@@ -856,7 +856,7 @@ export default function Page() {
       {/* ====================================================================== */}
       <section className="section" style={{ background: "var(--paper-2)" }}>
         <div className="container">
-          <div className="eyebrow">Common questions · 2026</div>
+          <div className="eyebrow">Common questions · 2027-28</div>
           <h2 className="bipe-h1" style={{ marginTop: 14, maxWidth: "30ch" }}>
             What families ask{" "}
             <span

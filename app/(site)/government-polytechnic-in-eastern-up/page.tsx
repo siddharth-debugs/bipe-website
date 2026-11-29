@@ -159,7 +159,7 @@ export default function Page() {
         <div aria-hidden="true" style={{ position: "absolute", left: -180, top: -120, width: 460, height: 460, borderRadius: "50%", background: "color-mix(in oklab, var(--brand) 26%, transparent)", filter: "blur(120px)", pointerEvents: "none" }} />
         <div aria-hidden="true" style={{ position: "absolute", right: -160, bottom: -160, width: 420, height: 420, borderRadius: "50%", background: "color-mix(in oklab, var(--accent) 28%, transparent)", filter: "blur(120px)", pointerEvents: "none" }} />
         <div className="container" style={{ position: "relative" }}>
-          <div className="eyebrow">Honest comparison · Eastern UP · 2026-27</div>
+          <div className="eyebrow">Honest comparison · Eastern UP · 2027-28</div>
           <h1 className="bipe-h1" style={{ marginTop: 18, maxWidth: "30ch" }}>
             Government polytechnic in Eastern UP —{" "}
             <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
@@ -370,7 +370,7 @@ export default function Page() {
       {/* FAQ */}
       <section className="section">
         <div className="container">
-          <div className="eyebrow">Common questions · 2026-27</div>
+          <div className="eyebrow">Common questions · 2027-28</div>
           <h2 className="bipe-h1" style={{ marginTop: 14, maxWidth: "30ch" }}>
             What families ask{" "}
             <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>

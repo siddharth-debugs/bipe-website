@@ -9,7 +9,6 @@ import { HeroFull } from "@/components/home/HeroFull";
 import { BIPE_IMG } from "@/lib/images";
 import { StatsBar } from "@/components/home/StatsBar";
 import { Leadership } from "@/components/home/Leadership";
-import { DirectorAnnouncement } from "@/components/home/DirectorAnnouncement";
 import { Recruiters } from "@/components/home/Recruiters";
 import { ScholarshipStrip } from "@/components/home/ScholarshipStrip";
 import { WhyBipe } from "@/components/home/WhyBipe";
@@ -127,12 +126,10 @@ export default async function HomePage() {
       hazard -- a render whose output silently drifts between client
       renders -- cannot arise here. */}
       <JeecupCounsellingBanner initialN={bannerRoundAt(Date.now())?.n ?? 0} />
-      {/* Director appointment announcement (Aug 2026). Placed here, directly
-          under the counselling banner, because it is time-sensitive news and
-          the featured <News /> card sits near the foot of a long page. Retire
-          this band once the appointment is no longer news; /director and the
-          <Leadership /> band below carry it permanently. */}
-      <DirectorAnnouncement />
+      {/* 30 Nov 2026: the Aug 2026 <DirectorAnnouncement /> band was retired
+          here, as its own note asked once the appointment stopped being news.
+          /director and the <Leadership /> band below carry it permanently, and
+          the homepage no longer shows the Director twice in two screens. */}
       {/*
         StatsBar is no longer wired to the backend PageSection.
         Reason 28 May 2026: the Django admin had stale stats

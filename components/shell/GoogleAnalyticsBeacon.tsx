@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { ANALYTICS_SESSION } from "@/lib/admissionSeason";
 
 /**
  * Google Analytics 4 integration for BIPE.
@@ -155,6 +156,11 @@ export default function GoogleAnalyticsBeacon() {
         Consent Mode v2 — analytics granted, ad-tech denied (calibrated
         default). Initialised BEFORE gtag.js so the GA4 loader reads
         the consent state correctly on first event dispatch.
+
+        The 'set' line (30 Nov 2026) stamps every hit — page views
+        included — with admission_session, the session each visit now
+        counts toward (2027-28). Register it in GA4 as an event-scoped
+        custom dimension to report on it.
       */}
       {/* eslint-disable-next-line @next/next/no-before-interactive-script-outside-document --
           false positive: the rule checks which FILE the <Script> literal sits in, not
@@ -173,6 +179,7 @@ export default function GoogleAnalyticsBeacon() {
             analytics_storage: 'granted',
             wait_for_update: 500,
           });
+          gtag('set', { admission_session: ${JSON.stringify(ANALYTICS_SESSION)} });
         `}
       </Script>
       {/* gtag.js mounts only after the main thread goes idle (INP). */}

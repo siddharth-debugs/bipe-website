@@ -56,10 +56,10 @@ const SCENARIOS: { tag: string; title: string; calc: string; net: string; note: 
   },
   {
     tag: "02 · JEECUP merit",
-    title: "Top 2,000 JEECUP 2026 rank · 50% BIPE scholarship",
+    title: "Top 2,000 JEECUP 2027 rank · 50% BIPE scholarship",
     calc: "₹30,150 − 50% BIPE merit waiver",
     net: "₹15,075 / year",
-    note: "Applied at the time of fee deposit on production of the JEECUP rank card. Open to candidates with a JEECUP 2026 All-India rank within the top 2,000. Stackable with UP Govt post-matric reimbursement.",
+    note: "Applied at the time of fee deposit on production of the JEECUP rank card. Open to candidates with a JEECUP 2027 All-India rank within the top 2,000. Stackable with UP Govt post-matric reimbursement.",
   },
   {
     tag: "03 · SC / ST",
@@ -79,11 +79,11 @@ const SCENARIOS: { tag: string; title: string; calc: string; net: string; note: 
 const FAQS: { q: string; a: string }[] = [
   {
     q: "What is the annual tuition at BIPE?",
-    a: "Annual tuition is ₹30,150 — AFRC-approved and identical across every BTEUP branch at BIPE. Other components (admission fee, exam fee, library, caution money, ID card) are listed on the page above and follow AICTE/BTEUP norms. Hostel and mess are charged separately.",
+    a: "Annual tuition is ₹30,150 in 2026-27, the latest AFRC-approved figure, identical across every BTEUP branch at BIPE; AFRC notifies the 2027-28 figure before counselling. Other components (admission fee, exam fee, library, caution money, ID card) are listed on the page above and follow AICTE/BTEUP norms. Hostel and mess are charged separately.",
   },
   {
     q: "What scholarships are available?",
-    a: "UP Government post-matric scholarships cover full or partial tuition for SC, ST, OBC, EWS and Minority students under the year's income notification (scholarship.up.gov.in). BIPE also offers a 50% tuition waiver for any candidate within the top 2,000 JEECUP 2026 All-India rank, and a 10% waiver for Class 10 toppers (90%+ aggregate). The two stack with the UP Govt reimbursement — many BIPE students pay materially less than the published ₹30,150.",
+    a: "UP Government post-matric scholarships cover full or partial tuition for SC, ST, OBC, EWS and Minority students under the year's income notification (scholarship.up.gov.in). BIPE also offers a 50% tuition waiver for any candidate within the top 2,000 JEECUP 2027 All-India rank, and a 10% waiver for Class 10 toppers (90%+ aggregate). The two stack with the UP Govt reimbursement — many BIPE students pay materially less than the published ₹30,150.",
   },
   {
     q: "What is the refund policy if I cancel after paying?",
@@ -162,7 +162,7 @@ export default function Page() {
         <div className="container" style={{ position: "relative" }}>
           <div className="bipe-split" style={{ display: "grid", gridTemplateColumns: "1.25fr 1fr", gap: 56, alignItems: "center" }}>
             <div>
-              <div className="eyebrow">Fees · 2026-27</div>
+              <div className="eyebrow">Fees · latest AFRC figures, 2026-27</div>
               <h1 className="bipe-h1" style={{ marginTop: 18, maxWidth: "20ch" }}>
                 Tuition is{" "}
                 <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
@@ -171,7 +171,7 @@ export default function Page() {
                 a year. Every other rupee accounted for.
               </h1>
               <p className="lead" style={{ marginTop: 22, maxWidth: "54ch" }}>
-                Polytechnic fees in UP — BIPE&rsquo;s tuition is AFRC-approved, identical across every branch. No capitation, no donation, no surprise charge at any semester. Receipts for every transaction — itemised and stamped.
+                Polytechnic fees in UP — BIPE&rsquo;s tuition is AFRC-approved, identical across every branch. No capitation, no donation, no surprise charge at any semester. Receipts for every transaction — itemised and stamped. These are the 2026-27 figures, the latest published; AFRC notifies the 2027-28 fees before JEECUP 2027 counselling, and this page is updated within seven working days.
               </p>
               <div className="row" style={{ marginTop: 28, gap: 12, flexWrap: "wrap" }}>
                 <Link href="/apply" className="btn btn-primary btn-lg">Enquire for 2027-28 <ArrowIcon size={16} /></Link>
@@ -329,7 +329,7 @@ export default function Page() {
             {[
               {
                 year: "Year 1",
-                window: "At reporting · Jul 2026",
+                window: "At reporting · Jul–Aug 2027",
                 items: [
                   "Tuition · ₹30,150",
                   "Admission fee (one-time)",
@@ -340,7 +340,7 @@ export default function Page() {
               },
               {
                 year: "Year 2",
-                window: "Before semester 3 · Jul 2027",
+                window: "Before semester 3 · Jul 2028",
                 items: [
                   "Tuition · ₹30,150",
                   "Recurring components",
@@ -349,7 +349,7 @@ export default function Page() {
               },
               {
                 year: "Year 3",
-                window: "Before semester 5 · Jul 2028",
+                window: "Before semester 5 · Jul 2029",
                 items: [
                   "Tuition · ₹30,150",
                   "Recurring components",

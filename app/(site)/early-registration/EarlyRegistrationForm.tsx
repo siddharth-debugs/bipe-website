@@ -107,11 +107,11 @@ export function EarlyRegistrationForm() {
           {status.name}, आपकी जानकारी हमें मिल गई है।
         </p>
         <p style={{ marginTop: 12, color: "var(--ink-2)", fontSize: 15, lineHeight: 1.7, maxWidth: "46ch", marginInline: "auto" }}>
-          Reference <b style={{ color: "var(--brand)", fontFamily: "var(--font-mono)" }}>{status.ref}</b>. Session 2026-27 is closed, so our
-          admissions team will call you shortly about session 2027-28 and the JEECUP route into your branch.
+          Reference <b style={{ color: "var(--brand)", fontFamily: "var(--font-mono)" }}>{status.ref}</b>. Our admissions team will call you
+          shortly about session 2027-28 and the JEECUP 2027 route into your branch.
         </p>
         <p lang="hi" style={{ marginTop: 10, color: "var(--ink-2)", fontSize: 14.5, lineHeight: 1.85, maxWidth: "48ch", marginInline: "auto" }}>
-          सत्र 2026-27 का admission बंद हो चुका है। हमारी एडमिशन टीम जल्द ही आपको कॉल करके सत्र 2027-28 और JEECUP की पूरी जानकारी देगी।
+          हमारी एडमिशन टीम जल्द ही आपको कॉल करके सत्र 2027-28 और JEECUP 2027 की पूरी जानकारी देगी।
         </p>
         <div className="row" style={{ justifyContent: "center", marginTop: 26, gap: 12, flexWrap: "wrap" }}>
           <a href={DATA.contact.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-wa btn-lg">

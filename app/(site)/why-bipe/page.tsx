@@ -179,7 +179,7 @@ export default function Page() {
         />
 
         <div className="container" style={{ position: "relative" }}>
-          <div className="eyebrow">BIPE · the positioning · 2026</div>
+          <div className="eyebrow">BIPE · the positioning · Session 2027-28</div>
           <h1 className="bipe-h1" style={{ marginTop: 18, maxWidth: "24ch" }}>
             16 years.{" "}
             <span
@@ -457,7 +457,7 @@ export default function Page() {
                   Book a campus visit <ArrowIcon size={16} />
                 </Link>
                 <a
-                  href="https://wa.me/917310077788?text=Hi%20BIPE%20%E2%80%94%20I%20want%20to%20know%20more%20about%20the%20Phoolpur%20campus%20and%202026%20admissions."
+                  href="https://wa.me/917310077788?text=Hi%20BIPE%20%E2%80%94%20I%20want%20to%20know%20more%20about%20the%20Phoolpur%20campus%20and%202027-28%20admissions."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-lg"

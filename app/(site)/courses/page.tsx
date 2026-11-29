@@ -140,7 +140,7 @@ export default async function Page() {
         <div className="container" style={{ position: "relative" }}>
           <div className="bipe-split" style={{ display: "grid", gridTemplateColumns: "1.35fr 1fr", gap: 56, alignItems: "center" }}>
             <div>
-              <div className="eyebrow">Academics · 2026-27</div>
+              <div className="eyebrow">Academics · Session 2027-28</div>
               <h1 className="bipe-h1" style={{ marginTop: 18, maxWidth: "20ch" }}>
                 <span
                   className="serif"
@@ -151,7 +151,7 @@ export default async function Page() {
                 BTEUP polytechnic branches in Varanasi. Three years to a career.
               </h1>
               <p className="lead" style={{ marginTop: 22, maxWidth: "56ch" }}>
-                AICTE-approved diploma courses, AFRC-published tuition of ₹30,150 a year, {totalSeats} seats across our four branches. Every branch is BTEUP-affiliated, taught on the same Phoolpur campus, under the same mentor structure.
+                AICTE-approved diploma courses, AFRC-published tuition (₹30,150 a year in 2026-27), {totalSeats} seats across our four branches. Every branch is BTEUP-affiliated, taught on the same Phoolpur campus, under the same mentor structure.
               </p>
               <div className="row" style={{ marginTop: 28, gap: 12, flexWrap: "wrap" }}>
                 <Link href="/apply" className="btn btn-primary btn-lg">
@@ -174,7 +174,7 @@ export default async function Page() {
               >
                 {[
                   { num: `${branches.length}`, l: "BTEUP branches" },
-                  { num: `${totalSeats}`, l: "seats · 2026-27" },
+                  { num: `${totalSeats}`, l: "seats · AICTE 2026-27" },
                   { num: "₹30,150", l: "tuition · per year" },
                 ].map((s) => (
                   <div key={s.l}>
@@ -291,7 +291,7 @@ export default async function Page() {
                 }}>
                   <span style={{ color: "var(--accent)", fontWeight: 600 }}>BIPE Catalogue</span>
                   <span style={{ color: "color-mix(in oklab, var(--paper) 50%, transparent)" }}>
-                    Vol. 16 · 2026-27
+                    Vol. 17 · 2027-28
                   </span>
                 </div>
 
@@ -1028,7 +1028,7 @@ export default async function Page() {
                     color: "color-mix(in oklab, var(--paper) 75%, transparent)",
                   }}
                 >
-                  Session 2026-27 · classes under way
+                  Session 2027-28 · enquiries open
                 </span>
               </div>
               <div

@@ -3,11 +3,13 @@
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
-  CLOSED_SESSION,
   OPEN_SESSION,
+  ENQUIRE_LABEL,
   SEASON_BAR_STATUS,
+  SEASON_BAR_STATUS_SHORT,
   SEASON_BAR_ACTION,
-  SEASON_IS_CLOSED,
+  SEASON_BAR_HINDI,
+  SEASON_BAR_VISIBLE,
 } from "@/lib/admissionSeason";
 
 /**
@@ -45,7 +47,10 @@ import {
  * FORM_SEASON_NOTICE above its first field regardless.
  */
 
-const DISMISS_KEY = `bipe.seasonBar.${CLOSED_SESSION}-${OPEN_SESSION}`;
+// 30 Nov 2026: the bar now leads with the open session instead of the
+// closed one, so it gets a new key and returns once for anyone who had
+// dismissed the old "2026-27 is closed" version.
+const DISMISS_KEY = `bipe.seasonBar.${OPEN_SESSION}.v2`;
 
 const listeners = new Set<() => void>();
 
@@ -91,20 +96,26 @@ export function AdmissionSeasonBar() {
     getServerSnapshot,
   );
 
-  if (!SEASON_IS_CLOSED || dismissed) return null;
+  if (!SEASON_BAR_VISIBLE || dismissed) return null;
 
   return (
     <aside className="season-bar" aria-label="Admission cycle status">
       <div className="season-bar-inner">
         <p className="season-bar-text">
-          <span className="season-bar-status">{SEASON_BAR_STATUS}</span>
+          <span className="season-bar-status season-bar-status--long">{SEASON_BAR_STATUS}</span>
+          <span className="season-bar-status season-bar-status--short">{SEASON_BAR_STATUS_SHORT}</span>
           <span className="season-bar-sep" aria-hidden="true">
             ·
           </span>
           <span className="season-bar-action">{SEASON_BAR_ACTION}</span>
+          <span className="season-bar-hindi" lang="hi">{SEASON_BAR_HINDI}</span>
+          {/* Phones: one line, and the line itself is the call to action. */}
+          <Link href="/apply" className="season-bar-inline-cta">
+            Enquire <span aria-hidden="true">→</span>
+          </Link>
         </p>
         <Link href="/apply" className="season-bar-cta">
-          Enquire for {OPEN_SESSION}
+          {ENQUIRE_LABEL}
         </Link>
         <button
           type="button"

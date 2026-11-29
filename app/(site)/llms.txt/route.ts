@@ -9,6 +9,7 @@ import {
   PRINCIPAL,
 } from "@/lib/leadership";
 import { BLOG_POSTS } from "@/lib/blogPosts";
+import { CLOSED_SESSION, ENTRANCE_EXAM, OPEN_SESSION } from "@/lib/admissionSeason";
 import { BRANCH_DETAIL } from "@/lib/branchContent";
 import { getBranchesMapped, getContact, OFFICE_HOURS } from "@/lib/content";
 import robots from "@/app/robots";
@@ -113,18 +114,18 @@ const KEY_PAGES: Entry[] = [
 const JEECUP_GUIDES: Entry[] = [
   { path: "/jeecup", label: "JEECUP at BIPE", desc: "JEECUP institute code, process, common pitfalls" },
   { path: "/jeecup-counselling", label: "JEECUP Counselling", desc: "Round-by-round counselling walkthrough" },
-  { path: "/jeecup-registration-2026", label: "JEECUP Registration 2026", desc: "How to fill the application form" },
+  { path: "/jeecup-registration", label: "JEECUP Registration 2027", desc: "How to fill the application form (2027 dates awaited)" },
   { path: "/jeecup-eligibility-criteria", label: "JEECUP Eligibility", desc: "Group A eligibility rules" },
-  { path: "/jeecup-exam-pattern-2026", label: "JEECUP Exam Pattern 2026", desc: "Paper structure and marking" },
-  { path: "/jeecup-syllabus-2026", label: "JEECUP Syllabus 2026", desc: "Topic-wise syllabus" },
+  { path: "/jeecup-exam-pattern", label: "JEECUP Exam Pattern 2027", desc: "Paper structure and marking" },
+  { path: "/jeecup-syllabus", label: "JEECUP Syllabus 2027", desc: "Topic-wise syllabus" },
   { path: "/jeecup-previous-year-papers", label: "JEECUP Previous Year Papers", desc: "Past papers for practice" },
-  { path: "/jeecup-admit-card-2026", label: "JEECUP Admit Card 2026", desc: "Download steps + troubleshooting" },
-  { path: "/jeecup-result-2026", label: "JEECUP Result 2026", desc: "How to check rank and score" },
-  { path: "/jeecup-rank-predictor-2026", label: "JEECUP Rank Predictor", desc: "Estimate rank from marks" },
+  { path: "/jeecup-admit-card", label: "JEECUP Admit Card 2027", desc: "Download steps + troubleshooting" },
+  { path: "/jeecup-result", label: "JEECUP Result 2027", desc: "How to check rank and score" },
+  { path: "/jeecup-rank-predictor", label: "JEECUP Rank Predictor", desc: "Estimate rank from marks" },
   { path: "/jeecup-after-results-action-plan", label: "After Results Action Plan", desc: "What to do once the rank is out" },
-  { path: "/jeecup-cutoff-2026-bipe-vs-government", label: "JEECUP Cutoff — BIPE vs Government", desc: "Cutoff comparison" },
-  { path: "/jeecup-seat-allotment-2026", label: "Seat Allotment 2026", desc: "Allotment, freeze/float, fee confirmation" },
-  { path: "/jeecup-round-4-2026", label: "Round 4 2026", desc: "Late-round counselling guide" },
+  { path: "/jeecup-cutoff-2026-bipe-vs-government", label: "JEECUP 2026 Cutoff — BIPE vs Government", desc: "Last cycle's closing ranks, the guide for 2027" },
+  { path: "/jeecup-seat-allotment", label: "JEECUP Seat Allotment 2027", desc: "Allotment, freeze/float, fee confirmation" },
+  { path: "/jeecup-round-4-2026", label: "Round 4 2026 (record)", desc: "How the 2026 late rounds worked" },
   { path: "/jeecup-document-verification-checklist", label: "Document Verification Checklist", desc: "Papers needed at DV" },
   { path: "/jeecup-helpline-contact", label: "JEECUP Helpline", desc: "Official helpline + BIPE guidance desk" },
 ];
@@ -349,8 +350,8 @@ async function buildBody(): Promise<string> {
 > polytechnic in Phoolpur, Varanasi, Uttar Pradesh, India. Founded in 2010
 > by Purwanchal Educational Trust. JEECUP institute code: ${contact.jeecup_code}.
 > AICTE Permanent ID: ${contact.aicte_id}. BTEUP-affiliated. AISHE-registered.
-> Annual tuition: ${fee} (AFRC-approved). Catchment: Eastern Uttar
-> Pradesh + Bihar.
+> Annual tuition: ${fee} (AFRC-approved, 2026-27). Catchment: Eastern Uttar
+> Pradesh + Bihar. Now taking enquiries for session ${OPEN_SESSION} via ${ENTRANCE_EXAM}.
 
 ## Core Facts
 
@@ -373,10 +374,11 @@ async function buildBody(): Promise<string> {
 - Campus: ${contact.address}
 - Campus size: 6 acres, single boundary
 - Total seats: ${totalSeats} across ${branches.length} branches
-  (session 2026-27 admission is CLOSED — JEECUP 2026 counselling concluded; next intake 2027-28)
+  (enquiries are now for session ${OPEN_SESSION} via ${ENTRANCE_EXAM}; session ${CLOSED_SESSION} is full)
 - Faculty: 40 (1:20 mentor ratio, with parent home visits)
 - Alumni network: 2,200+ · ${placed} TPO-verified placements (${years})
-- Annual tuition (all branches): ${fee} (AFRC-approved)
+- Annual tuition (all branches): ${fee} (AFRC-approved for 2026-27; AFRC notifies
+  the 2027-28 figure before counselling)
 - Hostel: boys' on-campus block — ₹12,000/year accommodation + ₹4,000/month
   pure-veg mess (charged separately). No girls' hostel yet (on the trust's
   roadmap); girl students attend as day scholars and admissions assists
@@ -396,11 +398,11 @@ see Admissions).
 
 ## Admissions
 
-Admission status — session 2026-27 is CLOSED. Classes began 1 August 2026
-and JEECUP 2026 counselling concluded with Round 5 in mid-August 2026.
-BIPE has no seats to offer for 2026-27. The next intake is session 2027-28
-via JEECUP 2027 — dates have not been announced. Enquiries about the next
-cycle are welcome on the contact details below.
+Admission status — every enquiry now is for session ${OPEN_SESSION}, through
+${ENTRANCE_EXAM}. The official ${ENTRANCE_EXAM} schedule has not been published yet;
+check https://jeecup.admissions.nic.in. Session ${CLOSED_SESSION} is closed: classes
+began 1 August 2026 and JEECUP 2026 counselling concluded with Round 5 in
+mid-August 2026. Enquiries for ${OPEN_SESSION} are welcome on the contact details below.
 
 Admission is exclusively via JEECUP (UPJEE Polytechnic) counselling — institute
 code ${contact.jeecup_code}. Group A is the entrance for the 3-year diploma (Class 10 pass
@@ -426,7 +428,7 @@ ALP, UPPCL, SSC JE, UP Police.
 
 ${entryLines(KEY_PAGES)}
 
-## JEECUP 2026 Guides
+## JEECUP 2027 Guides
 
 ${entryLines(JEECUP_GUIDES)}
 

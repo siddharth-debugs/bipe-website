@@ -529,10 +529,9 @@ export default async function BlogPostPage(
                 lineHeight: 1.7,
               }}
             >
-              Admission for 2026-27 is closed — JEECUP counselling ended in August 2026 and no seats
-              remain this session. For the 2027-28 session via JEECUP 2027, BIPE&apos;s admissions team
-              takes EN / हिंदी questions on WhatsApp every day. Or book a campus visit — ~35 minutes
-              from Varanasi Cantt by auto or app-cab.
+              Planning session 2027-28? BIPE&apos;s admissions team takes EN / हिंदी questions about
+              JEECUP 2027 on WhatsApp every day. Or book a campus visit — ~35 minutes from Varanasi
+              Cantt by auto or app-cab. (Session 2026-27 is closed.)
             </p>
             <div
               className="row"

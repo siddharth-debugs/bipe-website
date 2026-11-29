@@ -87,7 +87,7 @@ export const Branches = ({
         >
           <div>
             <div className="eyebrow" style={{ color: "var(--accent)" }}>
-              Programmes · 2026-27
+              Programmes · Session 2027-28
             </div>
             <h2
               className="bipe-h1"
@@ -271,7 +271,7 @@ export const Branches = ({
           <div className="between">
             <div>
               <div className="eyebrow" style={{ color: "var(--accent)" }}>
-                480 sanctioned seats · 2026-27
+                480 sanctioned seats · AICTE 2026-27
               </div>
               <div
                 style={{

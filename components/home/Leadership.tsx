@@ -32,7 +32,7 @@ const LEADERS = [
   {
     leader: DIRECTOR,
     quote: DIRECTOR_QUOTE.en,
-    badge: "NEWLY APPOINTED · AUGUST 2026",
+    badge: "DIRECTOR · SINCE AUGUST 2026",
     strapline: DIRECTOR_TAGLINE,
     cta: "Read the Director’s message",
   },

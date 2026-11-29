@@ -3,7 +3,6 @@ import Link from "next/link";
 import { metadataFor } from "@/lib/seo";
 import { ArrowIcon } from "@/components/shell/Icons";
 import { EarlyRegistrationForm } from "./EarlyRegistrationForm";
-import { RegistrationCountdown } from "./RegistrationCountdown";
 
 export async function generateMetadata(): Promise<Metadata> {
   return metadataFor("earlyRegistration");
@@ -11,9 +10,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const BENEFITS = [
   {
-    tag: "An honest read on seats",
-    title: "2026-27 is closed — we say so plainly",
-    body: "Admission to BIPE for session 2026-27 is closed. JEECUP 2026 counselling ended with Round 5 in mid-August and classes began on 1 August, so there is no seat to offer this session. Leave your details for session 2027-28 instead.",
+    tag: "Session 2027-28",
+    title: "Your enquiry counts toward 2027-28",
+    body: "Every enquiry from now on is for session 2027-28, through JEECUP 2027. Session 2026-27 is full and classes are under way, so we say so plainly rather than promise a seat that does not exist.",
   },
   {
     tag: "Admissions guidance",
@@ -23,7 +22,7 @@ const BENEFITS = [
   {
     tag: "Popular branches fill first",
     title: "Computer Science and Mechanical go first",
-    body: "CS and Mechanical seats are limited and were the first to fill this session. If either is your target for 2027-28, say so when we call.",
+    body: "CS and Mechanical seats are limited and were the first to fill in 2026-27. If either is your target for 2027-28, say so when we call.",
   },
   {
     tag: "Free · zero risk",
@@ -34,8 +33,8 @@ const BENEFITS = [
 
 const STEPS = [
   { n: "01", t: "Send your details", d: "Fill the short form below — name, phone, group and preferred branch. Two minutes." },
-  { n: "02", t: "We call you back", d: "Admissions ring you in Hindi or English, explain that session 2026-27 is closed, and talk you through the branches at code 4455 and the JEECUP route into them." },
-  { n: "03", t: "Visit and decide", d: "Come and see BIPE Phoolpur — tour the campus, meet faculty, check the documents you will need, then decide well before the next cycle opens." },
+  { n: "02", t: "We call you back", d: "Admissions ring you in Hindi or English and talk you through the branches at code 4455, fees, hostel and the JEECUP 2027 route into them." },
+  { n: "03", t: "Visit and decide", d: "Come and see BIPE Phoolpur — tour the campus, meet faculty, check the documents you will need, then decide before JEECUP 2027 counselling." },
 ];
 
 export default function Page() {
@@ -53,30 +52,28 @@ export default function Page() {
           background: "color-mix(in oklab, var(--brand) 20%, transparent)", filter: "blur(130px)", pointerEvents: "none",
         }} />
         <div className="container" style={{ position: "relative", maxWidth: 880 }}>
-          <div className="eyebrow">JEECUP 2026 · Counselling concluded · Admission closed</div>
+          <div className="eyebrow">Admissions enquiry · Session 2027-28 · JEECUP 2027</div>
           <h1 className="bipe-h1" style={{ marginTop: 18, maxWidth: "22ch" }}>
-            2026-27 is closed —{" "}
-            <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>talk to us about next year.</span>
+            Planning 2027-28?{" "}
+            <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>Start the conversation now.</span>
           </h1>
           <p className="lead" style={{ marginTop: 22, maxWidth: "60ch" }}>
-            Pre-Counselling Registration closed on 27 July, <strong>JEECUP counselling has concluded</strong> — Round 5 was the final round and it closed
-            in mid-August — and <strong>classes began on 1 August</strong>. Admission to BIPE for session 2026-27 is closed and there is no seat left to
-            offer. Leave your details for <strong>session 2027-28</strong> and BIPE admissions will call you back and walk you through the JEECUP 2027 route to code 4455.
+            Leave your details for <strong>session 2027-28</strong> and BIPE admissions will call you back within 24 hours — in Hindi or English —
+            and walk you through the JEECUP 2027 route to code 4455: the four branches, fees, hostel and the documents to have ready.
+            The official JEECUP 2027 dates are awaited; we will tell you the day the form opens.
           </p>
           <p lang="hi" style={{ marginTop: 14, maxWidth: "60ch", color: "var(--ink-2)", fontSize: 14.5, lineHeight: 1.7 }}>
-            Pre-Counselling Registration 27 जुलाई को बंद हो गई, JEECUP counselling भी पूरी हो चुकी है — Round 5 आख़िरी round था, जो अगस्त के मध्य में ख़त्म हो गया — और Classes 1 अगस्त से शुरू हो चुकी हैं। सत्र 2026-27 का admission अब बंद है। अगर आप सत्र 2027-28 की तैयारी कर रहे हैं तो नीचे details भरें — BIPE admissions आपको call करके JEECUP 2027 और code 4455 की पूरी जानकारी देंगे।
+            सत्र 2027-28 की तैयारी कर रहे हैं? नीचे details भरें — BIPE admissions 24 घंटे में आपको call करके JEECUP 2027 और code 4455 की पूरी जानकारी देंगे। JEECUP 2027 की आधिकारिक तारीख़ें अभी आनी हैं — फ़ॉर्म खुलते ही हम आपको बताएँगे।
           </p>
           <p className="muted" style={{ marginTop: 12, fontSize: 12.5, color: "var(--ink-3)", maxWidth: "60ch" }}>
-            <strong>Note:</strong> the ₹1,200 PET scholarship offer closed on 22 June 2026 and is no longer available — this admissions enquiry is free.
+            Session 2026-27 is closed: JEECUP 2026 counselling ended with Round 5 in mid-August and classes began on 1 August 2026. This admissions enquiry is free.
           </p>
-          <RegistrationCountdown />
           <div className="row" style={{ gap: 12, marginTop: 28, flexWrap: "wrap" }}>
             <Link href="#register" className="btn btn-primary btn-lg">Talk to admissions <ArrowIcon size={16} /></Link>
             <Link href="/visit#book" className="btn btn-ghost btn-lg">See the campus first</Link>
           </div>
           <p className="muted" style={{ marginTop: 18, fontSize: 12.5, maxWidth: "62ch" }}>
-            <strong>Admission for session 2026-27 is closed</strong> — Pre-Counselling Registration closed on 27 July 2026 and has not reopened. This
-            form is an enquiry about session 2027-28; it is not a registration, and it holds no seat.
+            This form is an enquiry about <strong>session 2027-28</strong>; it is not a JEECUP registration, and it holds no seat.
           </p>
         </div>
       </section>
@@ -123,7 +120,7 @@ export default function Page() {
               <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>.</span>
             </h2>
             <p className="muted" style={{ marginTop: 8, fontSize: 14, maxWidth: "56ch" }}>
-              Fill the basics — our admissions team calls you back, explains that session 2026-27 is closed, and talks you through the branches at code 4455 and the JEECUP 2027 route into them.
+              Fill the basics — our admissions team calls you back and talks you through the branches at code 4455 and the JEECUP 2027 route into them.
             </p>
             <div style={{ marginTop: 26 }}>
               <EarlyRegistrationForm />
@@ -133,10 +130,9 @@ export default function Page() {
           {/* Honest scope / fine print */}
           <p className="muted" style={{ marginTop: 20, fontSize: 12, lineHeight: 1.75 }}>
             <strong>The details:</strong> this form is an admissions enquiry about BIPE&rsquo;s own institute seats at the
-            Phoolpur campus, JEECUP code 4455. It does not reserve a seat and holds nothing for you. <strong>Admission for
-            session 2026-27 is closed</strong> — Pre-Counselling Registration closed on 27 July 2026 and has not reopened, and
-            classes began 1 August 2026 — so any admission would be for a later session, through JEECUP, and subject to
-            seats and basic eligibility (Class 10 passed).
+            Phoolpur campus, JEECUP code 4455. It does not reserve a seat and holds nothing for you. Admission to session
+            2027-28 is through JEECUP 2027 counselling, subject to seats and basic eligibility (Class 10 passed). Session 2026-27 is
+            closed — classes began on 1 August 2026.
           </p>
         </div>
       </section>

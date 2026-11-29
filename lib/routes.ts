@@ -91,13 +91,15 @@ export const ROUTES: Record<RouteKey, {
    */
   noindex?: boolean;
 }> = {
+  // 30 Nov 2026 · rolled to session 2027-28
   earlyRegistration: {
     path: "/early-registration",
     // Conversion LP, not an organic-search target — see `noindex` above.
     noindex: true,
     title: "Admissions Enquiry · Session 2027-28 · BIPE Varanasi (Code 4455)",
-    description: "Admission for session 2026-27 is closed — JEECUP 2026 counselling ended with Round 5 in mid-August and classes began 1 August. Leave your details for session 2027-28 and BIPE Varanasi admissions will call you back — code 4455.",
+    description: "Enquiries are open for session 2027-28 at BIPE Varanasi via JEECUP 2027, institute code 4455. Leave your details and admissions will call you back.",
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   home: {
     path: "/",
     // CTR rewrite 29 May 2026 · added "& Engineering" to the title
@@ -116,7 +118,7 @@ export const ROUTES: Record<RouteKey, {
     // 3 Sep 2026 · session 2026-27 admission closed, so the cycle status
     // now travels with the branch count — otherwise "4 BTEUP diploma
     // branches" reads as an open offer to anyone landing here in September.
-    description: "Top polytechnic & engineering college in Varanasi — AICTE-approved, 4 BTEUP diploma branches. JEECUP 4455. 2026-27 admission closed — enquire for 2027-28.",
+    description: "Top polytechnic & engineering college in Varanasi — AICTE-approved, 4 BTEUP diploma branches, JEECUP 4455. Enquiries open for session 2027-28 via JEECUP 2027.",
     keywords: [
       "BIPE Varanasi",
       "polytechnic in Varanasi",
@@ -126,7 +128,8 @@ export const ROUTES: Record<RouteKey, {
       "BTEUP polytechnic",
       "बीआईपीई वाराणसी",
       "वाराणसी पॉलिटेक्निक",
-      "JEECUP 2026",
+      "JEECUP 2027",
+      "पॉलिटेक्निक एडमिशन 2027",
     ],
   },
   about: {
@@ -142,6 +145,7 @@ export const ROUTES: Record<RouteKey, {
     title: `About BIPE Varanasi · AICTE 1-488233171 · ${_placed} Placements · BTEUP 4455`,
     description: `BIPE Varanasi — est. 2010 · 6-acre Phoolpur campus · AICTE Permanent ID 1-488233171 · BTEUP 4455 · ${_placed} alumni at Mahindra, Tata Steel, BEL, Indian Railways.`,
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   courses: {
     path: "/courses",
     // CTR rewrite 29 May 2026 · "polytechnic course" (18,100/mo) is
@@ -151,8 +155,9 @@ export const ROUTES: Record<RouteKey, {
     // description for the 5,400/mo "what is polytechnic courses"
     // cluster too.
     title: "Polytechnic Courses in Varanasi · 4 BTEUP Branches · JEECUP 4455 | BIPE",
-    description: "Polytechnic course list at BIPE Varanasi — 4 BTEUP branches: Civil, CSE, Electrical, Mechanical (Production). AFRC ₹30,150/year · JEECUP 4455.",
+    description: "Polytechnic courses at BIPE Varanasi, session 2027-28 — 4 BTEUP branches: Civil, CSE, Electrical, Mechanical (Production). 2026-27 AFRC tuition ₹30,150/year.",
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   admission: {
     path: "/admission",
     // CTR rewrite 29 May 2026 · "polytechnic admission" (14,800/mo)
@@ -161,19 +166,21 @@ export const ROUTES: Record<RouteKey, {
     // matched brand searchers but missed everyone typing "polytechnic
     // admission [year]". Lead with the literal phrase + keep the
     // JEECUP date anchor in the tail for the engaged-funnel reader.
-    title: "Polytechnic Admission 2026-27 Closed · JEECUP 4455 | BIPE Varanasi",
-    description: "Polytechnic admission at BIPE Varanasi runs through JEECUP (UPJEE Polytechnic) code 4455. The 2026-27 cycle is closed — classes began 1 August 2026. Next intake: session 2027-28 via JEECUP 2027.",
+    title: "Polytechnic Admission 2027-28 · JEECUP 2027 | BIPE Varanasi",
+    description: "Polytechnic admission at BIPE Varanasi for session 2027-28 is through JEECUP 2027 (UPJEE Polytechnic), institute code 4455. Enquire now — we call within 24 hrs.",
     keywords: [
-      "JEECUP 2026 admission",
+      "JEECUP 2027 admission",
+      "polytechnic admission 2027-28",
       "polytechnic admission Varanasi",
-      "BIPE admission 2026",
+      "BIPE admission 2027-28",
       "UPJEE Polytechnic 4455",
-      "JEECUP काउंसलिंग 2026",
-      "बीआईपीई एडमिशन 2026",
+      "पॉलिटेक्निक एडमिशन 2027",
+      "बीआईपीई एडमिशन 2027",
       "JEECUP फॉर्म कैसे भरें",
       "वाराणसी पॉलिटेक्निक एडमिशन",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   apply: {
     path: "/apply",
     // CTR rewrite 26 May 2026 · "4-step form" stale (Siddharth flattened
@@ -181,9 +188,10 @@ export const ROUTES: Record<RouteKey, {
     // power word that lifts CTR on transactional intent. Hindi support
     // signal kept because primary audience is Hindi-medium.
     title: "BIPE Admission Enquiry 2027-28 · JEECUP 4455 · Varanasi · हिंदी",
-    description: "Admission to BIPE Phoolpur for 2026-27 is closed — JEECUP 2026 counselling has ended. Leave your details for session 2027-28 · free · 5 minutes · JEECUP 4455. Counsellor call within 24 hrs. हिंदी / English WhatsApp +91-7310077788.",
+    description: "Enquire for BIPE admission, session 2027-28 (JEECUP 2027, code 4455) · free · 5 min. Counsellor call within 24 hrs. हिंदी / English WhatsApp +91-7310077788.",
     quickLink: { label: "Enquire for 2027-28", hint: "Next-session enquiry · 5 minutes", priority: 1 },
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   visit: {
     path: "/visit",
     // CTR rewrite 26 May 2026 · concrete distance + travel time as the
@@ -192,14 +200,15 @@ export const ROUTES: Record<RouteKey, {
     // run a free shuttle service; replaced with the honest ~35-min
     // auto / app-cab from Cantt anchor.
     title: "Visit BIPE Phoolpur · 14 km from Varanasi Cantt · ~35 min by Auto",
-    description: "Book a free BIPE campus visit · 14 km from Varanasi Cantt · ~35 min by auto or app-cab. Walk the 120-PC lab, chemistry & hydraulics labs, hostel, workshops. No pressure.",
+    description: "Book a free BIPE campus visit before JEECUP 2027 · 14 km from Varanasi Cantt · ~35 min by auto or app-cab. See the 120-PC lab, hostel, workshops. No pressure.",
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   contact: {
     path: "/contact",
     // CTR rewrite 26 May 2026 · lead with phone (most-searched contact
     // signal) instead of generic "Phone, Email, Address" label.
     title: "Contact BIPE · +91-9415202879 · info@bipe.ac.in · Phoolpur Varanasi",
-    description: "Call BIPE: +91-9415202879 · WhatsApp: +91-7310077788 · info@bipe.ac.in · Gajokhar, Phoolpur, Varanasi 221206. हिंदी / English.",
+    description: "Call BIPE for session 2027-28 enquiries: +91-9415202879 · WhatsApp: +91-7310077788 · info@bipe.ac.in · Gajokhar, Phoolpur, Varanasi 221206. हिंदी / English.",
     quickLink: { label: "Contact", hint: "Phone · WhatsApp · address", priority: 6 },
   },
   placements: {
@@ -240,14 +249,15 @@ export const ROUTES: Record<RouteKey, {
     title: "BIPE Campus · 6-Acre Phoolpur · 120-PC Lab, Workshops, Hostel",
     description: "Six-acre BIPE Phoolpur campus: 120-PC programming lab, mechanical workshop, chemistry & hydraulics labs, electrical lab, 8,428-volume library, boys' hostel, sports ground.",
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   fees: {
     path: "/fees",
     // Year modifier "2026-27" added to capture the seasonal query —
     // May 2026 keyword audit P1 #8. Fees are per academic year, so
     // "2026-27" matches the cycle better than bare "2026".
-    title: "Polytechnic fees 2026-27 · ₹30,150/year AFRC-approved | BIPE",
-    description: "BIPE polytechnic fees 2026-27 · ₹30,150/year · AFRC-approved · No capitation, no hidden charges · Receipts for every payment · Hostel & mess separate.",
-    quickLink: { label: "Fees & scholarships", hint: "AFRC ₹30,150/year", priority: 2 },
+    title: "Polytechnic Fees 2027-28 · AFRC · No Capitation | BIPE",
+    description: "BIPE polytechnic fees 2027-28 are AFRC-regulated · 2026-27 tuition ₹30,150/year · No capitation, no hidden charges · Receipts for every payment · Hostel extra.",
+    quickLink: { label: "Fees & scholarships", hint: "2026-27 AFRC ₹30,150/year", priority: 2 },
   },
   scholarships: {
     path: "/scholarships",
@@ -266,6 +276,7 @@ export const ROUTES: Record<RouteKey, {
     title: "Documents for BIPE Admission · Full Checklist · JEECUP 4455",
     description: "BIPE admission document checklist: Class 10 marksheet, JEECUP rank card, Aadhaar, caste/income/EWS certificates, passport photos, transfer + character.",
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecup: {
     path: "/jeecup",
     // Year modifier "2026" in title + description — the May 2026
@@ -274,17 +285,18 @@ export const ROUTES: Record<RouteKey, {
     // CTR refresh 29 May 2026 · added "Complete Guide" + "2026
     // Exam Dates" to lift CTR on the procedural-intent searcher
     // who needs to verify the page covers their stage of the funnel.
-    title: "JEECUP 2026 Complete Guide · 6-Step Counselling | BIPE 4455",
-    description: "Complete JEECUP 2026 guide — application, entrance window 02-09 June, rank, 5-round counselling, seat allotment, reporting at BIPE 4455. Step-by-step.",
+    title: "JEECUP 2027 Complete Guide · 6-Step Counselling | BIPE 4455",
+    description: "Complete JEECUP 2027 guide for session 2027-28 — application, exam, rank, counselling rounds, seat allotment, reporting at BIPE 4455. 2027 dates not yet out.",
     keywords: [
-      "JEECUP 2026",
-      "JEECUP application 2026",
-      "JEECUP counselling 2026",
+      "JEECUP 2027",
+      "JEECUP application 2027",
+      "JEECUP counselling 2027",
       "JEECUP institute code 4455",
       "JEECUP eligibility",
       "JEECUP rank",
       "JEECUP काउंसलिंग गाइड",
       "JEECUP फॉर्म कैसे भरें",
+      "पॉलिटेक्निक एडमिशन 2027",
       "BIPE 4455 JEECUP",
     ],
   },
@@ -393,20 +405,23 @@ export const ROUTES: Record<RouteKey, {
     title: "Anti-Ragging Pledge & Committee | BIPE",
     description: "Zero-tolerance anti-ragging at BIPE. Committee composition, complaint flow, UGC anti-ragging portal link and Supreme-Court-mandated undertaking.",
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupFromBihar: {
     path: "/jeecup-from-bihar",
-    title: "JEECUP from Bihar · Applying to BIPE Varanasi (code 4455)",
-    description: "Bihar students can apply to BIPE Varanasi via JEECUP in the open / general category — no UP domicile certificate needed. Step-by-step for Patna, Gaya, Bhojpur, Buxar, Kaimur applicants. The 2026-27 cycle is closed; the next intake is session 2027-28.",
+    title: "JEECUP from Bihar 2027 · Apply to BIPE Varanasi (Code 4455)",
+    description: "Bihar students: join BIPE Varanasi for session 2027-28 via JEECUP 2027 in the open / general category — no UP domicile needed. For Patna, Gaya, Buxar, Kaimur.",
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupVsBcece: {
     path: "/jeecup-vs-bcece",
-    title: "JEECUP vs BCECE 2026 · Which Polytechnic Exam for Bihar Students?",
-    description: "Bihar student choosing between JEECUP (UP) and BCECE? Compare eligibility, difficulty, seats, fees & counselling — plus how to get a BIPE Varanasi seat via JEECUP code 4455 in the open / general category.",
+    title: "JEECUP vs BCECE 2027 · Which Exam for Bihar Students? | BIPE",
+    description: "JEECUP 2027 or BCECE for a Bihar student? Compare eligibility, difficulty, seats, fees, counselling — and the route to BIPE 4455 in the open / general category.",
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   admissionFromBihar: {
     path: "/admission-from-bihar",
     title: "Admission from Bihar · Documents, equivalency, hostel | BIPE",
-    description: "Bihar students applying to BIPE — Bihar Board/CBSE equivalency, residence & caste certificates, hostel, travel from Patna, Ara, Buxar.",
+    description: "Bihar students applying to BIPE for session 2027-28 — Bihar Board/CBSE equivalency, residence & caste certificates, hostel, travel from Patna, Ara, Buxar.",
   },
   aboutAffiliations: {
     path: "/about/affiliations",
@@ -433,6 +448,7 @@ export const ROUTES: Record<RouteKey, {
       "बीआईपीई affiliations",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   whyBipe: {
     path: "/why-bipe",
     // Repositioned 25 May 2026 from "BIPE vs local private polytechnics"
@@ -459,7 +475,7 @@ export const ROUTES: Record<RouteKey, {
       "best polytechnic college in Varanasi",
       "top polytechnic college in Varanasi",
       "private polytechnic college in Varanasi",
-      "BIPE Varanasi admission 2026",
+      "BIPE Varanasi admission 2027-28",
       "BIPE Phoolpur polytechnic",
       "polytechnic with hostel in Varanasi",
       "AICTE approved polytechnic Varanasi",
@@ -476,10 +492,11 @@ export const ROUTES: Record<RouteKey, {
   // Each page renders ~1,500-2,000 words via the shared
   // CatchmentTemplate component reading from lib/catchments.ts.
   // FAQPage + BreadcrumbList JSON-LD emitted per page.
+  // 30 Nov 2026 · rolled to session 2027-28
   polytechnicInMirzapur: {
     path: "/polytechnic-in-mirzapur",
     title: "Polytechnic in Mirzapur · BIPE Varanasi · 75 km, JEECUP 4455",
-    description: "Polytechnic for Mirzapur students — BIPE Phoolpur 75 km via NH-19. 4 BTEUP branches. On-campus hostel. AFRC ₹30,150/year. JEECUP 4455.",
+    description: "Polytechnic for Mirzapur students — BIPE Phoolpur 75 km via NH-19. 4 BTEUP branches, hostel, JEECUP 4455. Enquire for 2027-28 · 2026-27 AFRC ₹30,150/year.",
     keywords: [
       "polytechnic in Mirzapur",
       "diploma college Mirzapur",
@@ -489,10 +506,11 @@ export const ROUTES: Record<RouteKey, {
       "मिर्ज़ापुर पॉलिटेक्निक",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   polytechnicInJaunpur: {
     path: "/polytechnic-in-jaunpur",
     title: "Polytechnic in Jaunpur · BIPE Varanasi · 55 km, JEECUP 4455",
-    description: "Polytechnic for Jaunpur students — BIPE Phoolpur 55 km via NH-19. 4 BTEUP branches for 2026-27. On-campus hostel. AFRC ₹30,150/year. JEECUP 4455.",
+    description: "Polytechnic for Jaunpur students — BIPE Phoolpur 55 km via NH-19. 4 BTEUP branches, hostel, JEECUP 4455. Enquire for 2027-28 · 2026-27 AFRC ₹30,150/year.",
     keywords: [
       "polytechnic in Jaunpur",
       "diploma college Jaunpur",
@@ -502,10 +520,11 @@ export const ROUTES: Record<RouteKey, {
       "जौनपुर पॉलिटेक्निक",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   polytechnicInGhazipur: {
     path: "/polytechnic-in-ghazipur",
     title: "Polytechnic in Ghazipur · BIPE Varanasi · 80 km, JEECUP 4455",
-    description: "Polytechnic for Ghazipur students — BIPE Phoolpur 80 km via NH-29. 4 BTEUP branches. Hostel on campus. AFRC ₹30,150/year.",
+    description: "Polytechnic for Ghazipur students — BIPE Phoolpur 80 km via NH-29. 4 BTEUP branches. Hostel on campus. Enquire for 2027-28 · 2026-27 AFRC ₹30,150/year.",
     keywords: [
       "polytechnic in Ghazipur",
       "diploma college Ghazipur",
@@ -515,10 +534,11 @@ export const ROUTES: Record<RouteKey, {
       "ग़ाज़ीपुर पॉलिटेक्निक",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   polytechnicInAzamgarh: {
     path: "/polytechnic-in-azamgarh",
     title: "Polytechnic in Azamgarh · BIPE Varanasi · 120 km, JEECUP 4455",
-    description: "Polytechnic for Azamgarh students — BIPE Phoolpur 120 km via NH-233. On-campus hostel essential at this distance. 4 BTEUP branches. AFRC ₹30,150/year.",
+    description: "Polytechnic for Azamgarh students — BIPE Phoolpur 120 km via NH-233. On-campus hostel. 4 BTEUP branches. Enquire for 2027-28 · 2026-27 AFRC ₹30,150/year.",
     keywords: [
       "polytechnic in Azamgarh",
       "diploma college Azamgarh",
@@ -528,10 +548,11 @@ export const ROUTES: Record<RouteKey, {
       "आज़मगढ़ पॉलिटेक्निक",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   polytechnicInMau: {
     path: "/polytechnic-in-mau",
     title: "Polytechnic in Mau · BIPE Varanasi · 95 km, JEECUP 4455",
-    description: "Polytechnic for Mau students — BIPE Phoolpur 95 km via NH-29 / NH-19. 4 BTEUP branches. UP Post-Matric scholarship-eligible. AFRC ₹30,150/year.",
+    description: "Polytechnic for Mau students — BIPE Phoolpur 95 km via NH-29 / NH-19. 4 BTEUP branches, UP Post-Matric eligible. Enquire for 2027-28 · 2026-27 AFRC ₹30,150/yr.",
     keywords: [
       "polytechnic in Mau",
       "diploma college Mau",
@@ -541,10 +562,11 @@ export const ROUTES: Record<RouteKey, {
       "मऊ पॉलिटेक्निक",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   polytechnicInBhadohi: {
     path: "/polytechnic-in-bhadohi",
     title: "Polytechnic in Bhadohi · BIPE Varanasi · 50 km, JEECUP 4455",
-    description: "Polytechnic for Bhadohi students — BIPE Phoolpur 50 km via NH-19. Mechanical & Civil for the carpet-belt and farming households. AFRC ₹30,150/year.",
+    description: "Polytechnic for Bhadohi — BIPE Phoolpur 50 km via NH-19. Mechanical & Civil for carpet-belt and farming families. 2027-28 enquiries · 2026-27 AFRC ₹30,150/yr.",
     keywords: [
       "polytechnic in Bhadohi",
       "diploma college Bhadohi",
@@ -559,10 +581,11 @@ export const ROUTES: Record<RouteKey, {
   // SEO surface across the broader BIPE catchment. Chandauli is the
   // closest neighbour (40 km, DDU-railway-hub culture); Ballia is the
   // far-east defence-recruit district (150 km, hostel-essential).
+  // 30 Nov 2026 · rolled to session 2027-28
   polytechnicInChandauli: {
     path: "/polytechnic-in-chandauli",
     title: "Polytechnic in Chandauli · BIPE Varanasi · 40 km, JEECUP 4455",
-    description: "Polytechnic for Chandauli — BIPE Phoolpur just 40 km via NH-7. DDU Junction train-commute easy. Mechanical for Indian Railways RRB JE. AFRC ₹30,150/year.",
+    description: "Polytechnic for Chandauli — BIPE Phoolpur 40 km via NH-7. DDU Junction commute. Mechanical for Railways RRB JE. 2027-28 enquiries · 2026-27 AFRC ₹30,150/yr.",
     keywords: [
       "polytechnic in Chandauli",
       "diploma college Chandauli",
@@ -573,10 +596,11 @@ export const ROUTES: Record<RouteKey, {
       "चंदौली पॉलिटेक्निक",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   polytechnicInBallia: {
     path: "/polytechnic-in-ballia",
     title: "Polytechnic in Ballia · BIPE Varanasi · 150 km, JEECUP 4455",
-    description: "Polytechnic for Ballia — BIPE Phoolpur 150 km via NH-19+NH-29. On-campus hostel essential. Mechanical for Army TES & RRB JE — Ballia career heritage.",
+    description: "Polytechnic for Ballia — BIPE Phoolpur 150 km via NH-19+NH-29. On-campus hostel essential. Mechanical for Army TES & RRB JE. Now enquiring for session 2027-28.",
     keywords: [
       "polytechnic in Ballia",
       "diploma college Ballia",
@@ -593,10 +617,11 @@ export const ROUTES: Record<RouteKey, {
   // Extends programmatic-SEO coverage to the wider Eastern UP + Awadh
   // belt: Sonbhadra (Vindhya industrial), Sultanpur + Pratapgarh
   // (Awadh region, hostel-dependent), Gorakhpur (far east, large city).
+  // 30 Nov 2026 · rolled to session 2027-28
   polytechnicInSonbhadra: {
     path: "/polytechnic-in-sonbhadra",
     title: "Polytechnic in Sonbhadra · BIPE Varanasi · 115 km, JEECUP 4455",
-    description: "Polytechnic for Sonbhadra — BIPE Phoolpur 115 km via NH-39. 4 branches incl. Electrical for NTPC / UPPCL pipeline. On-campus hostel. AFRC ₹30,150/year.",
+    description: "Polytechnic for Sonbhadra — BIPE Phoolpur 115 km via NH-39. Electrical for NTPC / UPPCL. On-campus hostel. 2027-28 enquiries · 2026-27 AFRC ₹30,150/yr.",
     keywords: [
       "polytechnic in Sonbhadra",
       "diploma college Sonbhadra",
@@ -607,10 +632,11 @@ export const ROUTES: Record<RouteKey, {
       "सोनभद्र पॉलिटेक्निक",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   polytechnicInSultanpur: {
     path: "/polytechnic-in-sultanpur",
     title: "Polytechnic in Sultanpur · BIPE Varanasi · 165 km, JEECUP 4455",
-    description: "Polytechnic for Sultanpur (Awadh) — BIPE Phoolpur 165 km via NH-128. 4 BTEUP branches. On-campus hostel. AFRC ₹30,150/year.",
+    description: "Polytechnic for Sultanpur (Awadh) — BIPE Phoolpur 165 km via NH-128. 4 BTEUP branches. On-campus hostel. Enquire for 2027-28 · 2026-27 AFRC ₹30,150/year.",
     keywords: [
       "polytechnic in Sultanpur",
       "diploma college Sultanpur",
@@ -621,10 +647,11 @@ export const ROUTES: Record<RouteKey, {
       "सुल्तानपुर पॉलिटेक्निक",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   polytechnicInPratapgarh: {
     path: "/polytechnic-in-pratapgarh",
     title: "Polytechnic in Pratapgarh · BIPE Varanasi · 170 km, JEECUP 4455",
-    description: "Polytechnic for Pratapgarh — BIPE Phoolpur 170 km via NH-128. Mechanical for the Army TES / RRB JE belt, plus Civil, Electrical and CSE. AFRC ₹30,150/year.",
+    description: "Polytechnic for Pratapgarh — BIPE Phoolpur 170 km via NH-128. Mechanical for the Army TES / RRB JE belt, plus Civil, Electrical, CSE. Enquire for 2027-28.",
     keywords: [
       "polytechnic in Pratapgarh",
       "diploma college Pratapgarh",
@@ -635,10 +662,11 @@ export const ROUTES: Record<RouteKey, {
       "प्रतापगढ़ पॉलिटेक्निक",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   polytechnicInGorakhpur: {
     path: "/polytechnic-in-gorakhpur",
     title: "Polytechnic in Gorakhpur · BIPE Varanasi · 205 km, JEECUP 4455",
-    description: "Polytechnic for Gorakhpur — BIPE Phoolpur 205 km via NH-29. 4 BTEUP branches. On-campus hostel at this distance. AFRC ₹30,150/year.",
+    description: "Polytechnic for Gorakhpur — BIPE Phoolpur 205 km via NH-29. 4 BTEUP branches. On-campus hostel. Enquire for 2027-28 · 2026-27 AFRC ₹30,150/year.",
     keywords: [
       "polytechnic in Gorakhpur",
       "diploma college Gorakhpur",
@@ -658,10 +686,11 @@ export const ROUTES: Record<RouteKey, {
   // honest comparison content, captures impressions on a high-volume
   // keyword cluster, and routes qualified traffic through the
   // private-vs-government framework.
+  // 30 Nov 2026 · rolled to session 2027-28
   governmentPolytechnicEasternUp: {
     path: "/government-polytechnic-in-eastern-up",
-    title: "Government Polytechnic in Eastern UP · Complete List 2026 | BIPE",
-    description: "Every government polytechnic in Eastern UP — Varanasi, Jaunpur, Mirzapur, Ghazipur, Azamgarh. Capacity, branches, cutoffs, fees. Compared with BIPE.",
+    title: "Government Polytechnic in Eastern UP · List for 2027 | BIPE",
+    description: "Every government polytechnic in Eastern UP — Varanasi, Jaunpur, Mirzapur, Ghazipur, Azamgarh. Capacity, branches, cutoffs, fees — vs BIPE, for JEECUP 2027.",
     keywords: [
       "government polytechnic in Eastern UP",
       "government polytechnic Varanasi",
@@ -670,33 +699,38 @@ export const ROUTES: Record<RouteKey, {
       "government polytechnic Ghazipur",
       "government polytechnic Azamgarh",
       "list of government polytechnic UP",
+      "government polytechnic admission 2027",
       "BTEUP government college list",
       "Government Polytechnic Kuru Pindra",
       "सरकारी पॉलिटेक्निक पूर्वी UP",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   aidedPolytechnicUp: {
     path: "/aided-polytechnic-uttar-pradesh",
     title: "Aided Polytechnic in UP · 19 Institutes, Govt vs Private | BIPE",
-    description: "Aided polytechnic in UP — 19 institutes, govt-funded privately managed. Lower fees, JEECUP-based. How aided compares with government + BIPE. 2026 guide.",
+    description: "Aided polytechnic in UP — 19 institutes, govt-funded privately managed. Lower fees, JEECUP-based. How aided compares with government + BIPE. For JEECUP 2027.",
     keywords: [
       "aided polytechnic UP",
       "aided polytechnic colleges in UP",
       "aided vs government polytechnic",
       "aided vs private polytechnic",
       "list of aided polytechnic UP",
+      "aided polytechnic admission 2027",
       "BTEUP aided institute",
       "fee structure aided polytechnic",
       "अनुदानित पॉलिटेक्निक UP",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupCutoff2026: {
     path: "/jeecup-cutoff-2026-bipe-vs-government",
     title: "JEECUP 2026 Cutoff · Government vs BIPE · Branch-wise Closing Ranks",
-    description: "JEECUP 2026 cutoff guide — branch-wise closing ranks across Eastern UP government polytechnics (Jaunpur ~16k, Mirzapur ~18-25k) vs BIPE's wider rank band.",
+    description: "JEECUP 2026 cutoff guide — branch-wise closing ranks at Eastern UP govt polytechnics (Jaunpur ~16k, Mirzapur ~18-25k) vs BIPE. Your best guide for JEECUP 2027.",
     keywords: [
       "JEECUP cutoff 2026",
       "JEECUP 2026 closing rank",
+      "JEECUP expected cutoff 2027",
       "UP polytechnic cutoff government",
       "JEECUP government polytechnic cutoff",
       "BIPE JEECUP rank",
@@ -704,8 +738,10 @@ export const ROUTES: Record<RouteKey, {
       "JEECUP Jaunpur cutoff",
       "JEECUP Mirzapur cutoff",
       "JEECUP कटऑफ 2026",
+      "JEECUP 2027 अनुमानित कटऑफ",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   privateVsGovernment: {
     path: "/private-vs-government-polytechnic",
     // Phase 2 of the 25 May 2026 repositioning. /why-bipe became a
@@ -716,11 +752,12 @@ export const ROUTES: Record<RouteKey, {
     // "is private polytechnic worth the fees", "government polytechnic
     // Varanasi admission" (intercept the comparison searchers), plus
     // Hindi variants. FAQPage schema baked in for rich-result eligibility.
-    title: "Private vs Government Polytechnic Varanasi · The Honest Math 2026 | BIPE",
-    description: "Government Polytechnic Varanasi (₹12k-22k/year) vs BIPE (AFRC ₹30,150/year) — what's identical (BTEUP diploma, JE eligibility) vs where the fee delta goes.",
+    title: "Private vs Government Polytechnic Varanasi 2027-28 | BIPE",
+    description: "Choosing for 2027-28? Government Polytechnic Varanasi (₹12k-22k/yr) vs BIPE (2026-27 AFRC ₹30,150/yr) — same BTEUP diploma & JE eligibility; where the gap goes.",
     keywords: [
       "private vs government polytechnic",
       "government vs private polytechnic",
+      "private vs government polytechnic 2027",
       "is private polytechnic worth it",
       "private polytechnic worth the fees",
       "government polytechnic Varanasi admission",
@@ -731,6 +768,7 @@ export const ROUTES: Record<RouteKey, {
       "प्राइवेट पॉलिटेक्निक worth the fees",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupCounselling: {
     path: "/jeecup-counselling",
     // Highest-volume keyword in BIPE's universe per Semrush —
@@ -741,16 +779,16 @@ export const ROUTES: Record<RouteKey, {
     // CTR refresh 29 May 2026 · added "Step-by-Step" — power phrase
     // that lifts CTR on procedural queries, lifts the snippet over
     // the generic ".gov.in" results that rank around it.
-    title: "JEECUP Counselling 2026 · 5-Round Guide + Choice Filling | BIPE 4455",
-    description: "JEECUP counselling 2026 step-by-step — 5 rounds in two phases, choice filling, documents, seat allotment, reporting, common mistakes, and how BIPE (4455) fits in. The 2026 cycle closed in August 2026.",
-    quickLink: { label: "JEECUP counselling 2026", hint: "5-round guide", priority: 3 },
+    title: "JEECUP Counselling 2027 · Choice Filling Guide | BIPE 4455",
+    description: "JEECUP counselling step-by-step for session 2027-28 — rounds, choice filling, documents, seat allotment, reporting, based on the 2026 cycle. BIPE code 4455.",
+    quickLink: { label: "JEECUP counselling 2027", hint: "Rounds · choice filling", priority: 3 },
     keywords: [
-      "JEECUP counselling 2026",
+      "JEECUP counselling 2027",
       "JEECUP counselling rounds",
       "JEECUP choice filling",
       "JEECUP seat allotment",
       "JEECUP 4455 BIPE",
-      "JEECUP काउंसलिंग 2026",
+      "JEECUP काउंसलिंग 2027",
       "JEECUP काउंसलिंग गाइड",
     ],
   },
@@ -764,113 +802,123 @@ export const ROUTES: Record<RouteKey, {
   // /jeecup (the 6-step guidance hub) cannot serve at sufficient
   // depth without becoming an unreadable wall of text.
   // ─────────────────────────────────────────────────────────────────
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupRegistration: {
-    path: "/jeecup-registration-2026",
-    title: "JEECUP Registration 2026 · Step-by-step Online Application | BIPE 4455",
-    description: "Complete JEECUP 2026 registration guide — online application at jeecup.admissions.nic.in, fee, documents, deadline, common errors. BIPE 4455.",
+    path: "/jeecup-registration",
+    title: "JEECUP Registration 2027 · Step-by-Step Guide | BIPE 4455",
+    description: "JEECUP 2027 registration guide — how the online application at jeecup.admissions.nic.in works: fee, documents, common errors. 2027 dates not yet out. BIPE 4455.",
     keywords: [
       "JEECUP registration",
       "JEECUP online registration",
-      "JEECUP 2026 application form",
+      "JEECUP 2027 application form",
       "JEECUP form fill kaise kare",
       "UPJEE Polytechnic registration",
-      "JEECUP रजिस्ट्रेशन 2026",
+      "JEECUP रजिस्ट्रेशन 2027",
       "JEECUP फॉर्म कैसे भरें",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupAdmitCard: {
-    path: "/jeecup-admit-card-2026",
-    title: "JEECUP Admit Card 2026 · Download Guide + Troubleshooting | BIPE 4455",
-    description: "Download JEECUP 2026 admit card from jeecup.admissions.nic.in — login, verify details, troubleshoot common errors. Exam window 02–09 June 2026.",
+    path: "/jeecup-admit-card",
+    title: "JEECUP Admit Card 2027 · How to Download | BIPE 4455",
+    description: "JEECUP 2027 admit card — how to download from jeecup.admissions.nic.in, verify details and fix common login errors. 2027 release date not yet out. BIPE 4455.",
     keywords: [
       "JEECUP admit card",
-      "JEECUP admit card 2026",
+      "JEECUP admit card 2027",
       "JEECUP admit card download",
       "JEECUP hall ticket",
       "UPJEE admit card",
-      "JEECUP एडमिट कार्ड",
+      "JEECUP एडमिट कार्ड 2027",
       "JEECUP admit card kaise download kare",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupResult: {
-    path: "/jeecup-result-2026",
-    title: "JEECUP Result 2026 · Rank Card Check + What to Do Next | BIPE 4455",
-    description: "JEECUP 2026 result — check your rank at jeecup.admissions.nic.in and download the rank card. All five counselling rounds have closed and BIPE cannot admit for 2026-27. The next intake is session 2027-28 via JEECUP 2027.",
+    path: "/jeecup-result",
+    title: "JEECUP Result 2027 · Rank Card + Next Steps | BIPE 4455",
+    description: "JEECUP 2027 result — how to check your rank at jeecup.admissions.nic.in, download the rank card and plan counselling for session 2027-28 at BIPE 4455.",
     keywords: [
       "JEECUP result",
-      "JEECUP result 2026",
+      "JEECUP result 2027",
       "JEECUP rank card download",
-      "JEECUP 2026 marks",
+      "JEECUP 2027 marks",
       "JEECUP merit list",
-      "JEECUP रिजल्ट 2026",
+      "JEECUP रिजल्ट 2027",
       "JEECUP result kaise check kare",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupRankPredictor: {
-    path: "/jeecup-rank-predictor-2026",
-    title: "JEECUP Rank Predictor 2026 · What Your Rank Opens + BIPE Cutoffs | 4455",
-    description: "JEECUP 2026 rank guide — what each rank band realistically opens, plus BIPE 4455's filed closing ranks (CSE 1,68,929 · Mechanical · Electrical · Civil).",
+    path: "/jeecup-rank-predictor",
+    title: "JEECUP Rank Predictor 2027 · Rank vs College | BIPE 4455",
+    description: "JEECUP 2027 rank guide — what each rank band realistically opens, plus BIPE 4455's filed closing ranks (CSE 1,68,929 · Mechanical · Electrical · Civil).",
     keywords: [
       "JEECUP rank predictor",
-      "JEECUP rank predictor 2026",
+      "JEECUP rank predictor 2027",
       "JEECUP rank wise college",
       "JEECUP marks vs rank",
       "JEECUP college predictor",
       "JEECUP rank for BIPE",
-      "JEECUP rank list 2026",
+      "JEECUP 2027 expected rank",
       "JEECUP rank kitni honi chahiye",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupRound4: {
     path: "/jeecup-round-4-2026",
     title: "JEECUP Round 4 2026 · Phase 2 Opened for ALL States (Bihar too) | BIPE 4455",
-    description: "JEECUP 2026 Round 4 (Phase 2) — the big re-opening after Round 1, open to other-state candidates (Bihar, Jharkhand, MP) and anyone who missed Rounds 1–3. Round-by-round eligibility and what closed when. Counselling has since ended; BIPE cannot admit for 2026-27.",
+    description: "JEECUP 2026 Round 4 (Phase 2) — opened to other-state candidates (Bihar, Jharkhand, MP) and anyone who missed Rounds 1–3. A 2026 record to plan JEECUP 2027 by.",
     keywords: [
       "JEECUP round 4",
       "JEECUP round 4 2026",
+      "JEECUP round 4 2027",
       "JEECUP round 4 eligibility",
       "JEECUP round 4 other state",
       "JEECUP phase 2 counselling",
       "JEECUP round 4 choice filling",
       "JEECUP counselling for Bihar students",
       "JEECUP round 4 date",
-      "JEECUP round 4 registration",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupSeatAllotment: {
-    path: "/jeecup-seat-allotment-2026",
-    title: "JEECUP Seat Allotment 2026 · 5-Round Cycle + How to Check | BIPE 4455",
-    description: "JEECUP 2026 seat allotment — 5 counselling rounds in two phases, how to check allotment, freeze / float / withdraw explained. All rounds have closed and BIPE cannot admit for 2026-27. Institute code 4455.",
+    path: "/jeecup-seat-allotment",
+    title: "JEECUP Seat Allotment 2027 · How to Check | BIPE 4455",
+    description: "JEECUP seat allotment for session 2027-28 — how rounds work, how to check allotment, freeze / float / withdraw explained, based on the 2026 cycle. BIPE 4455.",
     keywords: [
       "JEECUP seat allotment",
       "JEECUP seat allotment result",
-      "JEECUP allotment 2026",
+      "JEECUP seat allotment 2027",
       "JEECUP online counselling",
       "JEECUP round 1 allotment",
       "JEECUP काउंसलिंग सीट अलॉटमेंट",
       "JEECUP seat allotment kaise check kare",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupDocumentVerification: {
     path: "/jeecup-document-verification-checklist",
-    title: "JEECUP Document Verification Checklist 2026 · Complete List | BIPE 4455",
-    description: "Complete document checklist for JEECUP 2026 reporting at BIPE Phoolpur — originals, photocopies, certificates, what to do if a document is delayed.",
+    title: "JEECUP Document Verification 2027 · Checklist | BIPE 4455",
+    description: "Document checklist for JEECUP 2027 reporting at BIPE Phoolpur (session 2027-28) — originals, photocopies, certificates, what to do if a document is delayed.",
     keywords: [
       "JEECUP document",
       "JEECUP document verification",
+      "JEECUP document verification 2027",
       "JEECUP documents required",
       "JEECUP reporting documents",
       "JEECUP काउंसलिंग के लिए डॉक्यूमेंट",
       "JEECUP seat reporting checklist",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupHelpline: {
     path: "/jeecup-helpline-contact",
-    title: "JEECUP Helpline 2026 · Official Contact, Email, Support | BIPE 4455",
-    description: "JEECUP 2026 helpline — official phone, email, support for registration, admit card, result and counselling issues. Plus BIPE counsellor support.",
+    title: "JEECUP Helpline 2027 · Official Contact + Email | BIPE 4455",
+    description: "JEECUP helpline for 2027 aspirants — official phone and email as last published, for registration, admit card, result and counselling issues. Plus BIPE support.",
     keywords: [
       "JEECUP helpline",
       "JEECUP helpline number",
+      "JEECUP helpline 2027",
       "JEECUP contact",
       "JEECUP customer care",
       "JEECUP support",
@@ -884,33 +932,35 @@ export const ROUTES: Record<RouteKey, {
   // Five additional procedural pages targeting JEECUP search clusters
   // not covered by Phase 2 batch — highest-volume gaps first.
   // ─────────────────────────────────────────────────────────────────
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupSyllabus: {
-    path: "/jeecup-syllabus-2026",
+    path: "/jeecup-syllabus",
     // CTR rewrite 29 May 2026 · the page targeted only "JEECUP
     // syllabus" but the actual user query distribution leans toward
     // the broader "polytechnic syllabus" (3,600/mo) cluster too —
     // searchers don't know JEECUP is what they need until they read
     // a result that mentions both. Title and description now cover
     // both clusters.
-    title: "JEECUP Syllabus 2026 · Group A + Branch-wise Topics | BIPE 4455",
-    description: "Complete polytechnic & JEECUP 2026 syllabus — Group A (Class 10 Maths/Physics/Chemistry) plus all 12 JEECUP groups + branch-wise BTEUP topics, weightage, NCERT-mapping.",
+    title: "JEECUP Syllabus 2027 · Group A + Branch Topics | BIPE 4455",
+    description: "Polytechnic & JEECUP syllabus for 2027 — Group A (Class 10 Maths/Physics/Chemistry), all groups, branch-wise BTEUP topics, weightage. Per the 2026 syllabus.",
     keywords: [
       "JEECUP syllabus",
-      "JEECUP syllabus 2026",
+      "JEECUP syllabus 2027",
       "polytechnic syllabus",
-      "polytechnic syllabus 2026",
+      "polytechnic syllabus 2027",
       "JEECUP Group A syllabus",
       "UPJEE Polytechnic syllabus",
       "JEECUP topics weightage",
       "JEECUP सिलेबस",
-      "JEECUP सिलेबस 2026",
+      "JEECUP सिलेबस 2027",
       "पॉलिटेक्निक सिलेबस",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupPreviousPapers: {
     path: "/jeecup-previous-year-papers",
-    title: "JEECUP Previous Year Papers 2025-2020 · Download + Analysis | BIPE 4455",
-    description: "JEECUP previous year question papers (2020-2025) — where to download, topic-wise weightage analysis, repeat patterns. Free BIPE-curated analysis included.",
+    title: "JEECUP Previous Year Papers · For JEECUP 2027 | BIPE 4455",
+    description: "JEECUP previous year question papers (2020-2025) for JEECUP 2027 prep — where to download, topic-wise weightage, repeat patterns. Free BIPE-curated analysis.",
     keywords: [
       "JEECUP previous year papers",
       "JEECUP question paper download",
@@ -918,8 +968,10 @@ export const ROUTES: Record<RouteKey, {
       "JEECUP past year question papers",
       "JEECUP 2025 paper",
       "JEECUP solved papers",
+      "JEECUP 2027 preparation",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupEligibility: {
     path: "/jeecup-eligibility-criteria",
     // CTR rewrite 29 May 2026 · broadened to capture "polytechnic
@@ -927,12 +979,12 @@ export const ROUTES: Record<RouteKey, {
     // Searchers often start with the generic "can I do polytechnic
     // after X" framing before they encounter JEECUP — this page
     // should win both queries.
-    title: "JEECUP Eligibility 2026 · After 10th, 12th, ITI | BIPE 4455",
-    description: "Polytechnic & JEECUP 2026 eligibility — Group-by-Group requirements, age limits, domicile, reserved category, minimum marks after Class 10 / 12 / ITI. Honest guide from BIPE.",
+    title: "JEECUP Eligibility 2027 · After 10th, 12th, ITI | BIPE 4455",
+    description: "Polytechnic & JEECUP eligibility for 2027 — group-wise rules, age limit, domicile, reserved category, minimum marks after Class 10/12/ITI. Based on 2026 norms.",
     keywords: [
       "JEECUP eligibility",
       "JEECUP eligibility criteria",
-      "JEECUP eligibility 2026",
+      "JEECUP eligibility 2027",
       "polytechnic eligibility",
       "polytechnic eligibility after 10th",
       "JEECUP age limit",
@@ -942,13 +994,14 @@ export const ROUTES: Record<RouteKey, {
       "पॉलिटेक्निक एलिजिबिलिटी",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupExamPattern: {
-    path: "/jeecup-exam-pattern-2026",
-    title: "JEECUP Exam Pattern 2026 · CBT Format + Marking Scheme | BIPE 4455",
-    description: "JEECUP 2026 exam pattern — Computer-Based Test, 100 questions in 150 minutes, marking scheme, no negative marking, section weighting, CBT navigation tips.",
+    path: "/jeecup-exam-pattern",
+    title: "JEECUP Exam Pattern 2027 · CBT + Marking Scheme | BIPE 4455",
+    description: "JEECUP exam pattern for 2027 — computer-based test, 100 questions in 150 minutes, no negative marking (2026 pattern; 2027 notice awaited), section weighting.",
     keywords: [
       "JEECUP exam pattern",
-      "JEECUP exam pattern 2026",
+      "JEECUP exam pattern 2027",
       "JEECUP question format",
       "JEECUP marking scheme",
       "JEECUP negative marking",
@@ -956,16 +1009,18 @@ export const ROUTES: Record<RouteKey, {
       "JEECUP CBT format",
     ],
   },
+  // 30 Nov 2026 · rolled to session 2027-28
   jeecupAfterResults: {
     path: "/jeecup-after-results-action-plan",
-    title: "After JEECUP Result 2026 · Step-by-step Action Plan | BIPE 4455",
-    description: "JEECUP 2026 result aa gaya — ab kya kare? Rank interpretation, document gathering, counselling choice list, 7 + 30-day action plan from BIPE. The 2026-27 counselling has closed; the next cycle is 2027-28.",
+    title: "After JEECUP Result 2027 · Step-by-Step Plan | BIPE 4455",
+    description: "JEECUP 2027 result ke baad kya kare? Rank interpretation, documents, counselling choice list and a 7 + 30-day action plan from BIPE for session 2027-28.",
     keywords: [
       "JEECUP result kya kare",
       "JEECUP after result action",
       "JEECUP counselling preparation",
       "JEECUP rank kya hai",
       "JEECUP result ke baad",
+      "JEECUP 2027 result ke baad",
       "JEECUP रिजल्ट के बाद",
     ],
   },

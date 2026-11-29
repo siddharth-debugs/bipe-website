@@ -599,7 +599,7 @@ export default async function BranchPage(
               Three years. <span className="serif">One diploma. A career.</span>
             </h2>
             <p style={{ marginTop: 18, opacity: 0.85, maxWidth: "48ch", margin: "18px auto 0", lineHeight: 1.7 }}>
-              {`JEECUP 2026 counselling has ended and the ${b.name} cohort is in class. Register your interest in session 2027-28 — five minutes, and a personal guidance call within 24 hours.`}
+              {`Enquiries are open for session 2027-28 through JEECUP 2027. Register your interest in ${b.name} — five minutes, and a personal guidance call within 24 hours.`}
             </p>
             <div className="row" style={{ marginTop: 28, gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
               <Link href="/apply" className="btn btn-primary" style={{ background: "#fff", color: "var(--brand)" }}>Enquire about {b.name} <ArrowIcon /></Link>

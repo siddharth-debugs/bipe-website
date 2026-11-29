@@ -30,9 +30,21 @@ import {
  * own WhatsApp message IS the contact channel here; the InquiryModal
  * remains the persisted call-back surface.)
  */
+/**
+ * Window event that toggles the panel from elsewhere — the mobile sticky
+ * bar carries its own WhatsApp button (30 Nov 2026) and hides this bubble.
+ */
+export const WA_TOGGLE_EVENT = "bipe:toggle-whatsapp";
+
 export function WhatsAppFAB() {
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const onToggle = () => setOpen((v) => !v);
+    window.addEventListener(WA_TOGGLE_EVENT, onToggle);
+    return () => window.removeEventListener(WA_TOGGLE_EVENT, onToggle);
+  }, []);
 
   // Close on Escape and on outside click while the panel is open.
   useEffect(() => {
@@ -42,7 +54,11 @@ export function WhatsAppFAB() {
     };
     const onClick = (e: MouseEvent) => {
       if (!panelRef.current) return;
-      if (!panelRef.current.contains(e.target as Node)) setOpen(false);
+      const target = e.target as Element | null;
+      // The sticky bar's WhatsApp button toggles the panel itself; closing
+      // here first would make its click reopen what the user just closed.
+      if (target?.closest?.("[data-wa-trigger]")) return;
+      if (!panelRef.current.contains(target as Node)) setOpen(false);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onClick);
@@ -90,6 +106,17 @@ export function WhatsAppFAB() {
                   surface with no cycle context at all. */}
               <div className="wa-panel-sub" style={{ opacity: 0.85 }}>{FORM_SEASON_NOTICE_SHORT}</div>
             </div>
+            <button
+              type="button"
+              className="wa-panel-close"
+              aria-label="Close WhatsApp chat"
+              onClick={() => setOpen(false)}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
           </div>
 
           <div className="wa-panel-body">

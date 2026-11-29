@@ -210,7 +210,7 @@ export function ApplyView() {
                 <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>.</span>
               </h3>
               <p className="muted" style={{ marginTop: 8, fontSize: 14, maxWidth: "56ch" }}>
-                Admission for 2026-27 is closed. Fill in the basics for the next session — our admissions team will call within 24 hours to guide you on JEECUP 2027 and the branches.
+                Fill in the basics for session 2027-28 — our admissions team will call within 24 hours to guide you on JEECUP 2027 and the branches. Session 2026-27 is closed.
               </p>
 
               <div className="grid" style={{ gap: 18, marginTop: 28 }}>

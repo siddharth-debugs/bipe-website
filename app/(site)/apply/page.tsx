@@ -75,7 +75,7 @@ export default function Page() {
                 </span>
               </h1>
               <p className="lead" style={{ marginTop: 22, maxWidth: "54ch" }}>
-                Admission for session 2026-27 is closed — classes began on 1 August 2026 and JEECUP counselling ended with Round 5 in mid-August. This form is for the next session, 2027-28, through JEECUP 2027. One short form, one human callback within twenty-four hours. No fee, no commitment, no portal credentials.
+                This form is for session 2027-28, through JEECUP 2027. One short form, one human callback within twenty-four hours — in Hindi or English. No fee, no commitment, no portal credentials. (Session 2026-27 is closed; classes began on 1 August 2026.)
               </p>
             </div>
 
@@ -349,7 +349,7 @@ export default function Page() {
                 Browse the 4 branches →
               </Link>
               <Link href="/fees" style={{ color: "var(--brand)" }}>
-                Fees 2026-27 →
+                Fees →
               </Link>
               <Link href="/scholarships" style={{ color: "var(--brand)" }}>
                 UP scholarship eligibility →

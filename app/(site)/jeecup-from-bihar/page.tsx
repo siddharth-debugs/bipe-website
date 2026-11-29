@@ -78,7 +78,7 @@ export default function Page() {
       <PageHeader
         eyebrow="For Bihar applicants"
         title={<>Apply to BIPE Varanasi <span className="serif">via JEECUP.</span></>}
-        lead="JEECUP is the entrance exam for AICTE-approved polytechnics in Uttar Pradesh. Bihar candidates are welcome — admission is in the open / general category, no UP domicile certificate required, and Bihar Board, CBSE and other state-board marksheets are accepted exactly the same way. Admission for session 2026-27 is closed — JEECUP 2026 counselling concluded in mid-August — so this guide is for the next cycle."
+        lead="JEECUP is the entrance exam for AICTE-approved polytechnics in Uttar Pradesh. Bihar candidates are welcome — admission is in the open / general category, no UP domicile certificate required, and Bihar Board, CBSE and other state-board marksheets are accepted exactly the same way. This guide is for session 2027-28, through JEECUP 2027 (session 2026-27 is closed)."
       />
 
       {/* Round 4 alert (Jul 2026) — the strategic moment for Bihar: Phase 1
@@ -96,7 +96,7 @@ export default function Page() {
         >
           <span style={{ fontSize: 20 }} aria-hidden="true">🎯</span>
           <span style={{ fontSize: 14, lineHeight: 1.55, flex: 1 }}>
-            <strong style={{ color: "var(--accent)" }}>Round 4 was your round — Phase 2 has closed.</strong> Rounds 1–3 were UP-domicile only; Round 4 (Phase 2) was the first round Bihar &amp; other-state students could join, and Round 5 then closed the cycle in mid-August. See the full round guide →
+            <strong style={{ color: "var(--accent)" }}>For Bihar students, Round 4 is the round that matters.</strong> In 2026, Rounds 1–3 were UP-domicile only and Round 4 (Phase 2) was the first round Bihar &amp; other-state students could join. Expect the same in JEECUP 2027 — see how it worked →
           </span>
           <span aria-hidden="true" style={{ color: "var(--accent)", fontWeight: 700 }}>→</span>
         </Link>
@@ -106,7 +106,7 @@ export default function Page() {
           to know which BIPE branch it reaches (added Jul 2026). */}
       <div className="container" style={{ maxWidth: 980, marginTop: 8 }}>
         <Link
-          href="/jeecup-rank-predictor-2026"
+          href="/jeecup-rank-predictor"
           style={{
             display: "flex", alignItems: "center", gap: 12, padding: "14px 18px",
             borderRadius: 14, border: "1px solid color-mix(in oklab, var(--brand) 35%, var(--line))",
@@ -116,7 +116,7 @@ export default function Page() {
         >
           <span style={{ fontSize: 20 }} aria-hidden="true">📊</span>
           <span style={{ fontSize: 14, lineHeight: 1.55, flex: 1 }}>
-            <strong>Already have your JEECUP 2026 rank?</strong> See which BIPE branch it reaches — real filed closing ranks, by branch.
+            <strong>Preparing for JEECUP 2027?</strong> See which BIPE branch each rank reached last cycle — real filed closing ranks, by branch.
           </span>
           <span aria-hidden="true" style={{ color: "var(--brand)", fontWeight: 700 }}>→</span>
         </Link>

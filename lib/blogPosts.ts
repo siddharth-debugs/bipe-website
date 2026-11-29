@@ -203,16 +203,16 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "10th-ke-baad-kya-kare-polytechnic-2026",
     lang: "hi-IN",
-    title: "10वीं के बाद क्या करें? — Polytechnic से इंजीनियर बनने का सबसे सीधा रास्ता (2026)",
+    title: "10वीं के बाद क्या करें? — Polytechnic से इंजीनियर बनने का सबसे सीधा रास्ता (2027)",
     category: "Guide · Hindi",
     date: "20 June 2026",
     publishedISO: "2026-06-20",
     readTime: "10 min read",
     excerpt:
       "10वीं के बाद confusion? 11th-12th, ITI, या Polytechnic — कौन सा रास्ता सही है? Eastern UP और बिहार के students के लिए एक honest हिन्दी गाइड — हर option की अवधि, कमाई, और 10वीं के बाद सीधे इंजीनियर बनने का सबसे छोटा रास्ता।",
-    metaTitle: "10वीं के बाद क्या करें? · Polytechnic Guide 2026",
+    metaTitle: "10वीं के बाद क्या करें? · Polytechnic Guide 2027",
     metaDescription:
-      "10वीं के बाद 11th-12th, ITI या Polytechnic? तीनों की honest तुलना — अवधि, fees और naukri का scope। Polytechnic 3-साल का diploma है — JEECUP 2026 से सीधा engineer बनें।",
+      "10वीं के बाद 11th-12th, ITI या Polytechnic? तीनों की honest तुलना — अवधि, fees और naukri का scope। Polytechnic 3-साल का diploma है — JEECUP 2027 से सीधा engineer बनें।",
     sections: [
       {
         type: "callout",
@@ -267,7 +267,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "cta",
         title: "10वीं पास? 2027-28 सत्र के लिए BIPE का रास्ता अभी से समझें",
-        body: "2026-27 सत्र की JEECUP counselling पूरी हो चुकी है — इस साल कोई सीट बाकी नहीं। BIPE Varanasi (JEECUP code 4455) में 4 branches — Mechanical, Electrical, Civil, Computer Science। AFRC fee ₹30,150/साल। JEECUP 2027 और अगले सत्र के सारे सवालों का जवाब हमारी admission team हिन्दी में देगी।",
+        body: "2026-27 सत्र की JEECUP counselling पूरी हो चुकी है — इस साल कोई सीट बाकी नहीं। BIPE Varanasi (JEECUP code 4455) में 4 branches — Mechanical, Electrical, Civil, Computer Science। 2026-27 की AFRC fee ₹30,150/साल। JEECUP 2027 और अगले सत्र के सारे सवालों का जवाब हमारी admission team हिन्दी में देगी।",
         applyLabel: "2027-28 के लिए enquiry करें",
         waLabel: "WhatsApp पर पूछें",
         whatsappText: "Hi BIPE — JEECUP 2027 aur 2027-28 session ke admission ke baare mein jaanna hai।",
@@ -282,17 +282,17 @@ export const BLOG_POSTS: BlogPost[] = [
           "जिन्हें सरकारी Junior Engineer नौकरी या तुरंत private job चाहिए।",
         ],
       },
-      { type: "h2", text: "Polytechnic में admission कैसे होता है? (JEECUP 2026)" },
+      { type: "h2", text: "Polytechnic में admission कैसे होता है? (JEECUP 2027)" },
       {
         type: "p",
         html:
-          "उत्तर प्रदेश में सभी polytechnic संस्थानों में admission <strong>JEECUP</strong> (Joint Entrance Examination Council, UP — Polytechnic) के through होता है। 10वीं पास students Group A के लिए apply करते हैं, exam online (CBT) होता है, और rank के आधार पर counselling में सीट मिलती है। BIPE का institute code <strong>4455</strong> है। पूरी प्रक्रिया — <a href=\"/jeecup\">JEECUP 2026 गाइड</a> और <a href=\"/jeecup-counselling\">counselling गाइड</a>।",
+          "उत्तर प्रदेश में सभी polytechnic संस्थानों में admission <strong>JEECUP</strong> (Joint Entrance Examination Council, UP — Polytechnic) के through होता है। 10वीं पास students Group A के लिए apply करते हैं, exam online (CBT) होता है, और rank के आधार पर counselling में सीट मिलती है। BIPE का institute code <strong>4455</strong> है। JEECUP 2027 की official तारीख़ें अभी घोषित नहीं हुई हैं — 2026 cycle में registration जनवरी में खुला था और exam 2–9 जून को हुआ था, इसलिए <strong>jeecup.admissions.nic.in</strong> देखते रहें। पूरी प्रक्रिया — <a href=\"/jeecup\">JEECUP गाइड</a> और <a href=\"/jeecup-counselling\">counselling गाइड</a>।",
       },
       { type: "h2", text: "BIPE Varanasi — घर के पास, सही फ़ैसला" },
       {
         type: "p",
         html:
-          "<strong>Banaras Institute of Polytechnic &amp; Engineering (BIPE)</strong> Phoolpur, Varanasi में 2010 से चल रहा एक AICTE-approved, BTEUP-affiliated polytechnic है। 2026-27 में 4 branches में admission, AFRC fee ₹30,150/साल, और पिछले 16 साल में <strong>1,363 verified placements</strong> — Mahindra, Tata Steel, JCB, Indian Railways तक। Varanasi Cantt से सिर्फ़ 14 km। SC/ST/OBC/EWS students के लिए UP सरकार की <a href=\"/scholarships\">post-matric scholarship</a> के बाद net fee और कम।",
+          "<strong>Banaras Institute of Polytechnic &amp; Engineering (BIPE)</strong> Phoolpur, Varanasi में 2010 से चल रहा एक AICTE-approved, BTEUP-affiliated polytechnic है। 4 branches में admission, 2026-27 की AFRC fee ₹30,150/साल, और पिछले 16 साल में <strong>1,363 verified placements</strong> — Mahindra, Tata Steel, JCB, Indian Railways तक। Varanasi Cantt से सिर्फ़ 14 km। SC/ST/OBC/EWS students के लिए UP सरकार की <a href=\"/scholarships\">post-matric scholarship</a> के बाद net fee और कम।",
       },
       { type: "h2", text: "अक्सर पूछे जाने वाले सवाल (FAQ)" },
       { type: "h3", text: "10वीं के बाद सबसे अच्छा course कौन सा है?" },
@@ -336,16 +336,16 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "polytechnic-me-kaun-si-branch-best-hai-2026",
     lang: "hi-IN",
-    title: "Polytechnic में कौन सी Branch सबसे अच्छी है? — चारों branches की honest तुलना (2026)",
+    title: "Polytechnic में कौन सी Branch सबसे अच्छी है? — चारों branches की honest तुलना (2027)",
     category: "Guide · Hindi",
     date: "20 June 2026",
     publishedISO: "2026-06-20",
     readTime: "11 min read",
     excerpt:
       "Mechanical, Electrical, Civil या Computer Science — Polytechnic में कौन सी branch चुनें? हर branch की scope, naukri, और किसके लिए सही है — Eastern UP / Bihar के students के लिए एक honest हिन्दी गाइड।",
-    metaTitle: "Polytechnic की कौन सी Branch सबसे अच्छी है? · 2026",
+    metaTitle: "Polytechnic की कौन सी Branch सबसे अच्छी है? · 2027",
     metaDescription:
-      "Mechanical, Electrical, Civil या CSE — Polytechnic में कौन सी branch best है? हर branch की naukri scope और किसके लिए सही — एक honest हिन्दी comparison (BIPE 4455, 2026-27 में 4 branches)।",
+      "Mechanical, Electrical, Civil या CSE — Polytechnic में कौन सी branch best है? हर branch की naukri scope और किसके लिए सही — एक honest हिन्दी comparison (BIPE 4455, 4 branches)।",
     sections: [
       {
         type: "callout",
@@ -399,7 +399,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "cta",
         title: "अपनी branch पर honest guidance चाहिए?",
-        body: "2026-27 सत्र की counselling बंद हो चुकी है — पर branch चुनने की तैयारी अभी से शुरू हो सकती है। अपना interest हमें बताएँ — BIPE की admission team हिन्दी में बताएगी कि JEECUP 2027 में कौन सी branch आपके लिए realistic और सही रहेगी। code 4455, 4 branches, AFRC fee ₹30,150/साल।",
+        body: "2026-27 सत्र की counselling बंद हो चुकी है — पर branch चुनने की तैयारी अभी से शुरू हो सकती है। अपना interest हमें बताएँ — BIPE की admission team हिन्दी में बताएगी कि JEECUP 2027 में कौन सी branch आपके लिए realistic और सही रहेगी। code 4455, 4 branches, 2026-27 की AFRC fee ₹30,150/साल।",
         applyLabel: "2027-28 के लिए enquiry करें",
         waLabel: "WhatsApp पर पूछें",
         whatsappText: "Hi BIPE — JEECUP 2027 ke liye polytechnic branch chunne mein guidance chahiye.",
@@ -463,7 +463,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Mechanical ya Computer Science engineering diploma — kaunsi branch sahi hai aapke liye? Honest comparison · career outcomes, salary, growth, aptitude fit। BIPE alumni real examples।",
     metaTitle:
-      "Mechanical ya CSE · Branch Choose Karne Ka Guide 2026 | BIPE Hinglish",
+      "Mechanical ya CSE · Branch Choose Karne Ka Guide 2027 | BIPE Hinglish",
     metaDescription:
       "Confused between Mechanical aur Computer Science engineering diploma? Honest comparison · career outcomes, salary, growth, aptitude fit। Real BIPE alumni examples + decision framework।",
     sections: [
@@ -684,11 +684,11 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedISO: "2026-05-27",
     readTime: "11 min read",
     excerpt:
-      "Diploma ke baad B.Tech karna hai? AKTU lateral entry 2026 ka full process — UPSEE-LEE exam, eligibility, top colleges, fee, career impact। Honest decision framework with BIPE alumni examples।",
+      "Diploma ke baad B.Tech karna hai? AKTU lateral entry 2027 ka full process — UPSEE-LEE exam, eligibility, top colleges, fee, career impact। Honest decision framework with BIPE alumni examples।",
     metaTitle:
-      "Diploma ke baad B.Tech · AKTU Lateral Entry 2026 | BIPE Hinglish",
+      "Diploma ke baad B.Tech · AKTU Lateral Entry 2027 | BIPE Hinglish",
     metaDescription:
-      "Diploma ke baad B.Tech ka sahi rasta · AKTU lateral entry 2026 · UPSEE-LEE exam, eligibility, top colleges, fees, career outcomes। Honest framework + BIPE alumni examples।",
+      "Diploma ke baad B.Tech ka sahi rasta · AKTU lateral entry 2027 · UPSEE-LEE exam, eligibility, top colleges, fees, career outcomes। Honest framework + BIPE alumni examples।",
     sections: [
       { type: "h2", text: "Diploma ke baad B.Tech · sahi sawaal, sahi rasta" },
       {
@@ -886,7 +886,7 @@ export const BLOG_POSTS: BlogPost[] = [
   // ─────────────────────────────────────────────────────────────────
   // Phase B Post 2 · May 2026 · Natural Hinglish
   // Target keyword: JEECUP form kaise bharein (~1,300/mo)
-  // Companion to English /jeecup-registration-2026 page — different
+  // Companion to English /jeecup-registration page — different
   // perspective: written for Hindi-medium parents helping their
   // teens fill the form, not the teen filling it solo.
   {
@@ -913,6 +913,12 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "p",
         html:
           "JEECUP 2026 registration 15 January se 20 May तक चली — extended deadline ke baad band। Uske baad ke 5 counselling rounds bhi August 2026 mein poore ho gaye, aur BIPE mein 2026-27 session ki koi seat baaki nahi hai — ab sabko JEECUP 2027 ka wait karna padega। Yeh post un families ke liye hai jo <strong>agle cycle</strong> (session 2027-28) mein form bharne wale hain।",
+      },
+      {
+        type: "callout",
+        title: "JEECUP 2027 ka form",
+        html:
+          "JEECUP 2027 ka form abhi release nahi hua hai। Neeche ke steps 2026 ke form ke hain — har saal steps lagbhag same rehte hain, lekin official tareekhein aur koi bhi badlaav <strong>jeecup.admissions.nic.in</strong> par hi check karein।",
       },
       {
         type: "p",
@@ -944,7 +950,7 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "callout",
         title: "Sabse common mistake",
         html:
-          "Form bharne ke beech mein ek document missing milta hai — फिर scramble karke scan karna, photo click karna। Pure session ruk jata hai। Solution: ek folder banao apne phone / laptop mein \"JEECUP 2026 docs\" naam ka, sab ek jagah।",
+          "Form bharne ke beech mein ek document missing milta hai — फिर scramble karke scan karna, photo click karna। Pure session ruk jata hai। Solution: ek folder banao apne phone / laptop mein \"JEECUP 2027 docs\" naam ka, sab ek jagah।",
       },
 
       { type: "h2", text: "Step 1 · Registration aur Application Number" },
@@ -1074,7 +1080,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "Beech ke time mein syllabus revision + previous year papers solve karें। <a href=\"/jeecup-syllabus-2026\">JEECUP syllabus breakdown</a> aur <a href=\"/jeecup-previous-year-papers\">previous year papers analysis</a> dono pages free guide hain BIPE पe।",
+          "Beech ke time mein syllabus revision + previous year papers solve karें। <a href=\"/jeecup-syllabus\">JEECUP syllabus breakdown</a> aur <a href=\"/jeecup-previous-year-papers\">previous year papers analysis</a> dono pages free guide hain BIPE पe।",
       },
 
       { type: "h2", text: "BIPE help · aapke saath हain" },
@@ -1103,7 +1109,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "polytechnic-ke-baad-kya-karein-career-options-2026",
     lang: "hi-IN",
-    title: "पॉलिटेक्निक के बाद क्या करें — Career options after diploma in 2026",
+    title: "पॉलिटेक्निक के बाद क्या करें — Career options after diploma in 2027",
     category: "Career Guidance · Hinglish",
     date: "27 May 2026",
     publishedISO: "2026-05-27",
@@ -1111,7 +1117,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Diploma ke baad confusion natural hai. 5 paths hain — government job se private placement, B.Tech lateral entry se business तक। Honest framework + real BIPE alumni examples।",
     metaTitle:
-      "पॉलिटेक्निक के बाद क्या करें · Career options 2026 | BIPE 4455",
+      "पॉलिटेक्निक के बाद क्या करें · Career options 2027 | BIPE 4455",
     metaDescription:
       "Diploma ke baad 5 career paths — government job, private placement, B.Tech lateral entry, higher diploma, business। Real BIPE alumni examples + honest decision framework।",
     sections: [
@@ -1402,6 +1408,11 @@ export const BLOG_POSTS: BlogPost[] = [
       "Fill the JEECUP 2026 application form correctly the first time. Screenshot-by-screenshot walkthrough of the official portal — sign-in, DPDP consent, registration, qualification, photo upload, preview, fee payment.",
     sections: [
       {
+        type: "callout",
+        title: "JEECUP 2027 update",
+        html: "The JEECUP 2027 application form has not been released yet. The walkthrough below uses the 2026 form — the steps are usually the same each year, but check the official dates and any changes on <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> before you apply.",
+      },
+      {
         type: "p",
         html: "The JEECUP 2026 application form (the UPJEE Polytechnic exam, conducted by the Joint Entrance Examination Council (Polytechnic), Uttar Pradesh) is the single gateway into BIPE — and into every BTEUP-affiliated polytechnic across UP. The portal is bilingual (English / Hindi), reasonably structured, and free to use — but the volume of consent forms, eligibility checks, document specs and verification steps catches families off guard every year. This post walks through the application from sign-in to fee payment with screenshots from the 2026 cycle, so you know exactly what each screen expects before you start.",
       },
@@ -1673,7 +1684,7 @@ export const BLOG_POSTS: BlogPost[] = [
     // because this is a transactional query (users want a credible
     // source, not a Wikipedia-style definition).
     metaTitle:
-      "B.Tech Lateral Entry after Diploma — AKTU UPCET 2026 · Skip 1st Year | BIPE",
+      "B.Tech Lateral Entry after Diploma — AKTU UPCET 2027 · Skip 1st Year | BIPE",
     metaDescription:
       "Skip B.Tech 1st year: BTEUP diploma holders → direct AKTU 2nd year B.Tech via UPCET Lateral Entry. 20% AICTE-reserved seats, branch mapping, exam pattern, ~₹70k/year fees. When it's worth doing vs a straight diploma career.",
     sections: [
@@ -1934,7 +1945,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: "h2", text: "How BIPE fits the diploma path" },
       {
         type: "p",
-        html: "BIPE has run the BTEUP diploma in Eastern UP since 2010 — AICTE-approved (Permanent ID 1-488233171), JEECUP institute code 4455, AFRC-set tuition of ₹30,150/year, identical across branches. The placement record on file: <a href=\"/placements\">1,363 joining-letter-verified placements through 2025</a> across 46 recruiters, alumni at Mahindra, Tata Steel, BEL, Indian Railways, Mumbai Metro, UPPCL, Amul, Mother Dairy and beyond. UP Government post-matric <a href=\"/scholarships\">scholarships</a> cover full or partial tuition for SC, ST, OBC, EWS and Minority students.",
+        html: "BIPE has run the BTEUP diploma in Eastern UP since 2010 — AICTE-approved (Permanent ID 1-488233171), JEECUP institute code 4455, AFRC-set 2026-27 tuition of ₹30,150/year, identical across branches. The placement record on file: <a href=\"/placements\">1,363 joining-letter-verified placements through 2026</a> across 46 recruiters, alumni at Mahindra, Tata Steel, BEL, Indian Railways, Mumbai Metro, UPPCL, Amul, Mother Dairy and beyond. UP Government post-matric <a href=\"/scholarships\">scholarships</a> cover full or partial tuition for SC, ST, OBC, EWS and Minority students.",
       },
       {
         type: "p",
@@ -2173,7 +2184,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "<strong>Choose a branch that closed earlier</strong>. The four branches at BIPE 4455 close in roughly this order: CSE first, then Mech Production, then Electrical, then Civil. If your rank doesn't make CSE, try Electrical or Civil first.",
           "<strong>Use later counselling rounds</strong>. Rank-holders who confirmed in Round 1 sometimes upgrade or drop in Round 2/3; seats reopen. The spot round picks up the rest.",
           "<strong>Treat lateral entry as a Plan B</strong>. If you complete Class 12 with PCM and the rank gap is wide, lateral entry into Year 2 the following year is a real route — used by many BIPE alumni.",
-          "<strong>Talk to admissions</strong>. Admission for 2026-27 is closed — JEECUP counselling ended in August 2026 and BIPE has no seats left this session. For 2027-28, the team at +91-9415202879 or info@bipe.ac.in can walk you through how these closing ranks map to your branch preferences before you fill choices in JEECUP 2027.",
+          "<strong>Talk to admissions</strong>. Planning session 2027-28? The team at +91-9415202879 or info@bipe.ac.in can walk you through how these closing ranks map to your branch preferences before you fill choices in JEECUP 2027.",
         ],
       },
       {
@@ -2189,7 +2200,7 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "ul",
         items: [
           "<strong>Eastern UP recruitment</strong>. Recruiters who hire at BIPE (Mahindra, Tata Steel, BEL, Indian Railways, UPPCL, JBM, Motherson, Amul) hire across branches. Your branch matters less than your performance and your willingness to relocate.",
-          "<strong>Rural campus, low fee</strong>. BIPE is AFRC-approved at ₹30,150/year. That's substantially lower than urban polytechnics with similar approvals — and the campus is six acres in Phoolpur with on-campus hostel for boys.",
+          "<strong>Rural campus, low fee</strong>. BIPE's AFRC-approved tuition is ₹30,150/year (the 2026-27 figure). That's substantially lower than urban polytechnics with similar approvals — and the campus is six acres in Phoolpur with on-campus hostel for boys.",
           "<strong>Lab time is shared, not rationed</strong>. The eight-section workshop, the 120-system computer lab and the survey yard serve all four branches at BIPE 4455 — Civil, Electrical, Mechanical (Production) and Computer Science &amp; Engineering, 420 seats in total — so choosing by interest still gets you hands-on hours on real equipment.",
         ],
       },
@@ -2263,15 +2274,15 @@ export const BLOG_POSTS: BlogPost[] = [
     // with 4 concrete numbers (3 साल · ₹30,150 · 4 branches · JEECUP)
     // that survive SERP truncation.
     metaTitle:
-      "Polytechnic Kya Hota Hai? — 3 साल का Diploma · ₹30,150/साल · JEECUP 2026",
+      "Polytechnic Kya Hota Hai? — 3 साल का Diploma · JEECUP 2027 Guide",
     metaDescription:
-      "पॉलिटेक्निक 10वीं के बाद का 3 साल का AICTE-approved diploma course है। Mechanical, Electrical, Civil, CSE — 2026-27 में 4 branches में admission। फीस ₹30,150/साल। JEECUP entrance। B.Tech lateral entry possible।",
+      "पॉलिटेक्निक 10वीं के बाद का 3 साल का AICTE-approved diploma course है। Mechanical, Electrical, Civil, CSE — 4 branches में admission। फीस ₹30,150/साल (2026-27, AFRC)। JEECUP entrance। B.Tech lateral entry possible।",
     sections: [
       {
         type: "callout",
         title: "इस गाइड में क्या है",
         html:
-          "<p style=\"margin: 0;\">यह एक हिन्दी गाइड है उन परिवारों के लिए जो पहली बार 10वीं या 12वीं के बाद इंजीनियरिंग के विकल्प तलाश रहे हैं। पॉलिटेक्निक क्या है, B.Tech से क्या अंतर है, कौन-कौन सी ब्रांच होती हैं, JEECUP 2026 के लिए कैसे आवेदन करें, और बीआईपीई वाराणसी (कोड 4455) में पढ़ने का अनुभव कैसा है — सब एक जगह, सीधी भाषा में।</p>",
+          "<p style=\"margin: 0;\">यह एक हिन्दी गाइड है उन परिवारों के लिए जो पहली बार 10वीं या 12वीं के बाद इंजीनियरिंग के विकल्प तलाश रहे हैं। पॉलिटेक्निक क्या है, B.Tech से क्या अंतर है, कौन-कौन सी ब्रांच होती हैं, JEECUP 2027 के लिए कैसे आवेदन करें, और बीआईपीई वाराणसी (कोड 4455) में पढ़ने का अनुभव कैसा है — सब एक जगह, सीधी भाषा में।</p>",
       },
       { type: "h2", text: "पॉलिटेक्निक क्या है?" },
       {
@@ -2296,7 +2307,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "संक्षेप में — <strong>JEECUP का मतलब है पॉलिटेक्निक में admission का रास्ता।</strong> पूरी प्रक्रिया (रजिस्ट्रेशन → admit card → परीक्षा → रिज़ल्ट → counselling) के लिए देखें हमारी <a href=\"/jeecup\">JEECUP 2026 गाइड</a>, और BIPE में सीट कैसे पक्की करें इसके लिए <a href=\"/jeecup-counselling\">JEECUP counselling गाइड — कोड 4455</a>।",
+          "संक्षेप में — <strong>JEECUP का मतलब है पॉलिटेक्निक में admission का रास्ता।</strong> पूरी प्रक्रिया (रजिस्ट्रेशन → admit card → परीक्षा → रिज़ल्ट → counselling) के लिए देखें हमारी <a href=\"/jeecup\">JEECUP गाइड</a>, और BIPE में सीट कैसे पक्की करें इसके लिए <a href=\"/jeecup-counselling\">JEECUP counselling गाइड — कोड 4455</a>।",
       },
       {
         type: "h2",
@@ -2405,7 +2416,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "ol",
         items: [
-          "<strong>JEECUP की वेबसाइट पर जाएँ:</strong> <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> — हर साल जनवरी में application portal खुलता है।",
+          "<strong>JEECUP की वेबसाइट पर जाएँ:</strong> <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> — 2026 cycle में application portal जनवरी में खुला था; JEECUP 2027 की official तारीख़ें अभी घोषित नहीं हुई हैं, इसलिए portal check करते रहें।",
           "<strong>Registration करें:</strong> मोबाइल नंबर और ईमेल से नया खाता बनाएँ। OTP verify होने पर username और password मिल जाएगा।",
           "<strong>Application form भरें:</strong> व्यक्तिगत जानकारी, माता-पिता का विवरण, 10वीं (या 12वीं) के अंक, श्रेणी (General/OBC/SC/ST), पता।",
           "<strong>Documents upload करें:</strong> 10वीं की मार्कशीट, आधार कार्ड, फोटो, हस्ताक्षर। Files की size सीमा का ध्यान रखें।",
@@ -2430,7 +2441,7 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "ul",
         items: [
           "<strong>सरकारी पॉलिटेक्निक:</strong> ₹12,000–22,000/साल। कम फीस लेकिन सीमित सीटें और अक्सर ज़्यादा competition।",
-          "<strong>निजी पॉलिटेक्निक (AFRC-approved):</strong> ₹25,000–60,000/साल। बीआईपीई <strong>₹30,150/साल</strong> है (AFRC-अनुमोदित, छुपी हुई फीस नहीं)।",
+          "<strong>निजी पॉलिटेक्निक (AFRC-approved):</strong> ₹25,000–60,000/साल। बीआईपीई <strong>₹30,150/साल</strong> है (2026-27 सत्र की AFRC-अनुमोदित फीस, छुपी हुई फीस नहीं)।",
           "<strong>हॉस्टल + मेस:</strong> अलग शुल्क। बीआईपीई में <strong>₹12,000/साल</strong> आवास + <strong>₹4,000/माह</strong> शुद्ध शाकाहारी मेस (कुल ≈₹60,000/साल)।",
           "<strong>छात्रवृत्ति (Scholarship):</strong> UP सरकार की <a href=\"/scholarships\">Post-Matric Scholarship</a> — SC/ST छात्रों को पूरी ट्यूशन फीस वापस मिलती है, और OBC/Minority/EWS छात्रों को आंशिक (partial) राशि।",
         ],
@@ -2467,7 +2478,7 @@ export const BLOG_POSTS: BlogPost[] = [
         items: [
           "<strong>AICTE-approved permanent ID 1-488233171</strong> — आप <a href=\"https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php\" target=\"_blank\" rel=\"noopener\">AICTE की वेबसाइट</a> पर खुद verify कर सकते हैं।",
           "<strong>BTEUP-affiliated कॉलेज कोड 4455</strong> — सभी शाखाएँ Board of Technical Education से मान्यता प्राप्त।",
-          "<strong>AFRC-approved tuition fee ₹30,150/साल</strong> — कोई capitation fee नहीं, कोई छुपी फीस नहीं।",
+          "<strong>AFRC-approved tuition fee ₹30,150/साल (2026-27)</strong> — कोई capitation fee नहीं, कोई छुपी फीस नहीं।",
           "<strong>Boys' hostel on-campus</strong> — furnished कमरे, mess, 24×7 security, resident warden।",
           "<strong>1:20 mentor ratio</strong> — हर faculty member 20 छात्रों की एक cohort का mentor है।",
           "<strong>Eastern UP catchment</strong> — वाराणसी, मऊ, ग़ाज़ीपुर, आज़मगढ़, मिर्ज़ापुर, और बिहार से 100+ छात्र हर साल।",
@@ -2481,8 +2492,8 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "ul",
         items: [
-          "<a href=\"/courses\">बीआईपीई की शाखाएँ</a> — विस्तृत curriculum + recruiter list (2026-27 में admission 4 में)",
-          "<a href=\"/jeecup\">JEECUP 2026 — 6-step counselling guide</a> — आवेदन से कक्षा तक",
+          "<a href=\"/courses\">बीआईपीई की शाखाएँ</a> — विस्तृत curriculum + recruiter list (4 branches में admission)",
+          "<a href=\"/jeecup\">JEECUP — 6-step counselling guide</a> — आवेदन से कक्षा तक",
           "<a href=\"/blog/jeecup-rank-vs-bipe-4455-cutoffs-2024-2025\">JEECUP rank vs BIPE 4455 cutoffs</a> — पिछले 2 साल का असली रैंक data",
           "<a href=\"/fees\">पूरी फीस संरचना</a> — AFRC-approved, transparent",
           "<a href=\"/scholarships\">UP सरकार की scholarship</a> — पात्रता + portal link",
@@ -2494,7 +2505,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "<em>यह गाइड 20 May 2026 को अपडेट की गई। JEECUP 2026 application portal की तारीख़ें और fees JEECUP की official वेबसाइट पर हमेशा cross-check करें — साल-दर-साल थोड़े बदलाव होते हैं।</em>",
+          "<em>यह गाइड 30 November 2026 को अपडेट की गई। JEECUP 2027 की official तारीख़ें अभी घोषित नहीं हुई हैं — तारीख़ें और fees JEECUP की official वेबसाइट पर हमेशा cross-check करें, साल-दर-साल थोड़े बदलाव होते हैं।</em>",
       },
     ],
   },
@@ -2596,7 +2607,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "Banaras Institute of Polytechnic & Engineering (BIPE) — JEECUP institute code <strong>4455</strong>, BTE UP affiliated, AICTE-approved — is one of the polytechnics serving Eastern UP and Bihar for this exact career pipeline. 16 years on record, 1,363 verified placements at the named recruiters above, four branches (Civil, CSE, Electrical, Mechanical Production), AFRC tuition ₹30,150/year. <a href=\"/why-bipe\">See how BIPE compares against other Varanasi polytechnics →</a>",
+          "Banaras Institute of Polytechnic & Engineering (BIPE) — JEECUP institute code <strong>4455</strong>, BTE UP affiliated, AICTE-approved — is one of the polytechnics serving Eastern UP and Bihar for this exact career pipeline. 16 years on record, 1,363 verified placements at the named recruiters above, four branches (Civil, CSE, Electrical, Mechanical Production), AFRC tuition ₹30,150/year (2026-27). <a href=\"/why-bipe\">See how BIPE compares against other Varanasi polytechnics →</a>",
       },
       {
         type: "h2",
@@ -2641,7 +2652,7 @@ export const BLOG_POSTS: BlogPost[] = [
     // both title and description so the SERP itself resolves the
     // "same or different?" question.
     metaTitle:
-      "Polytechnic vs ITI 2026 — Diploma vs Trade Certificate | BIPE",
+      "Polytechnic vs ITI 2027 — Diploma vs Trade Certificate | BIPE",
     metaDescription:
       "Polytechnic = 3-year engineer-grade diploma (JEECUP, ₹35k JE jobs, B.Tech lateral entry). ITI = 1-2 year trade certificate (₹15-20k craftsman jobs). Branch-wise comparison for UP/Bihar families.",
     sections: [
@@ -2669,7 +2680,7 @@ export const BLOG_POSTS: BlogPost[] = [
           ["Awarding body in UP", "BTE UP (Board of Technical Education, UP)", "NCVT / SCVT under DGT, Ministry of Skill Development"],
           ["Approval / entrance", "AICTE + JEECUP entrance", "DGT-approved curriculum, separate ITI counselling"],
           ["Annual tuition (govt)", "₹12,000-22,000 / year", "₹3,000-10,000 / year (much lower)"],
-          ["Annual tuition (private AFRC)", "₹25,000-60,000 / year (BIPE ₹30,150)", "₹15,000-40,000 / year"],
+          ["Annual tuition (private AFRC)", "₹25,000-60,000 / year (BIPE ₹30,150 in 2026-27)", "₹15,000-40,000 / year"],
           ["Qualification awarded", "Diploma in [Branch] Engineering", "Trade Certificate (NTC) in [Trade]"],
           ["Curriculum scope", "Engineering theory + workshop / lab + final-year industrial training", "Trade-specific hands-on training; minimal theory"],
           ["Branches / Trades", "Civil / Mech / Electrical / CSE and others across BTEUP (BIPE runs four)", "Fitter / Welder / Electrician / Mechanic / Stenographer / 60+ trades"],
@@ -2806,7 +2817,7 @@ export const BLOG_POSTS: BlogPost[] = [
   // pages use.
   {
     slug: "polytechnic-syllabus-2026",
-    title: "Polytechnic syllabus 2026 — subject-by-subject guide for all 5 BTE UP branches",
+    title: "Polytechnic syllabus 2026 — subject-by-subject guide for all 4 BTE UP branches at BIPE",
     category: "Curriculum · BTE UP",
     date: "20 May 2026",
     publishedISO: "2026-05-20",
@@ -2858,7 +2869,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "table",
         caption:
-          "Common Semester 1-2 subjects across all 5 BIPE branches. Indicative — subject codes and exact marks split vary by gazette revision.",
+          "Common Semester 1-2 subjects across all 4 BIPE branches. Indicative — subject codes and exact marks split vary by gazette revision.",
         headers: ["Semester 1 subjects", "Semester 2 subjects"],
         rows: [
           ["Communication Skills in English – I", "Communication Skills in English – II"],
@@ -3048,7 +3059,7 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "callout",
         title: "Planning for the 2027-28 session?",
         html:
-          "If you've read this far, you're either choosing a branch or finishing one. Either way, see <a href=\"/courses\">/courses</a> for full per-semester subject detail on every BIPE branch. There are four to choose between — Civil, Electrical, Mechanical (Production) and Computer Science &amp; Engineering. Admission for 2026-27 is closed — JEECUP counselling ended in August 2026 and no seats remain this session. Register your interest for 2027-28 at <a href=\"/apply\">/apply</a>, or call admissions at <a href=\"tel:+919415202879\">+91-9415202879</a>.",
+          "If you've read this far, you're either choosing a branch or finishing one. Either way, see <a href=\"/courses\">/courses</a> for full per-semester subject detail on every BIPE branch. There are four to choose between — Civil, Electrical, Mechanical (Production) and Computer Science &amp; Engineering. Planning session 2027-28? Register your interest at <a href=\"/apply\">/apply</a>, or call admissions at <a href=\"tel:+919415202879\">+91-9415202879</a>.",
       },
     ],
   },
@@ -3315,7 +3326,7 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "callout",
         title: "Choosing a branch with government jobs in mind?",
         html:
-          "See BIPE's four branches at <a href=\"/courses\">/courses</a> — Civil, Electrical, Mechanical (Production) and Computer Science &amp; Engineering. The per-branch pages list the specific JE exams each one is eligible for; Civil / Mechanical / Electrical have the broadest pipelines. Admission for 2026-27 is closed; to register interest for the 2027-28 session via JEECUP 2027, use <a href=\"/apply\">/apply</a> · call admissions at <a href=\"tel:+919415202879\">+91-9415202879</a>.",
+          "See BIPE's four branches at <a href=\"/courses\">/courses</a> — Civil, Electrical, Mechanical (Production) and Computer Science &amp; Engineering. The per-branch pages list the specific JE exams each one is eligible for; Civil / Mechanical / Electrical have the broadest pipelines. To register interest for the 2027-28 session via JEECUP 2027 (2026-27 is closed), use <a href=\"/apply\">/apply</a> · call admissions at <a href=\"tel:+919415202879\">+91-9415202879</a>.",
       },
     ],
   },
@@ -3569,7 +3580,7 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "callout",
         title: "Salary is a planning question. Plan with us.",
         html:
-          "If you're a Class 10 / Class 12 student or family member trying to model what the diploma actually returns financially, two next steps. <strong>Visit <a href=\"/placements\">/placements</a></strong> for the full branch-wise breakdown and the named alumni profiles. <strong>Visit campus</strong> &mdash; book on <a href=\"/visit\">/visit</a> &mdash; and talk to current third-year students who are in placement season right now. Their concrete answers about specific company offers will be far more useful than any blog post. Admission for 2026-27 is closed — JEECUP counselling ended in August 2026 and no seats remain this session. To register interest for 2027-28 via JEECUP 2027, use <a href=\"/apply\">/apply</a>, or WhatsApp the admissions team at <a href=\"https://wa.me/917310077788\">+91-7310077788</a> in Hindi or English. Hindi readers: <a href=\"/blog/polytechnic-salary-2026-hindi\">पॉलिटेक्निक सैलरी 2026 — हिन्दी गाइड</a>.",
+          "If you're a Class 10 / Class 12 student or family member trying to model what the diploma actually returns financially, two next steps. <strong>Visit <a href=\"/placements\">/placements</a></strong> for the full branch-wise breakdown and the named alumni profiles. <strong>Visit campus</strong> &mdash; book on <a href=\"/visit\">/visit</a> &mdash; and talk to current third-year students who are in placement season right now. Their concrete answers about specific company offers will be far more useful than any blog post. To register interest for session 2027-28 via JEECUP 2027 (2026-27 is closed), use <a href=\"/apply\">/apply</a>, or WhatsApp the admissions team at <a href=\"https://wa.me/917310077788\">+91-7310077788</a> in Hindi or English. Hindi readers: <a href=\"/blog/polytechnic-salary-2026-hindi\">पॉलिटेक्निक सैलरी 2026 — हिन्दी गाइड</a>.",
       },
     ],
   },
@@ -3756,8 +3767,9 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "ol",
         items: [
           // 3 Sep 2026 · यह सीधे applicant को दी जा रही सलाह है, इसलिए अब सिर्फ़
-          // उन्हीं चार branches की रैंकिंग है जिनमें 2026-27 में admission है।
-          "<strong>Branch की पसंद।</strong> सबसे बड़ा lever। 2026-27 में जिन चार branches में admission है, उनमें — Mechanical Production और Electrical में सबसे चौड़ा opportunity set; Civil की private ceiling सबसे ऊँची; CSE में unskilled और skilled graduate के बीच सबसे बड़ा फ़र्क़। ऐसी branch चुनें जिसे आप वाकई पढ़ेंगे — interest predicted salary से ज़्यादा मायने रखती है।",
+          // उन्हीं चार branches की रैंकिंग है जिनमें BIPE में admission होता है।
+          // 30 Nov 2026 · year-neutral किया (2027-28 cycle)।
+          "<strong>Branch की पसंद।</strong> सबसे बड़ा lever। BIPE की जिन चार branches में admission होता है, उनमें — Mechanical Production और Electrical में सबसे चौड़ा opportunity set; Civil की private ceiling सबसे ऊँची; CSE में unskilled और skilled graduate के बीच सबसे बड़ा फ़र्क़। ऐसी branch चुनें जिसे आप वाकई पढ़ेंगे — interest predicted salary से ज़्यादा मायने रखती है।",
           "<strong>सरकारी exam की तैयारी।</strong> जो student Semester 5 में SSC JE / RRB JE / UPPCL JE की तैयारी शुरू करता है और graduation के 12 महीने में clear कर लेता है — वो fundamentally अलग income curve पर है। सरकारी clearance regional private placement की entry salary को लगभग double कर देता है।",
           "<strong>Demonstrable technical skill।</strong> AutoCAD / SolidWorks / PLC / STAAD Pro / Python — branch के हिसाब से एक-दो चुनें और Semester 6 तक उनमें genuinely अच्छे बनें। Tier-1 private employers marks से पहले इन skills को screen करते हैं।",
           "<strong>शहर के लिए तैयार रहना।</strong> Same diploma + same skills = Delhi NCR में ~1.5x salary, Mumbai या Pune में ~2x — Varanasi या Lucknow के मुक़ाबले।",

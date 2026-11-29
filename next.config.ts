@@ -79,7 +79,15 @@ const CSP_DIRECTIVES: Record<string, string[]> = {
     // Meta Pixel beacons — the tracking pixel + <noscript> fallback
     // fire 1x1 GIF GETs to facebook.com/tr. Added 13 Jun 2026.
     "https://www.facebook.com",
+    // Clarity's cross-site sync pixel (c.bing.com/c.gif). Blocked on every
+    // page until 30 Nov 2026 — the console showed it on each load.
+    "https://c.bing.com",
   ],
+
+  // frame-src: with no frame-src, default-src 'self' applied and blocked the
+  // Meta Pixel's own iframe on every page (console error, 29 Nov 2026 audit).
+  // Only Meta is added; any other embed still needs an explicit entry.
+  "frame-src": ["'self'", "https://www.facebook.com"],
 
   // font-src: data: needed because some icon fonts inline as data URIs.
   "font-src": ["'self'", "data:"],
@@ -117,7 +125,9 @@ const CSP_DIRECTIVES: Record<string, string[]> = {
 
   // base-uri / form-action: prevent base-tag and form-target injection.
   "base-uri": ["'self'"],
-  "form-action": ["'self'"],
+  // form-action also allows facebook.com: the Pixel falls back to a hidden
+  // form POST to facebook.com/tr, which 'self' alone blocked (30 Nov 2026).
+  "form-action": ["'self'", "https://www.facebook.com"],
 };
 
 const CSP_HEADER = Object.entries(CSP_DIRECTIVES)
@@ -256,6 +266,18 @@ const nextConfig: NextConfig = {
   // would be guess-work without Semrush corroboration.
   async redirects() {
     return [
+      // 30 Nov 2026 · JEECUP guide pages moved to year-free addresses for the
+      // 2027 cycle, so each page keeps its rankings and links from one cycle
+      // to the next instead of being re-born every year. Permanent, so Google
+      // transfers the old URLs' signals. Keep these for years.
+      { source: "/jeecup-registration-2026",   destination: "/jeecup-registration",   permanent: true },
+      { source: "/jeecup-admit-card-2026",     destination: "/jeecup-admit-card",     permanent: true },
+      { source: "/jeecup-result-2026",         destination: "/jeecup-result",         permanent: true },
+      { source: "/jeecup-seat-allotment-2026", destination: "/jeecup-seat-allotment", permanent: true },
+      { source: "/jeecup-syllabus-2026",       destination: "/jeecup-syllabus",       permanent: true },
+      { source: "/jeecup-exam-pattern-2026",   destination: "/jeecup-exam-pattern",   permanent: true },
+      { source: "/jeecup-rank-predictor-2026", destination: "/jeecup-rank-predictor", permanent: true },
+
       // ─── Retired content, 3 Sep 2026 ────────────────────────────
       //
       // The Dairy Engineering branch was withdrawn from the public site.

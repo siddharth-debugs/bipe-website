@@ -4,11 +4,11 @@ import JeecupResourceTemplate from "@/components/jeecup/JeecupResourceTemplate";
 import { jeecupResourceBySlug } from "@/lib/jeecup-resources";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return metadataFor("jeecupRegistration");
+  return metadataFor("jeecupSyllabus");
 }
 
 export default function Page() {
-  const data = jeecupResourceBySlug("jeecup-registration-2026");
+  const data = jeecupResourceBySlug("jeecup-syllabus");
   if (!data) return null;
   return <JeecupResourceTemplate data={data} />;
 }

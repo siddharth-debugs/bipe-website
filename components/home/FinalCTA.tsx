@@ -23,7 +23,7 @@ export const FinalCTA = () => (
           <div className="row" style={{ gap: 14, alignItems: "center" }}>
             <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--accent)", boxShadow: "0 0 0 4px color-mix(in oklab, var(--accent) 25%, transparent)", animation: "pulse 2s infinite" }} />
             <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "color-mix(in oklab, var(--paper) 75%, transparent)" }}>
-              Session 2026-27 Closed · 2027-28 Enquiries Welcome
+              Admissions 2027-28 · Enquiries Open
             </span>
           </div>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.14em", color: "color-mix(in oklab, var(--paper) 55%, transparent)" }}>
@@ -70,7 +70,10 @@ export const FinalCTA = () => (
                 // does not own the decision pace, JEECUP does (rank → 5-round
                 // counselling → seat allotment). Anchored the 4th tile to the
                 // actual BIPE date instead: classes start 1 August 2026.
-                { num: "1 Aug", l: "classes start" },
+                // 30 Nov 2026: that date belongs to the closed session, and
+                // the 2027-28 start isn't published yet — show the one fact
+                // every 2027-28 applicant needs instead.
+                { num: "4455", l: "JEECUP 2027 code" },
               ].map((s, i, arr) => (
                 <React.Fragment key={s.l}>
                   <div>

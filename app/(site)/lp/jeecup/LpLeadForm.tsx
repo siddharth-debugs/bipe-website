@@ -107,7 +107,7 @@ export default function LpLeadForm() {
           Thanks, <span style={{ color: "var(--brand)" }}>{status.first}.</span>
         </p>
         <p style={{ marginTop: 12, color: "var(--ink-2)", fontSize: 15, lineHeight: 1.6 }}>
-          Admissions will call <b>{status.phone}</b> shortly — in Hindi or English. Session 2026-27 is closed, so the call is about session 2027-28 and the JEECUP 2027 route to code&nbsp;4455.
+          Admissions will call <b>{status.phone}</b> shortly — in Hindi or English — about session 2027-28 and the JEECUP 2027 route to code&nbsp;4455.
         </p>
         <a
           href={DATA.contact.whatsapp}

@@ -70,7 +70,7 @@ export const ScholarshipStrip = () => (
               color: "var(--accent)",
             }}
           >
-            BIPE Trust scholarship · 2026-27
+            BIPE Trust scholarship · 2027-28
           </div>
           <div
             style={{
@@ -82,11 +82,11 @@ export const ScholarshipStrip = () => (
               color: "var(--paper)",
             }}
           >
-            Top 2,000 JEECUP 2026 rank gets a{" "}
+            Top 2,000 JEECUP 2027 rank gets a{" "}
             <span className="serif" style={{ color: "var(--accent)", fontStyle: "italic", fontWeight: 400 }}>
               50% tuition waiver
             </span>{" "}
-            on the published ₹30,150 fee.
+            on BIPE&apos;s published tuition.
           </div>
           <div
             style={{
@@ -97,7 +97,7 @@ export const ScholarshipStrip = () => (
               lineHeight: 1.55,
             }}
           >
-            Applied directly at fee deposit on production of the JEECUP rank card. Stackable on top of UP Govt post-matric reimbursement.
+            Applied directly at fee deposit on production of the JEECUP 2027 rank card. Stackable on top of UP Govt post-matric reimbursement. Tuition was ₹30,150 in 2026-27; AFRC notifies the 2027-28 figure.
           </div>
         </div>
 

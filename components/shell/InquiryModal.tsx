@@ -160,7 +160,7 @@ export function InquiryModal() {
             Have an admissions question?
           </h2>
           <p className="inq-sub">
-            Admission for 2026-27 is closed. Ask about session 2027-28 — fees, branches, JEECUP cut-offs &amp; campus details. Leave your number and our admissions team calls you back.
+            Ask about session 2027-28 — branches, fees, JEECUP 2027, cut-offs &amp; campus. Leave your number and our admissions team calls you back. (Session 2026-27 is closed.)
           </p>
         </div>
 

@@ -170,7 +170,7 @@ export default function Page() {
               <div style={{ marginTop: 18 }}>
                 <div className="eyebrow" style={{ color: "var(--ink-3)" }}>DATE</div>
                 <div className="serif" style={{ fontStyle: "italic", fontWeight: 400, fontSize: 38, color: "var(--ink)", lineHeight: 1, marginTop: 6 }}>
-                  __ / __ / 2026
+                  __ / __ / ____
                 </div>
               </div>
 

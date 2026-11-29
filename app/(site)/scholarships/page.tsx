@@ -72,7 +72,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "BIPE merit scholarship क्या है — कितनी मिलती है?",
-    a: "JEECUP 2026 में top 2,000 All-India rank वालों को 50% tuition waiver मिलता है — ₹30,150 की tuition पर सीधे ₹15,075/year। Alternatively, Class 10 में 90%+ वालों को 10% waiver। दोनों BIPE Trust की तरफ से, fee deposit के समय directly applied — कोई अलग application form नहीं भरना। (एक student के पास एक समय में सिर्फ़ एक Trust scholarship हो सकती है।)",
+    a: "JEECUP 2027 में top 2,000 All-India rank वालों को 50% tuition waiver मिलता है — 2026-27 की ₹30,150 tuition पर यह सीधे ₹15,075/year था। Alternatively, Class 10 में 90%+ वालों को 10% waiver। दोनों BIPE Trust की तरफ से, fee deposit के समय directly applied — कोई अलग application form नहीं भरना। (एक student के पास एक समय में सिर्फ़ एक Trust scholarship हो सकती है।)",
   },
   {
     q: "Government scholarship + BIPE merit — दोनों एक साथ मिल सकती हैं?",
@@ -190,7 +190,7 @@ const GRANT_SCHEMES: GrantInput[] = [
     id: "bipe-jeecup-merit",
     name: "BIPE JEECUP Top-Rank Merit Award",
     description:
-      "50% tuition waiver on the published ₹30,150 annual tuition for any candidate within the top 2,000 JEECUP 2026 All-India rank. Applied directly at the time of fee deposit on production of the JEECUP rank card. Stackable on top of government post-matric reimbursements.",
+      "50% tuition waiver on the published annual tuition (₹30,150 in 2026-27) for any candidate within the top 2,000 JEECUP 2027 All-India rank. Applied directly at the time of fee deposit on production of the JEECUP rank card. Stackable on top of government post-matric reimbursements.",
     funder: FUNDER_BIPE,
   },
   {
@@ -389,7 +389,7 @@ export default function Page() {
               <div className="eyebrow" style={{ color: "var(--accent)" }}>JEECUP top rank</div>
               {/* 28 May 2026 — anchored to the actual published Trust
                   policy at the user's direction: candidates within the
-                  top 2,000 JEECUP 2026 All-India rank get a 50%
+                  top 2,000 JEECUP 2027 All-India rank get a 50%
                   scholarship on BIPE tuition. Previous "10-20% upto
                   5000 rank" framing has been retired in favour of the
                   concrete top-2000 / 50% number. */}
@@ -403,10 +403,10 @@ export default function Page() {
                 50%
               </div>
               <div style={{ marginTop: 8, fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "color-mix(in oklab, var(--paper) 60%, transparent)" }}>
-                Tuition waiver · top 2,000 JEECUP 2026 rank
+                Tuition waiver · top 2,000 JEECUP 2027 rank
               </div>
               <p style={{ marginTop: 22, fontSize: 15, lineHeight: 1.7, color: "color-mix(in oklab, var(--paper) 78%, transparent)" }}>
-                Trust scholarship of 50% on the published ₹30,150 annual tuition for any candidate within the top 2,000 JEECUP 2026 All-India rank. Applied directly at the time of fee deposit on production of the JEECUP rank card. Stackable on top of UP Govt post-matric reimbursement.
+                Trust scholarship of 50% on the published annual tuition (₹30,150 in 2026-27) for any candidate within the top 2,000 JEECUP 2027 All-India rank. Applied directly at the time of fee deposit on production of the JEECUP rank card. Stackable on top of UP Govt post-matric reimbursement.
               </p>
             </div>
 
