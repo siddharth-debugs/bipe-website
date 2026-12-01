@@ -30,7 +30,9 @@ const BRANCH_TO_COURSE: Record<string, string> = {
     "Diploma in Mechanical Engineering (Production)",
   "Computer Science & Engineering":
     "Diploma in Computer Science & Engineering",
-  "Dairy Engineering": "Diploma in Dairy Engineering",
+  // "Dairy Engineering" removed 1 Dec 2026: the branch is closed and the
+  // CRM course was deactivated the same day, so a stray Dairy label now
+  // lands as "unspecified" instead of a course the CRM no longer offers.
 };
 
 export interface CrmForwardInput {

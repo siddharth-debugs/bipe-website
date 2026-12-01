@@ -406,7 +406,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     faqs: [
       {
         q: "What rank do I need for BIPE?",
-        a: "BIPE's wider rank band typically accommodates ranks from below 1,000 up to about 50,000+ depending on branch and counselling round. Popular branches (CSE, Mechanical) at BIPE typically settle in Rounds 1-3, and later rounds can still open seats across branches. See /jeecup-cutoff-2026-bipe-vs-government for the branch-wise framework.",
+        a: "In 2025-26 a Group A rank up to about 1,69,000 still reached BIPE — every branch closed between roughly 1,66,000 and 1,69,000, depending on branch and counselling round. Popular branches (CSE, Mechanical) at BIPE typically settle in Rounds 1-3, and later rounds can still open seats across branches. See /jeecup-cutoff-2026-bipe-vs-government for the branch-wise framework.",
       },
       {
         q: "I got 0 marks in one section — am I disqualified?",
@@ -531,7 +531,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
       {
         q: "What rank do I need for BIPE?",
-        a: "In 2025-26 every Group A branch at BIPE 4455 closed between roughly 1,47,000 and 1,69,000. So if your Group A All-India rank is under ~1,30,000 you have a real shot at any branch; under ~1,00,000 you have margin even in later rounds; under 50,000 you can choose purely by interest. Lateral entry (Group K) is far tighter — roughly 1,750–7,500 depending on branch, with Civil closing tightest and Electrical widest.",
+        a: "In 2025-26 every Group A branch at BIPE 4455 closed between roughly 1,66,000 and 1,69,000 (Civil 1,66,030 to CSE 1,68,929 — see the table above). So if your Group A All-India rank is under ~1,30,000 you have a real shot at any branch; under ~1,00,000 you have margin even in later rounds; under 50,000 you can choose purely by interest. Lateral entry (Group K) is far tighter — roughly 1,750–7,500 depending on branch, with Civil closing tightest and Electrical widest.",
       },
       {
         q: "I'm from Bihar or another state — do these rank bands apply to me?",

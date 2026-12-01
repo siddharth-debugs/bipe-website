@@ -684,11 +684,11 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedISO: "2026-05-27",
     readTime: "11 min read",
     excerpt:
-      "Diploma ke baad B.Tech karna hai? AKTU lateral entry 2027 ka full process — UPSEE-LEE exam, eligibility, top colleges, fee, career impact। Honest decision framework with BIPE alumni examples।",
+      "Diploma ke baad B.Tech karna hai? AKTU lateral entry 2027 ka full process — UPTAC counselling (CUET-UG ya diploma marks), eligibility, top colleges, fee, career impact। Honest decision framework with BIPE alumni examples।",
     metaTitle:
       "Diploma ke baad B.Tech · AKTU Lateral Entry 2027 | BIPE Hinglish",
     metaDescription:
-      "Diploma ke baad B.Tech ka sahi rasta · AKTU lateral entry 2027 · UPSEE-LEE exam, eligibility, top colleges, fees, career outcomes। Honest framework + BIPE alumni examples।",
+      "Diploma ke baad B.Tech ka sahi rasta · AKTU lateral entry 2027 · UPTAC counselling, eligibility, top colleges, fees, career outcomes। Honest framework + BIPE alumni examples।",
     sections: [
       { type: "h2", text: "Diploma ke baad B.Tech · sahi sawaal, sahi rasta" },
       {
@@ -734,28 +734,28 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
 
-      { type: "h2", text: "AKTU UPSEE-LEE exam · process" },
+      { type: "h2", text: "AKTU lateral entry · admission process (UPTAC)" },
       {
         type: "p",
         html:
-          "AKTU lateral entry ke liye <strong>UPSEE-LEE</strong> (UP State Entrance Examination · Lateral Entry) clear karna hota hai। Yeh exam hota hai annually — typical timeline May-June, results July, counselling August।",
+          "Ab koi alag lateral-entry exam nahi hota — session 2022-23 se AKTU ne apna entrance (UPSEE, baad mein UPCET) band karke JEE (Main), NATA aur CUET scores se admission shuru kiya। B.Tech lateral entry ke seats <strong>UPTAC counselling</strong> se bharte hain: main counselling mein <strong>CUET-UG</strong> score walon ko pehle seat milti hai; bache seats special counselling mein CUET-UG, phir <strong>Diploma in Engineering</strong> marks, phir B.Sc, phir D.Voc ke order mein bharte hain। Dates har saal <a href=\"https://uptac.samarth.edu.in\" rel=\"nofollow noopener\" target=\"_blank\">uptac.samarth.edu.in</a> par aati hain।",
       },
       {
         type: "p",
         html:
-          "<strong>Exam pattern:</strong> Online CBT, 100 questions, 1.5-2 hours। Subjects · Engineering Mathematics + Engineering Aptitude + Branch-specific subjects (jo aapne diploma mein padhe)। Negative marking applies।",
+          "<strong>Eligibility:</strong> 3 saal ka engineering diploma (BTEUP chalega), kam se kam 45% marks (SC/ST ke liye 40%) — Agriculture Engineering, Pharmacy aur Architecture ko chhodkar kisi bhi branch mein। Seats college ke pichhle saal ke first-year intake ke maximum 10% tak hoti hain।",
       },
       {
         type: "p",
         html:
-          "<strong>Syllabus:</strong> Diploma-level Math + branch fundamentals। Agar aap BIPE diploma mein achhe se padhe ho, syllabus 70-80% familiar lagega। Bonus prep: NCERT Class 11-12 Maths chapters (calculus, vectors, probability)।",
+          "<strong>CUET-UG:</strong> NTA conduct karta hai — registration aur exam dates <a href=\"https://cuet.nta.nic.in\" rel=\"nofollow noopener\" target=\"_blank\">cuet.nta.nic.in</a> par। CUET-UG score hone se aap main counselling mein diploma-only candidates se aage rehte ho। CUET na diya ho to bhi special counselling mein diploma marks par seat mil sakti hai, agar seats bachi hon।",
       },
 
       { type: "h2", text: "Counselling + top AKTU colleges" },
       {
         type: "p",
         html:
-          "UPSEE-LEE result aane ke baad AKTU counselling khulti hai। Rank ke basis pe aapko college aur branch allot hote hain। Top AKTU colleges (Tier-1, lateral-entry mein):",
+          "UPTAC counselling mein registration (2026-27 mein fee ₹1,000) ke baad aap college aur branch choose karte ho — CUET-UG walon ko main counselling mein, diploma-only candidates ko special counselling mein seat allot hoti hai। Top AKTU colleges (Tier-1, lateral-entry mein):",
       },
       {
         type: "ul",
@@ -827,7 +827,7 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "ul",
         items: [
           "<strong>Tier-3 private college mein admission</strong> · BIPE diploma ka value waste। 3 saal aur 2-3 lakh fee — without placement-quality outcomes।",
-          "<strong>UPSEE-LEE exam ko hawa mein lena</strong> · diploma ke baad relax mode se exam dena। Competition real hai — minimum 6 months serious prep zaroori।",
+          "<strong>Diploma marks ko halke mein lena</strong> · CUET-UG na ho to special counselling mein seat diploma marks par hi milti hai, aur top colleges jaldi bhar jaate hain। Diploma ke saath CUET-UG ki taiyari bhi karo।",
           "<strong>Wrong branch switch</strong> · diploma Mechanical mein, lekin lateral entry Civil mein lena। Syllabus drift bahut hota hai, struggle karna padta hai।",
           "<strong>Sirf B.Tech tag chase karna</strong> · without job market research। Aapki specific branch + college combination mein placement reality kya hai — pehle check karें।",
           "<strong>Financial planning chook</strong> · B.Tech ke 3 saal mein family का income source stable nahi rahta toh hostel + fee crunch ho jaata hai। Loan / scholarship pehle se plan karें।",
@@ -1227,7 +1227,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "<strong>Process:</strong> Diploma se minimum 45% (40% for SC/ST/OBC/PwD)। AKTU JEE-Lateral Entry exam (UPSEE-LEE) clear karein। Counselling mein apni choice list bharein — college + branch। B.Tech 3 saal mein complete (Semester 3 se Semester 8 तक)।",
+          "<strong>Process:</strong> Diploma mein minimum 45% (SC/ST ke liye 40%)। AKTU ki UPTAC counselling mein register karein — CUET-UG score ho to main counselling, warna special counselling mein diploma marks par seat। Counselling mein apni choice list bharein — college + branch। B.Tech 3 saal mein complete (Semester 3 se Semester 8 तक)।",
       },
       {
         type: "p",
@@ -1672,59 +1672,62 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedISO: "2026-05-19",
     readTime: "8 min read",
     excerpt:
-      "A 3-year BTEUP diploma gives you direct entry to the second year of B.Tech at AKTU colleges. The UPCET Lateral Entry exam, the AICTE 20% reservation, branch mapping, timing, costs — and when lateral entry is the right call versus a straight diploma career.",
+      "A 3-year BTEUP diploma gives you direct entry to the second year of B.Tech at AKTU colleges. How admission works now (CUET-UG scores and UPTAC counselling, with diploma marks in special counselling), the 10% seat cap, branch mapping, timing, costs — and when lateral entry is the right call versus a straight diploma career.",
     // CTR rewrite v2 · 28 May 2026 — first rewrite (May) moved CTR
     // from "Pathway guide" framing to a concrete benefit. v2 is a
     // lighter refinement based on 90-day GSC data (1,288 imps / 11
     // clicks / 0.85% CTR) and the per-page query mix dominated by
     // "aktu lateral entry" and "btech lateral entry means" intents.
+    // 1 Dec 2026: UPCET removed from the title — AKTU replaced its own entrance test
+    // with JEE (Main)/NATA/CUET from 2022-23 (UPTAC 2026-27 brochure: B.Tech lateral
+    // entry = CUET-UG 2026, then diploma marks in special counselling).
     // Pulled UPCET prominently to the title (it's the exam name
     // searchers actually type), added the ₹ fee anchor that the
     // syllabus winner-pattern showed works, and kept "| BIPE"
     // because this is a transactional query (users want a credible
     // source, not a Wikipedia-style definition).
     metaTitle:
-      "B.Tech Lateral Entry after Diploma — AKTU UPCET 2027 · Skip 1st Year | BIPE",
+      "B.Tech Lateral Entry after Diploma — AKTU 2027 · Skip 1st Year | BIPE",
     metaDescription:
-      "Skip B.Tech 1st year: BTEUP diploma holders → direct AKTU 2nd year B.Tech via UPCET Lateral Entry. 20% AICTE-reserved seats, branch mapping, exam pattern, ~₹70k/year fees. When it's worth doing vs a straight diploma career.",
+      "Skip B.Tech 1st year: BTEUP diploma holders → direct AKTU 2nd year B.Tech via UPTAC counselling (CUET-UG or diploma marks). Seats, branch mapping, ~₹70k/year fees, and when it's worth it.",
     sections: [
       {
         type: "p",
-        html: "Most diploma students in Uttar Pradesh hear about <strong>lateral entry</strong> sometime in their second year — usually as a vague rumour about \"getting B.Tech after diploma without doing Class 12\". The rumour is correct, but the mechanism is more specific than students usually realise, and the timing of the decision matters. This guide walks through the AKTU lateral entry pathway in detail — what it is, how the UPCET exam works, what branches your diploma maps to, and the actual time/cost trade-off versus a straight diploma career.",
+        html: "Most diploma students in Uttar Pradesh hear about <strong>lateral entry</strong> sometime in their second year — usually as a vague rumour about \"getting B.Tech after diploma without doing Class 12\". The rumour is correct, but the mechanism is more specific than students usually realise, and the timing of the decision matters. This guide walks through the AKTU lateral entry pathway in detail — what it is, how admission through UPTAC counselling works, what branches your diploma maps to, and the actual time/cost trade-off versus a straight diploma career.",
       },
       {
         type: "callout",
         title: "TL;DR",
-        html: "A 3-year BTEUP diploma admits you to the <strong>second year of a B.Tech</strong> at any AKTU-affiliated engineering college, via the <strong>UPCET Lateral Entry</strong> exam. <a href=\"https://www.aicte-india.org\" rel=\"nofollow noopener\" target=\"_blank\">AICTE mandates roughly 20%</a> of B.Tech seats be reserved for lateral entry students. You complete B.Tech in 3 years (instead of the usual 4) — and during your diploma years you're already eligible for Junior Engineer roles, so you can work in engineering <em>before</em> you decide to go for B.Tech.",
+        html: "A 3-year BTEUP diploma admits you to the <strong>second year of a B.Tech</strong> at any AKTU-affiliated engineering college, through AKTU's <strong>UPTAC counselling</strong> — on a CUET-UG score, or on your diploma marks in the special counselling round. Lateral-entry seats are capped at 10% of each college's previous-year first-year intake. You complete B.Tech in 3 years (instead of the usual 4) — and during your diploma years you're already eligible for Junior Engineer roles, so you can work in engineering <em>before</em> you decide to go for B.Tech.",
       },
       { type: "h2", text: "What lateral entry actually is" },
       {
         type: "p",
-        html: "AICTE — the All India Council for Technical Education — regulates engineering education in India. Under AICTE norms, every approved engineering college must reserve approximately <strong>20% of its B.Tech intake</strong> for students entering directly into the second year (third semester) of the 4-year degree. These seats are filled exclusively by candidates with a recognised 3-year engineering diploma or a B.Sc with PCM.",
+        html: "AICTE — the All India Council for Technical Education — regulates engineering education in India. AICTE norms allow engineering colleges to admit students directly into the second year (third semester) of the 4-year B.Tech. In Uttar Pradesh, the official UPTAC 2026-27 brochure limits these lateral-entry seats to <strong>a maximum of 10% of each college's previous-year first-year intake</strong>. Diploma holders get them first; B.Sc graduates (with Mathematics in Class 12) are considered only if seats remain.",
       },
       {
         type: "p",
-        html: "In Uttar Pradesh, almost every engineering college is affiliated to <strong>AKTU</strong> (Dr. A.P.J. Abdul Kalam Technical University, formerly UPTU). Admission to these lateral-entry seats is controlled by a single state-level entrance test — <strong>UPCET Lateral Entry</strong>, also called UP CET-L or, in some years, UPSEE-L. The mechanism is similar across most major Indian states; Bihar runs BCECE-LE, Madhya Pradesh runs LEET, Tamil Nadu runs TNEA-LEE, and so on.",
+        html: "In Uttar Pradesh, almost every engineering college is affiliated to <strong>AKTU</strong> (Dr. A.P.J. Abdul Kalam Technical University, formerly UPTU). Admission to these lateral-entry seats runs through AKTU's <strong>UPTAC counselling</strong>. There is no longer a separate lateral-entry exam: from session 2022-23 AKTU replaced its own entrance test (UPSEE, later UPCET) with JEE (Main), NATA and CUET scores. Other states run their own lateral-entry admissions, each with its own entrance test or counselling rules.",
       },
-      { type: "h2", text: "The UPCET Lateral Entry exam" },
+      { type: "h2", text: "How lateral-entry admission works now" },
       {
         type: "ul",
         items: [
-          "<strong>Conducted by</strong>: National Testing Agency (NTA) on behalf of AKTU. Online CBT, typically in May/June.",
-          "<strong>Eligibility</strong>: A 3-year diploma in engineering recognised by a state board (BTEUP qualifies) or AICTE, with a minimum of 45% aggregate marks (40% for SC/ST/OBC/PwD as per UP norms — verify current notification).",
-          "<strong>Exam pattern</strong>: One paper covering Engineering Mathematics, Engineering Aptitude, and your diploma branch's core subjects. Multiple-choice, two-hour duration. Negative marking applies in most years.",
-          "<strong>Application window</strong>: Usually January–April of your final diploma year (the 2026 cycle opened 15 Jan and closed 20 May after an extension). Exam follows in June (02–09 June for 2026), results mid-June, 5-round counselling from late June through August, classes begin 1 August for new and returning students at BIPE.",
-          "<strong>Where to look for the current notification</strong>: <a href=\"https://upcet.nta.nic.in\" rel=\"nofollow noopener\" target=\"_blank\">upcet.nta.nic.in</a> and the AKTU notifications page.",
+          "<strong>Counselling</strong>: UPTAC, run by AKTU — counselling registration fee ₹1,000 in 2026-27.",
+          "<strong>Eligibility</strong>: A 3-year diploma in engineering recognised by a state board (BTEUP qualifies) or AICTE, with a minimum of 45% aggregate marks (40% for SC/ST), in any branch of engineering and technology except Agriculture Engineering, Pharmacy and Architecture. Candidates who passed their qualifying exam outside UP and whose parents are not UP-domiciled are not eligible.",
+          "<strong>Main counselling</strong>: lateral-entry seats go first to candidates with a <strong>CUET-UG</strong> score (CUET-UG 2026 for the 2026-27 intake). CUET-UG is conducted by NTA — registration and exam dates are on <a href=\"https://cuet.nta.nic.in\" rel=\"nofollow noopener\" target=\"_blank\">cuet.nta.nic.in</a>.",
+          "<strong>Special counselling</strong>: seats left after main counselling are filled in priority order — CUET-UG first, then <strong>Diploma in Engineering</strong>, then B.Sc, then D.Voc. So a diploma holder without a CUET-UG score can still be admitted on diploma marks, if seats remain.",
+          "<strong>Dates</strong>: AKTU publishes the counselling schedule separately each year on <a href=\"https://uptac.samarth.edu.in\" rel=\"nofollow noopener\" target=\"_blank\">uptac.samarth.edu.in</a> — the 2026-27 brochure did not fix dates. Check there and on the AKTU notifications page; do not rely on dates from coaching sites.",
         ],
       },
       { type: "h2", text: "The 5-step pathway from diploma to B.Tech" },
       {
         type: "ol",
         items: [
-          "<strong>Year 1–3 of diploma</strong>: maintain a strong academic record. Lateral entry counselling is rank-based, and rank is heavily weighted by both diploma percentage and UPCET-L score.",
-          "<strong>February–April of final year</strong>: apply for UPCET Lateral Entry on the NTA portal. Fee, photo, signature, diploma certificate uploads — same shape as JEECUP.",
-          "<strong>May–June</strong>: appear for the UPCET-L exam. Most coaching for this happens in parallel with final-semester project work; serious candidates start preparation in semester 5.",
-          "<strong>July</strong>: AKTU counselling. Choose colleges and branches from the rank-based shortlist. AICTE's 20% reservation means there are seats — but the top colleges fill on opening-round cutoffs.",
+          "<strong>Year 1–3 of diploma</strong>: maintain a strong academic record. You need at least 45% (40% for SC/ST) to be eligible, and diploma marks are what you are admitted on in special counselling if you have no CUET-UG score.",
+          "<strong>Final year — CUET-UG (recommended)</strong>: register for CUET-UG on the NTA portal when registration opens. A CUET-UG score puts you in main counselling, ahead of diploma-only candidates.",
+          "<strong>After your diploma result</strong>: register for UPTAC counselling on uptac.samarth.edu.in (₹1,000 in 2026-27) before the last date, and upload your diploma marksheet and certificates.",
+          "<strong>Counselling rounds</strong>: choose colleges and branches. CUET-UG candidates are allotted in main counselling; remaining seats go to diploma holders on merit in special counselling. Top colleges fill early.",
           "<strong>August onwards</strong>: report at the allotted college and start the B.Tech second year directly. You complete semesters 3–8 of B.Tech in three years.",
         ],
       },
@@ -1781,7 +1784,7 @@ export const BLOG_POSTS: BlogPost[] = [
         items: [
           "<strong>You're happy with JE / supervisor roles</strong>: SSC JE, RRB JE, UPPCL JE and similar government cadres don't require B.Tech. If that's where you want to be, the diploma alone is sufficient and the additional three years of B.Tech are pure delay.",
           "<strong>You've got a strong direct placement</strong>: BIPE's <a href=\"/placements\">recruiter pipeline</a> places mechanical, electrical and civil diploma graduates directly into Mahindra, JCB, UPPCL, Amul and similar. Walking away from a confirmed offer to chase a B.Tech that takes three more years is usually not the right call.",
-          "<strong>Cost is prohibitive</strong>: AKTU government colleges via UPCET are affordable, but private-college tuition can be ₹80,000–₹1,50,000 per year. If that's not in the family budget, the diploma career path is the financially smarter route.",
+          "<strong>Cost is prohibitive</strong>: AKTU government colleges through UPTAC counselling are affordable, but private-college tuition can be ₹80,000–₹1,50,000 per year. If that's not in the family budget, the diploma career path is the financially smarter route.",
           "<strong>You're considering Class 12 + JEE for IIT/NIT</strong>: lateral entry to IIT/NIT B.Tech exists but is ultra-competitive (single-digit seats per branch in most years). If IIT/NIT is the goal, Class 12 → JEE Advanced is the more realistic path.",
         ],
       },
@@ -1803,11 +1806,11 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: "h2", text: "How to prepare during your diploma years" },
       {
         type: "p",
-        html: "The single biggest predictor of lateral entry success is your <strong>diploma percentage</strong>. UPCET-L counselling weights diploma marks alongside the exam score, and the entrance test itself draws from the BTEUP syllabus you covered in semesters 1–6. The students who succeed usually score 65%+ in the diploma. So the most important preparation is just doing the diploma well — not separate coaching.",
+        html: "The single biggest predictor of lateral entry success is your <strong>diploma percentage</strong>. It decides your eligibility (45%, or 40% for SC/ST) and, if you have no CUET-UG score, it is what you are admitted on in special counselling. The students who succeed usually score 65%+ in the diploma. So the most important preparation is just doing the diploma well — not separate coaching.",
       },
       {
         type: "p",
-        html: "On top of that: spend semester 5 working through the previous-year UPCET-L papers, refresh first-year B.Tech engineering mathematics (since you skip year 1 entirely and the second year assumes you know it), and practise the engineering aptitude / general-knowledge sections that aren't part of the diploma curriculum.",
+        html: "On top of that: if you take CUET-UG, prepare for the subject papers you choose; and refresh first-year B.Tech engineering mathematics, since you skip year 1 entirely and the second year assumes you know it.",
       },
       { type: "h2", text: "How this fits at BIPE" },
       {
@@ -2460,7 +2463,7 @@ export const BLOG_POSTS: BlogPost[] = [
         items: [
           "<strong>सीधी नौकरी (Direct Job):</strong> Mahindra, Tata Steel, BEL, Indian Railways, UPPCL — campus placements के माध्यम से। बीआईपीई के 1,363 verified alumni placements इन कंपनियों में हैं।",
           "<strong>Government Job (SSC JE / RRB JE / UPSSSC):</strong> Junior Engineer की भर्तियाँ डिप्लोमा धारकों के लिए सीधे खुली हैं — विस्तार से <a href=\"/blog/junior-engineer-eligibility-after-diploma\">यहाँ पढ़ें</a>।",
-          "<strong>B.Tech (Lateral Entry):</strong> 3 साल का डिप्लोमा करने के बाद AKTU या UPCET-L के माध्यम से सीधे B.Tech के दूसरे साल में प्रवेश। <a href=\"/blog/diploma-to-btech-lateral-entry-up-aktu\">पूरा रास्ता समझें</a>।",
+          "<strong>B.Tech (Lateral Entry):</strong> 3 साल का डिप्लोमा करने के बाद AKTU की UPTAC counselling (CUET-UG या diploma marks) के माध्यम से सीधे B.Tech के दूसरे साल में प्रवेश। <a href=\"/blog/diploma-to-btech-lateral-entry-up-aktu\">पूरा रास्ता समझें</a>।",
           "<strong>स्वरोज़गार (Self-Employment):</strong> अपनी workshop, संस्थान, या contracting firm खोलना। डिप्लोमा का व्यावहारिक प्रशिक्षण इस रास्ते के लिए मज़बूत आधार है।",
         ],
       },
@@ -2577,7 +2580,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "ol",
         items: [
-          "<strong>B.Tech lateral entry via AKTU / UPCET-L</strong> · Skip Year 1 of B.Tech and join directly in Year 2. 3-year polytechnic + 3-year B.Tech = same finishing age (22-23) but with two qualifications. 16 BIPE alumni since 2019 have done this — see the full alumni table on <a href=\"/blog/diploma-to-btech-lateral-entry-up-aktu\">the lateral-entry post</a>.",
+          "<strong>B.Tech lateral entry via AKTU (UPTAC counselling)</strong> · Skip Year 1 of B.Tech and join directly in Year 2. 3-year polytechnic + 3-year B.Tech = same finishing age (22-23) but with two qualifications. 16 BIPE alumni since 2019 have done this — see the full alumni table on <a href=\"/blog/diploma-to-btech-lateral-entry-up-aktu\">the lateral-entry post</a>.",
           "<strong>Advanced diploma &amp; specialisation certificates</strong> · Industrial safety, PLC / automation, CAD-CAM, GIS and AutoCAD stack straight on top of the diploma without a second degree — usually the fastest route from operator pay to supervisor pay.",
         ],
       },
@@ -2686,7 +2689,7 @@ export const BLOG_POSTS: BlogPost[] = [
           ["Branches / Trades", "Civil / Mech / Electrical / CSE and others across BTEUP (BIPE runs four)", "Fitter / Welder / Electrician / Mechanic / Stenographer / 60+ trades"],
           ["Starting govt-job role", "Junior Engineer (JE)", "Craftsman / Technician"],
           ["Starting pay (govt)", "₹35,000-44,000 + DA + allowances", "₹19,900-29,200 + DA + allowances"],
-          ["Lateral entry to B.Tech", "YES — AKTU / UPCET-L into B.Tech Year 2", "NO direct route (would need diploma first)"],
+          ["Lateral entry to B.Tech", "YES — AKTU UPTAC counselling into B.Tech Year 2", "NO direct route (would need diploma first)"],
           ["Lateral entry to polytechnic", "n/a (already a polytechnic)", "YES — ITI graduates can join polytechnic Year 2 via JEECUP Group K"],
         ],
       },

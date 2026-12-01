@@ -71,7 +71,7 @@ const IDENTICAL: IdenticalRow[] = [
   {
     topic: "Lateral entry to B.Tech",
     detail:
-      "20% of AKTU second-year B.Tech seats are reserved for diploma holders via UPCET Lateral Entry — open to graduates of every BTEUP-affiliated polytechnic, government or private. The pathway is determined by your UPCET score, not by which polytechnic stamped your diploma.",
+      "Up to 10% of each AKTU college's previous-year first-year intake is admitted straight into second-year B.Tech through UPTAC lateral-entry counselling — open to graduates of every BTEUP-affiliated polytechnic, government or private. Your CUET-UG score, or your diploma marks in special counselling, decides the seat — not which polytechnic stamped your diploma.",
   },
   {
     topic: "AICTE approval",
@@ -167,7 +167,7 @@ const FAQS: FaqItem[] = [
     question:
       "If I take a government polytechnic seat, will I still be eligible for B.Tech lateral entry?",
     answer:
-      "Yes. AKTU's 20% second-year B.Tech lateral-entry quota for diploma holders is available to graduates of every BTEUP-affiliated polytechnic — government or private. Your UPCET Lateral Entry exam score determines your B.Tech college, not which polytechnic issued your diploma.",
+      "Yes. AKTU's second-year B.Tech lateral-entry seats — up to 10% of each college's previous-year first-year intake — are open to graduates of every BTEUP-affiliated polytechnic, government or private. Your CUET-UG score, or your diploma marks in special counselling, determines your B.Tech college, not which polytechnic issued your diploma.",
   },
   {
     question:
