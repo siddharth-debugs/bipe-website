@@ -131,7 +131,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     slug: "jeecup-registration",
     shortTitle: "JEECUP Registration 2027",
     title: "JEECUP Registration 2027 · Online Application Guide | BIPE 4455",
-    description: "JEECUP 2027 registration guide for session 2027-28 — official dates awaited at jeecup.admissions.nic.in. How the 2026 form worked: fee, documents, deadline, common errors. Apply to BIPE under code 4455.",
+    description: "JEECUP 2027 registration guide for session 2027-28 — open 1 December 2026 to 20 April 2027 at jeecup.admissions.nic.in. Fee, documents, deadline, common errors. Apply to BIPE under code 4455.",
     keywords: [
       "JEECUP registration",
       "JEECUP online registration",
@@ -146,18 +146,18 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     eyebrow: "JEECUP 2027 · ONLINE REGISTRATION GUIDE",
     headline: "JEECUP 2027 registration —",
     headlineAccent: "step-by-step from form to fee.",
-    lead: "JEECUP 2027 registration is the route into session 2027-28. The official JEECUP 2027 dates are awaited — check jeecup.admissions.nic.in, and trust only dates published there. For reference, JEECUP 2026 registration ran from 15 January to 20 May 2026 (extended once from the original 30 April deadline). This page walks through the full application flow — eligibility, form sections, document upload, fee payment, what to do if you hit errors — as it worked in 2026; the 2027 steps are expected to follow the same process.",
+    lead: "JEECUP 2027 registration is the route into session 2027-28, and it is open now: the official JEECUP 2027 brochure gives the window as 1 December 2026 to 20 April 2027, with the exam between 7 and 15 May 2027. Apply only on jeecup.admissions.nic.in. This page walks through the full application flow — eligibility, form sections, document upload, fee payment, what to do if you hit errors — based on how the form worked in 2026; the 2027 form follows the same process.",
     quickStats: [
       { label: "Portal", value: "jeecup.admissions.nic.in", sub: "Official · UPJEE" },
-      { label: "2027 window", value: "Dates awaited", sub: "2026 ran 15 Jan – 20 May" },
-      { label: "Fee · General (2026)", value: "₹300", sub: "2027 fee awaited · paid online" },
+      { label: "2027 window", value: "1 Dec – 20 Apr", sub: "Registration open now · 141 days" },
+      { label: "Fee · General / OBC", value: "₹300", sub: "SC/ST ₹200 · paid online" },
       { label: "Fee · SC/ST/PH (2026)", value: "₹200", sub: "Same payment methods" },
     ],
     steps: [
       {
         n: "01",
         title: "Visit the JEECUP portal and start a new registration",
-        body: "Once the JEECUP 2027 form opens (official dates awaited), go to jeecup.admissions.nic.in. Click the 'New Registration' link. You will enter your name (matching your Class 10 marksheet exactly), date of birth, mobile number, email address, and create a password. Save the application number that the portal generates — you will need it for the admit card download and every subsequent step.",
+        body: "The JEECUP 2027 form is open from 1 December 2026 to 20 April 2027 — go to jeecup.admissions.nic.in. Click the 'New Registration' link. You will enter your name (matching your Class 10 marksheet exactly), date of birth, mobile number, email address, and create a password. Save the application number that the portal generates — you will need it for the admit card download and every subsequent step.",
       },
       {
         n: "02",
@@ -209,7 +209,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     faqs: [
       {
         q: "When does JEECUP 2027 registration open?",
-        a: "Official JEECUP 2027 dates are awaited — check jeecup.admissions.nic.in, and trust only the dates published there. For reference, JEECUP 2026 registration opened on 15 January and closed on 20 May 2026, after an extension from the original 30 April deadline. JEECUP 2027 is the route into session 2027-28 (session 2026-27 is closed) — register your interest for session 2027-28 via /apply, or call +91-9415202879 to talk through the next cycle.",
+        a: "JEECUP 2027 registration is open from 1 December 2026 to 20 April 2027 (official JEECUP 2027 brochure) — apply only on jeecup.admissions.nic.in. For reference, JEECUP 2026 registration opened on 15 January and closed on 20 May 2026, after an extension from the original 30 April deadline. JEECUP 2027 is the route into session 2027-28 (session 2026-27 is closed) — register your interest for session 2027-28 via /apply, or call +91-9415202879 to talk through the next cycle.",
       },
       {
         q: "I made an error in my form. Can I correct it?",
@@ -241,7 +241,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     slug: "jeecup-admit-card",
     shortTitle: "JEECUP Admit Card 2027",
     title: "JEECUP Admit Card 2027 · Download + Troubleshooting | BIPE 4455",
-    description: "How to download your JEECUP 2027 admit card from jeecup.admissions.nic.in — step-by-step guide, login process, troubleshooting common errors (missing photo, wrong centre, password issues). 2027 exam dates awaited; the 2026 exam ran 02–09 June.",
+    description: "How to download your JEECUP 2027 admit card from jeecup.admissions.nic.in — step-by-step guide, login process, troubleshooting common errors (missing photo, wrong centre, password issues). The JEECUP 2027 exam runs 7–15 May 2027.",
     keywords: [
       "JEECUP admit card",
       "JEECUP admit card 2027",
@@ -255,10 +255,10 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     eyebrow: "JEECUP 2027 · ADMIT CARD DOWNLOAD GUIDE",
     headline: "JEECUP 2027 admit card —",
     headlineAccent: "download, verify, troubleshoot.",
-    lead: "JEECUP 2027 admit cards will be released on the JEECUP portal ahead of the exam — official JEECUP 2027 dates are awaited, so check jeecup.admissions.nic.in. Admit cards typically come out about 10 days before the exam window; in the 2026 cycle the exam ran 02–09 June. You'll need your application number and password to download. This page covers the download flow, the details to verify, and what to do if something looks wrong.",
+    lead: "JEECUP 2027 admit cards will be released on the JEECUP portal ahead of the exam, which runs between 7 and 15 May 2027 (official brochure); the admit-card date and exam shifts are announced later on jeecup.admissions.nic.in. Admit cards typically come out about 10 days before the exam window. You'll need your application number and password to download. This page covers the download flow, the details to verify, and what to do if something looks wrong.",
     quickStats: [
       { label: "Released", value: "~10 days pre-exam", sub: "Watch jeecup.admissions.nic.in" },
-      { label: "2027 exam window", value: "Dates awaited", sub: "2026 ran 02–09 June · multiple shifts" },
+      { label: "2027 exam window", value: "7–15 May", sub: "Shifts announced later · 2½-hour CBT" },
       { label: "Login fields", value: "Application no. + password", sub: "From registration" },
       { label: "Format", value: "PDF · printable", sub: "Take 2 hard copies" },
     ],
@@ -312,7 +312,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     faqs: [
       {
         q: "When will the JEECUP 2027 admit card be released?",
-        a: "Typically about 10 days before the exam window opens. The official JEECUP 2027 exam dates are awaited, so there is no admit-card date yet; for reference, the 2026 exam window was 02–09 June. Watch the jeecup.admissions.nic.in homepage banner for the official release announcement, or follow JEECUP's social handles.",
+        a: "Typically about 10 days before the exam window opens. The JEECUP 2027 exam runs between 7 and 15 May 2027, so expect admit cards in late April or early May; the council has not announced the exact date yet. Watch the jeecup.admissions.nic.in homepage banner for the official release announcement, or follow JEECUP's social handles.",
       },
       {
         q: "I forgot my application password — how do I get my admit card?",
@@ -344,7 +344,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     slug: "jeecup-result",
     shortTitle: "JEECUP Result 2027",
     title: "JEECUP Result 2027 · Rank Card + What to Do Next | BIPE 4455",
-    description: "JEECUP 2027 result guide — how to check your rank at jeecup.admissions.nic.in, download the rank card and understand your category rank. Official 2027 dates awaited; enquiries open now for session 2027-28 (code 4455).",
+    description: "JEECUP 2027 result guide — how to check your rank at jeecup.admissions.nic.in, download the rank card and understand your category rank. Exam 7–15 May 2027; result date announced later. Enquiries open for session 2027-28 (code 4455).",
     keywords: [
       "JEECUP result",
       "JEECUP result 2027",
@@ -360,11 +360,11 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     headlineAccent: "how to check your rank card.",
     heroAlert: {
       badge: "JEECUP 2027 · result awaited",
-      text: "The JEECUP 2027 result will be published on jeecup.admissions.nic.in after the exam — official JEECUP 2027 dates are awaited. Planning for session 2027-28? Talk to BIPE admissions (code 4455) now. JEECUP 2026 results were declared in mid-June 2026, and session 2026-27 is closed.",
+      text: "The JEECUP 2027 result will be published on jeecup.admissions.nic.in after the exam, which runs 7–15 May 2027; the result date is not announced yet. Planning for session 2027-28? Talk to BIPE admissions (code 4455) now. JEECUP 2026 results were declared in mid-June 2026, and session 2026-27 is closed.",
       primary: { label: "Check on JEECUP portal →", href: "https://jeecup.admissions.nic.in" },
       secondary: { label: "Admissions enquiry →", href: "/early-registration" },
     },
-    lead: "The JEECUP 2027 result will be published at jeecup.admissions.nic.in after the exam — official JEECUP 2027 dates are awaited. When it is out, log in to see your raw marks, percentile, all-India rank, category rank (if applicable), and to download your rank card. This page walks through the check process as it worked for the JEECUP 2026 result (declared mid-June 2026) and explains what each number means for counselling into session 2027-28.",
+    lead: "The JEECUP 2027 result will be published at jeecup.admissions.nic.in after the exam, which runs 7–15 May 2027; the result date is not announced yet. When it is out, log in to see your raw marks, percentile, all-India rank, category rank (if applicable), and to download your rank card. This page walks through the check process as it worked for the JEECUP 2026 result (declared mid-June 2026) and explains what each number means for counselling into session 2027-28.",
     quickStats: [
       { label: "2027 result", value: "Date awaited", sub: "2026 result: declared mid-June" },
       { label: "Where", value: "jeecup.admissions.nic.in", sub: "Result tab" },
@@ -454,7 +454,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     headlineAccent: "what your rank actually opens.",
     heroAlert: {
       badge: "Planning for JEECUP 2027",
-      text: "Preparing for JEECUP 2027 and session 2027-28? Use the rank bands and BIPE's real past closing ranks below to set a target rank — official JEECUP 2027 dates are awaited on jeecup.admissions.nic.in. The 2026 cycle has closed and session 2026-27 is full.",
+      text: "Preparing for JEECUP 2027 and session 2027-28? Use the rank bands and BIPE's real past closing ranks below to set a target rank — JEECUP 2027 registration is open until 20 April 2027 and the exam runs 7–15 May. The 2026 cycle has closed and session 2026-27 is full.",
       primary: { label: "Open JEECUP portal →", href: "https://jeecup.admissions.nic.in" },
       secondary: { label: "Admissions enquiry →", href: "/early-registration" },
     },
@@ -521,7 +521,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       {
         n: "05",
         title: "Plan for JEECUP 2027 and session 2027-28",
-        body: "Send an admissions enquiry to register your interest in session 2027-28, and visit campus whenever you like before JEECUP 2027 opens — official dates are awaited. Session 2026-27 is closed, with no seats left to offer.",
+        body: "Send an admissions enquiry to register your interest in session 2027-28, and visit campus whenever you like — JEECUP 2027 registration is already open, until 20 April 2027. Session 2026-27 is closed, with no seats left to offer.",
       },
     ],
     faqs: [
@@ -918,7 +918,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
       {
         q: "Where can I download the official JEECUP syllabus PDF?",
-        a: "Only on jeecup.admissions.nic.in → 'Information Bulletin' or 'Syllabus' tab during the active cycle (January–May in 2026; 2027 dates awaited). Third-party sites republish it but can lag. For authoritative current cycle, go to the source.",
+        a: "Only on jeecup.admissions.nic.in → 'Information Bulletin' or 'Syllabus' tab during the active cycle (JEECUP 2027 registration runs 1 December 2026 – 20 April 2027). Third-party sites republish it but can lag. For authoritative current cycle, go to the source.",
       },
       {
         q: "How much weightage does each subject carry in Group A?",
@@ -1089,7 +1089,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     faqs: [
       {
         q: "I'm in Class 10 right now — can I apply for JEECUP 2027?",
-        a: "Yes IF you're appearing for the Class 10 board exam in 2027 — that has been the rule in past cycles; confirm it in the official JEECUP 2027 notification. In the 2026 cycle, Class 10 candidates applied with provisional eligibility while registration ran January–May; official JEECUP 2027 dates are awaited. Your final eligibility confirms only after you pass Class 10. If you fail Class 10, your JEECUP rank is voided. So make sure your Class 10 prep is solid alongside JEECUP prep.",
+        a: "Yes, if you're appearing for the Class 10 board exam in 2027 — the JEECUP 2027 brochure says candidates appearing for their qualifying exam in 2027 can apply, and must show the pass certificate or marksheet at counselling. Registration is open from 1 December 2026 to 20 April 2027. Your final eligibility confirms only after you pass Class 10. If you fail Class 10, your JEECUP rank is voided. So make sure your Class 10 prep is solid alongside JEECUP prep.",
       },
       {
         q: "Can I apply for JEECUP from outside Uttar Pradesh?",
@@ -1134,7 +1134,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     eyebrow: "JEECUP 2027 · EXAM PATTERN",
     headline: "JEECUP 2027 exam pattern —",
     headlineAccent: "format, timing, marking.",
-    lead: "JEECUP 2026 was a Computer-Based Test (CBT) — multiple-choice questions across Maths, Physics and Chemistry for Group A. 100 questions, 150 minutes, 4 marks each, no negative marking. JEECUP 2027 is expected to follow the same pattern, but the official 2027 brochure is awaited — confirm on jeecup.admissions.nic.in. This page covers the exam format, marking scheme, what the CBT interface actually looks like, and tips for navigating it efficiently.",
+    lead: "JEECUP 2026 was a Computer-Based Test (CBT) — multiple-choice questions across Maths, Physics and Chemistry for Group A. 100 questions, 150 minutes, 4 marks each, no negative marking. The JEECUP 2027 brochure keeps the format — a 2½-hour computer-based test of 100 four-option questions at 4 marks each, shown in Hindi and English, between 7 and 15 May 2027. This page covers the exam format, marking scheme, what the CBT interface actually looks like, and tips for navigating it efficiently.",
     quickStats: [
       { label: "Format", value: "Computer-Based Test", sub: "As in 2026 · click-to-answer on screen" },
       { label: "Questions", value: "100", sub: "Multiple-choice · 4 options each" },
@@ -1221,7 +1221,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     eyebrow: "JEECUP 2027 · POST-RESULT ACTION PLAN",
     headline: "Result aa gaya —",
     headlineAccent: "ab kya karein?",
-    lead: "This is the post-result action plan for JEECUP 2027 and session 2027-28. Official JEECUP 2027 dates are awaited — check jeecup.admissions.nic.in — so the timeline below follows the 2026 cycle: results were declared mid-June 2026, counselling Round 1 opened late June, and Round 5, the final round, closed mid-August. Expect a similar sequence in 2027. WhatsApp +91-7310077788 (code 4455) to register your interest for session 2027-28 now; session 2026-27 is closed.",
+    lead: "This is the post-result action plan for JEECUP 2027 and session 2027-28. The JEECUP 2027 exam runs 7–15 May 2027, and the result and counselling dates are announced later — so the timeline below follows the 2026 cycle: results were declared mid-June 2026, counselling Round 1 opened late June, and Round 5, the final round, closed mid-August. Expect a similar sequence in 2027. WhatsApp +91-7310077788 (code 4455) to register your interest for session 2027-28 now; session 2026-27 is closed.",
     quickStats: [
       { label: "2027 result", value: "Date awaited", sub: "2026 result: mid-June" },
       { label: "Counselling", value: "Late June – mid-Aug", sub: "2026 timing · 2027 awaited" },
@@ -1319,7 +1319,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     headlineAccent: "and in 2026, every state was in.",
     heroAlert: {
       badge: "Planning for 2027-28 · JEECUP 2027",
-      text: "Planning for session 2027-28? Your route is JEECUP 2027 — official dates are awaited, so check jeecup.admissions.nic.in — and you can talk to BIPE admissions (code 4455) now. This page is the record of JEECUP 2026 Round 4: Phase 1 (Rounds 1–3) was UP-domicile only, Round 4 opened Phase 2 to other-state candidates and anyone who missed the first rounds, and Round 5 was the final round. Session 2026-27 is closed.",
+      text: "Planning for session 2027-28? Your route is JEECUP 2027 — registration is open until 20 April 2027 on jeecup.admissions.nic.in — and you can talk to BIPE admissions (code 4455) now. This page is the record of JEECUP 2026 Round 4: Phase 1 (Rounds 1–3) was UP-domicile only, Round 4 opened Phase 2 to other-state candidates and anyone who missed the first rounds, and Round 5 was the final round. Session 2026-27 is closed.",
       primary: { label: "Talk to admissions →", href: "/early-registration" },
       secondary: { label: "Open JEECUP portal →", href: "https://jeecup.admissions.nic.in" },
     },
@@ -1328,7 +1328,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       { label: "Who was eligible", value: "All states", sub: "Bihar, Jharkhand, MP + missed R1–3" },
       { label: "Category", value: "Open / General", sub: "no UP domicile certificate needed" },
       { label: "BIPE code", value: "4455", sub: "4 BTEUP diploma branches" },
-      { label: "Next intake", value: "Session 2027-28", sub: "via JEECUP 2027 · dates awaited" },
+      { label: "Next intake", value: "Session 2027-28", sub: "JEECUP 2027 form open till 20 Apr" },
     ],
     tables: [
       {
@@ -1343,7 +1343,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
           ["Round 4", "Phase 2 · closed", "ALL STATES eligible — Bihar, Jharkhand, MP — plus anyone who missed Rounds 1–3", "Round closed — no 2026-27 seats left"],
           ["Round 5", "Phase 2 · the final round · closed", "All states · last centrally-run allotment", "Round closed — no seats left for 2026-27"],
         ],
-        note: "Rounds 4 and 5 have both closed — Round 5 was the final round of the 2026 cycle — and session 2026-27 is full. The next opportunity is JEECUP 2027, for session 2027-28; its official dates are awaited on jeecup.admissions.nic.in.",
+        note: "Rounds 4 and 5 have both closed — Round 5 was the final round of the 2026 cycle — and session 2026-27 is full. The next opportunity is JEECUP 2027, for session 2027-28: registration is open until 20 April 2027 and the exam runs 7–15 May 2027.",
         noteLink: { label: "From Bihar? See the state-by-state guide", href: "/jeecup-from-bihar" },
       },
       {

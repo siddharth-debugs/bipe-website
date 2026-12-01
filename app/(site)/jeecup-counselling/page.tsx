@@ -201,7 +201,7 @@ export default function Page() {
           </h1>
           <p className="lead" style={{ marginTop: 22, maxWidth: "60ch" }}>
             JEECUP counselling is the bridge between your rank and your seat for session 2027-28. Five
-            rounds across two phases in the 2026 cycle — the 2027 schedule is awaited — one institute code (BIPE Varanasi is{" "}
+            rounds across two phases in the 2026 cycle — the 2027 counselling schedule follows the 7–15 May exam — one institute code (BIPE Varanasi is{" "}
             <strong>4455</strong>) — and a choice-filling order that decides whether you actually
             land at BIPE or somewhere unintended. This page covers all of it, in order.
           </p>

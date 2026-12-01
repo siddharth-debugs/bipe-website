@@ -42,8 +42,8 @@ export const LP_PHASES: Array<LpPhase & { until: number }> = [
   },
   {
     // 30 Nov 2026: leads with the session every enquiry now counts toward.
-    badge: "Session 2027-28 · enquiries open",
-    text: "Planning session 2027-28? Leave your number and BIPE admissions will guide you through JEECUP 2027 at code 4455 — branches, fees, hostel and the form itself once the council opens registration. (Session 2026-27 is closed; classes began on 1 August 2026.)",
+    badge: "JEECUP 2027 form open · till 20 April",
+    text: "JEECUP 2027 registration is open until 20 April 2027, and the exam runs 7–15 May. Leave your number and BIPE admissions will help you fill the form and plan for code 4455 — branches, fees, hostel. (Session 2026-27 is closed; classes began on 1 August 2026.)",
     until: Number.POSITIVE_INFINITY,
   },
 ];

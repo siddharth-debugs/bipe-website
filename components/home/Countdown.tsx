@@ -31,7 +31,7 @@ const STEPS: { n: string; title: string; body: string }[] = [
   {
     n: "02",
     title: `${ENTRANCE_EXAM} form`,
-    body: "Official dates are awaited from the JEECUP council. We help you fill the form correctly when registration opens.",
+    body: "Registration is open until 20 April 2027, and the exam runs 7–15 May. We help you fill the form correctly.",
   },
   {
     n: "03",

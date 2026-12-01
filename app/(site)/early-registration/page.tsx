@@ -60,10 +60,10 @@ export default function Page() {
           <p className="lead" style={{ marginTop: 22, maxWidth: "60ch" }}>
             Leave your details for <strong>session 2027-28</strong> and BIPE admissions will call you back within 24 hours — in Hindi or English —
             and walk you through the JEECUP 2027 route to code 4455: the four branches, fees, hostel and the documents to have ready.
-            The official JEECUP 2027 dates are awaited; we will tell you the day the form opens.
+            JEECUP 2027 registration is open until 20 April 2027 — we can help you fill it correctly.
           </p>
           <p lang="hi" style={{ marginTop: 14, maxWidth: "60ch", color: "var(--ink-2)", fontSize: 14.5, lineHeight: 1.7 }}>
-            सत्र 2027-28 की तैयारी कर रहे हैं? नीचे details भरें — BIPE admissions 24 घंटे में आपको call करके JEECUP 2027 और code 4455 की पूरी जानकारी देंगे। JEECUP 2027 की आधिकारिक तारीख़ें अभी आनी हैं — फ़ॉर्म खुलते ही हम आपको बताएँगे।
+            सत्र 2027-28 की तैयारी कर रहे हैं? नीचे details भरें — BIPE admissions 24 घंटे में आपको call करके JEECUP 2027 और code 4455 की पूरी जानकारी देंगे। JEECUP 2027 का फ़ॉर्म खुल गया है — अंतिम तिथि 20 अप्रैल 2027; फ़ॉर्म भरने में हम मदद करेंगे।
           </p>
           <p className="muted" style={{ marginTop: 12, fontSize: 12.5, color: "var(--ink-3)", maxWidth: "60ch" }}>
             Session 2026-27 is closed: JEECUP 2026 counselling ended with Round 5 in mid-August and classes began on 1 August 2026. This admissions enquiry is free.

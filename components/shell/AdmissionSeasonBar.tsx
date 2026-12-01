@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   OPEN_SESSION,
+  PHASE,
   ENQUIRE_LABEL,
   SEASON_BAR_STATUS,
   SEASON_BAR_STATUS_SHORT,
@@ -50,7 +51,9 @@ import {
 // 30 Nov 2026: the bar now leads with the open session instead of the
 // closed one, so it gets a new key and returns once for anyone who had
 // dismissed the old "2026-27 is closed" version.
-const DISMISS_KEY = `bipe.seasonBar.${OPEN_SESSION}.v2`;
+// 1 Dec 2026: the key also carries PHASE, so a visitor who dismissed the
+// "enquiries open" bar still sees it once when JEECUP registration opens.
+const DISMISS_KEY = `bipe.seasonBar.${OPEN_SESSION}.${PHASE}`;
 
 const listeners = new Set<() => void>();
 

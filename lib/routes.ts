@@ -286,7 +286,7 @@ export const ROUTES: Record<RouteKey, {
     // Exam Dates" to lift CTR on the procedural-intent searcher
     // who needs to verify the page covers their stage of the funnel.
     title: "JEECUP 2027 Complete Guide · 6-Step Counselling | BIPE 4455",
-    description: "Complete JEECUP 2027 guide for session 2027-28 — application, exam, rank, counselling rounds, seat allotment, reporting at BIPE 4455. 2027 dates not yet out.",
+    description: "Complete JEECUP 2027 guide for session 2027-28 — application, exam, rank, counselling rounds, seat allotment, reporting at BIPE 4455. Registration open till 20 Apr 2027.",
     keywords: [
       "JEECUP 2027",
       "JEECUP application 2027",
@@ -806,7 +806,7 @@ export const ROUTES: Record<RouteKey, {
   jeecupRegistration: {
     path: "/jeecup-registration",
     title: "JEECUP Registration 2027 · Step-by-Step Guide | BIPE 4455",
-    description: "JEECUP 2027 registration guide — how the online application at jeecup.admissions.nic.in works: fee, documents, common errors. 2027 dates not yet out. BIPE 4455.",
+    description: "JEECUP 2027 registration guide — how the online application at jeecup.admissions.nic.in works: fee, documents, common errors. Open 1 Dec 2026 – 20 Apr 2027. BIPE 4455.",
     keywords: [
       "JEECUP registration",
       "JEECUP online registration",
@@ -821,7 +821,7 @@ export const ROUTES: Record<RouteKey, {
   jeecupAdmitCard: {
     path: "/jeecup-admit-card",
     title: "JEECUP Admit Card 2027 · How to Download | BIPE 4455",
-    description: "JEECUP 2027 admit card — how to download from jeecup.admissions.nic.in, verify details and fix common login errors. 2027 release date not yet out. BIPE 4455.",
+    description: "JEECUP 2027 admit card — how to download from jeecup.admissions.nic.in, verify details and fix common login errors. Exam 7–15 May 2027. BIPE 4455.",
     keywords: [
       "JEECUP admit card",
       "JEECUP admit card 2027",
@@ -998,7 +998,7 @@ export const ROUTES: Record<RouteKey, {
   jeecupExamPattern: {
     path: "/jeecup-exam-pattern",
     title: "JEECUP Exam Pattern 2027 · CBT + Marking Scheme | BIPE 4455",
-    description: "JEECUP exam pattern for 2027 — computer-based test, 100 questions in 150 minutes, no negative marking (2026 pattern; 2027 notice awaited), section weighting.",
+    description: "JEECUP exam pattern for 2027 — computer-based test, 100 questions in 150 minutes, 4 marks each (JEECUP 2027 brochure); exam 7–15 May 2027.",
     keywords: [
       "JEECUP exam pattern",
       "JEECUP exam pattern 2027",

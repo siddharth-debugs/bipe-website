@@ -19,12 +19,14 @@
  *
  * WHAT TO CHANGE, AND WHEN
  * ------------------------
- *   PHASE = "enquiry"      now: 2026-27 full, JEECUP 2027 schedule awaited
- *   PHASE = "jeecup_open"  the day jeecup.admissions.nic.in publishes the
- *                          JEECUP 2027 schedule and opens registration —
- *                          ONLY on the official portal's word, never on a
- *                          news site's (several reported "1 Dec 2026" while
- *                          the portal still showed session 2026)
+ *   PHASE = "enquiry"      2026-27 full, JEECUP 2027 schedule awaited
+ *                          (30 Nov 2026)
+ *   PHASE = "jeecup_open"  NOW — set 1 Dec 2026, the day the official portal
+ *                          posted "Online Application Form for UPJEE
+ *                          (Polytechnic) 2027 … have been started" (notice
+ *                          dated 1 Dec 2026) and the Information Brochure
+ *                          2027 gave the dates below. Only ever flip on the
+ *                          official portal's word, never a news site's.
  *   PHASE = "counselling"  JEECUP 2027 counselling rounds are live; the
  *                          bar steps aside and forms say enquiries are open
  *
@@ -48,7 +50,19 @@ export const INSTITUTE_CODE = "4455";
 export type AdmissionPhase = "enquiry" | "jeecup_open" | "counselling";
 
 /** Where the cycle stands. See the header for when to change it. */
-export const PHASE: AdmissionPhase = "enquiry" as AdmissionPhase;
+export const PHASE: AdmissionPhase = "jeecup_open" as AdmissionPhase;
+
+/* ── Official JEECUP 2027 dates ─────────────────────────────────────────
+ * Source: JEECUP Information Brochure 2027 (jeecup.admissions.nic.in,
+ * "Information Brochure – 2027"), read 1 Dec 2026: online applications
+ * 01-12-2026 to 20-04-2027 (141 days); exam for all groups between 07 and
+ * 15 May 2027, shifts announced later on the portal; fee ₹300 General/OBC,
+ * ₹200 SC/ST per application. Result and counselling dates: not announced. */
+export const JEECUP_REG_OPENED = "1 December 2026";
+export const JEECUP_REG_CLOSES = "20 April 2027";
+export const JEECUP_REG_CLOSES_SHORT = "20 April";
+export const JEECUP_EXAM_WINDOW = "7–15 May 2027";
+export const JEECUP_FEE = "₹300 (SC/ST ₹200)";
 
 /**
  * True while BIPE cannot admit anyone this minute — i.e. outside JEECUP
@@ -76,13 +90,13 @@ export const SEASON_BAR_STATUS_SHORT =
 /** Right half — the route in, and the closed session as a footnote. */
 export const SEASON_BAR_ACTION =
   PHASE === "jeecup_open"
-    ? `Fill it on jeecup.admissions.nic.in, then choose BIPE code ${INSTITUTE_CODE} · session ${OPEN_SESSION}`
+    ? `Last date ${JEECUP_REG_CLOSES_SHORT} · apply on jeecup.admissions.nic.in, then choose BIPE code ${INSTITUTE_CODE} · session ${OPEN_SESSION}`
     : `Through ${ENTRANCE_EXAM} · BIPE code ${INSTITUTE_CODE} · session ${CLOSED_SESSION} is closed`;
 
 /** Hindi line shown beside the English on wide screens. */
 export const SEASON_BAR_HINDI =
   PHASE === "jeecup_open"
-    ? `${ENTRANCE_EXAM} का फ़ॉर्म खुल गया है`
+    ? `${ENTRANCE_EXAM} का फ़ॉर्म खुल गया है — अंतिम तिथि 20 अप्रैल`
     : `सत्र ${OPEN_SESSION} के लिए पूछताछ शुरू`;
 
 /* ── Inside every lead form, above the fields ───────────────────────── */
@@ -96,7 +110,7 @@ export const FORM_SEASON_NOTICE =
   PHASE === "counselling"
     ? `Enquiries are open for session ${OPEN_SESSION} through ${ENTRANCE_EXAM}.`
     : PHASE === "jeecup_open"
-      ? `This enquiry is for session ${OPEN_SESSION}. ${ENTRANCE_EXAM} registration is open, and admissions can help you fill the form and choose code ${INSTITUTE_CODE}.`
+      ? `This enquiry is for session ${OPEN_SESSION}. ${ENTRANCE_EXAM} registration is open until ${JEECUP_REG_CLOSES}, and admissions can help you fill the form and choose code ${INSTITUTE_CODE}.`
       : `This enquiry is for session ${OPEN_SESSION}, through ${ENTRANCE_EXAM}. Session ${CLOSED_SESSION} is closed.`;
 
 /** Short form, for tight spaces like the WhatsApp panel subtitle. */

@@ -9,7 +9,7 @@ import {
   PRINCIPAL,
 } from "@/lib/leadership";
 import { BLOG_POSTS } from "@/lib/blogPosts";
-import { CLOSED_SESSION, ENTRANCE_EXAM, OPEN_SESSION } from "@/lib/admissionSeason";
+import { CLOSED_SESSION, ENTRANCE_EXAM, JEECUP_EXAM_WINDOW, JEECUP_REG_CLOSES, JEECUP_REG_OPENED, OPEN_SESSION } from "@/lib/admissionSeason";
 import { BRANCH_DETAIL } from "@/lib/branchContent";
 import { getBranchesMapped, getContact, OFFICE_HOURS } from "@/lib/content";
 import robots from "@/app/robots";
@@ -114,7 +114,7 @@ const KEY_PAGES: Entry[] = [
 const JEECUP_GUIDES: Entry[] = [
   { path: "/jeecup", label: "JEECUP at BIPE", desc: "JEECUP institute code, process, common pitfalls" },
   { path: "/jeecup-counselling", label: "JEECUP Counselling", desc: "Round-by-round counselling walkthrough" },
-  { path: "/jeecup-registration", label: "JEECUP Registration 2027", desc: "How to fill the application form (2027 dates awaited)" },
+  { path: "/jeecup-registration", label: "JEECUP Registration 2027", desc: "How to fill the application form (open 1 Dec 2026 – 20 Apr 2027)" },
   { path: "/jeecup-eligibility-criteria", label: "JEECUP Eligibility", desc: "Group A eligibility rules" },
   { path: "/jeecup-exam-pattern", label: "JEECUP Exam Pattern 2027", desc: "Paper structure and marking" },
   { path: "/jeecup-syllabus", label: "JEECUP Syllabus 2027", desc: "Topic-wise syllabus" },
@@ -399,8 +399,9 @@ see Admissions).
 ## Admissions
 
 Admission status — every enquiry now is for session ${OPEN_SESSION}, through
-${ENTRANCE_EXAM}. The official ${ENTRANCE_EXAM} schedule has not been published yet;
-check https://jeecup.admissions.nic.in. Session ${CLOSED_SESSION} is closed: classes
+${ENTRANCE_EXAM}. ${ENTRANCE_EXAM} registration is open from ${JEECUP_REG_OPENED} to
+${JEECUP_REG_CLOSES}, and the entrance exam runs ${JEECUP_EXAM_WINDOW} (official brochure,
+https://jeecup.admissions.nic.in); result and counselling dates are announced later. Session ${CLOSED_SESSION} is closed: classes
 began 1 August 2026 and JEECUP 2026 counselling concluded with Round 5 in
 mid-August 2026. Enquiries for ${OPEN_SESSION} are welcome on the contact details below.
 
@@ -408,7 +409,7 @@ Admission is exclusively via JEECUP (UPJEE Polytechnic) counselling — institut
 code ${contact.jeecup_code}. Group A is the entrance for the 3-year diploma (Class 10 pass
 with Mathematics and Science); Group K lateral entry admits Class 12 / ITI
 candidates directly into the 2nd year (two-year route).
-When JEECUP 2027 opens, apply at https://jeecup.admissions.nic.in and choose
+Apply by ${JEECUP_REG_CLOSES} at https://jeecup.admissions.nic.in and choose
 institute code ${contact.jeecup_code}.
 
 Bihar candidates: JEECUP admits other-state candidates in the open/general

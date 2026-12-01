@@ -20,12 +20,12 @@ const STEPS: { n: string; title: string; body: string }[] = [
   {
     n: "02",
     title: "Pay application fee",
-    body: "In the 2026 cycle the fee was ₹300 for General / OBC / Minority and ₹200 for SC / ST / PH candidates, paid online during registration. The JEECUP 2027 bulletin confirms this year's fee.",
+    body: "₹300 for General / OBC and ₹200 for SC / ST candidates per application (JEECUP 2027 brochure), paid online by net banking, card or UPI. Bank service charges are extra.",
   },
   {
     n: "03",
     title: "Sit the entrance exam",
-    body: "A computer-based test in multiple shifts — in the 2026 cycle it ran 02–09 June; the JEECUP 2027 exam dates are awaited. BIPE&rsquo;s 3-year diploma uses Group A — Class-10-pass with Maths and Science. Syllabus is Class-10 Maths and Science.",
+    body: "A computer-based test between 7 and 15 May 2027, in shifts the council announces on the JEECUP site — 100 questions in 2½ hours, shown in Hindi and English. BIPE&rsquo;s 3-year diploma uses Group A — Class-10-pass with Maths and Science. Syllabus is Class-10 Maths and Science.",
   },
   {
     n: "04",
@@ -94,7 +94,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "When does the JEECUP application typically open?",
-    a: "JEECUP runs an annual cycle. Application registration typically opens in January, the entrance exam follows in May or June, results come about ten days later, and counselling runs from late June through August across two phases and five rounds. In the 2026 cycle registration ran 15 January to 20 May and the exam ran 02–09 June, rescheduled from the original 15–22 May window. The official JEECUP 2027 schedule has not been published yet — check jeecup.admissions.nic.in, and BIPE updates this page the day it is. If you tell admissions which JEECUP cycle you're targeting, BIPE can share the latest published dates on WhatsApp.",
+    a: "JEECUP runs an annual cycle. Application registration has opened in December or January in recent cycles, the entrance exam follows in May or June, results come about ten days later, and counselling runs from late June through August across two phases and five rounds. In the 2026 cycle registration ran 15 January to 20 May and the exam ran 02–09 June, rescheduled from the original 15–22 May window. For JEECUP 2027, registration opened on 1 December 2026 and closes on 20 April 2027, and the exam runs between 7 and 15 May 2027 (official brochure); results and counselling dates are announced later on jeecup.admissions.nic.in. If you tell admissions which JEECUP cycle you're targeting, BIPE can share the latest published dates on WhatsApp.",
   },
   {
     q: "What does the JEECUP Group A exam actually cover?",
@@ -177,7 +177,7 @@ export default function Page() {
                 </span>
               </h1>
               <p className="lead" style={{ marginTop: 22, maxWidth: "54ch" }}>
-                JEECUP 2027 — the UP Joint Entrance Examination for Polytechnic — is the single state-wide counselling route to BIPE for session 2027-28. Six steps from your kitchen table to a confirmed seat in Phoolpur. The official 2027 dates are awaited; the steps below follow how the 2026 cycle ran.
+                JEECUP 2027 — the UP Joint Entrance Examination for Polytechnic — is the single state-wide counselling route to BIPE for session 2027-28. Six steps from your kitchen table to a confirmed seat in Phoolpur. Registration is open from 1 December 2026 to 20 April 2027, and the exam runs 7–15 May 2027.
               </p>
               <div className="row" style={{ marginTop: 28, gap: 12, flexWrap: "wrap" }}>
                 <a href="https://jeecup.admissions.nic.in" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
@@ -194,7 +194,7 @@ export default function Page() {
               }}>
                 <span style={{ fontSize: 22 }} aria-hidden="true">🎓</span>
                 <span style={{ fontSize: 14, lineHeight: 1.55 }}>
-                  <strong>Planning session 2027-28?</strong> Leave your details and BIPE admissions (code 4455) will walk you through JEECUP 2027 — and tell you the day the form opens.
+                  <strong>JEECUP 2027 registration is open.</strong> Leave your details and BIPE admissions (code 4455) will help you fill the form correctly before the 20 April deadline.
                 </span>
                 <ArrowIcon size={16} />
               </Link>

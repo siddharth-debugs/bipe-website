@@ -48,12 +48,13 @@ const STEPS: { n: string; title: string; body: string }[] = [
 
 type CalEntry = { month: string; day?: string; year: string; title: string; sub: string };
 const DATES: CalEntry[] = [
-  { month: "JAN", year: "2026",                title: "JEECUP application opened", sub: "Online · jeecup.admissions.nic.in" },
-  { month: "MAY", day: "20", year: "2026",     title: "Application closed",        sub: "Extended deadline · no further extension" },
-  { month: "JUN", day: "02-09", year: "2026", title: "Entrance exam",             sub: "CBT · multiple shifts across UP" },
-  { month: "JUN", year: "2026",                title: "Results + counselling",     sub: "Results mid-June · 5-round counselling opened" },
-  { month: "AUG", day: "01", year: "2026",     title: "Session began",             sub: "Orientation week at BIPE" },
-  { month: "AUG", year: "2026",                title: "Counselling closed",        sub: "Round 5, the final round · mid-August" },
+  // 1 Dec 2026 · JEECUP 2027 official dates (Information Brochure 2027).
+  // Rows 4–5 are not announced yet and say so, with the 2026 timing as a guide.
+  { month: "DEC", day: "01", year: "2026",     title: "Registration opened",       sub: "Online · jeecup.admissions.nic.in" },
+  { month: "APR", day: "20", year: "2027",     title: "Last date to apply",        sub: "Fee ₹300 · SC/ST ₹200" },
+  { month: "MAY", day: "07-15", year: "2027", title: "Entrance exam",             sub: "CBT · shifts announced on the JEECUP site" },
+  { month: "JUN", year: "2027",                title: "Results + counselling",     sub: "Dates announced later · 2026: results mid-June" },
+  { month: "AUG", year: "2027",                title: "Session 2027-28 begins",    sub: "BTEUP calendar · 2026-27 began 1 August" },
 ];
 
 const REASONS: { roman: string; title: string; body: string; metric: string; metricLabel: string }[] = [
@@ -190,13 +191,13 @@ export default async function Page() {
                 filter: "blur(80px)", pointerEvents: "none",
               }} />
               <div style={{ position: "relative" }}>
-                <div className="eyebrow" style={{ color: "var(--brand)" }}>JEECUP 2027 · official dates awaited</div>
-                <h2 className="bipe-h3" style={{ marginTop: 8, fontSize: 20 }}>How the 2026 cycle ran.</h2>
+                <div className="eyebrow" style={{ color: "var(--brand)" }}>JEECUP 2027 · registration open till 20 April</div>
+                <h2 className="bipe-h3" style={{ marginTop: 8, fontSize: 20 }}>The 2027 dates.</h2>
                 <div style={{ marginTop: 22, display: "grid", gap: 14 }}>
                   {[
-                    ["01", "Jan 2026", "Application opened", "Registration · closed 20 May"],
-                    ["02", "Jun 2026", "Entrance exam", "02–09 June · JEECUP Group A · CBT"],
-                    ["03", "1 Aug", "Classes began", "Session start · 2026-27"],
+                    ["01", "1 Dec 2026", "Registration opened", "Online at jeecup.admissions.nic.in"],
+                    ["02", "20 Apr 2027", "Last date to apply", "Fee ₹300 · SC/ST ₹200"],
+                    ["03", "7–15 May", "Entrance exam", "JEECUP 2027 · Group A · CBT"],
                   ].map(([n, d, t, sub]) => (
                     <div key={n} style={{
                       display: "grid", gridTemplateColumns: "auto 1fr auto", gap: 16, alignItems: "center",
@@ -301,15 +302,15 @@ export default async function Page() {
         <div className="container" style={{ maxWidth: 980 }}>
           <div className="bipe-split" style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: 56, alignItems: "start" }}>
             <div>
-              <div className="eyebrow">Calendar · the 2026 cycle, as a guide</div>
+              <div className="eyebrow">Calendar · JEECUP 2027</div>
               <h2 className="bipe-h2" style={{ marginTop: 14, maxWidth: "14ch" }}>
-                How it ran, in{" "}
+                The 2027 cycle, in{" "}
                 <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
-                  six dates.
+                  five dates.
                 </span>
               </h2>
               <p style={{ color: "var(--ink-2)", marginTop: 18, fontSize: 15.5, lineHeight: 1.7 }}>
-                The JEECUP council has not yet published the 2027 calendar. The dates below are how the 2026 cycle ran — the typical shape of a year. Confirm exact days on the JEECUP portal once the 2027 calendar is out; this page is updated the same day.
+                JEECUP 2027 registration opened on 1 December 2026 and closes on 20 April 2027, and the entrance exam runs between 7 and 15 May 2027 (official JEECUP 2027 brochure). Results, counselling and the session start are announced later — those rows show how they fell in 2026, and this page is updated the day the council publishes them.
               </p>
               <a href={`https://${DATA.contact.jeecup === "4455" ? "jeecup.admissions.nic.in" : "jeecup.admissions.nic.in"}`} target="_blank" rel="noopener noreferrer" style={{
                 marginTop: 22, display: "inline-flex", alignItems: "center", gap: 8,

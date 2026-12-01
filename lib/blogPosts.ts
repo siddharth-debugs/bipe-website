@@ -286,7 +286,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "उत्तर प्रदेश में सभी polytechnic संस्थानों में admission <strong>JEECUP</strong> (Joint Entrance Examination Council, UP — Polytechnic) के through होता है। 10वीं पास students Group A के लिए apply करते हैं, exam online (CBT) होता है, और rank के आधार पर counselling में सीट मिलती है। BIPE का institute code <strong>4455</strong> है। JEECUP 2027 की official तारीख़ें अभी घोषित नहीं हुई हैं — 2026 cycle में registration जनवरी में खुला था और exam 2–9 जून को हुआ था, इसलिए <strong>jeecup.admissions.nic.in</strong> देखते रहें। पूरी प्रक्रिया — <a href=\"/jeecup\">JEECUP गाइड</a> और <a href=\"/jeecup-counselling\">counselling गाइड</a>।",
+          "उत्तर प्रदेश में सभी polytechnic संस्थानों में admission <strong>JEECUP</strong> (Joint Entrance Examination Council, UP — Polytechnic) के through होता है। 10वीं पास students Group A के लिए apply करते हैं, exam online (CBT) होता है, और rank के आधार पर counselling में सीट मिलती है। BIPE का institute code <strong>4455</strong> है। JEECUP 2027 का registration 1 दिसंबर 2026 से 20 अप्रैल 2027 तक खुला है और exam 7 से 15 मई 2027 के बीच होगा — official जानकारी <strong>jeecup.admissions.nic.in</strong> पर देखें। पूरी प्रक्रिया — <a href=\"/jeecup\">JEECUP गाइड</a> और <a href=\"/jeecup-counselling\">counselling गाइड</a>।",
       },
       { type: "h2", text: "BIPE Varanasi — घर के पास, सही फ़ैसला" },
       {
@@ -918,7 +918,7 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "callout",
         title: "JEECUP 2027 ka form",
         html:
-          "JEECUP 2027 ka form abhi release nahi hua hai। Neeche ke steps 2026 ke form ke hain — har saal steps lagbhag same rehte hain, lekin official tareekhein aur koi bhi badlaav <strong>jeecup.admissions.nic.in</strong> par hi check karein।",
+          "JEECUP 2027 ka form 1 December 2026 se 20 April 2027 tak khula hai, aur exam 7–15 May 2027 ko hoga। Neeche ke steps 2026 ke form ke hain — har saal steps lagbhag same rehte hain, lekin koi bhi badlaav <strong>jeecup.admissions.nic.in</strong> par hi check karein।",
       },
       {
         type: "p",
@@ -1410,7 +1410,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "callout",
         title: "JEECUP 2027 update",
-        html: "The JEECUP 2027 application form has not been released yet. The walkthrough below uses the 2026 form — the steps are usually the same each year, but check the official dates and any changes on <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> before you apply.",
+        html: "The JEECUP 2027 application form is open from 1 December 2026 to 20 April 2027, and the exam runs 7–15 May 2027. The walkthrough below uses the 2026 form — the steps are usually the same each year, but check any changes on <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> before you apply.",
       },
       {
         type: "p",
@@ -2508,7 +2508,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "<em>यह गाइड 30 November 2026 को अपडेट की गई। JEECUP 2027 की official तारीख़ें अभी घोषित नहीं हुई हैं — तारीख़ें और fees JEECUP की official वेबसाइट पर हमेशा cross-check करें, साल-दर-साल थोड़े बदलाव होते हैं।</em>",
+          "<em>यह गाइड 1 December 2026 को अपडेट की गई। JEECUP 2027 का registration 1 दिसंबर 2026 से 20 अप्रैल 2027 तक है और exam 7–15 मई 2027 को — तारीख़ें और fees JEECUP की official वेबसाइट पर हमेशा cross-check करें।</em>",
       },
     ],
   },
