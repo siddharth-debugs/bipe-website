@@ -9,6 +9,7 @@ import {
   PRINCIPAL,
 } from "@/lib/leadership";
 import { BLOG_POSTS } from "@/lib/blogPosts";
+import { CATCHMENTS, EASTERN_UP_HUB_PATH, hasOwnPage } from "@/lib/catchments";
 import { CLOSED_SESSION, ENTRANCE_EXAM, JEECUP_EXAM_WINDOW, JEECUP_REG_CLOSES, JEECUP_REG_OPENED, OPEN_SESSION } from "@/lib/admissionSeason";
 import { BRANCH_DETAIL } from "@/lib/branchContent";
 import { getBranchesMapped, getContact, OFFICE_HOURS } from "@/lib/content";
@@ -330,15 +331,21 @@ async function buildBody(): Promise<string> {
     })
     .join("\n");
 
-  const districtLines = Object.values(ROUTES)
-    .filter((r) => r.path.startsWith("/polytechnic-in-"))
-    .map((r) => {
-      const district = r.path.replace("/polytechnic-in-", "");
-      const label = district.charAt(0).toUpperCase() + district.slice(1);
-      return `- [${label}](${page(r.path)})`;
-    })
-    .sort()
-    .join("\n");
+  // Four districts keep their own page; the other eight are sections of
+  // the combined eastern-UP page (lib/catchments.ts, 2 Dec 2026).
+  const districtLines = [
+    ...Object.values(ROUTES)
+      .filter((r) => r.path.startsWith("/polytechnic-in-") && r.path !== EASTERN_UP_HUB_PATH)
+      .map((r) => {
+        const district = r.path.replace("/polytechnic-in-", "");
+        const label = district.charAt(0).toUpperCase() + district.slice(1);
+        return `- [${label}](${page(r.path)})`;
+      })
+      .sort(),
+    `- [Other eastern UP districts](${page(EASTERN_UP_HUB_PATH)}): ${CATCHMENTS.filter((c) => !hasOwnPage(c))
+      .map((c) => c.town)
+      .join(", ")} — distance, route and the nearest government polytechnic for each`,
+  ].join("\n");
 
   // Regenerated on every build / content revalidation, so the build
   // date IS the honest last-updated stamp for this file's contents.

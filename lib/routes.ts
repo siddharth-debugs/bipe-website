@@ -18,11 +18,9 @@ export type RouteKey =
   | "jeecupFromBihar" | "jeecupVsBcece" | "admissionFromBihar"
   | "jeecupCounselling" | "whyBipe" | "aboutAffiliations" | "earlyRegistration"
   | "privateVsGovernment"
-  | "polytechnicInMirzapur" | "polytechnicInJaunpur" | "polytechnicInGhazipur"
-  | "polytechnicInAzamgarh" | "polytechnicInMau" | "polytechnicInBhadohi"
-  | "polytechnicInChandauli" | "polytechnicInBallia"
-  | "polytechnicInSonbhadra" | "polytechnicInSultanpur"
-  | "polytechnicInPratapgarh" | "polytechnicInGorakhpur"
+  | "polytechnicInJaunpur" | "polytechnicInGhazipur"
+  | "polytechnicInBhadohi" | "polytechnicInChandauli"
+  | "polytechnicInEasternUp"
   | "governmentPolytechnicEasternUp" | "aidedPolytechnicUp" | "jeecupCutoff2026"
   | "jeecupRegistration" | "jeecupAdmitCard" | "jeecupResult"
   | "jeecupSeatAllotment" | "jeecupDocumentVerification" | "jeecupHelpline"
@@ -512,18 +510,27 @@ export const ROUTES: Record<RouteKey, {
   // Each page renders ~1,500-2,000 words via the shared
   // CatchmentTemplate component reading from lib/catchments.ts.
   // FAQPage + BreadcrumbList JSON-LD emitted per page.
-  // 30 Nov 2026 · rolled to session 2027-28
-  polytechnicInMirzapur: {
-    path: "/polytechnic-in-mirzapur",
-    title: "Polytechnic in Mirzapur · BIPE Varanasi · 75 km, JEECUP 4455",
-    description: "Polytechnic for Mirzapur students — BIPE Phoolpur 75 km via NH-19. 4 BTEUP branches, hostel, JEECUP 4455. Enquire for 2027-28 · 2026-27 AFRC ₹30,150/year.",
+  //
+  // 2 Dec 2026 · eight of the twelve district pages (Mirzapur, Azamgarh,
+  // Mau, Ballia, Sonbhadra, Sultanpur, Pratapgarh, Gorakhpur) were folded
+  // into /polytechnic-in-eastern-up: 0–8 Search Console impressions each
+  // over Sep–Nov, left "discovered – not indexed". Their addresses 308 to
+  // the matching section (next.config.ts). The four below keep their pages.
+  polytechnicInEasternUp: {
+    path: "/polytechnic-in-eastern-up",
+    title: "Polytechnic in Eastern UP · BIPE Varanasi, JEECUP 4455",
+    description: "Polytechnic for students from Mirzapur, Azamgarh, Mau, Ballia, Gorakhpur and 7 more districts: distance, route, hostel. BIPE Varanasi, JEECUP code 4455.",
     keywords: [
-      "polytechnic in Mirzapur",
-      "diploma college Mirzapur",
-      "BIPE Mirzapur",
+      "polytechnic in eastern UP",
       "polytechnic near Mirzapur",
-      "best polytechnic for Mirzapur students",
-      "मिर्ज़ापुर पॉलिटेक्निक",
+      "polytechnic for Azamgarh students",
+      "polytechnic Mau",
+      "polytechnic Ballia",
+      "polytechnic Gorakhpur",
+      "polytechnic Sultanpur",
+      "polytechnic Pratapgarh",
+      "polytechnic Sonbhadra",
+      "पूर्वांचल पॉलिटेक्निक",
     ],
   },
   // 30 Nov 2026 · rolled to session 2027-28
@@ -552,34 +559,6 @@ export const ROUTES: Record<RouteKey, {
       "polytechnic near Ghazipur",
       "Mechanical diploma Ghazipur",
       "ग़ाज़ीपुर पॉलिटेक्निक",
-    ],
-  },
-  // 30 Nov 2026 · rolled to session 2027-28
-  polytechnicInAzamgarh: {
-    path: "/polytechnic-in-azamgarh",
-    title: "Polytechnic in Azamgarh · BIPE Varanasi · 120 km, JEECUP 4455",
-    description: "Polytechnic for Azamgarh students — BIPE Phoolpur 120 km via NH-233. On-campus hostel. 4 BTEUP branches. Enquire for 2027-28 · 2026-27 AFRC ₹30,150/year.",
-    keywords: [
-      "polytechnic in Azamgarh",
-      "diploma college Azamgarh",
-      "BIPE Azamgarh",
-      "polytechnic near Azamgarh",
-      "hostel polytechnic Eastern UP",
-      "आज़मगढ़ पॉलिटेक्निक",
-    ],
-  },
-  // 30 Nov 2026 · rolled to session 2027-28
-  polytechnicInMau: {
-    path: "/polytechnic-in-mau",
-    title: "Polytechnic in Mau · BIPE Varanasi · 95 km, JEECUP 4455",
-    description: "Polytechnic for Mau students — BIPE Phoolpur 95 km via NH-29 / NH-19. 4 BTEUP branches, UP Post-Matric eligible. Enquire for 2027-28 · 2026-27 AFRC ₹30,150/yr.",
-    keywords: [
-      "polytechnic in Mau",
-      "diploma college Mau",
-      "BIPE Mau",
-      "polytechnic near Mau",
-      "Mau pottery diploma",
-      "मऊ पॉलिटेक्निक",
     ],
   },
   // 30 Nov 2026 · rolled to session 2027-28
@@ -616,87 +595,11 @@ export const ROUTES: Record<RouteKey, {
       "चंदौली पॉलिटेक्निक",
     ],
   },
-  // 30 Nov 2026 · rolled to session 2027-28
-  polytechnicInBallia: {
-    path: "/polytechnic-in-ballia",
-    title: "Polytechnic in Ballia · BIPE Varanasi · 150 km, JEECUP 4455",
-    description: "Polytechnic for Ballia — BIPE Phoolpur 150 km via NH-19+NH-29. On-campus hostel essential. Mechanical for Army TES & RRB JE. Now enquiring for session 2027-28.",
-    keywords: [
-      "polytechnic in Ballia",
-      "diploma college Ballia",
-      "BIPE Ballia",
-      "polytechnic near Ballia",
-      "Army Technical Entry diploma",
-      "RRB JE Ballia polytechnic",
-      "hostel polytechnic for Ballia students",
-      "बलिया पॉलिटेक्निक",
-    ],
-  },
 
   // ─── Phase 4b · 4 more catchments (26 May 2026) ────────────────
   // Extends programmatic-SEO coverage to the wider Eastern UP + Awadh
   // belt: Sonbhadra (Vindhya industrial), Sultanpur + Pratapgarh
   // (Awadh region, hostel-dependent), Gorakhpur (far east, large city).
-  // 30 Nov 2026 · rolled to session 2027-28
-  polytechnicInSonbhadra: {
-    path: "/polytechnic-in-sonbhadra",
-    title: "Polytechnic in Sonbhadra · BIPE Varanasi · 115 km, JEECUP 4455",
-    description: "Polytechnic for Sonbhadra — BIPE Phoolpur 115 km via NH-39. Electrical for NTPC / UPPCL. On-campus hostel. 2027-28 enquiries · 2026-27 AFRC ₹30,150/yr.",
-    keywords: [
-      "polytechnic in Sonbhadra",
-      "diploma college Sonbhadra",
-      "BIPE Sonbhadra",
-      "polytechnic near Renukoot Robertsganj",
-      "NTPC Sonbhadra polytechnic",
-      "UPPCL diploma engineering",
-      "सोनभद्र पॉलिटेक्निक",
-    ],
-  },
-  // 30 Nov 2026 · rolled to session 2027-28
-  polytechnicInSultanpur: {
-    path: "/polytechnic-in-sultanpur",
-    title: "Polytechnic in Sultanpur · BIPE Varanasi · 165 km, JEECUP 4455",
-    description: "Polytechnic for Sultanpur (Awadh) — BIPE Phoolpur 165 km via NH-128. 4 BTEUP branches. On-campus hostel. Enquire for 2027-28 · 2026-27 AFRC ₹30,150/year.",
-    keywords: [
-      "polytechnic in Sultanpur",
-      "diploma college Sultanpur",
-      "BIPE Sultanpur",
-      "polytechnic near Sultanpur Awadh",
-      "Awadh region diploma engineering",
-      "Sultanpur Jaunpur polytechnic line",
-      "सुल्तानपुर पॉलिटेक्निक",
-    ],
-  },
-  // 30 Nov 2026 · rolled to session 2027-28
-  polytechnicInPratapgarh: {
-    path: "/polytechnic-in-pratapgarh",
-    title: "Polytechnic in Pratapgarh · BIPE Varanasi · 170 km, JEECUP 4455",
-    description: "Polytechnic for Pratapgarh — BIPE Phoolpur 170 km via NH-128. Mechanical for the Army TES / RRB JE belt, plus Civil, Electrical, CSE. Enquire for 2027-28.",
-    keywords: [
-      "polytechnic in Pratapgarh",
-      "diploma college Pratapgarh",
-      "BIPE Pratapgarh",
-      "polytechnic near Pratapgarh",
-      "Pratapgarh mango belt diploma",
-      "Awadh region polytechnic",
-      "प्रतापगढ़ पॉलिटेक्निक",
-    ],
-  },
-  // 30 Nov 2026 · rolled to session 2027-28
-  polytechnicInGorakhpur: {
-    path: "/polytechnic-in-gorakhpur",
-    title: "Polytechnic in Gorakhpur · BIPE Varanasi · 205 km, JEECUP 4455",
-    description: "Polytechnic for Gorakhpur — BIPE Phoolpur 205 km via NH-29. 4 BTEUP branches. On-campus hostel. Enquire for 2027-28 · 2026-27 AFRC ₹30,150/year.",
-    keywords: [
-      "polytechnic in Gorakhpur",
-      "diploma college Gorakhpur",
-      "BIPE Gorakhpur",
-      "polytechnic near Gorakhpur Junction",
-      "Purvanchal polytechnic diploma",
-      "RRB JE Gorakhpur polytechnic",
-      "गोरखपुर पॉलिटेक्निक",
-    ],
-  },
 
   // ─── Government / aided polytechnic comparison cluster (Commit 3) ───
   //

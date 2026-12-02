@@ -3,7 +3,7 @@ import React from "react";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { ArrowIcon, WhatsAppIcon } from "@/components/shell/Icons";
 import type { Catchment } from "@/lib/catchments";
-import { otherCatchments } from "@/lib/catchments";
+import { catchmentHref, otherCatchments } from "@/lib/catchments";
 
 /**
  * Shared template for every /polytechnic-in-[town] route.
@@ -125,9 +125,9 @@ export default function CatchmentTemplate({ data }: { data: Catchment }) {
           </h1>
           <p className="lead" style={{ marginTop: 22, maxWidth: "62ch" }}>
             BIPE&rsquo;s six-acre Phoolpur campus serves families across Eastern UP and Bihar,
-            including {data.town} ({data.townHindi}) and its surrounding tehsils. Five BTE UP-
+            including {data.town} ({data.townHindi}) and its surrounding tehsils. Four BTE UP-
             affiliated diploma branches under JEECUP institute code 4455. On-campus boys&rsquo;
-            hostel. AFRC-approved tuition of ₹30,150 per academic year.
+            hostel. AFRC-approved tuition of ₹30,150 per academic year (2026-27).
           </p>
           <div
             className="row"
@@ -656,7 +656,7 @@ export default function CatchmentTemplate({ data }: { data: Catchment }) {
             {others.map((c) => (
               <Link
                 key={c.slug}
-                href={`/polytechnic-in-${c.slug}`}
+                href={catchmentHref(c)}
                 className="card"
                 style={{
                   padding: 22,

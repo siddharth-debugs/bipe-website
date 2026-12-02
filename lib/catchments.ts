@@ -119,7 +119,7 @@ export const CATCHMENTS: Catchment[] = [
         body: "Mirzapur is 75 km from Phoolpur. Daily commute is technically possible but exhausting and unsafe over six semesters. BIPE's on-campus boys' hostel makes the diploma actually viable — your child sleeps, studies and eats on campus, and travels home on weekends.",
       },
       {
-        headline: "AFRC ₹30,150 tuition — published, no capitation",
+        headline: "AFRC ₹30,150 (2026-27) tuition — published, no capitation",
         body: "BIPE's tuition is AFRC-approved and capped. No 'development fund', no donation, no capitation. Compare this with the unwritten asks that occasionally surface at less transparent institutes — Mirzapur families have heard the stories.",
       },
     ],
@@ -156,7 +156,7 @@ export const CATCHMENTS: Catchment[] = [
       whenGovernment:
         "If your JEECUP rank confidently secures a Government Polytechnic Mirzapur seat, the fee gap (~₹8,000-18,000/year vs BIPE) is meaningful for any household. Day-scholar commute within Mirzapur city is feasible, removing hostel costs entirely. For cost-binding families, this is the right path.",
       whenBipe:
-        "BIPE wins when: (a) your JEECUP rank doesn't safely secure a government seat in the branch you want; (b) you want a smaller per-branch cohort with named faculty mentors instead of a large government section; (c) you're from outer Mirzapur tehsils and would need a hostel anyway; (d) you want documented placement infrastructure (1,363 named alumni). Honest comparison framework on /private-vs-government-polytechnic.",
+        "BIPE wins when: (a) your JEECUP rank doesn't safely secure a government seat in the branch you want; (b) you want a smaller per-branch cohort with named faculty mentors instead of a large government section; (c) you're from outer Mirzapur tehsils and would need a hostel anyway; (d) you want documented placement infrastructure (1,363 placements on record). Honest comparison framework on /private-vs-government-polytechnic.",
     },
   },
 
@@ -200,7 +200,7 @@ export const CATCHMENTS: Catchment[] = [
     faqs: [
       {
         q: "How does BIPE compare with Government Polytechnic Jaunpur?",
-        a: "Both are BTE UP-affiliated — the diploma certificate is identical. Government Polytechnic Jaunpur has a lower fee (~₹12,000-22,000/year vs BIPE's AFRC ₹30,150). BIPE's edge: documented 1,363 placements, on-campus hostel for students from outside Jaunpur city, smaller cohort with named faculty mentors. See /private-vs-government-polytechnic for the honest framework.",
+        a: "Both are BTE UP-affiliated — the diploma certificate is identical. Government Polytechnic Jaunpur has a lower fee (~₹12,000-22,000/year vs BIPE's 2026-27 AFRC fee of ₹30,150). BIPE's edge: documented 1,363 placements, on-campus hostel for students from outside Jaunpur city, smaller cohort with named faculty mentors. See /private-vs-government-polytechnic for the honest framework.",
       },
       {
         q: "Can a Jaunpur student get BIPE admission via JEECUP?",
@@ -256,7 +256,7 @@ export const CATCHMENTS: Catchment[] = [
       },
       {
         headline: "Transparent AFRC tuition — no hidden capitation",
-        body: "BIPE's AFRC-approved tuition of ₹30,150/year is published on /fees with no donation, no development fund, no capitation. Receipts for every payment. Hostel + mess billed separately and disclosed line by line.",
+        body: "BIPE's AFRC-approved tuition of ₹30,150/year (2026-27) is published on /fees with no donation, no development fund, no capitation. Receipts for every payment. Hostel + mess billed separately and disclosed line by line.",
       },
     ],
     branchAngle:
@@ -323,8 +323,8 @@ export const CATCHMENTS: Catchment[] = [
         body: "Over 16 years, BIPE has documented 1,363 verified placements across 46 recruiters — Mahindra, Tata Steel, BEL, Indian Railways, Amul, Mother Dairy, UPPCL, Ola Electric, Ather. Year-wise named list with recruiters is public on /alumni. No vague 'placement record' framing — actual names.",
       },
       {
-        headline: "AFRC ₹30,150 — flexibility for distant catchments",
-        body: "The published tuition is ₹30,150/year. For Azamgarh students, the UP Post-Matric Scholarship reimburses this in full for eligible SC / ST candidates and in part for OBC / Minority / EWS candidates — net out-of-pocket is often in the ₹4,000-12,000/year range. Hostel and mess are billed separately and discussed openly during admission.",
+        headline: "AFRC ₹30,150 (2026-27) — flexibility for distant catchments",
+        body: "The published tuition is ₹30,150/year (2026-27). For Azamgarh students, the UP Post-Matric Scholarship reimburses this in full for eligible SC / ST candidates and in part for OBC / Minority / EWS candidates — net out-of-pocket is often in the ₹4,000-12,000/year range. Hostel and mess are billed separately and discussed openly during admission.",
       },
     ],
     branchAngle:
@@ -428,7 +428,7 @@ export const CATCHMENTS: Catchment[] = [
       whenGovernment:
         "If your rank secures a government seat at Azamgarh or in Mau itself (where available), the lower fee structure is a real advantage — particularly when combined with the UP Post-Matric Scholarship (family income under ₹2.5 lakh for SC/ST, ₹2 lakh for OBC/Minority/EWS), which can effectively reduce net cost to near-zero.",
       whenBipe:
-        "BIPE wins for Mau students when: (a) the nearest government polytechnic option is in Azamgarh (~3 hours, hostel-required) — at that point you may as well hostel at BIPE with all four branches available; (b) you want the full branch portfolio under one JEECUP code rather than a single-branch bet; (c) you specifically want the 1,363 alumni placement track record. UP Post-Matric Scholarship is portable — BIPE assists with the application.",
+        "BIPE wins for Mau students when: (a) the nearest government polytechnic option is in Azamgarh (~3 hours, hostel-required) — at that point you may as well hostel at BIPE with all four branches available; (b) you want the full branch portfolio under one JEECUP code rather than a single-branch bet; (c) you specifically want the 1,363-placement track record. UP Post-Matric Scholarship is portable — BIPE assists with the application.",
     },
   },
 
@@ -459,7 +459,7 @@ export const CATCHMENTS: Catchment[] = [
         body: "Bhadohi sits on the Varanasi–Prayagraj NH-19 corridor, where the widening work and the Bharatmala-linked feeder roads keep steady demand for diploma-level site and survey staff. Civil is the direct route into that; Electrical is the route into UPPCL's substation and JE recruitment. Both qualify a candidate for SSC JE and RRB JE — the fallback Bhadohi families most often want in hand when the carpet-export cycle turns soft.",
       },
       {
-        headline: "AFRC ₹30,150 with no hidden charges — fits the export-economy budget",
+        headline: "AFRC ₹30,150 (2026-27) with no hidden charges — fits the export-economy budget",
         body: "Carpet-export households often have variable annual income tied to season cycles and export orders. BIPE's AFRC-approved tuition is fixed, capped, published on /fees, with no donation or capitation. Payment can be discussed honestly during admission counselling.",
       },
     ],
@@ -496,7 +496,7 @@ export const CATCHMENTS: Catchment[] = [
       whenGovernment:
         "Government Polytechnic Kuru Pindra in Varanasi might fit Bhadohi students who specifically want Electrical Engineering and have a strong-enough rank for one of its 60 seats. Otherwise, the closest realistic government polytechnic is further from Bhadohi than BIPE.",
       whenBipe:
-        "BIPE wins for Bhadohi students because: (a) BIPE is 50 km, comparable or closer than realistic government polytechnic options for branches beyond Electrical / Textile; (b) BIPE offers four branches against Kuru Pindra's two; (c) Mechanical (Production) maps directly onto the carpet-machinery and export-industry skill base of Bhadohi; (d) the documented 1,363-alumni placement record and named faculty mentors. /private-vs-government-polytechnic has the wider framework.",
+        "BIPE wins for Bhadohi students because: (a) BIPE is 50 km, comparable or closer than realistic government polytechnic options for branches beyond Electrical / Textile; (b) BIPE offers four branches against Kuru Pindra's two; (c) Mechanical (Production) maps directly onto the carpet-machinery and export-industry skill base of Bhadohi; (d) the documented 1,363-placement record and named faculty mentors. /private-vs-government-polytechnic has the wider framework.",
     },
   },
 
@@ -527,8 +527,8 @@ export const CATCHMENTS: Catchment[] = [
         body: "Chandauli city is close, but the district's outer blocks (Naugarh hills, Sakaldiha, Chakia) are 1-2 hours from Phoolpur even by road. BIPE's on-campus boys' hostel makes the diploma feasible for students from these blocks who otherwise can't realistically attend.",
       },
       {
-        headline: "AFRC ₹30,150 + UP Post-Matric Scholarship eligibility",
-        body: "AFRC-approved tuition is fixed at ₹30,150/year. The UP Post-Matric Scholarship reimburses tuition in full for eligible SC / ST candidates (family income under ₹2.5 lakh) and in part for OBC / Minority / EWS candidates (under ₹2 lakh) — BIPE's office assists with the Samaj Kalyan portal application. Net out-of-pocket for eligible Chandauli students often falls to ₹6,000-12,000/year.",
+        headline: "AFRC ₹30,150 (2026-27) + UP Post-Matric Scholarship eligibility",
+        body: "AFRC-approved tuition is fixed at ₹30,150/year (2026-27). The UP Post-Matric Scholarship reimburses tuition in full for eligible SC / ST candidates (family income under ₹2.5 lakh) and in part for OBC / Minority / EWS candidates (under ₹2 lakh) — BIPE's office assists with the Samaj Kalyan portal application. Net out-of-pocket for eligible Chandauli students often falls to ₹6,000-12,000/year.",
       },
     ],
     branchAngle:
@@ -548,7 +548,7 @@ export const CATCHMENTS: Catchment[] = [
       },
       {
         q: "How does BIPE compare with Government Polytechnic Chandauli?",
-        a: "Both BTE UP-affiliated — same diploma certificate. Government Polytechnic Chandauli has lower fees (typical ₹12,000-22,000/year range) and is a good fit if you have a strong rank, want one of the standard engineering branches, and live in Chandauli city. BIPE's edge: all four branches under one JEECUP code, on-campus hostel for outer-block students, smaller cohort with named faculty mentors, documented 1,363 alumni placement record. See /private-vs-government-polytechnic for the framework.",
+        a: "Both BTE UP-affiliated — same diploma certificate. Government Polytechnic Chandauli has lower fees (typical ₹12,000-22,000/year range) and is a good fit if you have a strong rank, want one of the standard engineering branches, and live in Chandauli city. BIPE's edge: all four branches under one JEECUP code, on-campus hostel for outer-block students, smaller cohort with named faculty mentors, documented 1,363-placement record. See /private-vs-government-polytechnic for the framework.",
       },
       {
         q: "Can a Bihar-border Chandauli resident apply easily?",
@@ -596,7 +596,7 @@ export const CATCHMENTS: Catchment[] = [
       },
       {
         headline: "AFRC fee + UP Post-Matric Scholarship → real net affordability",
-        body: "AFRC-approved tuition is ₹30,150/year. UP Post-Matric Scholarship reimburses tuition in full for eligible SC / ST candidates (family income under ₹2.5 lakh) and in part for OBC / Minority / EWS candidates (under ₹2 lakh). BIPE's office walks every Ballia applicant through the Samaj Kalyan portal application at admission. Net out-of-pocket for eligible students typically falls to ₹6,000-12,000/year — comparable to government polytechnic figures.",
+        body: "AFRC-approved tuition is ₹30,150/year (2026-27). UP Post-Matric Scholarship reimburses tuition in full for eligible SC / ST candidates (family income under ₹2.5 lakh) and in part for OBC / Minority / EWS candidates (under ₹2 lakh). BIPE's office walks every Ballia applicant through the Samaj Kalyan portal application at admission. Net out-of-pocket for eligible students typically falls to ₹6,000-12,000/year — comparable to government polytechnic figures.",
       },
     ],
     branchAngle:
@@ -616,7 +616,7 @@ export const CATCHMENTS: Catchment[] = [
       },
       {
         q: "How does BIPE compare with Government Polytechnic Ballia?",
-        a: "Both BTE UP-affiliated, identical diploma. Government Polytechnic Ballia has lower fees and is a strong choice for cost-binding families with rank. BIPE's edge for Ballia students: hostel access (essential at 150 km), smaller cohort with named faculty mentors, documented placement record of 1,363 named alumni. See /private-vs-government-polytechnic for the framework.",
+        a: "Both BTE UP-affiliated, identical diploma. Government Polytechnic Ballia has lower fees and is a strong choice for cost-binding families with rank. BIPE's edge for Ballia students: hostel access (essential at 150 km), smaller cohort with named faculty mentors, a documented record of 1,363 placements. See /private-vs-government-polytechnic for the framework.",
       },
       {
         q: "Will my child be safe in the BIPE hostel at 150 km from home?",
@@ -632,7 +632,7 @@ export const CATCHMENTS: Catchment[] = [
       whenGovernment:
         "Government Polytechnic Ballia is the right choice if your rank confidently secures the branch you want, you live in Ballia city or nearby blocks (no hostel need), and the fee gap is binding for your family. With a strong rank and city residency, this is the obvious option.",
       whenBipe:
-        "BIPE wins for Ballia students when: (a) hostel is essential because of the 150 km distance and you'd need one anywhere outside Ballia city; (b) your rank doesn't safely secure the branch you want at the local government polytechnic; (c) you want the Semester-5 defence and JE exam prep that runs alongside the diploma; (d) you want the documented 1,363 alumni placement record across 46 recruiters. /private-vs-government-polytechnic has the wider framework.",
+        "BIPE wins for Ballia students when: (a) hostel is essential because of the 150 km distance and you'd need one anywhere outside Ballia city; (b) your rank doesn't safely secure the branch you want at the local government polytechnic; (c) you want the Semester-5 defence and JE exam prep that runs alongside the diploma; (d) you want the documented 1,363-placement record across 46 recruiters. /private-vs-government-polytechnic has the wider framework.",
     },
   },
 
@@ -700,7 +700,7 @@ export const CATCHMENTS: Catchment[] = [
       whenGovernment:
         "Government Polytechnic Sonbhadra is the natural choice if your JEECUP rank confidently secures the branch you want in the industry alignment you target (Electrical for NTPC/UPPCL, Mechanical for Hindalco). Day-scholar from Robertsganj is feasible for students living in the district HQ.",
       whenBipe:
-        "BIPE wins for Sonbhadra students when: (a) your rank doesn't safely secure the branch you want at GP Sonbhadra; (b) you want a smaller per-branch cohort with named faculty mentors; (c) you're from outer Sonbhadra (Duddhi, Naugarh) and need hostel anyway; (d) you want the documented 1,363 alumni placement record that includes private-industry recruiters alongside government employers.",
+        "BIPE wins for Sonbhadra students when: (a) your rank doesn't safely secure the branch you want at GP Sonbhadra; (b) you want a smaller per-branch cohort with named faculty mentors; (c) you're from outer Sonbhadra (Duddhi, Naugarh) and need hostel anyway; (d) you want the documented 1,363-placement record that includes private-industry recruiters alongside government employers.",
     },
   },
 
@@ -731,8 +731,8 @@ export const CATCHMENTS: Catchment[] = [
         body: "The Purvanchal Expressway runs through Sultanpur district, and the feeder roads, service infrastructure and Bharatmala-linked upgrades that follow it are a live construction economy on the doorstep. BIPE's Civil branch is the diploma route into that work — NHAI contractors, state PWD and the private construction firms working the corridor — and the same qualification is the eligibility document for SSC JE (Civil).",
       },
       {
-        headline: "AFRC ₹30,150 + scholarship eligibility = real affordability",
-        body: "AFRC-approved tuition is ₹30,150/year. UP Post-Matric Scholarship reimburses tuition in full for eligible SC / ST candidates and in part for OBC / Minority / EWS candidates. For most Sultanpur families with mid-income agriculture-based households, net out-of-pocket falls to ₹4,000-10,000/year — comparable to government polytechnic figures.",
+        headline: "AFRC ₹30,150 (2026-27) + scholarship eligibility = real affordability",
+        body: "AFRC-approved tuition is ₹30,150/year (2026-27). UP Post-Matric Scholarship reimburses tuition in full for eligible SC / ST candidates and in part for OBC / Minority / EWS candidates. For most Sultanpur families with mid-income agriculture-based households, net out-of-pocket falls to ₹4,000-10,000/year — comparable to government polytechnic figures.",
       },
     ],
     branchAngle:
@@ -768,7 +768,7 @@ export const CATCHMENTS: Catchment[] = [
       whenGovernment:
         "Government Polytechnic Sultanpur is the natural choice if your rank secures the branch you want and you live in Sultanpur city or nearby blocks. The lower fee structure + day-scholar option is the cost-binding family's optimal path.",
       whenBipe:
-        "BIPE wins for Sultanpur students when: (a) your rank doesn't safely secure the branch you want at the local government polytechnic; (b) you want a smaller per-branch cohort with named faculty mentors; (c) you're going to need hostel anywhere outside Sultanpur city anyway — BIPE has it on-campus; (d) you want the documented 1,363 alumni placement record across diverse recruiters.",
+        "BIPE wins for Sultanpur students when: (a) your rank doesn't safely secure the branch you want at the local government polytechnic; (b) you want a smaller per-branch cohort with named faculty mentors; (c) you're going to need hostel anywhere outside Sultanpur city anyway — BIPE has it on-campus; (d) you want the documented 1,363-placement record across diverse recruiters.",
     },
   },
 
@@ -800,7 +800,7 @@ export const CATCHMENTS: Catchment[] = [
       },
       {
         headline: "AFRC fees + scholarship for the typical Pratapgarh income band",
-        body: "AFRC-approved tuition is ₹30,150/year. UP Post-Matric Scholarship reimburses tuition in full for eligible SC / ST candidates and in part for OBC / Minority / EWS candidates. For most Pratapgarh agricultural households, net out-of-pocket falls to ₹4,000-10,000/year — comparable to government polytechnic figures even before factoring in BIPE's wider rank band and four-branch portfolio.",
+        body: "AFRC-approved tuition is ₹30,150/year (2026-27). UP Post-Matric Scholarship reimburses tuition in full for eligible SC / ST candidates and in part for OBC / Minority / EWS candidates. For most Pratapgarh agricultural households, net out-of-pocket falls to ₹4,000-10,000/year — comparable to government polytechnic figures even before factoring in BIPE's wider rank band and four-branch portfolio.",
       },
     ],
     branchAngle:
@@ -836,7 +836,7 @@ export const CATCHMENTS: Catchment[] = [
       whenGovernment:
         "Government Polytechnic Pratapgarh is the natural choice if your rank secures the branch you want, you live in or near Pratapgarh city, and the fee gap matters. The lower fee + day-scholar option is the cost-binding family's optimal path.",
       whenBipe:
-        "BIPE wins for Pratapgarh students when: (a) hostel is essential at any out-of-district polytechnic (and BIPE has one on-campus); (b) your rank doesn't safely secure the branch you want at the local government polytechnic; (c) you want the Semester-5 Army Technical Entry / RRB JE / SSC JE prep the career-counselling cell runs alongside the diploma; (d) you want the documented 1,363 alumni placement record across diverse recruiters.",
+        "BIPE wins for Pratapgarh students when: (a) hostel is essential at any out-of-district polytechnic (and BIPE has one on-campus); (b) your rank doesn't safely secure the branch you want at the local government polytechnic; (c) you want the Semester-5 Army Technical Entry / RRB JE / SSC JE prep the career-counselling cell runs alongside the diploma; (d) you want the documented 1,363-placement record across diverse recruiters.",
     },
   },
 
@@ -868,7 +868,7 @@ export const CATCHMENTS: Catchment[] = [
       },
       {
         headline: "AFRC fees + scholarship coverage offset the distance economics",
-        body: "AFRC-approved tuition is ₹30,150/year. UP Post-Matric Scholarship reimburses tuition in full for eligible SC / ST candidates and in part for OBC / Minority / EWS candidates from Gorakhpur — the scholarship is portable across UP. For many Gorakhpur families, the choice between local government polytechnic + BIPE comes down to branch availability and placement-cell strength, not raw fee math after scholarship clears.",
+        body: "AFRC-approved tuition is ₹30,150/year (2026-27). UP Post-Matric Scholarship reimburses tuition in full for eligible SC / ST candidates and in part for OBC / Minority / EWS candidates from Gorakhpur — the scholarship is portable across UP. For many Gorakhpur families, the choice between local government polytechnic + BIPE comes down to branch availability and placement-cell strength, not raw fee math after scholarship clears.",
       },
     ],
     branchAngle:
@@ -904,7 +904,7 @@ export const CATCHMENTS: Catchment[] = [
       whenGovernment:
         "Government Polytechnic Gorakhpur is the natural choice if your rank confidently secures the branch you want and you live in or near Gorakhpur city. Lower fees + day-scholar feasibility + the city's established educational infrastructure make this the obvious option for cost-binding rank-strong applicants.",
       whenBipe:
-        "BIPE wins for Gorakhpur students when: (a) your rank doesn't safely secure your preferred branch at the local government polytechnic; (b) you want the Semester-5 onward RRB JE / SSC JE / UPPCL JE coaching that runs alongside the diploma; (c) you want a smaller per-branch cohort with named faculty mentors; (d) you want the documented 1,363 alumni placement record across diverse private-industry + government recruiters. Hostel is essential anywhere outside Gorakhpur city, so the BIPE on-campus hostel option is the natural fit.",
+        "BIPE wins for Gorakhpur students when: (a) your rank doesn't safely secure your preferred branch at the local government polytechnic; (b) you want the Semester-5 onward RRB JE / SSC JE / UPPCL JE coaching that runs alongside the diploma; (c) you want a smaller per-branch cohort with named faculty mentors; (d) you want the documented 1,363-placement record across diverse private-industry + government recruiters. Hostel is essential anywhere outside Gorakhpur city, so the BIPE on-campus hostel option is the natural fit.",
     },
   },
 ];
@@ -925,3 +925,33 @@ export function catchmentBySlug(slug: string): Catchment | undefined {
 export function otherCatchments(currentSlug: string): Catchment[] {
   return CATCHMENTS.filter((c) => c.slug !== currentSlug);
 }
+
+/**
+ * Which district pages stay standalone.
+ *
+ * 2 Dec 2026: Search Console (Sep–Nov) showed these four earning
+ * impressions — Jaunpur 358, Chandauli 158, Ghazipur 35, Bhadohi 30 —
+ * while the other eight had 0–8 each and sat in "discovered – not
+ * indexed". Those eight were folded into one page,
+ * /polytechnic-in-eastern-up, with a section per district; their old
+ * addresses redirect permanently to that section (next.config.ts).
+ * Their data stays in CATCHMENTS because the combined page renders it.
+ */
+export const STANDALONE_CATCHMENT_SLUGS: readonly string[] = [
+  "jaunpur",
+  "chandauli",
+  "ghazipur",
+  "bhadohi",
+];
+
+export const EASTERN_UP_HUB_PATH = "/polytechnic-in-eastern-up";
+
+export function hasOwnPage(c: Catchment): boolean {
+  return STANDALONE_CATCHMENT_SLUGS.includes(c.slug);
+}
+
+/** Where to link a district: its own page, or its section on the combined page. */
+export function catchmentHref(c: Catchment): string {
+  return hasOwnPage(c) ? `/polytechnic-in-${c.slug}` : `${EASTERN_UP_HUB_PATH}#${c.slug}`;
+}
+

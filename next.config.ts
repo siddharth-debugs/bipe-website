@@ -278,6 +278,21 @@ const nextConfig: NextConfig = {
       { source: "/jeecup-exam-pattern-2026",   destination: "/jeecup-exam-pattern",   permanent: true },
       { source: "/jeecup-rank-predictor-2026", destination: "/jeecup-rank-predictor", permanent: true },
 
+      // 2 Dec 2026 · eight thin district pages folded into one. Search
+      // Console showed 0–8 impressions each over Sep–Nov and Google had left
+      // them "discovered – not indexed". Each address now lands on its own
+      // section of /polytechnic-in-eastern-up (lib/catchments.ts,
+      // STANDALONE_CATCHMENT_SLUGS). Jaunpur, Chandauli, Ghazipur and Bhadohi
+      // keep their own pages. Keep these redirects for years.
+      { source: "/polytechnic-in-mirzapur", destination: "/polytechnic-in-eastern-up#mirzapur", permanent: true },
+      { source: "/polytechnic-in-azamgarh", destination: "/polytechnic-in-eastern-up#azamgarh", permanent: true },
+      { source: "/polytechnic-in-mau", destination: "/polytechnic-in-eastern-up#mau", permanent: true },
+      { source: "/polytechnic-in-ballia", destination: "/polytechnic-in-eastern-up#ballia", permanent: true },
+      { source: "/polytechnic-in-sonbhadra", destination: "/polytechnic-in-eastern-up#sonbhadra", permanent: true },
+      { source: "/polytechnic-in-sultanpur", destination: "/polytechnic-in-eastern-up#sultanpur", permanent: true },
+      { source: "/polytechnic-in-pratapgarh", destination: "/polytechnic-in-eastern-up#pratapgarh", permanent: true },
+      { source: "/polytechnic-in-gorakhpur", destination: "/polytechnic-in-eastern-up#gorakhpur", permanent: true },
+
       // ─── Retired content, 3 Sep 2026 ────────────────────────────
       //
       // The Dairy Engineering branch was withdrawn from the public site.
