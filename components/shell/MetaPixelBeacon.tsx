@@ -125,7 +125,9 @@ export default function MetaPixelBeacon() {
           width="1"
           style={{ display: "none" }}
           src={`https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1`}
-          alt=""
+          // Not alt="": Bing Site Scan reports an empty alt as "missing" on
+          // every page. The image is display:none, so nobody sees or hears it.
+          alt="Meta Pixel"
         />
       </noscript>
     </>

@@ -82,12 +82,24 @@ const CSP_DIRECTIVES: Record<string, string[]> = {
     // Clarity's cross-site sync pixel (c.bing.com/c.gif). Blocked on every
     // page until 30 Nov 2026 — the console showed it on each load.
     "https://c.bing.com",
+    // OpenStreetMap tiles for the /about catchment map (Leaflet,
+    // components/about/CatchmentMap.tsx: {s}.tile.openstreetmap.org).
+    // Missing until 2 Dec 2026, so the map rendered without tiles.
+    "https://tile.openstreetmap.org",
+    "https://*.tile.openstreetmap.org",
   ],
 
   // frame-src: with no frame-src, default-src 'self' applied and blocked the
-  // Meta Pixel's own iframe on every page (console error, 29 Nov 2026 audit).
-  // Only Meta is added; any other embed still needs an explicit entry.
-  "frame-src": ["'self'", "https://www.facebook.com"],
+  // Meta Pixel's own iframe on every page (console error, 29 Nov 2026 audit)
+  // — and the Google Maps embeds on /visit, /contact and /campus/phoolpur
+  // (maps.google.com/maps?...&output=embed), which showed blank until
+  // 2 Dec 2026. Any other embed still needs an explicit entry.
+  "frame-src": [
+    "'self'",
+    "https://www.facebook.com",
+    "https://maps.google.com",
+    "https://www.google.com",
+  ],
 
   // font-src: data: needed because some icon fonts inline as data URIs.
   "font-src": ["'self'", "data:"],
