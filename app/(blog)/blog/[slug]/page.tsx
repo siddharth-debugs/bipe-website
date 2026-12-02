@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { BLOG_POSTS, getPostBySlug, postWordCount, postCoverImage, type BlogSection } from "@/lib/blogPosts";
 import { getPostFaq } from "@/lib/blogFaqs";
+import { closestBlogSlug } from "@/lib/blogSlugMatch";
 import { SITE_URL } from "@/lib/routes";
 import { ArrowIcon } from "@/components/shell/Icons";
 import { DATA } from "@/lib/data";
@@ -13,6 +14,17 @@ export async function generateStaticParams(): Promise<Params[]> {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }));
 }
 
+/**
+ * Unknown slug: if it is clearly a garbled version of a real post (AI answers
+ * cite URLs like /blog/polytechnic-kya-hai-oxid-kaise-kare), send a permanent
+ * redirect there; otherwise 404. See lib/blogSlugMatch.ts.
+ */
+function redirectOrNotFound(slug: string): never {
+  const target = closestBlogSlug(slug, BLOG_POSTS.map((p) => p.slug));
+  if (target && target !== slug) permanentRedirect(`/blog/${target}`);
+  notFound();
+}
+
 export async function generateMetadata(
   { params }: { params: Promise<Params> },
 ): Promise<Metadata> {
@@ -21,7 +33,7 @@ export async function generateMetadata(
   // notFound(), not `return {}` — see the same fix in
   // app/courses/[branch]/page.tsx. An empty metadata object let unknown
   // slugs serve HTTP 200 with the homepage title and `index, follow`.
-  if (!post) notFound();
+  if (!post) redirectOrNotFound(slug);
   const path = `/blog/${post.slug}`;
 
   // hreflang: a post with no translation sibling declares only its OWN
@@ -327,7 +339,7 @@ export default async function BlogPostPage(
 ) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
-  if (!post) notFound();
+  if (!post) redirectOrNotFound(slug);
 
   const canonical = `${SITE_URL}/blog/${post.slug}`;
 
