@@ -37,13 +37,26 @@ export async function generateMetadata(
   // engineering" 3,600/mo, "diploma in electrical engineering" 2,400/mo.
   // Title pattern rewritten to lead with the exact phrase searchers
   // type — "Diploma in <Branch>" — instead of "<Branch> Diploma".
-  const title = `Diploma in ${b.name} · BTEUP ${b.code} | BIPE Varanasi`;
+  //
+  // 2 Dec 2026 · shortened to ≤60/≤160. b.name comes from the CMS, so one
+  // fixed pattern can't hold the 60-character limit: "Diploma in Mechanical
+  // Engineering (Production)" is 46 characters on its own. Take the fullest
+  // form that fits. Every form keeps the "Diploma in <Branch>" lead and BIPE.
+  const title =
+    [
+      `Diploma in ${b.name} · BTEUP ${b.code} | BIPE Varanasi`,
+      `Diploma in ${b.name} | BIPE Varanasi`,
+      `Diploma in ${b.name} | BIPE 4455`,
+    ].find((t) => [...t].length <= 60) ?? `Diploma in ${b.name} | BIPE`;
   // Phase 2 SEO audit (May 2026): branch meta descriptions were ~210
   // chars and getting truncated at Google's ~155-160 char cap. Rewrote
   // to stay under 145 chars across every branch, keeping the high-
   // value tokens (branch, BTEUP code, JEECUP 4455, AFRC fee, seats,
   // AICTE approval) and dropping the b.desc tail that was being cut.
-  const description = `Diploma in ${b.name} (BTEUP ${b.code}) · BIPE Varanasi · JEECUP 4455 · AFRC ₹${b.fee}/yr · ${b.seats} seats · AICTE-approved.`;
+  // 2 Dec 2026 · the fee now carries its session: the site leads with
+  // 2027-28 enquiries, and ₹30,150 is the 2026-27 AFRC figure. If the CMS
+  // fee changes to a new session's figure, change this label with it.
+  const description = `Diploma in ${b.name} (BTEUP ${b.code}) · BIPE Varanasi · JEECUP 4455 · 2026-27 AFRC ₹${b.fee}/yr · ${b.seats} seats · AICTE-approved.`;
   return {
     title,
     description,

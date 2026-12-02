@@ -100,6 +100,7 @@ export const ROUTES: Record<RouteKey, {
     description: "Enquiries are open for session 2027-28 at BIPE Varanasi via JEECUP 2027, institute code 4455. Leave your details and admissions will call you back.",
   },
   // 30 Nov 2026 · rolled to session 2027-28
+  // 2 Dec 2026 · shortened to ≤60/≤160
   home: {
     path: "/",
     // CTR rewrite 29 May 2026 · added "& Engineering" to the title
@@ -110,7 +111,7 @@ export const ROUTES: Record<RouteKey, {
     // contains both nouns, so this is not a stretch claim; it's
     // calling the institution what it actually is. Two head queries
     // for the price of one title.
-    title: "Polytechnic & Engineering College in Varanasi · AICTE | BIPE 4455",
+    title: "Polytechnic & Engineering College in Varanasi | BIPE 4455",
     // Description rewritten 29 May 2026 to include "engineering
     // colleges in Varanasi" verbatim (1,000/mo) in addition to the
     // original "polytechnic college in Varanasi". Drops "diploma
@@ -132,6 +133,7 @@ export const ROUTES: Record<RouteKey, {
       "पॉलिटेक्निक एडमिशन 2027",
     ],
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   about: {
     path: "/about",
     // CTR rewrite 29 May 2026 v2 · added AICTE Permanent ID
@@ -142,10 +144,11 @@ export const ROUTES: Record<RouteKey, {
     // placement count for a hesitant clicker. Previous 26 May
     // version kept the establishment date; this version moves it
     // into the description to make room for the AICTE ID.
-    title: `About BIPE Varanasi · AICTE 1-488233171 · ${_placed} Placements · BTEUP 4455`,
+    title: `About BIPE Varanasi · AICTE 1-488233171 · ${_placed} Placements`,
     description: `BIPE Varanasi — est. 2010 · 6-acre Phoolpur campus · AICTE Permanent ID 1-488233171 · BTEUP 4455 · ${_placed} alumni at Mahindra, Tata Steel, BEL, Indian Railways.`,
   },
   // 30 Nov 2026 · rolled to session 2027-28
+  // 2 Dec 2026 · shortened to ≤60/≤160
   courses: {
     path: "/courses",
     // CTR rewrite 29 May 2026 · "polytechnic course" (18,100/mo) is
@@ -154,7 +157,7 @@ export const ROUTES: Record<RouteKey, {
     // leads with the literal phrase. "Diploma courses" stays in the
     // description for the 5,400/mo "what is polytechnic courses"
     // cluster too.
-    title: "Polytechnic Courses in Varanasi · 4 BTEUP Branches · JEECUP 4455 | BIPE",
+    title: "Polytechnic Courses in Varanasi · 4 BTEUP Branches | BIPE",
     description: "Polytechnic courses at BIPE Varanasi, session 2027-28 — 4 BTEUP branches: Civil, CSE, Electrical, Mechanical (Production). 2026-27 AFRC tuition ₹30,150/year.",
   },
   // 30 Nov 2026 · rolled to session 2027-28
@@ -181,17 +184,19 @@ export const ROUTES: Record<RouteKey, {
     ],
   },
   // 30 Nov 2026 · rolled to session 2027-28
+  // 2 Dec 2026 · shortened to ≤60/≤160
   apply: {
     path: "/apply",
     // CTR rewrite 26 May 2026 · "4-step form" stale (Siddharth flattened
     // to single-step in commit cedbe1a). Lead with "Free Application" —
     // power word that lifts CTR on transactional intent. Hindi support
     // signal kept because primary audience is Hindi-medium.
-    title: "BIPE Admission Enquiry 2027-28 · JEECUP 4455 · Varanasi · हिंदी",
+    title: "BIPE Admission Enquiry 2027-28 · JEECUP 4455 · हिंदी",
     description: "Enquire for BIPE admission, session 2027-28 (JEECUP 2027, code 4455) · free · 5 min. Counsellor call within 24 hrs. हिंदी / English WhatsApp +91-7310077788.",
     quickLink: { label: "Enquire for 2027-28", hint: "Next-session enquiry · 5 minutes", priority: 1 },
   },
   // 30 Nov 2026 · rolled to session 2027-28
+  // 2 Dec 2026 · shortened to ≤60/≤160
   visit: {
     path: "/visit",
     // CTR rewrite 26 May 2026 · concrete distance + travel time as the
@@ -199,18 +204,20 @@ export const ROUTES: Record<RouteKey, {
     // 28 May 2026 · dropped the "free shuttle" framing — BIPE does not
     // run a free shuttle service; replaced with the honest ~35-min
     // auto / app-cab from Cantt anchor.
-    title: "Visit BIPE Phoolpur · 14 km from Varanasi Cantt · ~35 min by Auto",
+    title: "Visit BIPE Phoolpur · 14 km from Varanasi Cantt · ~35 min",
     description: "Book a free BIPE campus visit before JEECUP 2027 · 14 km from Varanasi Cantt · ~35 min by auto or app-cab. See the 120-PC lab, hostel, workshops. No pressure.",
   },
   // 30 Nov 2026 · rolled to session 2027-28
+  // 2 Dec 2026 · shortened to ≤60/≤160
   contact: {
     path: "/contact",
     // CTR rewrite 26 May 2026 · lead with phone (most-searched contact
     // signal) instead of generic "Phone, Email, Address" label.
-    title: "Contact BIPE · +91-9415202879 · info@bipe.ac.in · Phoolpur Varanasi",
+    title: "Contact BIPE Varanasi · +91-9415202879 · info@bipe.ac.in",
     description: "Call BIPE for session 2027-28 enquiries: +91-9415202879 · WhatsApp: +91-7310077788 · info@bipe.ac.in · Gajokhar, Phoolpur, Varanasi 221206. हिंदी / English.",
     quickLink: { label: "Contact", hint: "Phone · WhatsApp · address", priority: 6 },
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   placements: {
     path: "/placements",
     // CTR rewrite 26 May 2026 · bumped to 1,363 per Siddharth's content
@@ -226,7 +233,9 @@ export const ROUTES: Record<RouteKey, {
     // is not evidence of anything, and this line was restored verbatim.
     // If a name here looks unsupported, ask the office — do not infer
     // from the manifest. See memory project-recruiter-claim-sources.
-    title: `Polytechnic Placements UP · ${_placed} at Mahindra, Tata Steel, BEL | BIPE`,
+    // (2 Dec 2026: to fit 60 characters the placement count moved to the
+    // description's first words; all three recruiter names stay here.)
+    title: "Polytechnic Placements UP · Mahindra, Tata Steel, BEL | BIPE",
     description: `${_placed} BIPE alumni placed at Mahindra, Tata Steel, BEL, Indian Railways, Amul, Mother Dairy, UPPCL, Ola Electric. 2,200+ alumni network.`,
     quickLink: { label: "Placements", hint: `${_placed} alumni placed`, priority: 4 },
   },
@@ -238,6 +247,7 @@ export const ROUTES: Record<RouteKey, {
     title: `BIPE Alumni · 2,200+ Network · ${_placed} Placed at ${_recruiters} Recruiters`,
     description: `Browse 2,200+ BIPE alumni · ${_placed} verified placements at ${_recruiters} recruiters (${PLACEMENT_STATS.startYear}–${_endYear}). Mahindra, Tata Steel, BEL, Indian Railways. Filter by branch.`,
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   campus: {
     path: "/campus",
     // CTR rewrite 28 May 2026 · v2 dropped a pilot-plant claim from
@@ -246,8 +256,8 @@ export const ROUTES: Record<RouteKey, {
     // labs, which DO exist on campus. Other specifics (120-PC,
     // mechanical workshop, library, hostel) are unchanged and still
     // outperform a generic "Six acres" framing.
-    title: "BIPE Campus · 6-Acre Phoolpur · 120-PC Lab, Workshops, Hostel",
-    description: "Six-acre BIPE Phoolpur campus: 120-PC programming lab, mechanical workshop, chemistry & hydraulics labs, electrical lab, 8,428-volume library, boys' hostel, sports ground.",
+    title: "BIPE Campus · 6-Acre Phoolpur · 120-PC Lab, Workshop, Hostel",
+    description: "BIPE's six-acre campus in Phoolpur, Varanasi: 120-PC lab, mechanical workshop, chemistry, hydraulics & electrical labs, 8,428-volume library, boys' hostel.",
   },
   // 30 Nov 2026 · rolled to session 2027-28
   fees: {
@@ -259,6 +269,7 @@ export const ROUTES: Record<RouteKey, {
     description: "BIPE polytechnic fees 2027-28 are AFRC-regulated · 2026-27 tuition ₹30,150/year · No capitation, no hidden charges · Receipts for every payment · Hostel extra.",
     quickLink: { label: "Fees & scholarships", hint: "2026-27 AFRC ₹30,150/year", priority: 2 },
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   scholarships: {
     path: "/scholarships",
     // CTR rewrite 29 May 2026 · lead with "Polytechnic Scholarship"
@@ -267,8 +278,8 @@ export const ROUTES: Record<RouteKey, {
     // The old "up to ₹19,000/year" anchor was kept purely as a CTR
     // lifter and was never sourced — it also undercut this page's own
     // content, which reimburses the full ₹30,150 tuition for SC/ST.
-    title: "Polytechnic Scholarship UP · Post-Matric Tuition Reimbursement | BIPE",
-    description: "Polytechnic scholarship at BIPE Varanasi — UP Post-Matric reimburses tuition in full for SC/ST, in part for OBC/Minority/EWS (family income <₹2L). Net cost can drop to ₹4-10k/year.",
+    title: "Polytechnic Scholarship UP: Post-Matric Reimbursement | BIPE",
+    description: "Polytechnic scholarship at BIPE Varanasi: UP Post-Matric reimburses SC/ST tuition in full, OBC/Minority/EWS in part (income <₹2L). Net cost can be ₹4-10k/yr.",
   },
   documents: {
     path: "/documents",
@@ -277,6 +288,7 @@ export const ROUTES: Record<RouteKey, {
     description: "BIPE admission document checklist: Class 10 marksheet, JEECUP rank card, Aadhaar, caste/income/EWS certificates, passport photos, transfer + character.",
   },
   // 30 Nov 2026 · rolled to session 2027-28
+  // 2 Dec 2026 · shortened to ≤60/≤160
   jeecup: {
     path: "/jeecup",
     // Year modifier "2026" in title + description — the May 2026
@@ -286,7 +298,7 @@ export const ROUTES: Record<RouteKey, {
     // Exam Dates" to lift CTR on the procedural-intent searcher
     // who needs to verify the page covers their stage of the funnel.
     title: "JEECUP 2027 Complete Guide · 6-Step Counselling | BIPE 4455",
-    description: "Complete JEECUP 2027 guide for session 2027-28 — application, exam, rank, counselling rounds, seat allotment, reporting at BIPE 4455. Registration open till 20 Apr 2027.",
+    description: "JEECUP 2027 guide for session 2027-28 — application, exam, rank, counselling rounds, seat allotment, reporting at BIPE 4455. Registration open till 20 Apr 2027.",
     keywords: [
       "JEECUP 2027",
       "JEECUP application 2027",
@@ -300,6 +312,7 @@ export const ROUTES: Record<RouteKey, {
       "BIPE 4455 JEECUP",
     ],
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   hostel: {
     path: "/hostel",
     // Phase 1.5 (May 2026): added "Hostels in Varanasi" head term —
@@ -309,7 +322,7 @@ export const ROUTES: Record<RouteKey, {
     //   - "hostels in Varanasi" (3,600/mo discovery)
     //   - "polytechnic with hostel in UP" (P1 audit, regional intent)
     //   - "BIPE hostel" (validation queries)
-    title: "Hostels in Varanasi · Polytechnic Boys' Hostel · BIPE Phoolpur",
+    title: "Hostels in Varanasi · Polytechnic Boys' Hostel | BIPE",
     description: "Looking for hostels in Varanasi? BIPE Phoolpur has an on-campus boys' hostel — furnished rooms, mess, Wi-Fi, study halls, resident warden, 24×7 security.",
     quickLink: { label: "Hostel", hint: "On-campus boys hostel", priority: 5 },
   },
@@ -318,6 +331,7 @@ export const ROUTES: Record<RouteKey, {
     title: "Faculty · 40 BTEUP-recognised mentors · 1:20 ratio | BIPE",
     description: "40 BTEUP-recognised faculty across four engineering departments. 1:20 mentor ratio with periodic home visits. AICTE FDP-trained, OBE-aligned pedagogy.",
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   events: {
     path: "/events",
     // CTR rewrite 26 May 2026 · year + category specifics > "News & Events".
@@ -355,6 +369,7 @@ export const ROUTES: Record<RouteKey, {
     title: "Teaching & Learning · OBE + AI-augmented pedagogy | BIPE",
     description: "Outcome-Based Education aligned to AICTE 2024-27. Diagnostic, formative, summative assessment. AI-augmented with Claude. Faculty-led, human-first.",
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   approvals: {
     path: "/approvals",
     // Year modifier "2026-27" added — May 2026 keyword audit P1 #8.
@@ -363,7 +378,7 @@ export const ROUTES: Record<RouteKey, {
     // affiliated polytechnic varanasi`, `bteup affiliated polytechnic`,
     // `polytechnic colleges affiliated to bteup`) — small monthly
     // volumes but every searcher is a hot lead checking affiliation.
-    title: "BTE UP Affiliated Polytechnic · Approvals 2026-27 · AICTE · AISHE | BIPE",
+    title: "BTE UP Affiliated Polytechnic · Approvals 2026-27 | BIPE",
     description: "AICTE ID 1-488233171 · EoA 2026-27 dated 16 Mar 2026. BTEUP-affiliated under JEECUP 4455. AISHE-registered with the Department of Higher Education.",
   },
   faq: {
@@ -376,10 +391,11 @@ export const ROUTES: Record<RouteKey, {
     title: "BIPE Blog — Admissions, Campus & Career Updates | Varanasi",
     description: "Stories, advice, and updates from BIPE — for diploma students and families across UP and Bihar.",
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   grievance: {
     path: "/grievance",
     title: "Grievance Redressal · 5 statutory committees | BIPE",
-    description: "Grievance Redressal Cell, Anti-Ragging, POSH Internal Committee, SC/ST Committee and PWD Cell. Confidential grievance handling per AICTE, UGC, POSH 2013 and RPWD 2016.",
+    description: "Grievance Redressal Cell, Anti-Ragging, POSH Internal Committee, SC/ST Committee and PWD Cell — confidential handling per AICTE, UGC, POSH 2013, RPWD 2016.",
   },
   mandatoryDisclosure: {
     path: "/mandatory-disclosure",
@@ -424,6 +440,7 @@ export const ROUTES: Record<RouteKey, {
     title: "Admission from Bihar · Documents, equivalency, hostel | BIPE",
     description: "Bihar students applying to BIPE for session 2027-28 — Bihar Board/CBSE equivalency, residence & caste certificates, hostel, travel from Patna, Ara, Buxar.",
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   aboutAffiliations: {
     path: "/about/affiliations",
     // Phase 1.5 (May 2026): consolidated single source for the
@@ -437,7 +454,7 @@ export const ROUTES: Record<RouteKey, {
     // but is structured around verify-on-portal CTAs; this page
     // is a flatter "here's everything we're affiliated with, with
     // names, codes, and portal links" reference.
-    title: "Affiliations & Approvals · BTE UP · AICTE · JEECUP 4455 · AISHE | BIPE",
+    title: "Affiliations & Approvals · BTE UP, AICTE, AISHE | BIPE 4455",
     description: "Full list of BIPE's affiliations — BTE UP, AICTE 1-488233171, JEECUP 4455, AISHE, AFRC tuition. Every claim verifiable on government portals.",
     keywords: [
       "BTE UP affiliated polytechnic Varanasi",
@@ -450,6 +467,7 @@ export const ROUTES: Record<RouteKey, {
     ],
   },
   // 30 Nov 2026 · rolled to session 2027-28
+  // 2 Dec 2026 · shortened to ≤60/≤160
   whyBipe: {
     path: "/why-bipe",
     // Repositioned 25 May 2026 from "BIPE vs local private polytechnics"
@@ -470,8 +488,9 @@ export const ROUTES: Record<RouteKey, {
     // (~110/mo total: best/top/private polytechnic in varanasi) and
     // sets up a credible click — the page itself substantiates the
     // claim with 16-year track record + verified placements.
-    title: `Best Private Polytechnic in Varanasi · ${_placed} Placements | BIPE`,
-    description: `Why families across UP and Bihar choose BIPE — the leading private polytechnic college in Varanasi since 2010. BTEUP, AICTE 1-488233171, AFRC ₹30,150/year, ${_placed} placements, on-campus hostel.`,
+    // "Placed" read as 1,363 people; the figure counts placements (selections).
+    title: `Best Private Polytechnic Varanasi · ${_placed} Placements | BIPE`,
+    description: `Why UP and Bihar families choose BIPE, the leading private polytechnic in Varanasi since 2010: AICTE, BTEUP, 2026-27 AFRC ₹30,150/yr, ${_placed} placements, hostel.`,
     keywords: [
       "best polytechnic college in Varanasi",
       "top polytechnic college in Varanasi",
@@ -707,9 +726,10 @@ export const ROUTES: Record<RouteKey, {
     ],
   },
   // 30 Nov 2026 · rolled to session 2027-28
+  // 2 Dec 2026 · shortened to ≤60/≤160
   aidedPolytechnicUp: {
     path: "/aided-polytechnic-uttar-pradesh",
-    title: "Aided Polytechnic in UP · 19 Institutes, Govt vs Private | BIPE",
+    title: "Aided Polytechnic UP · 19 Institutes, Govt vs Private | BIPE",
     description: "Aided polytechnic in UP — 19 institutes, govt-funded privately managed. Lower fees, JEECUP-based. How aided compares with government + BIPE. For JEECUP 2027.",
     keywords: [
       "aided polytechnic UP",
@@ -724,9 +744,10 @@ export const ROUTES: Record<RouteKey, {
     ],
   },
   // 30 Nov 2026 · rolled to session 2027-28
+  // 2 Dec 2026 · shortened to ≤60/≤160
   jeecupCutoff2026: {
     path: "/jeecup-cutoff-2026-bipe-vs-government",
-    title: "JEECUP 2026 Cutoff · Government vs BIPE · Branch-wise Closing Ranks",
+    title: "JEECUP 2026 Cutoff · Govt vs BIPE · Branch Closing Ranks",
     description: "JEECUP 2026 cutoff guide — branch-wise closing ranks at Eastern UP govt polytechnics (Jaunpur ~16k, Mirzapur ~18-25k) vs BIPE. Your best guide for JEECUP 2027.",
     keywords: [
       "JEECUP cutoff 2026",
@@ -804,10 +825,11 @@ export const ROUTES: Record<RouteKey, {
   // depth without becoming an unreadable wall of text.
   // ─────────────────────────────────────────────────────────────────
   // 30 Nov 2026 · rolled to session 2027-28
+  // 2 Dec 2026 · shortened to ≤60/≤160
   jeecupRegistration: {
     path: "/jeecup-registration",
     title: "JEECUP Registration 2027 · Step-by-Step Guide | BIPE 4455",
-    description: "JEECUP 2027 registration guide — how the online application at jeecup.admissions.nic.in works: fee, documents, common errors. Open 1 Dec 2026 – 20 Apr 2027. BIPE 4455.",
+    description: "JEECUP 2027 registration guide — how the online form at jeecup.admissions.nic.in works: fee, documents, common errors. Open 1 Dec 2026 – 20 Apr 2027. BIPE 4455.",
     keywords: [
       "JEECUP registration",
       "JEECUP online registration",
@@ -865,9 +887,10 @@ export const ROUTES: Record<RouteKey, {
     ],
   },
   // 30 Nov 2026 · rolled to session 2027-28
+  // 2 Dec 2026 · shortened to ≤60/≤160
   jeecupRound4: {
     path: "/jeecup-round-4-2026",
-    title: "JEECUP Round 4 2026 · Phase 2 Opened for ALL States (Bihar too) | BIPE 4455",
+    title: "JEECUP Round 4 2026 · Phase 2, All States incl. Bihar | BIPE",
     description: "JEECUP 2026 Round 4 (Phase 2) — opened to other-state candidates (Bihar, Jharkhand, MP) and anyone who missed Rounds 1–3. A 2026 record to plan JEECUP 2027 by.",
     keywords: [
       "JEECUP round 4",
@@ -1036,9 +1059,10 @@ export const ROUTES: Record<RouteKey, {
   // students search for — distinct from the JEECUP cluster
   // (entrance-exam-side procedures).
   // ─────────────────────────────────────────────────────────────────
+  // 2 Dec 2026 · shortened to ≤60/≤160
   bteupFamilyId: {
     path: "/bteup-family-id-registration",
-    title: "BTEUP Family ID Registration 2026 · Linking Guide | BIPE 4455",
+    title: "BTEUP Family ID Registration 2026 · How to Link | BIPE 4455",
     description: "UP's new Family ID mandate for BTEUP students — how to register, link to your BTEUP record, and unlock state scholarships. Step-by-step from BIPE.",
     keywords: [
       "BTEUP Family ID",
@@ -1049,9 +1073,10 @@ export const ROUTES: Record<RouteKey, {
       "UP Family ID polytechnic",
     ],
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   bteupAdmitCard: {
     path: "/bteup-admit-card-download",
-    title: "BTEUP Admit Card 2026 · Semester Exam Download Guide | BIPE 4455",
+    title: "BTEUP Admit Card 2026 · Semester Exam Download | BIPE 4455",
     description: "Download BTEUP semester exam admit card from bteup.ac.in — login, verify, troubleshoot common errors. Released ~2 weeks before each exam cycle.",
     keywords: [
       "BTEUP admit card",
@@ -1062,9 +1087,10 @@ export const ROUTES: Record<RouteKey, {
       "polytechnic semester admit card UP",
     ],
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   bteupExamDates: {
     path: "/bteup-semester-exam-dates-2026",
-    title: "BTEUP Semester Exam Dates 2026 · Odd + Even Cycle | BIPE 4455",
+    title: "BTEUP Semester Exam Dates 2026 · Odd/Even Cycle | BIPE 4455",
     description: "BTEUP exam calendar 2026 — odd semester (Nov), even semester (late Apr-May), practical exam window, supplementary cycle. Verified pattern from bteup.ac.in.",
     keywords: [
       "BTEUP exam date",
@@ -1075,9 +1101,10 @@ export const ROUTES: Record<RouteKey, {
       "polytechnic semester exam UP",
     ],
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   bteupResult: {
     path: "/bteup-result-check",
-    title: "BTEUP Result 2026 · Semester Result + Grace / Revaluation | BIPE 4455",
+    title: "BTEUP Result 2026 · Semester, Grace, Revaluation | BIPE 4455",
     description: "Check BTEUP semester result at bteup.ac.in — marksheet download, grade explainer, grace marks, revaluation. Result timeline ~6 weeks post-exam.",
     keywords: [
       "BTEUP result",
@@ -1088,9 +1115,10 @@ export const ROUTES: Record<RouteKey, {
       "polytechnic semester result UP",
     ],
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   bteupFees: {
     path: "/bteup-exam-fees-payment",
-    title: "BTEUP Exam Fees Payment 2026 · Online Portal Guide | BIPE 4455",
+    title: "BTEUP Exam Fees Payment 2026 · Online Guide | BIPE 4455",
     description: "Pay BTEUP semester exam fees online — portal guide, fee structure, late-fee window, payment-failed troubleshooting. From the BIPE academic office.",
     keywords: [
       "BTEUP exam fees",
@@ -1100,9 +1128,10 @@ export const ROUTES: Record<RouteKey, {
       "BTEUP एग्जाम फीस",
     ],
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   bteupRegistration: {
     path: "/bteup-student-registration",
-    title: "BTEUP Student Registration 2026 · Annual Process + Documents | BIPE 4455",
+    title: "BTEUP Student Registration 2026 · Annual Process | BIPE 4455",
     description: "BTEUP annual student registration — documents you submit, when, and how BIPE coordinates with BTEUP. Required for every diploma student every year.",
     keywords: [
       "BTEUP student registration",
@@ -1119,9 +1148,10 @@ export const ROUTES: Record<RouteKey, {
   // Six additional procedural pages targeting BTEUP search clusters
   // not covered by Phase 3 batch — highest-volume gaps first.
   // ─────────────────────────────────────────────────────────────────
+  // 2 Dec 2026 · shortened to ≤60/≤160
   bteupSyllabus: {
     path: "/bteup-syllabus-2026",
-    title: "BTEUP Syllabus 2026 · Branch-wise + Semester Curriculum | BIPE 4455",
+    title: "BTEUP Syllabus 2026 · Branch & Semester-wise | BIPE 4455",
     description: "Complete BTEUP 2026 syllabus — branch + semester structure, theory + practical breakdown, NEP-aligned changes, where to download official PDFs. From BIPE.",
     keywords: [
       "BTEUP syllabus",
@@ -1133,9 +1163,10 @@ export const ROUTES: Record<RouteKey, {
       "बीटीईयूपी पाठ्यक्रम",
     ],
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   bteupBackPaper: {
     path: "/bteup-back-paper-supplementary-process",
-    title: "BTEUP Back Paper 2026 · Supplementary Exam Process | BIPE 4455",
+    title: "BTEUP Back Paper 2026 · Supplementary Exam Guide | BIPE 4455",
     description: "BTEUP back paper / supplementary guide — eligibility, registration, fees, timeline. Clear backlogs without losing a year. From the BIPE academic office.",
     keywords: [
       "BTEUP back paper",
@@ -1146,9 +1177,10 @@ export const ROUTES: Record<RouteKey, {
       "BTEUP बैक पेपर",
     ],
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   bteupGrading: {
     path: "/bteup-grading-cgpa-calculation",
-    title: "BTEUP Grading System 2026 · CGPA + Percentage Calculation | BIPE 4455",
+    title: "BTEUP Grading System 2026 · CGPA & Percentage | BIPE 4455",
     description: "BTEUP grading scale, mark-to-grade mapping, SGPA + CGPA formula, percentage conversion for B.Tech lateral entry. Complete guide from BIPE.",
     keywords: [
       "BTEUP grading",
@@ -1160,9 +1192,10 @@ export const ROUTES: Record<RouteKey, {
       "polytechnic CGPA formula",
     ],
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   bteupColleges: {
     path: "/bteup-affiliated-colleges-up",
-    title: "BTEUP Affiliated Colleges in UP 2026 · Verify + Compare | BIPE 4455",
+    title: "BTEUP Affiliated Colleges in UP 2026 · Verify | BIPE 4455",
     description: "BTEUP-affiliated polytechnic colleges across Uttar Pradesh — government, aided, private categories. How to verify any college's affiliation. BIPE's place.",
     keywords: [
       "BTEUP affiliated colleges",
@@ -1173,9 +1206,10 @@ export const ROUTES: Record<RouteKey, {
       "BTEUP affiliation verification",
     ],
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   bteupMigration: {
     path: "/bteup-migration-noc-process",
-    title: "BTEUP Migration NOC 2026 · Transfer Between Colleges | BIPE 4455",
+    title: "BTEUP Migration NOC 2026 · College Transfer | BIPE 4455",
     description: "BTEUP migration + No Objection Certificate process — transfer between affiliated colleges, documents required, timeline, fees. From the BIPE academic office.",
     keywords: [
       "BTEUP migration",
@@ -1186,9 +1220,10 @@ export const ROUTES: Record<RouteKey, {
       "BTEUP migration process",
     ],
   },
+  // 2 Dec 2026 · shortened to ≤60/≤160
   bteupDuplicateMarksheet: {
     path: "/bteup-duplicate-marksheet-application",
-    title: "BTEUP Duplicate Marksheet 2026 · Application + Reissue | BIPE 4455",
+    title: "BTEUP Duplicate Marksheet 2026 · How to Apply | BIPE 4455",
     description: "Lost or damaged your BTEUP marksheet? Application process, fees, affidavit / FIR requirements, 4-6 week timeline. Step-by-step from BIPE.",
     keywords: [
       "BTEUP duplicate marksheet",
