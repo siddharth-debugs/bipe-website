@@ -88,6 +88,21 @@ export const ScholarshipStrip = () => (
             </span>{" "}
             on BIPE&apos;s published tuition.
           </div>
+          {/* Hindi parity (Dec 2026 audit): the same offer, one line, in the
+              hero's Hindi style. */}
+          <div
+            lang="hi"
+            className="serif"
+            style={{
+              marginTop: 6,
+              fontSize: 15,
+              fontStyle: "italic",
+              lineHeight: 1.45,
+              color: "color-mix(in oklab, var(--paper) 86%, transparent)",
+            }}
+          >
+            JEECUP 2027 में टॉप 2,000 रैंक लाएँ — BIPE की tuition में 50% छूट।
+          </div>
           <div
             style={{
               marginTop: 8,

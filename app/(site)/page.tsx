@@ -6,6 +6,7 @@ import type { Stat, WhyItem, Facility, JeecupStep } from "@/lib/data";
 import { JeecupCounsellingBanner } from "@/components/home/JeecupCounsellingBanner";
 import { bannerRoundAt } from "@/lib/jeecupBannerRounds";
 import { HeroFull } from "@/components/home/HeroFull";
+import { TrustBadgeStrip } from "@/components/shell/TrustBadgeStrip";
 import { BIPE_IMG } from "@/lib/images";
 import { StatsBar } from "@/components/home/StatsBar";
 import { Leadership } from "@/components/home/Leadership";
@@ -113,6 +114,9 @@ export default async function HomePage() {
         JPEG when AVIF is disabled at the account.
       */}
       <HeroFull />
+      {/* Phones only: the credentials strip, moved here from above the hero
+          (ConditionalChrome hides that copy at ≤ 640 px on this page). */}
+      <TrustBadgeStrip placement="after-hero" />
 
       {/* JEECUP 2026 counselling announcement — auto-rolls Round 1 → 2 → 3 as
           each choice-filling window closes, then hides after Round 3 (25 Jul).

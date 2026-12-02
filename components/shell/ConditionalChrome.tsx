@@ -66,7 +66,8 @@ export function ConditionalChrome({
           closed session. See components/shell/AdmissionSeasonBar.tsx. */}
       <AdmissionSeasonBar />
       <Nav />
-      <TrustBadgeStrip />
+      {/* Homepage: on phones the strip moves below the hero (TrustBadgeStrip). */}
+      <TrustBadgeStrip placement={path === "/" ? "top-home" : "top"} />
       <main id="main-content" tabIndex={-1}>{children}</main>
       <Footer contact={contact} />
       <WhatsAppFAB />

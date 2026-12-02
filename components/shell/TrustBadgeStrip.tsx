@@ -54,23 +54,40 @@ const VerifiedTick = () => (
 
 interface Badge {
   label: string;
+  /** Short Hindi label (Dec 2026, Hindi parity — the audience is largely Hindi-medium). */
+  hi: string;
   detail: string;
   href: string;
 }
 
+const _placed = formatPlacements(PLACEMENT_STATS.totalPlacements);
+
 const BADGES: Badge[] = [
-  { label: "AICTE Approved", detail: "Permanent ID 1-488233171", href: "/about/affiliations" },
-  { label: "BTEUP Affiliated", detail: "JEECUP code 4455", href: "/about/affiliations" },
-  { label: "AISHE Registered", detail: "Ministry of Education", href: "/about/affiliations" },
-  { label: "AFRC Compliant", detail: "₹30,150/year tuition", href: "/fees" },
-  { label: "Since 2010", detail: "16 years on record", href: "/about" },
-  { label: `${formatPlacements(PLACEMENT_STATS.totalPlacements)} Placements`, detail: "2,200+ alumni network", href: "/placements" },
+  { label: "AICTE Approved", hi: "AICTE मान्यता", detail: "Permanent ID 1-488233171", href: "/about/affiliations" },
+  { label: "BTEUP Affiliated", hi: "BTEUP से संबद्ध", detail: "JEECUP code 4455", href: "/about/affiliations" },
+  { label: "AISHE Registered", hi: "AISHE पंजीकृत", detail: "Ministry of Education", href: "/about/affiliations" },
+  // The fee carries its session, like everywhere else on the site.
+  { label: "AFRC Compliant", hi: "AFRC स्वीकृत फ़ीस", detail: "₹30,150/year · 2026-27", href: "/fees" },
+  { label: "Since 2010", hi: "2010 से", detail: "16 years on record", href: "/about" },
+  { label: `${_placed} Placements`, hi: `${_placed} प्लेसमेंट`, detail: "2,200+ alumni network", href: "/placements" },
 ];
 
-export function TrustBadgeStrip() {
+/**
+ * `placement` (Dec 2026, audit "mobile-first hierarchy"): on the homepage
+ * the strip sat between the nav and the hero, pushing the headline and its
+ * button down the first phone screen. There ConditionalChrome renders the
+ * top strip as "top-home" (hidden at ≤ 640 px) and app/(site)/page.tsx
+ * renders a second copy right after the hero as "after-hero" (shown only
+ * at ≤ 640 px). Every other page keeps the single top strip.
+ */
+export function TrustBadgeStrip({
+  placement = "top",
+}: { placement?: "top" | "top-home" | "after-hero" } = {}) {
+  const variant =
+    placement === "top-home" ? " trust-strip--top-home" : placement === "after-hero" ? " trust-strip--after-hero" : "";
   return (
     <div
-      className="trust-strip"
+      className={`trust-strip${variant}`}
       role="region"
       aria-label="BIPE institutional credentials"
     >
@@ -80,6 +97,7 @@ export function TrustBadgeStrip() {
             <span className="trust-pill-head">
               <VerifiedTick />
               <span className="trust-pill-label">{b.label}</span>
+              <span className="trust-pill-hi" lang="hi">{b.hi}</span>
             </span>
             <span className="trust-pill-divider" aria-hidden="true" />
             <span className="trust-pill-detail">{b.detail}</span>
