@@ -95,7 +95,7 @@ const AFFILIATIONS: Affiliation[] = [
     fullName: "Admission & Fee Regulatory Committee, Uttar Pradesh (AFRC UP)",
     scope:
       "State regulatory body that approves the annual tuition fee structure for every private polytechnic and engineering college in UP. Prevents capitation / arbitrary fee increases.",
-    ourStatus: "Approved tuition · ₹30,150 / academic year",
+    ourStatus: "Approved tuition · ₹30,150 / academic year (2026-27)",
     ourCode: "AFRC-approved fee structure on file",
     verifyUrl: "http://afrcup2018.in/",
     verifyLabel: "afrcup2018.in",

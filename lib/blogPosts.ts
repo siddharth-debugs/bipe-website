@@ -730,10 +730,10 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "ul",
         items: [
-          "<strong>Diploma in Engineering</strong> (3-year, BTEUP-affiliated ya equivalent) · minimum 45% aggregate (40% for SC/ST/OBC/PwD).",
+          "<strong>Diploma in Engineering</strong> (3-year, BTEUP-affiliated ya equivalent) · minimum 45% aggregate (SC/ST ke liye 40%).",
           "<strong>Diploma branch</strong> · zaroori nahi ki B.Tech branch ke saath match ho, lekin similar branch (jaise Mechanical Diploma -> Mechanical B.Tech) easier hai। Cross-branch lateral entry bhi possible hai but slightly harder।",
           "<strong>Age limit</strong> · AKTU mein no upper age limit। Aap diploma ke 1 saal baad, 5 saal baad, ya 10 saal baad bhi apply kar sakte hain।",
-          "<strong>Domicile</strong> · UP residents priority (more seats), out-of-state allowed (limited quota)। Bihar / MP / Delhi etc. students apply kar sakte hain।",
+          "<strong>Domicile</strong> · Diploma UP se pass kiya hai (jaise BIPE se) to aap eligible hain, chahe aap Bihar ya kisi aur state ke hon। Diploma UP ke bahar se kiya ho aur parents UP-domiciled na hon, to UPTAC lateral entry ke liye eligible nahi — tab apne state ki lateral-entry counselling dekhein।",
           "<strong>Backlog</strong> · ideally koi backlog nahi hona chahiye। Agar 1-2 backlogs hain — pehle clear karें, फिर apply karें।",
         ],
       },
@@ -2432,7 +2432,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "ol",
         items: [
-          "<strong>JEECUP की वेबसाइट पर जाएँ:</strong> <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> — 2026 cycle में application portal जनवरी में खुला था; JEECUP 2027 की official तारीख़ें अभी घोषित नहीं हुई हैं, इसलिए portal check करते रहें।",
+          "<strong>JEECUP की वेबसाइट पर जाएँ:</strong> <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> — JEECUP 2027 का registration 1 दिसंबर 2026 को खुल गया है और 20 अप्रैल 2027 तक चलेगा (fee ₹300, SC/ST ₹200)। परीक्षा 7–15 मई 2027 के बीच होगी।",
           "<strong>Registration करें:</strong> मोबाइल नंबर और ईमेल से नया खाता बनाएँ। OTP verify होने पर username और password मिल जाएगा।",
           "<strong>Application form भरें:</strong> व्यक्तिगत जानकारी, माता-पिता का विवरण, 10वीं (या 12वीं) के अंक, श्रेणी (General/OBC/SC/ST), पता।",
           "<strong>Documents upload करें:</strong> 10वीं की मार्कशीट, आधार कार्ड, फोटो, हस्ताक्षर। Files की size सीमा का ध्यान रखें।",
@@ -2975,7 +2975,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "Full per-semester subject list on the <a href=\"/courses/electrical-engineering\">Electrical Engineering branch page</a>.",
       },
 
-      { type: "h3", text: "Computer Science &amp; Engineering — BTE UP code 355" },
+      { type: "h3", text: "Computer Science & Engineering — BTE UP code 355" },
       {
         type: "p",
         html:
