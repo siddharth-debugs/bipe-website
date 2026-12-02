@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BLOG_POSTS, getPostBySlug, postWordCount, postCoverImage, type BlogSection } from "@/lib/blogPosts";
+import { getPostFaq } from "@/lib/blogFaqs";
 import { SITE_URL } from "@/lib/routes";
 import { ArrowIcon } from "@/components/shell/Icons";
 import { DATA } from "@/lib/data";
@@ -395,6 +396,28 @@ export default async function BlogPostPage(
     ],
   };
 
+  // Hindi / Hinglish posts get Hindi copy in the injected CTA and FAQ heading.
+  const isHindi =
+    (post.lang ?? "").toLowerCase().startsWith("hi") || /[ऀ-ॿ]/.test(post.title);
+
+  // FAQ (Dec 2026) — see lib/blogFaqs.ts. The JSON-LD is built from exactly
+  // the strings readers see: a written FAQ is rendered as its own block at the
+  // end of the body; a post whose body already has an FAQ block gets only the
+  // JSON-LD, built from that block.
+  const faq = getPostFaq(post);
+  const faqJsonLd = faq && {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.items.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.a,
+      },
+    })),
+  };
+
   // Other posts (excluding current) for the "read next" tail
   const otherPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
@@ -411,6 +434,12 @@ export default async function BlogPostPage(
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
 
       {/* ─── Hero ─────────────────────────────────────────────────── */}
       <section className="section" style={{ paddingTop: 72, paddingBottom: 24 }}>
@@ -456,10 +485,43 @@ export default async function BlogPostPage(
       {/* ─── Body ─────────────────────────────────────────────────── */}
       <section className="section" style={{ paddingTop: 8 }}>
         <div className="container" style={{ maxWidth: 780 }}>
-          {withInlineCta(
-            post.sections,
-            (post.lang ?? "").toLowerCase().startsWith("hi") || /[ऀ-ॿ]/.test(post.title),
-          ).map((s, i) => renderSection(s, i))}
+          {withInlineCta(post.sections, isHindi).map((s, i) => renderSection(s, i))}
+
+          {/* FAQ — same card markup as the FAQ section in
+              components/jeecup/JeecupResourceTemplate.tsx. */}
+          {faq && !faq.inBody && (
+            <section aria-labelledby="post-faq" style={{ marginTop: 48 }}>
+              <h2
+                id="post-faq"
+                className="bipe-h2"
+                style={{ marginBottom: 14, maxWidth: "30ch", fontSize: 28 }}
+              >
+                {isHindi ? "अक्सर पूछे जाने वाले सवाल (FAQ)" : "Frequently asked questions"}
+              </h2>
+              <div style={{ marginTop: 20, display: "grid", gap: 14 }}>
+                {faq.items.map((f, i) => (
+                  <article key={i} className="card" style={{ padding: "22px 26px" }}>
+                    <h3
+                      className="bipe-h3"
+                      style={{ fontSize: 17, lineHeight: 1.35, color: "var(--ink-1)" }}
+                    >
+                      {f.q}
+                    </h3>
+                    <p
+                      style={{
+                        marginTop: 10,
+                        color: "var(--ink-2)",
+                        fontSize: 14,
+                        lineHeight: 1.7,
+                      }}
+                    >
+                      {f.a}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </section>
 
