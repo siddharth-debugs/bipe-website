@@ -19,6 +19,8 @@ import {
   PLACEMENT_VERIFIED,
   formatPlacements,
 } from "@/lib/placement-stats";
+import { RecruiterWall } from "./RecruiterWall";
+import "./placements.css";
 
 // 29 May 2026 — every hardcoded placement count on this page now reads
 // from lib/placement-stats.ts. To refresh: replace the TPO XLSX in
@@ -269,7 +271,7 @@ export default async function Page() {
     pickVoice("Tata EV"),
   ].filter((t): t is NonNullable<ReturnType<typeof pickVoice>> => Boolean(t));
   return (
-    <div className="page-enter">
+    <div className="page-enter pl-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -291,29 +293,17 @@ export default async function Page() {
       {/* ====================================================================== */}
       {/* 1. EDITORIAL HERO                                                       */}
       {/* ====================================================================== */}
-      <section className="section bipe-pad" style={{ position: "relative", overflow: "hidden", paddingTop: 76, paddingBottom: 72 }}>
-        <div aria-hidden="true" style={{
-          position: "absolute", inset: 0, opacity: 0.05,
-          backgroundImage: "linear-gradient(var(--ink) 1px, transparent 1px), linear-gradient(90deg, var(--ink) 1px, transparent 1px)",
-          backgroundSize: "64px 64px", pointerEvents: "none",
-        }} />
-        <div aria-hidden="true" style={{
-          position: "absolute", left: -200, top: -140, width: 500, height: 500, borderRadius: "50%",
-          background: "color-mix(in oklab, var(--brand) 28%, transparent)",
-          filter: "blur(120px)", pointerEvents: "none",
-        }} />
-        <div aria-hidden="true" style={{
-          position: "absolute", right: -160, bottom: -180, width: 460, height: 460, borderRadius: "50%",
-          background: "color-mix(in oklab, var(--accent) 32%, transparent)",
-          filter: "blur(120px)", pointerEvents: "none",
-        }} />
+      <section className="section bipe-pad pl-hero">
+        <div aria-hidden="true" className="pl-hero-grid" />
+        <div aria-hidden="true" className="pl-hero-blob1" />
+        <div aria-hidden="true" className="pl-hero-blob2" />
 
-        <div className="container" style={{ position: "relative" }}>
+        <div className="container pl-rel">
           <div className="bipe-split" style={{ display: "grid", gridTemplateColumns: "1.35fr 1fr", gap: 56, alignItems: "center" }}>
             <div>
               <div className="eyebrow">Placements · Sixteen years</div>
               <h1 className="bipe-h1" style={{ marginTop: 18, maxWidth: "20ch" }}>
-                <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
+                <span className="serif pl-em">
                   {formatPlacements(PLACEMENT_STATS.totalPlacements)}
                 </span>{" "}
                 careers. Counting.
@@ -329,14 +319,14 @@ export default async function Page() {
                   Talk to placement cell
                 </a>
               </div>
-              <div style={{ marginTop: 36, paddingTop: 20, borderTop: "1px solid var(--line)", display: "flex", gap: 28, flexWrap: "wrap", alignItems: "center" }}>
-                <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--ink-3)" }}>
+              <div className="pl-tracked">
+                <span className="pl-tracked-lbl">
                   Tracked &rarr;
                 </span>
                 {["Joining-letter verified", `${PLACEMENT_STATS.totalRecruiters} recruiters`, "2200+ alumni"].map((t, i) => (
-                  <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 14, fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 17, color: "var(--ink-2)" }}>
+                  <span key={t} className="pl-tracked-item">
                     {t}
-                    {i < 2 && <span style={{ width: 4, height: 4, borderRadius: 999, background: "var(--accent)" }} />}
+                    {i < 2 && <span className="pl-tracked-dot" />}
                   </span>
                 ))}
               </div>
@@ -348,38 +338,26 @@ export default async function Page() {
             </div>
 
             {/* Vertical stat stack */}
-            <div style={{ display: "grid", gap: 14 }}>
+            <div className="pl-stats">
               {[
                 { num: formatPlacements(PLACEMENT_STATS.totalPlacements), suffix: "", lbl: "Placed", sub: `TPO-verified ${PLACEMENT_STATS.startYear}-${PLACEMENT_STATS.endYear} · incl. government posts` },
                 { num: PLACEMENT_STATS.totalRecruiters.toString(), suffix: "", lbl: "Recruiters", sub: "Across India" },
                 { num: "16", suffix: "", lbl: "Years", sub: "Track record · since 2010" },
               ].map((s) => (
-                <div key={s.lbl} style={{
-                  position: "relative", overflow: "hidden",
-                  padding: "26px 28px",
-                  background: "var(--white)",
-                  border: "1px solid var(--line)",
-                  borderRadius: 18,
-                  display: "grid", gridTemplateColumns: "auto 1fr", gap: 22, alignItems: "center",
-                }}>
-                  <div aria-hidden="true" style={{
-                    position: "absolute", right: -40, top: -40, width: 140, height: 140, borderRadius: "50%",
-                    background: "color-mix(in oklab, var(--brand) 9%, transparent)",
-                  }} />
-                  <div style={{ position: "relative" }}>
-                    <span className="serif" style={{
-                      fontSize: "clamp(48px, 6vw, 88px)", lineHeight: 0.95,
-                      color: "var(--brand)", fontStyle: "italic", fontWeight: 400,
-                      display: "inline-block",
-                    }}>
+                // gridTemplateColumns and the number's clamp(48px…) font-size
+                // stay inline (safety-net selectors).
+                <div key={s.lbl} className="pl-stat" style={{ gridTemplateColumns: "auto 1fr" }}>
+                  <div aria-hidden="true" className="pl-stat-blob" />
+                  <div className="pl-rel">
+                    <span className="serif pl-stat-num" style={{ fontSize: "clamp(48px, 6vw, 88px)" }}>
                       <Counter to={s.num} />{s.suffix}
                     </span>
                   </div>
-                  <div style={{ position: "relative" }}>
-                    <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--ink)" }}>
+                  <div className="pl-rel">
+                    <div className="pl-stat-lbl">
                       {s.lbl}
                     </div>
-                    <div style={{ fontSize: 13, color: "var(--ink-3)", marginTop: 6, lineHeight: 1.4 }}>{s.sub}</div>
+                    <div className="pl-stat-sub">{s.sub}</div>
                   </div>
                 </div>
               ))}
@@ -401,18 +379,14 @@ export default async function Page() {
       {/* ====================================================================== */}
       {/* 2b. GOVERNMENT POSTINGS — 28 in govt, by department                     */}
       {/* ====================================================================== */}
-      <section className="section bipe-pad" style={{ background: "var(--paper)", position: "relative", overflow: "hidden" }}>
-        <div aria-hidden="true" style={{
-          position: "absolute", left: -200, bottom: -180, width: 460, height: 460, borderRadius: "50%",
-          background: "color-mix(in oklab, var(--brand) 8%, transparent)",
-          filter: "blur(120px)", pointerEvents: "none",
-        }} />
-        <div className="container" style={{ position: "relative" }}>
+      <section className="section bipe-pad pl-sec-paper">
+        <div aria-hidden="true" className="pl-gov-blob" />
+        <div className="container pl-rel">
           <div className="bipe-split" style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: 56, alignItems: "end", marginBottom: 44 }}>
             <div>
               <div className="eyebrow">Sarkari Naukri · TPO-tracked</div>
               <h2 className="bipe-h2" style={{ marginTop: 14, maxWidth: "18ch" }}>
-                <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
+                <span className="serif pl-em">
                   Government
                 </span>{" "}
                 departments where alumni serve.
@@ -423,25 +397,15 @@ export default async function Page() {
             </p>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 12 }}>
+          <div className="pl-gov-grid" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))" }}>
             {GOV_DEPARTMENTS.map((d) => (
-              <div
-                key={d}
-                className="card"
-                style={{
-                  padding: "18px 22px",
-                  display: "flex",
-                  alignItems: "center",
-                  background: "var(--paper-2)",
-                  minHeight: 60,
-                }}
-              >
-                <div style={{ fontWeight: 600, fontSize: 15, color: "var(--ink)" }}>{d}</div>
+              <div key={d} className="card pl-gov">
+                <div className="pl-gov-name">{d}</div>
               </div>
             ))}
           </div>
 
-          <p className="muted" style={{ marginTop: 22, fontSize: 13, fontFamily: "var(--font-mono)", letterSpacing: "0.04em" }}>
+          <p className="muted pl-note">
             Representative list — not exhaustive. Departments above are where the placement office has documented paper-trail records.
           </p>
         </div>
@@ -473,7 +437,7 @@ export default async function Page() {
             <div>
               <div className="eyebrow">Apprenticeships · Industry route</div>
               <h2 className="bipe-h2" style={{ marginTop: 14, maxWidth: "18ch" }}>
-                <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
+                <span className="serif pl-em">
                   Apprenticeship
                 </span>{" "}
                 is a route in, not a consolation.
@@ -484,8 +448,8 @@ export default async function Page() {
             </p>
           </div>
 
-          <div className="card" style={{ padding: "26px 28px", background: "var(--paper-2)" }}>
-            <div className="eyebrow" style={{ color: "var(--brand)" }}>Tata Motors · 2017-18 session</div>
+          <div className="card pl-appr">
+            <div className="eyebrow pl-c-brand">Tata Motors · 2017-18 session</div>
             <p style={{ marginTop: 12, fontSize: 16, lineHeight: 1.65, maxWidth: "70ch" }}>
               Fourteen Mechanical Engineering (Production) students were selected for apprenticeship with <strong>Tata Motors</strong>. Some went on to join the company as employees.
             </p>
@@ -494,7 +458,7 @@ export default async function Page() {
             </p>
           </div>
 
-          <p className="muted" style={{ marginTop: 22, fontSize: 13, fontFamily: "var(--font-mono)", letterSpacing: "0.04em" }}>
+          <p className="muted pl-note">
             Apprentice pathways also run through Mahindra, JCB and BHEL for the Mechanical (Production) branch.
           </p>
         </div>
@@ -503,35 +467,19 @@ export default async function Page() {
       {/* ====================================================================== */}
       {/* 3. RECRUITER WALL — DARK                                                */}
       {/* ====================================================================== */}
-      <section className="section" style={{
-        background: "var(--ink)",
-        color: "var(--paper)",
-        position: "relative", overflow: "hidden",
-      }}>
-        <div aria-hidden="true" style={{
-          position: "absolute", inset: 0, opacity: 0.06,
-          backgroundImage: "linear-gradient(var(--paper) 1px, transparent 1px), linear-gradient(90deg, var(--paper) 1px, transparent 1px)",
-          backgroundSize: "72px 72px", pointerEvents: "none",
-        }} />
-        <div aria-hidden="true" style={{
-          position: "absolute", left: -160, top: -120, width: 420, height: 420, borderRadius: "50%",
-          background: "color-mix(in oklab, var(--brand) 50%, transparent)",
-          filter: "blur(140px)", pointerEvents: "none",
-        }} />
-        <div aria-hidden="true" style={{
-          position: "absolute", right: -180, bottom: -140, width: 460, height: 460, borderRadius: "50%",
-          background: "color-mix(in oklab, var(--accent) 38%, transparent)",
-          filter: "blur(140px)", pointerEvents: "none",
-        }} />
+      <section className="section pl-dark">
+        <div aria-hidden="true" className="pl-rw-grid" />
+        <div aria-hidden="true" className="pl-rw-blob1" />
+        <div aria-hidden="true" className="pl-rw-blob2" />
 
-        <div className="container" style={{ position: "relative" }}>
+        <div className="container pl-rel">
           <div className="bipe-split" style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: 56, alignItems: "end", marginBottom: 36 }}>
             <div>
               <div className="eyebrow" style={{ color: "color-mix(in oklab, var(--paper) 65%, transparent)" }}>
                 / 44 verified recruiters
               </div>
               <h2 className="bipe-h2" style={{ marginTop: 14, color: "var(--paper)" }}>
-                <span className="serif" style={{ color: "var(--accent)", fontStyle: "italic", fontWeight: 400 }}>
+                <span className="serif pl-em-accent">
                   Where they go.
                 </span>
               </h2>
@@ -545,119 +493,27 @@ export default async function Page() {
           </div>
         </div>
 
-        {/* Marquee strip */}
-        <div className="marquee" style={{ paddingTop: 12, paddingBottom: 12, borderTop: "1px solid color-mix(in oklab, var(--paper) 12%, transparent)", borderBottom: "1px solid color-mix(in oklab, var(--paper) 12%, transparent)" }}>
-          <div className="marquee-track" style={{ animationDuration: "55s" }}>
-            {[0, 1].flatMap((i) =>
-              ALL_RECRUITERS.map((r, j) => (
-                <span
-                  key={`${i}-${j}`}
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    fontSize: 38,
-                    fontStyle: "italic",
-                    color: "color-mix(in oklab, var(--paper) 80%, transparent)",
-                    whiteSpace: "nowrap",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 48,
-                  }}
-                >
-                  {r}
-                  <span style={{ color: "var(--accent)", fontFamily: "var(--font-sans)", fontStyle: "normal", fontSize: 8 }}>●</span>
-                </span>
-              )),
-            )}
-          </div>
-        </div>
-
-        {/* Recruiter tiles — bordered name plates */}
-        <div className="container" style={{ position: "relative", marginTop: 44 }}>
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))",
-            gap: 10,
-          }}>
-            {ALL_RECRUITERS.map((r) => (
-              <div
-                key={r}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 12,
-                  padding: "14px 14px 14px 16px",
-                  background: "color-mix(in oklab, var(--paper) 5%, transparent)",
-                  border: "1px solid color-mix(in oklab, var(--paper) 14%, transparent)",
-                  borderRadius: 12,
-                  transition: "border-color .2s var(--ease), background .2s var(--ease)",
-                  minHeight: 56,
-                }}
-              >
-                <span aria-hidden="true" style={{
-                  width: 6,
-                  height: 6,
-                  borderRadius: 999,
-                  background: "var(--accent)",
-                  boxShadow: "0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent)",
-                  flexShrink: 0,
-                }} />
-                <span style={{
-                  fontSize: 13.5,
-                  fontWeight: 500,
-                  letterSpacing: "-0.005em",
-                  color: "var(--paper)",
-                  lineHeight: 1.3,
-                }}>{r}</span>
-              </div>
-            ))}
-            <div style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 8,
-              padding: "14px 16px",
-              border: "1px dashed color-mix(in oklab, var(--paper) 22%, transparent)",
-              borderRadius: 12,
-              minHeight: 56,
-              fontFamily: "var(--font-mono)",
-              fontSize: 11,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "color-mix(in oklab, var(--paper) 55%, transparent)",
-            }}>
-              + {Math.max(0, 44 - ALL_RECRUITERS.length)} more
-            </div>
-          </div>
-          <div style={{
-            marginTop: 18,
-            fontFamily: "var(--font-mono)",
-            fontSize: 10,
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: "color-mix(in oklab, var(--paper) 50%, transparent)",
-            textAlign: "right",
-          }}>
-            All names cross-checked against placement-cell records · {PLACEMENT_STATS.startYear}–{PLACEMENT_STATS.endYear}
-          </div>
-        </div>
+        {/* Marquee strip + recruiter name plates. Rendered by a client
+            component that receives only the names (see ./RecruiterWall). */}
+        <RecruiterWall
+          names={ALL_RECRUITERS}
+          startYear={PLACEMENT_STATS.startYear}
+          endYear={PLACEMENT_STATS.endYear}
+        />
       </section>
 
       {/* ====================================================================== */}
       {/* 4. NOTABLE ALUMNI                                                       */}
       {/* ====================================================================== */}
-      <section className="section" style={{ background: "var(--paper)", position: "relative", overflow: "hidden" }}>
-        <div aria-hidden="true" style={{
-          position: "absolute", left: -180, bottom: -160, width: 460, height: 460, borderRadius: "50%",
-          background: "color-mix(in oklab, var(--accent) 18%, transparent)",
-          filter: "blur(120px)", pointerEvents: "none",
-        }} />
-        <div className="container" style={{ position: "relative" }}>
+      <section className="section pl-sec-paper">
+        <div aria-hidden="true" className="pl-alum-blob" />
+        <div className="container pl-rel">
           <div className="bipe-split" style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: 56, alignItems: "end", marginBottom: 44 }}>
             <div>
               <div className="eyebrow">Notable alumni</div>
               <h2 className="bipe-h2" style={{ marginTop: 14 }}>
                 Lives that{" "}
-                <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
+                <span className="serif pl-em">
                   began here.
                 </span>
               </h2>
@@ -667,35 +523,30 @@ export default async function Page() {
             </p>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 18, maxWidth: 880, margin: "0 auto" }}>
+          <div className="pl-stack" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
             {ALUMNI.map((a) => (
-              <article key={a.name} className="card" style={{ padding: 28, display: "flex", flexDirection: "column", gap: 14 }}>
+              <article key={a.name} className="card pl-alum">
                 <div>
-                  <span className="pill" style={{
-                    background: "color-mix(in oklab, var(--brand) 12%, var(--paper))",
-                    color: "var(--brand)",
-                  }}>
+                  <span className="pill pl-alum-tag">
                     {a.tag}
                   </span>
                 </div>
-                <h3 className="serif" style={{
-                  fontSize: 30, lineHeight: 1.1, fontStyle: "italic", fontWeight: 400,
-                  color: "var(--ink)", marginTop: 6,
-                }}>
+                {/* fontSize:30 stays inline (safety-net selector). */}
+                <h3 className="serif pl-alum-name" style={{ fontSize: 30 }}>
                   {a.name}
                 </h3>
-                <div style={{ display: "flex", flexDirection: "column", gap: 2, paddingTop: 4, borderTop: "1px solid var(--line)" }}>
-                  <div style={{ fontWeight: 600, fontSize: 15, color: "var(--ink)" }}>{a.role}</div>
-                  <div style={{ fontSize: 13, color: "var(--ink-3)" }}>{a.company}</div>
+                <div className="pl-alum-job">
+                  <div className="pl-alum-role">{a.role}</div>
+                  <div className="pl-alum-co">{a.company}</div>
                 </div>
-                <p style={{ fontSize: 14, lineHeight: 1.55, color: "var(--ink-2)", marginTop: 4 }}>
+                <p className="pl-alum-line">
                   {a.line}
                 </p>
               </article>
             ))}
           </div>
 
-          <div style={{ marginTop: 32, display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
+          <div className="pl-story-row">
             {/* Submit-your-story CTA. Was a mailto: link which silently
                 failed on devices without a configured email client (most
                 mobile users). Switched 28 May 2026 to WhatsApp + a mailto
@@ -704,26 +555,13 @@ export default async function Page() {
               href={`https://wa.me/917310077788?text=${encodeURIComponent("नमस्ते BIPE — I'd like to submit my alumni story for the placements page.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="pill"
-              style={{
-                padding: "12px 22px",
-                fontSize: 12,
-                background: "var(--ink)",
-                color: "var(--paper)",
-              }}
+              className="pill pl-story"
             >
               Submit your story on WhatsApp <ArrowIcon size={12} />
             </a>
             <a
               href={`mailto:${DATA.contact.emailPlacement}?subject=Alumni%20story%20submission`}
-              className="pill"
-              style={{
-                padding: "12px 22px",
-                fontSize: 12,
-                background: "var(--paper-2)",
-                color: "var(--ink)",
-                border: "1px solid var(--line)",
-              }}
+              className="pill pl-story pl-story-alt"
             >
               or email TPO
             </a>
@@ -734,30 +572,18 @@ export default async function Page() {
       {/* ====================================================================== */}
       {/* 5. PRE-PLACEMENT PROGRAMS — DARK                                        */}
       {/* ====================================================================== */}
-      <section className="section" style={{
-        background: "var(--ink)",
-        color: "var(--paper)",
-        position: "relative", overflow: "hidden",
-      }}>
-        <div aria-hidden="true" style={{
-          position: "absolute", inset: 0, opacity: 0.05,
-          backgroundImage: "linear-gradient(var(--paper) 1px, transparent 1px), linear-gradient(90deg, var(--paper) 1px, transparent 1px)",
-          backgroundSize: "64px 64px", pointerEvents: "none",
-        }} />
-        <div aria-hidden="true" style={{
-          position: "absolute", right: -180, top: -160, width: 480, height: 480, borderRadius: "50%",
-          background: "color-mix(in oklab, var(--brand) 45%, transparent)",
-          filter: "blur(140px)", pointerEvents: "none",
-        }} />
+      <section className="section pl-dark">
+        <div aria-hidden="true" className="pl-pg-grid" />
+        <div aria-hidden="true" className="pl-pg-blob" />
 
-        <div className="container" style={{ position: "relative" }}>
+        <div className="container pl-rel">
           <div className="bipe-split" style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: 56, alignItems: "end", marginBottom: 44 }}>
             <div>
               <div className="eyebrow" style={{ color: "color-mix(in oklab, var(--paper) 65%, transparent)" }}>
                 / Pre-placement programmes
               </div>
               <h2 className="bipe-h2" style={{ marginTop: 14, color: "var(--paper)" }}>
-                <span className="serif" style={{ color: "var(--accent)", fontStyle: "italic", fontWeight: 400 }}>
+                <span className="serif pl-em-accent">
                   Five
                 </span>{" "}
                 programmes.<br /> One outcome.
@@ -772,92 +598,33 @@ export default async function Page() {
           </div>
 
           {/* Featured programme — full-width hero card */}
-          <article style={{
-            position: "relative",
-            overflow: "hidden",
-            padding: "36px 36px 32px",
-            background: "color-mix(in oklab, var(--paper) 6%, transparent)",
-            border: "1px solid color-mix(in oklab, var(--paper) 16%, transparent)",
-            borderRadius: 22,
-            marginBottom: 16,
-          }}>
-            <div aria-hidden="true" style={{
-              position: "absolute", left: 0, right: 0, top: 0, height: 3,
-              background: "linear-gradient(90deg, var(--accent), color-mix(in oklab, var(--accent) 0%, transparent) 70%)",
-            }} />
-            <div aria-hidden="true" style={{
-              position: "absolute", right: -120, top: -120, width: 360, height: 360, borderRadius: "50%",
-              background: "color-mix(in oklab, var(--accent) 18%, transparent)",
-              filter: "blur(120px)", pointerEvents: "none",
-            }} />
+          <article className="pl-feat">
+            <div aria-hidden="true" className="pl-feat-bar" />
+            <div aria-hidden="true" className="pl-feat-glow" />
 
-            <div className="bipe-split" style={{
-              display: "grid",
-              gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.4fr)",
-              gap: 48,
-              alignItems: "center",
-              position: "relative",
-            }}>
+            {/* gridTemplateColumns + gap:48 stay inline (safety-net selectors). */}
+            <div className="bipe-split pl-feat-split" style={{ gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.4fr)", gap: 48 }}>
               <div>
-                <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginBottom: 14, flexWrap: "wrap" }}>
-                  <span className="serif" style={{
-                    fontSize: "clamp(72px, 9vw, 112px)",
-                    lineHeight: 0.85,
-                    fontStyle: "italic",
-                    color: "var(--accent)",
-                    fontWeight: 400,
-                    letterSpacing: "-0.03em",
-                  }}>
+                <div className="pl-feat-top">
+                  <span className="serif pl-feat-num" style={{ fontSize: "clamp(72px, 9vw, 112px)" }}>
                     {PROGRAMS[0].num}
                   </span>
-                  <span style={{
-                    padding: "5px 12px",
-                    borderRadius: 999,
-                    background: "color-mix(in oklab, var(--accent) 18%, transparent)",
-                    color: "var(--accent)",
-                    fontFamily: "var(--font-mono)",
-                    fontSize: 10,
-                    letterSpacing: "0.16em",
-                    textTransform: "uppercase",
-                    fontWeight: 600,
-                  }}>
+                  <span className="pl-feat-chip">
                     Featured · {PROGRAMS[0].cadence}
                   </span>
                 </div>
-                <h3 style={{
-                  fontSize: "clamp(22px, 2vw, 28px)",
-                  fontWeight: 600,
-                  lineHeight: 1.15,
-                  color: "var(--paper)",
-                  letterSpacing: "-0.015em",
-                }}>
+                <h3 className="pl-feat-title">
                   {PROGRAMS[0].title}
                 </h3>
               </div>
 
               <div>
-                <p style={{
-                  fontSize: "clamp(15px, 1.1vw, 17px)",
-                  lineHeight: 1.6,
-                  color: "color-mix(in oklab, var(--paper) 82%, transparent)",
-                  marginBottom: 20,
-                  maxWidth: "60ch",
-                }}>
+                <p className="pl-feat-body">
                   The marquee programme. Six full days every February — resume drafting, communication coaching, technical refreshers and panel-style mock GD-PI rounds in the run-up to placement season. Every final-year student attends.
                 </p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                <div className="pl-feat-tags">
                   {["Resume drafting", "Communication", "Technical refresh", "Mock GD-PI", "Profile review"].map((t) => (
-                    <span key={t} style={{
-                      padding: "6px 12px",
-                      fontSize: 11,
-                      fontFamily: "var(--font-mono)",
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                      color: "color-mix(in oklab, var(--paper) 78%, transparent)",
-                      border: "1px solid color-mix(in oklab, var(--paper) 18%, transparent)",
-                      borderRadius: 999,
-                      background: "color-mix(in oklab, var(--paper) 3%, transparent)",
-                    }}>{t}</span>
+                    <span key={t} className="pl-feat-tag">{t}</span>
                   ))}
                 </div>
               </div>
@@ -865,84 +632,34 @@ export default async function Page() {
           </article>
 
           {/* Supporting programmes — 2×2 grid */}
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: 14,
-          }}>
+          <div className="pl-prog-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}>
             {PROGRAMS.slice(1).map((p) => (
-              <article
-                key={p.num}
-                style={{
-                  position: "relative",
-                  overflow: "hidden",
-                  padding: "24px 22px 22px",
-                  background: "color-mix(in oklab, var(--paper) 4%, transparent)",
-                  border: "1px solid color-mix(in oklab, var(--paper) 12%, transparent)",
-                  borderRadius: 16,
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 10,
-                  minHeight: 220,
-                }}
-              >
-                <div aria-hidden="true" style={{
-                  position: "absolute", left: 22, right: 22, top: 0, height: 2,
-                  background: "color-mix(in oklab, var(--accent) 60%, transparent)",
-                  borderRadius: "0 0 999px 999px",
-                }} />
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
-                  <span className="serif" style={{
-                    fontSize: 40,
-                    lineHeight: 1,
-                    fontStyle: "italic",
-                    color: "var(--accent)",
-                    fontWeight: 400,
-                    letterSpacing: "-0.02em",
-                  }}>
+              <article key={p.num} className="pl-prog">
+                <div aria-hidden="true" className="pl-prog-bar" />
+                <div className="pl-prog-top">
+                  {/* fontSize:40 stays inline (safety-net selector). */}
+                  <span className="serif pl-prog-num" style={{ fontSize: 40 }}>
                     {p.num}
                   </span>
-                  <span style={{
-                    padding: "3px 9px",
-                    borderRadius: 999,
-                    background: "color-mix(in oklab, var(--paper) 6%, transparent)",
-                    border: "1px solid color-mix(in oklab, var(--paper) 14%, transparent)",
-                    fontFamily: "var(--font-mono)",
-                    fontSize: 9.5,
-                    letterSpacing: "0.14em",
-                    textTransform: "uppercase",
-                    color: "color-mix(in oklab, var(--paper) 70%, transparent)",
-                    whiteSpace: "nowrap",
-                  }}>
+                  <span className="pl-prog-when">
                     {p.cadence}
                   </span>
                 </div>
-                <h3 style={{ fontSize: 16, fontWeight: 600, lineHeight: 1.3, color: "var(--paper)", marginTop: 4 }}>
+                <h3 className="pl-prog-title">
                   {p.title}
                 </h3>
-                <p style={{
-                  fontSize: 13.5,
-                  lineHeight: 1.55,
-                  color: "color-mix(in oklab, var(--paper) 72%, transparent)",
-                }}>
+                <p className="pl-prog-body">
                   {p.body}
                 </p>
               </article>
             ))}
           </div>
 
-          <div style={{
-            marginTop: 32, paddingTop: 22,
-            borderTop: "1px solid color-mix(in oklab, var(--paper) 12%, transparent)",
-            display: "flex", flexWrap: "wrap", gap: 14, justifyContent: "space-between", alignItems: "center",
-            fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: "color-mix(in oklab, var(--paper) 60%, transparent)",
-          }}>
+          <div className="pl-prog-foot">
             <span>Schedule lives in the placement cell</span>
             <a
               href={`mailto:${DATA.contact.email}?subject=Placement%20cell%20schedule`}
-              style={{ color: "var(--accent)" }}
+              className="pl-accent"
             >
               {DATA.contact.email}
             </a>
@@ -959,7 +676,7 @@ export default async function Page() {
             <div>
               <div className="eyebrow">On-campus drives · Gallery</div>
               <h2 className="bipe-h2" style={{ marginTop: 14 }}>
-                <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
+                <span className="serif pl-em">
                   Placement drives,
                 </span>{" "}
                 in pictures.
@@ -977,13 +694,13 @@ export default async function Page() {
       {/* ====================================================================== */}
       {/* 7. VOICES                                                               */}
       {/* ====================================================================== */}
-      <section className="section" style={{ background: "var(--paper-2)", position: "relative", overflow: "hidden" }}>
-        <div className="container" style={{ position: "relative" }}>
+      <section className="section pl-sec-paper2">
+        <div className="container pl-rel">
           <div className="bipe-split" style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: 56, alignItems: "end", marginBottom: 44 }}>
             <div>
               <div className="eyebrow">Voices</div>
               <h2 className="bipe-h2" style={{ marginTop: 14 }}>
-                <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
+                <span className="serif pl-em">
                   Their words.
                 </span>{" "}
                 Not ours.
@@ -994,30 +711,16 @@ export default async function Page() {
             </p>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 18, maxWidth: 880, margin: "0 auto" }}>
+          <div className="pl-stack" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
             {PLACEMENT_VOICES.map((t) => (
-              <figure
-                key={t.name}
-                className="card"
-                style={{
-                  padding: "30px 28px 26px",
-                  display: "flex", flexDirection: "column", gap: 16,
-                  position: "relative",
-                  background: "var(--white)",
-                }}
-              >
-                <span className="serif" style={{
-                  position: "absolute", right: 22, top: 6,
-                  fontSize: 92, lineHeight: 1,
-                  color: "color-mix(in oklab, var(--brand) 18%, var(--paper))",
-                  fontStyle: "italic", pointerEvents: "none",
-                }}>“</span>
-                <blockquote style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--ink)", position: "relative" }}>
+              <figure key={t.name} className="card pl-voice">
+                <span className="serif pl-voice-mark">“</span>
+                <blockquote className="pl-voice-q">
                   {t.quote}
                 </blockquote>
-                <figcaption style={{ marginTop: "auto", paddingTop: 14, borderTop: "1px solid var(--line)" }}>
-                  <div style={{ fontWeight: 600, fontSize: 14 }}>{t.name}</div>
-                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.08em", color: "var(--ink-3)", textTransform: "uppercase", marginTop: 4 }}>
+                <figcaption className="pl-voice-cap">
+                  <div className="pl-voice-name">{t.name}</div>
+                  <div className="pl-voice-role">
                     {t.role}
                   </div>
                 </figcaption>
@@ -1030,19 +733,15 @@ export default async function Page() {
       {/* ====================================================================== */}
       {/* 7. THE PLACEMENT CELL                                                   */}
       {/* ====================================================================== */}
-      <section className="section" style={{ background: "var(--paper)", position: "relative", overflow: "hidden" }}>
-        <div aria-hidden="true" style={{
-          position: "absolute", right: -160, top: -120, width: 420, height: 420, borderRadius: "50%",
-          background: "color-mix(in oklab, var(--brand) 12%, transparent)",
-          filter: "blur(120px)", pointerEvents: "none",
-        }} />
+      <section className="section pl-sec-paper">
+        <div aria-hidden="true" className="pl-cell-blob" />
 
-        <div className="container" style={{ position: "relative" }}>
+        <div className="container pl-rel">
           <div className="bipe-split" style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: 64, alignItems: "start" }}>
             <div style={{ position: "sticky", top: 100 }}>
               <div className="eyebrow">The placement cell</div>
               <h2 className="bipe-h2" style={{ marginTop: 14, maxWidth: "16ch" }}>
-                <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
+                <span className="serif pl-em">
                   Placement cell.
                 </span>{" "}
                 What we actually do.
@@ -1055,15 +754,8 @@ export default async function Page() {
                   Photo + name + designation surface BIPE's named TPO so
                   families know who to ask for. Contact details below
                   cascade from DATA.contact.{phonePlacement,emailPlacement}. */}
-              <div style={{
-                marginTop: 28,
-                padding: "22px 22px 20px",
-                border: "1px solid var(--line)",
-                borderRadius: 16,
-                background: "var(--white)",
-                display: "flex", flexDirection: "column", gap: 16,
-              }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+              <div className="pl-tpo">
+                <div className="pl-tpo-head">
                   <NextImage
                     src="/faculty/amit-kumar-pal.png"
                     alt="Amit Kumar Pal — BIPE Training & Placement Officer"
@@ -1071,34 +763,25 @@ export default async function Page() {
                     height={72}
                     style={{ borderRadius: 14, objectFit: "cover", flexShrink: 0 }}
                   />
-                  <div style={{ minWidth: 0 }}>
-                    <div className="eyebrow" style={{ color: "var(--brand)" }}>Training &amp; Placement Officer</div>
-                    <div style={{ fontWeight: 700, fontSize: 18, marginTop: 4 }}>Amit Kumar Pal</div>
-                    <div style={{ fontSize: 12, color: "var(--ink-3)", marginTop: 2, lineHeight: 1.4 }}>
+                  <div className="pl-min0">
+                    <div className="eyebrow pl-c-brand">Training &amp; Placement Officer</div>
+                    <div className="pl-tpo-name">Amit Kumar Pal</div>
+                    <div className="pl-tpo-role">
                       Lecturer · Mechanical Engineering
                     </div>
                   </div>
                 </div>
 
-                <div style={{ height: 1, background: "var(--line)" }} />
+                <div className="pl-tpo-rule" />
 
-                <a href={`tel:${DATA.contact.phonePlacement}`} style={{ display: "inline-flex", alignItems: "center", gap: 10, fontWeight: 600, color: "var(--ink)" }}>
-                  <span style={{
-                    width: 28, height: 28, borderRadius: 8,
-                    background: "var(--brand-soft)", color: "var(--brand)",
-                    display: "inline-flex", alignItems: "center", justifyContent: "center",
-                  }}>
+                <a href={`tel:${DATA.contact.phonePlacement}`} className="pl-tpo-link">
+                  <span className="pl-tpo-ic">
                     <PhoneIcon />
                   </span>
                   {DATA.contact.phonePlacement}
                 </a>
-                <a href={`mailto:${DATA.contact.emailPlacement}`} style={{ display: "inline-flex", alignItems: "center", gap: 10, fontWeight: 600, color: "var(--ink)" }}>
-                  <span style={{
-                    width: 28, height: 28, borderRadius: 8,
-                    background: "var(--brand-soft)", color: "var(--brand)",
-                    display: "inline-flex", alignItems: "center", justifyContent: "center",
-                    fontSize: 14, fontWeight: 700,
-                  }}>@</span>
+                <a href={`mailto:${DATA.contact.emailPlacement}`} className="pl-tpo-link">
+                  <span className="pl-tpo-ic pl-tpo-at">@</span>
                   {DATA.contact.emailPlacement}
                 </a>
               </div>
@@ -1112,68 +795,23 @@ export default async function Page() {
                 gap: 14,
               }}>
                 {CELL_POINTS.map((c, i) => (
-                  <div
-                    key={c.num}
-                    className="card"
-                    style={{
-                      position: "relative",
-                      overflow: "hidden",
-                      padding: "26px 24px 22px",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 12,
-                      minHeight: 220,
-                    }}
-                  >
+                  // Odd jobs swap the brand stripe/number for accent (pl-job-alt).
+                  <div key={c.num} className={i % 2 === 0 ? "card pl-job" : "card pl-job pl-job-alt"}>
                     {/* Top accent stripe — alternates brand / accent */}
-                    <div aria-hidden="true" style={{
-                      position: "absolute",
-                      left: 24, right: 24, top: 0,
-                      height: 2,
-                      background: i % 2 === 0 ? "var(--brand)" : "var(--accent)",
-                      borderRadius: "0 0 999px 999px",
-                    }} />
-                    <div style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "baseline",
-                      gap: 10,
-                    }}>
-                      <span className="serif" style={{
-                        fontSize: 48,
-                        lineHeight: 0.9,
-                        fontStyle: "italic",
-                        color: i % 2 === 0 ? "var(--brand)" : "var(--accent-deep)",
-                        fontWeight: 400,
-                        letterSpacing: "-0.02em",
-                      }}>
+                    <div aria-hidden="true" className="pl-job-bar" />
+                    <div className="pl-job-top">
+                      {/* fontSize:48 stays inline (safety-net selector). */}
+                      <span className="serif pl-job-num" style={{ fontSize: 48 }}>
                         {c.num}
                       </span>
-                      <span style={{
-                        fontFamily: "var(--font-mono)",
-                        fontSize: 9.5,
-                        letterSpacing: "0.16em",
-                        textTransform: "uppercase",
-                        color: "var(--ink-3)",
-                      }}>
+                      <span className="pl-job-tag">
                         Job {c.num}/04
                       </span>
                     </div>
-                    <h3 style={{
-                      fontSize: 17,
-                      fontWeight: 600,
-                      lineHeight: 1.3,
-                      color: "var(--ink)",
-                      letterSpacing: "-0.01em",
-                    }}>
+                    <h3 className="pl-job-title">
                       {c.title}
                     </h3>
-                    <p style={{
-                      fontSize: 13.5,
-                      lineHeight: 1.6,
-                      color: "var(--ink-2)",
-                      marginTop: 0,
-                    }}>
+                    <p className="pl-job-body">
                       {c.body}
                     </p>
                   </div>
@@ -1216,88 +854,46 @@ export default async function Page() {
       {/* ====================================================================== */}
       <section className="section" style={{ paddingTop: 48 }}>
         <div className="container">
-          <div style={{
-            position: "relative",
-            background: "var(--ink)",
-            color: "var(--paper)",
-            borderRadius: 28,
-            overflow: "hidden",
-            minHeight: 520,
-          }}>
-            <div aria-hidden="true" style={{
-              position: "absolute", inset: 0, opacity: 0.05,
-              backgroundImage: "linear-gradient(var(--paper) 1px, transparent 1px), linear-gradient(90deg, var(--paper) 1px, transparent 1px)",
-              backgroundSize: "72px 72px", pointerEvents: "none",
-            }} />
-            <div aria-hidden="true" style={{
-              position: "absolute", left: -160, bottom: -160, width: 520, height: 520, borderRadius: "50%",
-              background: "radial-gradient(circle, color-mix(in oklab, var(--brand) 55%, transparent), transparent 70%)",
-              pointerEvents: "none",
-            }} />
-            <div aria-hidden="true" style={{
-              position: "absolute", right: -120, top: -120, width: 380, height: 380, borderRadius: "50%",
-              background: "radial-gradient(circle, color-mix(in oklab, var(--accent) 45%, transparent), transparent 70%)",
-              pointerEvents: "none",
-            }} />
+          {/* Inline styles left on this card are the ones globals.css's
+              mobile safety nets key on ([style*="min-height:520px"],
+              padding:64px…, font-size clamp(48px…)/30px, margin-top:48px,
+              grid-template-columns) — see placements.css. */}
+          <div className="pl-cta" style={{ minHeight: 520 }}>
+            <div aria-hidden="true" className="pl-cta-grid" />
+            <div aria-hidden="true" className="pl-cta-glow1" />
+            <div aria-hidden="true" className="pl-cta-glow2" />
 
-            <div style={{
-              position: "relative",
-              padding: "22px 40px",
-              borderBottom: "1px solid color-mix(in oklab, var(--paper) 12%, transparent)",
-              display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16,
-            }}>
-              <div className="row" style={{ gap: 14, alignItems: "center" }}>
-                <span style={{
-                  width: 8, height: 8, borderRadius: "50%", background: "var(--accent)",
-                  boxShadow: "0 0 0 4px color-mix(in oklab, var(--accent) 25%, transparent)",
-                  animation: "pulse 2s infinite",
-                }} />
-                <span style={{
-                  fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.16em",
-                  textTransform: "uppercase",
-                  color: "color-mix(in oklab, var(--paper) 75%, transparent)",
-                }}>
+            <div className="pl-cta-bar">
+              <div className="row pl-cta-status">
+                <span className="pl-cta-pulse" />
+                <span className="pl-cta-open">
                   Placement cell · Open · {OFFICE_HOURS_COMPACT}
                 </span>
               </div>
-              <div style={{
-                fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.14em",
-                color: "color-mix(in oklab, var(--paper) 55%, transparent)",
-              }}>
+              <div className="pl-cta-tag">
                 BIPE / PLACEMENTS · 16
               </div>
             </div>
 
             <div className="bipe-split" style={{ position: "relative", display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 0, minHeight: 420 }}>
-              <div style={{ padding: "64px 56px 48px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+              <div className="pl-cta-left" style={{ padding: "64px 56px 48px" }}>
                 <div>
-                  <div style={{
-                    fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.14em",
-                    textTransform: "uppercase", color: "var(--accent)",
-                  }}>
+                  <div className="pl-cta-kicker">
                     One last step
                   </div>
-                  <h2 style={{
-                    fontSize: "clamp(48px, 5.4vw, 84px)",
-                    lineHeight: 0.96, fontWeight: 600, letterSpacing: "-0.03em",
-                    marginTop: 22, color: "var(--paper)",
-                  }}>
-                    <span className="serif" style={{ color: "var(--accent)", fontStyle: "italic", fontWeight: 400 }}>
+                  <h2 className="pl-cta-h" style={{ fontSize: "clamp(48px, 5.4vw, 84px)" }}>
+                    <span className="serif pl-em-accent">
                       Place yourself.
                     </span>
                     <br />
                     Then start training others.
                   </h2>
-                  <p style={{
-                    marginTop: 24, fontSize: 18, lineHeight: 1.55,
-                    color: "color-mix(in oklab, var(--paper) 72%, transparent)",
-                    maxWidth: "44ch",
-                  }}>
+                  <p className="pl-cta-p">
                     {formatPlacements(PLACEMENT_STATS.totalPlacements)} alumni walked this floor before you. The placement cell is a continuation of admissions — start the conversation now.
                   </p>
                 </div>
 
-                <div className="row" style={{ marginTop: 48, gap: 24, flexWrap: "wrap", alignItems: "center" }}>
+                <div className="row pl-cta-stats" style={{ marginTop: 48 }}>
                   {[
                     { num: formatPlacements(PLACEMENT_STATS.totalPlacements), l: "placed" },
                     { num: String(PLACEMENT_STATS.totalRecruiters), l: "recruiters" },
@@ -1306,124 +902,69 @@ export default async function Page() {
                   ].map((s, i) => (
                     <React.Fragment key={s.l}>
                       <div>
-                        <div style={{
-                          fontFamily: "var(--font-display, var(--font-serif))",
-                          fontStyle: "italic", fontSize: 30, lineHeight: 1, color: "var(--paper)",
-                        }}>
+                        <div className="pl-cta-num" style={{ fontSize: 30 }}>
                           {s.num}
                         </div>
-                        <div style={{
-                          fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.12em",
-                          textTransform: "uppercase",
-                          color: "color-mix(in oklab, var(--paper) 55%, transparent)",
-                          marginTop: 4,
-                        }}>
+                        <div className="pl-cta-lbl">
                           {s.l}
                         </div>
                       </div>
-                      {i < 3 && <span style={{ width: 1, height: 36, background: "color-mix(in oklab, var(--paper) 14%, transparent)" }} />}
+                      {i < 3 && <span className="pl-cta-sep" />}
                     </React.Fragment>
                   ))}
                 </div>
               </div>
 
-              <div style={{
-                padding: "64px 56px 48px",
-                display: "flex", flexDirection: "column", gap: 14,
-                justifyContent: "center",
-                borderLeft: "1px solid color-mix(in oklab, var(--paper) 10%, transparent)",
-                position: "relative",
-              }}>
-                <div style={{
-                  fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "color-mix(in oklab, var(--paper) 55%, transparent)",
-                  marginBottom: 8,
-                }}>
+              <div className="pl-cta-right" style={{ padding: "64px 56px 48px" }}>
+                <div className="pl-cta-choose">
                   Choose your path
                 </div>
 
-                <Link href="/apply" style={{
-                  display: "grid", gridTemplateColumns: "auto 1fr auto", gap: 16, alignItems: "center",
-                  padding: "22px 24px", borderRadius: 14,
-                  background: "var(--paper)", color: "var(--ink)",
-                  textDecoration: "none",
-                  transition: "transform .25s var(--ease)",
-                }}>
-                  <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--ink-3)" }}>01</span>
+                <Link href="/apply" className="pl-path pl-path-main" style={{ gridTemplateColumns: "auto 1fr auto" }}>
+                  <span className="pl-path-n">01</span>
                   <div>
-                    <div style={{ fontWeight: 600, fontSize: 17 }}>Enquire for 2027-28</div>
-                    <div style={{ fontSize: 12, color: "var(--ink-3)", marginTop: 2 }}>Single-step form · 5 minutes</div>
+                    <div className="pl-path-t">Enquire for 2027-28</div>
+                    <div className="pl-path-s">Single-step form · 5 minutes</div>
                   </div>
                   <ArrowIcon size={18} />
                 </Link>
 
-                <a href={DATA.contact.whatsapp} target="_blank" rel="noopener noreferrer" style={{
-                  display: "grid", gridTemplateColumns: "auto 1fr auto", gap: 16, alignItems: "center",
-                  padding: "22px 24px", borderRadius: 14,
-                  background: "color-mix(in oklab, var(--paper) 8%, transparent)",
-                  border: "1px solid color-mix(in oklab, var(--paper) 14%, transparent)",
-                  color: "var(--paper)",
-                  textDecoration: "none",
-                  transition: "background .25s var(--ease)",
-                }}>
-                  <span style={{
-                    fontFamily: "var(--font-mono)", fontSize: 11,
-                    color: "color-mix(in oklab, var(--paper) 55%, transparent)",
-                  }}>
+                <a href={DATA.contact.whatsapp} target="_blank" rel="noopener noreferrer" className="pl-path" style={{ gridTemplateColumns: "auto 1fr auto" }}>
+                  <span className="pl-path-n">
                     02
                   </span>
                   <div>
-                    <div style={{ fontWeight: 600, fontSize: 17 }}>Talk on WhatsApp</div>
-                    <div style={{ fontSize: 12, color: "color-mix(in oklab, var(--paper) 55%, transparent)", marginTop: 2 }}>
+                    <div className="pl-path-t">Talk on WhatsApp</div>
+                    <div className="pl-path-s">
                       Same-day reply · EN / हिं
                     </div>
                   </div>
-                  <span style={{
-                    width: 28, height: 28, borderRadius: "50%", background: "#25D366", color: "#0A1A3F",
-                    display: "flex", alignItems: "center", justifyContent: "center",
-                  }}>
+                  <span className="pl-wa">
                     <WhatsAppIcon />
                   </span>
                 </a>
 
-                <Link href="/visit" style={{
-                  display: "grid", gridTemplateColumns: "auto 1fr auto", gap: 16, alignItems: "center",
-                  padding: "22px 24px", borderRadius: 14,
-                  background: "color-mix(in oklab, var(--paper) 8%, transparent)",
-                  border: "1px solid color-mix(in oklab, var(--paper) 14%, transparent)",
-                  color: "var(--paper)",
-                  textDecoration: "none",
-                  transition: "background .25s var(--ease)",
-                }}>
-                  <span style={{
-                    fontFamily: "var(--font-mono)", fontSize: 11,
-                    color: "color-mix(in oklab, var(--paper) 55%, transparent)",
-                  }}>
+                <Link href="/visit" className="pl-path" style={{ gridTemplateColumns: "auto 1fr auto" }}>
+                  <span className="pl-path-n">
                     03
                   </span>
                   <div>
-                    <div style={{ fontWeight: 600, fontSize: 17 }}>Visit campus</div>
-                    <div style={{ fontSize: 12, color: "color-mix(in oklab, var(--paper) 55%, transparent)", marginTop: 2 }}>
+                    <div className="pl-path-t">Visit campus</div>
+                    <div className="pl-path-s">
                       Cantt → campus · ~35 min by auto
                     </div>
                   </div>
                   <ArrowIcon size={18} />
                 </Link>
 
-                <div style={{
-                  marginTop: 18, paddingTop: 18,
-                  borderTop: "1px solid color-mix(in oklab, var(--paper) 10%, transparent)",
-                  fontSize: 12, color: "color-mix(in oklab, var(--paper) 55%, transparent)",
-                  display: "flex", justifyContent: "space-between", alignItems: "center",
-                }}>
+                <div className="pl-cta-foot">
                   <span>
                     Or call{" "}
-                    <a href={`tel:${DATA.contact.phone}`} style={{ color: "var(--paper)", textDecoration: "none", fontWeight: 600 }}>
+                    <a href={`tel:${DATA.contact.phone}`} className="pl-cta-tel">
                       {DATA.contact.phone}
                     </a>
                   </span>
-                  <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.1em" }}>{OFFICE_HOURS_COMPACT}</span>
+                  <span className="pl-cta-hours">{OFFICE_HOURS_COMPACT}</span>
                 </div>
               </div>
             </div>

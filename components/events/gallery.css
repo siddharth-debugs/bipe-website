@@ -1,0 +1,102 @@
+/* Filter chips + status row shared by EventsGallery and PlacementsGallery.
+ * These were identical inline style objects on every chip; each rule here
+ * reproduces those declarations exactly. Doubled class selectors give them
+ * (0,2,0) specificity, as the inline styles used to beat single-class rules.
+ * Do not use "card", "nav-", "font-mono", "bipe-grid" or "bipe-split" in
+ * class names: globals.css matches on those substrings. */
+
+.gal-filters.gal-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gal-row.gal-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.gal-row-label.gal-row-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  flex-shrink: 0;
+  min-width: 60px;
+}
+.gal-chips.gal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gal-chip.gal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background-color: var(--white);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.gal-chip.gal-chip-on {
+  border: 1px solid var(--brand);
+  background-color: var(--brand);
+  color: var(--paper);
+  font-weight: 600;
+}
+.gal-chip-count.gal-chip-count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+.gal-chip-on .gal-chip-count { color: color-mix(in oklab, var(--paper) 75%, transparent); }
+
+.gal-status.gal-status {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.gal-status-text.gal-status-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.gal-reset.gal-reset {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand);
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  border-bottom: 1px solid var(--brand);
+}
+
+/* At <=480px globals.css keeps monospace text from breaking mid-word via
+ * [style*="font-mono"]; these elements no longer carry the font inline. */
+@media (max-width: 480px) {
+  .gal-row-label.gal-row-label,
+  .gal-chip-count.gal-chip-count,
+  .gal-status-text.gal-status-text,
+  .gal-reset.gal-reset {
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+  }
+}

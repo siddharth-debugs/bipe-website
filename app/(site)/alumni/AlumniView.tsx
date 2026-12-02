@@ -14,6 +14,7 @@ import {
   AlumniContactRequestModal,
   type AlumniTarget,
 } from "@/components/forms/AlumniContactRequestForm";
+import "./alumni.css";
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -39,6 +40,9 @@ function hashHue(s: string): number {
 
 function Avatar({ name, photo, size = 56 }: { name: string; photo?: string; size?: number }) {
   const hue = hashHue(name);
+  // Fixed styling lives in alumni.css (.al-av*); only the per-person size
+  // and gradient stay inline.
+  const background = `linear-gradient(135deg, hsl(${hue} 60% 56%) 0%, hsl(${(hue + 38) % 360} 64% 42%) 100%)`;
   // Real photo (Cloudinary delivers AVIF/WebP via f_auto,q_auto already
   // baked into the URL). Falls back to the gradient initials tile if the
   // photo fails to load — guards against any 404s.
@@ -51,36 +55,15 @@ function Avatar({ name, photo, size = 56 }: { name: string; photo?: string; size
         width={size}
         height={size}
         loading="lazy"
-        style={{
-          width: size,
-          height: size,
-          borderRadius: "50%",
-          objectFit: "cover",
-          flexShrink: 0,
-          boxShadow: "0 4px 12px -3px rgba(10,26,63,0.18)",
-          background: `linear-gradient(135deg, hsl(${hue} 60% 56%) 0%, hsl(${(hue + 38) % 360} 64% 42%) 100%)`,
-        }}
+        className="al-av al-av-img"
+        style={{ width: size, height: size, background }}
       />
     );
   }
   return (
     <div
-      style={{
-        width: size,
-        height: size,
-        borderRadius: "50%",
-        background: `linear-gradient(135deg, hsl(${hue} 60% 56%) 0%, hsl(${(hue + 38) % 360} 64% 42%) 100%)`,
-        color: "#fff",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        fontFamily: "var(--font-mono)",
-        fontSize: size * 0.34,
-        fontWeight: 700,
-        letterSpacing: "0.02em",
-        flexShrink: 0,
-        boxShadow: "0 4px 12px -3px rgba(10,26,63,0.18)",
-      }}
+      className="al-av al-av-txt"
+      style={{ width: size, height: size, background, fontSize: size * 0.34 }}
       aria-hidden="true"
     >
       {initials(name)}
@@ -91,11 +74,14 @@ function Avatar({ name, photo, size = 56 }: { name: string; photo?: string; size
 // ─── Component ─────────────────────────────────────────────────────────────
 
 /**
- * Optional `alumni` prop: when the server page passes a list (sourced
- * from /api/v1/content/alumni/) it overrides the bundled manifest so
- * admin edits show without a rebuild. The drives, year/branch facet
+ * Optional `alumni` prop: originally, when the server page passed a list
+ * (sourced from /api/v1/content/alumni/) it overrode the bundled manifest
+ * so admin edits showed without a rebuild. The drives, year/branch facet
  * lists and headline stats still come from the manifest — those are
  * not currently first-class entities in the backend.
+ *
+ * Since 2 Dec 2026 the page no longer passes it (see page.tsx): an
+ * ignored prop still costs its full JSON in the HTML.
  */
 export function AlumniView({ alumni: _backendAlumni }: { alumni?: Alumnus[] } = {}) {
   // 29 May 2026 — pinned to the manifest. Previously this fell back
@@ -177,7 +163,7 @@ export function AlumniView({ alumni: _backendAlumni }: { alumni?: Alumnus[] } = 
   }
 
   return (
-    <div className="page-enter">
+    <div className="page-enter al-page">
       {/* ====================================================================== */}
       {/* 1. EDITORIAL HERO                                                       */}
       {/* ====================================================================== */}
@@ -513,85 +499,25 @@ export function AlumniView({ alumni: _backendAlumni }: { alumni?: Alumnus[] } = 
               {filtered.slice(0, visible).map((a) => (
                 <article
                   key={a.id}
-                  className="card"
-                  style={{
-                    padding: 18,
-                    display: "grid",
-                    gridTemplateColumns: "auto 1fr",
-                    gap: 14,
-                    alignItems: "start",
-                    background: "var(--white)",
-                    position: "relative",
-                    opacity: a.status === "offered" ? 0.82 : 1,
-                  }}
+                  className={a.status === "offered" ? "card al-person al-person-offered" : "card al-person"}
                 >
                   {a.status === "offered" && (
-                    <span
-                      style={{
-                        position: "absolute",
-                        top: 10,
-                        right: 10,
-                        padding: "2px 8px",
-                        borderRadius: 999,
-                        background: "color-mix(in oklab, var(--accent) 18%, var(--white))",
-                        color: "var(--accent-deep, var(--accent))",
-                        border: "1px solid color-mix(in oklab, var(--accent) 36%, transparent)",
-                        fontFamily: "var(--font-mono)",
-                        fontSize: 9,
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        fontWeight: 700,
-                      }}
-                    >
+                    <span className="al-badge">
                       Offered
                     </span>
                   )}
                   <Avatar name={a.name} photo={(a as Alumnus & { photo?: string }).photo} />
-                  <div style={{ minWidth: 0 }}>
+                  <div className="al-body">
                     <div
-                      style={{
-                        fontWeight: 700,
-                        fontSize: 14.5,
-                        letterSpacing: "-0.005em",
-                        color: "var(--ink)",
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        paddingRight: a.status === "offered" ? 56 : 0,
-                      }}
+                      className={a.status === "offered" ? "al-name al-name-offered" : "al-name"}
                       title={a.name}
                     >
                       {a.name}
                     </div>
-                    <div
-                      style={{
-                        marginTop: 4,
-                        fontSize: 12,
-                        color: "var(--ink-3)",
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                      }}
-                      title={a.branch}
-                    >
+                    <div className="al-meta" title={a.branch}>
                       {shortBranch(a.branch)} · {a.year}
                     </div>
-                    <div
-                      style={{
-                        marginTop: 8,
-                        paddingTop: 8,
-                        borderTop: "1px dashed var(--line-2, var(--line))",
-                        fontFamily: "var(--font-mono)",
-                        fontSize: 11,
-                        letterSpacing: "0.06em",
-                        color: "var(--brand)",
-                        fontWeight: 600,
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                      }}
-                      title={a.company}
-                    >
+                    <div className="al-co" title={a.company}>
                       → {a.company}
                     </div>
                     {/* Request introduction CTA — opens the modal pre-loaded
@@ -601,22 +527,7 @@ export function AlumniView({ alumni: _backendAlumni }: { alumni?: Alumnus[] } = 
                     <button
                       type="button"
                       onClick={() => openRequest(a)}
-                      style={{
-                        marginTop: 10,
-                        padding: 0,
-                        background: "none",
-                        border: "none",
-                        color: "var(--brand)",
-                        fontFamily: "var(--font-mono)",
-                        fontSize: 10.5,
-                        letterSpacing: "0.12em",
-                        textTransform: "uppercase",
-                        fontWeight: 700,
-                        cursor: "pointer",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 4,
-                      }}
+                      className="al-ask"
                       aria-label={`Request introduction to ${a.name}`}
                     >
                       Request introduction
@@ -701,93 +612,35 @@ export function AlumniView({ alumni: _backendAlumni }: { alumni?: Alumnus[] } = 
                 (a) => a.company === d.company && a.driveDate === d.date,
               );
               return (
-                <div
-                  key={key}
-                  style={{
-                    borderTop: i === 0 ? "none" : "1px solid var(--line)",
-                    background: open ? "var(--paper-2)" : "var(--white)",
-                    transition: "background .2s",
-                  }}
-                >
+                <div key={key} className={open ? "al-drive al-drive-open" : "al-drive"}>
                   <button
                     type="button"
                     onClick={() =>
                       setOpenDrives((p) => ({ ...p, [key]: !p[key] }))
                     }
-                    className="bipe-drive-row"
-                    style={{
-                      width: "100%",
-                      padding: "18px 22px",
-                      display: "grid",
-                      gridTemplateColumns: "auto 1fr auto auto",
-                      gap: 18,
-                      alignItems: "center",
-                      background: "transparent",
-                      border: "none",
-                      cursor: "pointer",
-                      textAlign: "left",
-                      color: "var(--ink)",
-                      fontFamily: "var(--font-sans)",
-                    }}
+                    className="bipe-drive-row al-drive-btn"
                   >
-                    <div
-                      className="serif"
-                      style={{
-                        fontStyle: "italic",
-                        fontSize: 28,
-                        color: "var(--brand)",
-                        minWidth: 50,
-                      }}
-                    >
+                    <div className="serif al-drive-num">
                       {String(i + 1).padStart(2, "0")}
                     </div>
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: 16 }}>{d.company}</div>
-                      <div
-                        style={{
-                          marginTop: 4,
-                          fontFamily: "var(--font-mono)",
-                          fontSize: 11,
-                          letterSpacing: "0.1em",
-                          color: "var(--ink-3)",
-                        }}
-                      >
+                      <div className="al-drive-co">{d.company}</div>
+                      <div className="al-drive-date">
                         {d.date}
                         {d.year && !d.date.includes(String(d.year)) ? ` · ${d.year}` : ""}
                       </div>
                     </div>
-                    <div style={{ display: "flex", gap: 6, whiteSpace: "nowrap" }}>
-                      <span className="pill pill-accent" style={{ fontSize: 10 }}>
+                    <div className="al-drive-pills">
+                      <span className="pill pill-accent al-drive-pill">
                         {d.joined} joined
                       </span>
                       {d.offered > 0 && (
-                        <span
-                          className="pill"
-                          style={{
-                            fontSize: 10,
-                            background: "color-mix(in oklab, var(--accent) 14%, var(--white))",
-                            color: "var(--accent-deep, var(--accent))",
-                            border: "1px solid color-mix(in oklab, var(--accent) 30%, transparent)",
-                          }}
-                        >
+                        <span className="pill al-drive-pill al-drive-pill-off">
                           {d.offered} offered
                         </span>
                       )}
                     </div>
-                    <div
-                      style={{
-                        width: 32,
-                        height: 32,
-                        borderRadius: "50%",
-                        background: open ? "var(--brand)" : "var(--brand-soft)",
-                        color: open ? "#fff" : "var(--brand)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        transition: "background .2s, transform .25s",
-                        transform: open ? "rotate(180deg)" : "rotate(0deg)",
-                      }}
-                    >
+                    <div className={open ? "al-drive-chev al-drive-chev-open" : "al-drive-chev"}>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                         <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
@@ -1055,20 +908,7 @@ function Pill({
     <button
       type="button"
       onClick={onClick}
-      style={{
-        padding: "8px 14px",
-        borderRadius: 999,
-        border: "1px solid",
-        borderColor: active ? "var(--brand)" : "var(--line)",
-        background: active ? "var(--brand)" : "var(--white)",
-        color: active ? "#fff" : "var(--ink)",
-        fontSize: 12.5,
-        fontWeight: 600,
-        cursor: "pointer",
-        whiteSpace: "nowrap",
-        transition: "background .15s, border-color .15s, color .15s",
-        fontFamily: "var(--font-sans)",
-      }}
+      className={active ? "al-pill al-pill-on" : "al-pill"}
     >
       {children}
     </button>

@@ -1,0 +1,27 @@
+/* Avatar (components/ui/Avatar.tsx) — the fixed part of its styling.
+ * Size-dependent values (width, height, font-size) stay inline on the
+ * element; everything here used to be repeated inline on every avatar.
+ * Do not use "card", "nav-", "font-mono", "bipe-grid" or "bipe-split" in
+ * class names: globals.css matches on those substrings. */
+.ui-avatar {
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ui-avatar-square { border-radius: 14px; }
+.ui-avatar-initials {
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+/* Four deterministic tints, picked from the name (see tintIndex). */
+.ui-avatar-t0 { background-image: linear-gradient(135deg, color-mix(in oklab, var(--brand) 80%, var(--accent)) 0%, var(--brand-deep) 100%); }
+.ui-avatar-t1 { background-image: linear-gradient(135deg, color-mix(in oklab, var(--accent) 70%, var(--brand)) 0%, color-mix(in oklab, var(--accent-deep) 80%, var(--ink)) 100%); }
+.ui-avatar-t2 { background-image: linear-gradient(135deg, color-mix(in oklab, var(--brand) 60%, var(--ink)) 0%, var(--ink) 100%); }
+.ui-avatar-t3 { background-image: linear-gradient(135deg, color-mix(in oklab, var(--accent) 60%, var(--ink)) 0%, var(--brand-deep) 100%); }
