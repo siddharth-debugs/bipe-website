@@ -121,9 +121,12 @@ export const Footer = ({ contact }: { contact?: FooterContact } = {}) => {
           }}>
             {/* Logo + height-matched institute name (mirrors header BrandMark) */}
             <div style={{ display: "inline-flex", alignItems: "center", gap: 14, flexShrink: 0 }}>
+              {/* Non-empty alt for Bing Site Scan, which reports alt="" as
+                  "missing" on every page; aria-hidden keeps screen readers
+                  from announcing it next to the institute name. */}
               <Image
                 src="/bipe-logo.svg"
-                alt=""
+                alt="BIPE logo"
                 aria-hidden="true"
                 width={2162}
                 height={2497}
