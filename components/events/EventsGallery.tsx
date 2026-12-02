@@ -10,9 +10,19 @@ import {
   type EventCategory,
 } from "@/lib/events-gallery";
 import { Lightbox } from "./Lightbox";
+import "./gallery.css";
 
 type CategoryFilter = EventCategory | "All";
 type YearFilter = number | "All";
+
+/**
+ * Tiles rendered per "page". The server-rendered HTML carries only the
+ * first page: rendering all 463 tiles (each an <img> with an 8-width
+ * srcset) made /events ~970 KB of HTML. 24 keeps the masonry columns even
+ * at 4, 3, 2 and 1 columns. Gallery photos are not search-critical — the
+ * event names and descriptions above are, and they stay in the HTML.
+ */
+const PAGE_SIZE = 24;
 
 /**
  * Pinterest-style masonry gallery of college events.
@@ -20,12 +30,17 @@ type YearFilter = number | "All";
  * - Filter chips (category + year) above the grid
  * - CSS-columns masonry — preserves intrinsic aspect ratios; tiles flow
  *   into 2/3/4 columns depending on viewport width
- * - Click a tile → custom lightbox with prev/next + keyboard nav
+ * - First PAGE_SIZE tiles of the current filter, then a "Show more"
+ *   button reveals the next batch (same control as the campus labs
+ *   gallery); changing a filter goes back to the first batch
+ * - Click a tile → custom lightbox with prev/next + keyboard nav, over
+ *   the WHOLE filtered set, not just the revealed tiles
  */
 export function EventsGallery() {
   const [category, setCategory] = useState<CategoryFilter>("All");
   const [year, setYear] = useState<YearFilter>("All");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [visible, setVisible] = useState<number>(PAGE_SIZE);
 
   const filtered = useMemo(() => {
     return EVENT_PHOTOS.filter((p) => {
@@ -34,6 +49,17 @@ export function EventsGallery() {
       return true;
     });
   }, [category, year]);
+
+  // A new filter starts from its first batch again (render-time reset, the
+  // same pattern as LabsGallery — no effect, no extra paint).
+  const filterKey = `${category}|${year}`;
+  const [lastFilterKey, setLastFilterKey] = useState(filterKey);
+  if (filterKey !== lastFilterKey) {
+    setLastFilterKey(filterKey);
+    setVisible(PAGE_SIZE);
+  }
+  const shown = filtered.slice(0, visible);
+  const remaining = filtered.length - shown.length;
 
   // Reset lightbox if its target falls outside the filtered set
   // Self-clearing correction, so it belongs in render rather than an
@@ -62,8 +88,8 @@ export function EventsGallery() {
 
   return (
     <>
-      {/* Filter strips */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      {/* Filter strips (styles: ./gallery.css) */}
+      <div className="gal-filters">
         <FilterRow
           label="Category"
           chips={[
@@ -94,27 +120,8 @@ export function EventsGallery() {
         />
       </div>
 
-      <div
-        style={{
-          marginTop: 18,
-          paddingTop: 14,
-          borderTop: "1px solid var(--line)",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "baseline",
-          flexWrap: "wrap",
-          gap: 12,
-        }}
-      >
-        <span
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: 11,
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: "var(--ink-3)",
-          }}
-        >
+      <div className="gal-status">
+        <span className="gal-status-text">
           Showing {filtered.length} {filtered.length === 1 ? "photo" : "photos"}
           {category !== "All" && <> · {EVENT_CATEGORY_LABELS[category]}</>}
           {year !== "All" && <> · {year}</>}
@@ -126,18 +133,7 @@ export function EventsGallery() {
               setCategory("All");
               setYear("All");
             }}
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: 11,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "var(--brand)",
-              background: "transparent",
-              border: "none",
-              cursor: "pointer",
-              padding: 0,
-              borderBottom: "1px solid var(--brand)",
-            }}
+            className="gal-reset"
           >
             Reset filters
           </button>
@@ -149,7 +145,7 @@ export function EventsGallery() {
         className="bipe-masonry"
         style={{ marginTop: 22 }}
       >
-        {filtered.map((photo, i) => (
+        {shown.map((photo, i) => (
           <button
             key={photo.src}
             type="button"
@@ -192,6 +188,20 @@ export function EventsGallery() {
         )}
       </div>
 
+      {/* Show more — only while the current filter still has hidden tiles. */}
+      {remaining > 0 && (
+        <div className="bipe-labs-more">
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={() => setVisible((v) => v + PAGE_SIZE)}
+          >
+            Show {Math.min(remaining, PAGE_SIZE)} more photos
+            <span className="bipe-labs-more-count">+{remaining}</span>
+          </button>
+        </div>
+      )}
+
       <Lightbox
         photos={filtered}
         index={lightboxIndex}
@@ -217,28 +227,11 @@ function FilterRow<T extends string | number>({
   onChange: (next: T | "All") => void;
 }) {
   return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 14,
-        flexWrap: "wrap",
-      }}
-    >
-      <span
-        style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: 10,
-          letterSpacing: "0.16em",
-          textTransform: "uppercase",
-          color: "var(--ink-3)",
-          flexShrink: 0,
-          minWidth: 60,
-        }}
-      >
+    <div className="gal-row">
+      <span className="gal-row-label">
         {label}
       </span>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+      <div className="gal-chips">
         {chips.map((c) => {
           const on = c.value === active;
           return (
@@ -246,34 +239,10 @@ function FilterRow<T extends string | number>({
               key={String(c.value)}
               type="button"
               onClick={() => onChange(c.value)}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "7px 14px",
-                borderRadius: 999,
-                border: on
-                  ? "1px solid var(--brand)"
-                  : "1px solid var(--line-2)",
-                background: on ? "var(--brand)" : "var(--white)",
-                color: on ? "var(--paper)" : "var(--ink-2)",
-                fontSize: 13,
-                fontWeight: on ? 600 : 500,
-                cursor: "pointer",
-                transition: "background .15s, color .15s, border-color .15s",
-              }}
+              className={on ? "gal-chip gal-chip-on" : "gal-chip"}
             >
               <span>{c.label}</span>
-              <span
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 10,
-                  letterSpacing: "0.06em",
-                  color: on
-                    ? "color-mix(in oklab, var(--paper) 75%, transparent)"
-                    : "var(--ink-3)",
-                }}
-              >
+              <span className="gal-chip-count">
                 {c.count}
               </span>
             </button>

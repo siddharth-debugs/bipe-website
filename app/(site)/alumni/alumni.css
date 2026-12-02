@@ -1,0 +1,217 @@
+/* /alumni — styles for the repeated directory and drive-history markup.
+ *
+ * These were inline style={{}} objects repeated on every card, filter pill
+ * and drive row (~50 KB of the page's HTML). Each rule below reproduces the
+ * old inline declarations exactly; values that vary per item (avatar size
+ * and colour) stay inline in AlumniView.tsx.
+ *
+ * Everything is scoped under .al-page so a rule's specificity (0,2,0) beats
+ * the single-class rules the inline styles used to beat (.card, .pill,
+ * `.container *`). !important rules in globals.css still win, exactly as
+ * they did over the inline styles.
+ *
+ * Do not use "card", "nav-", "font-mono", "bipe-grid" or "bipe-split" in
+ * class names here: globals.css matches on those substrings.
+ */
+
+/* ── Filter pills ─────────────────────────────────────────────────── */
+.al-page .al-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid;
+  border-color: var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, border-color .15s, color .15s;
+  font-family: var(--font-sans);
+}
+.al-page .al-pill-on {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+/* ── Directory cards ──────────────────────────────────────────────── */
+.al-page .al-person {
+  padding: 18px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: start;
+  background: var(--white);
+  position: relative;
+  opacity: 1;
+}
+.al-page .al-person-offered { opacity: 0.82; }
+.al-page .al-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--accent) 18%, var(--white));
+  color: var(--accent-deep, var(--accent));
+  border: 1px solid color-mix(in oklab, var(--accent) 36%, transparent);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.al-page .al-av {
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px -3px rgba(10,26,63,0.18);
+}
+.al-page .al-av-img { object-fit: cover; }
+.al-page .al-av-txt {
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.al-page .al-body { min-width: 0; }
+.al-page .al-name {
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 0;
+}
+.al-page .al-name-offered { padding-right: 56px; }
+.al-page .al-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.al-page .al-co {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line-2, var(--line));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--brand);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.al-page .al-ask {
+  margin-top: 10px;
+  padding: 0;
+  background-color: transparent; /* was `background: none`; longhands keep the computed values identical */
+  background-image: none;
+  border: none;
+  color: var(--brand);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Drive history accordion rows ─────────────────────────────────── */
+.al-page .al-drive {
+  border-top: 1px solid var(--line);
+  background: var(--white);
+  transition: background .2s;
+}
+.al-page .al-drive:first-child { border-top: none; }
+.al-page .al-drive-open { background: var(--paper-2); }
+.al-page .al-drive-btn {
+  width: 100%;
+  padding: 18px 22px;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 18px;
+  align-items: center;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+.al-page .al-drive-num {
+  font-style: italic;
+  font-size: 28px;
+  color: var(--brand);
+  min-width: 50px;
+}
+.al-page .al-drive-co {
+  font-weight: 700;
+  font-size: 16px;
+}
+.al-page .al-drive-date {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+}
+.al-page .al-drive-pills {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+.al-page .al-drive-pill { font-size: 10px; }
+.al-page .al-drive-pill-off {
+  background: color-mix(in oklab, var(--accent) 14%, var(--white));
+  color: var(--accent-deep, var(--accent));
+  border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
+}
+.al-page .al-drive-chev {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s, transform .25s;
+  transform: rotate(0deg);
+}
+.al-page .al-drive-chev-open {
+  background: var(--brand);
+  color: #fff;
+  transform: rotate(180deg);
+}
+
+/* ── Safety nets the inline styles used to trigger ───────────────────
+ * globals.css shrinks any element whose inline style contains
+ * "font-size:28px" at <=640px, and keeps monospace text from breaking
+ * mid-word at <=480px via [style*="font-mono"]. These elements no longer
+ * carry those inline styles, so the same overrides are applied here. */
+@media (max-width: 640px) {
+  .al-page .al-drive-num { font-size: 20px !important; line-height: 1.2 !important; }
+}
+@media (max-width: 480px) {
+  .al-page .al-badge,
+  .al-page .al-av-txt,
+  .al-page .al-co,
+  .al-page .al-ask,
+  .al-page .al-drive-date {
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+  }
+}
