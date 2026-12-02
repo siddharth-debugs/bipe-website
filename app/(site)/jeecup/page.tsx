@@ -553,6 +553,7 @@ export default function Page() {
               ["After Results · Action Plan", "Rank interpretation · next steps", "/jeecup-after-results-action-plan"],
               ["JEECUP Round 4 2026 · Phase 2", "2026 recap · how Phase 2 worked", "/jeecup-round-4-2026"],
               ["JEECUP Cut-offs 2026 · BIPE vs Government", "Past closing ranks · where your rank fits", "/jeecup-cutoff-2026-bipe-vs-government"],
+              ["UP Polytechnic guide 2027", "The whole system on one page", "/up-polytechnic"],
             ].map(([title, sub, href]) => (
               <Link
                 key={href}

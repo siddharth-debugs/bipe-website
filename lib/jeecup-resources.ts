@@ -883,7 +883,10 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       {
         n: "01",
         title: "Identify your group — Group A for BIPE's 3-year diploma",
-        body: "JEECUP's 12 groups serve different programmes. Group A: 3-year diploma engineering (BIPE's path · open to Class 10 pass students). Group B: Agriculture Engineering. Group C: Fashion Design + Home Science. Group D: Modern Office Management. Group E: Pharmacy. Group F: Bio-tech Diploma. Group G: PG Diploma (Class 12 pass). Group H: Hotel Mgmt + Tourism. Group I: Aircraft Maintenance. Group J: Information Tech (lateral). Group K: Lateral Entry to 2nd-year diploma (for ITI / Class 12 candidates). Group L: Diploma in Pharmacy (D.Pharm).",
+        // 2 Dec 2026 — corrected against the JEECUP 2027 Information Brochure
+        // (there is no Group J; Pharmacy is Group E1/E2; Group L is the Post
+        // Diploma in Industrial Safety; Group G needs a degree, not Class 12).
+        body: "JEECUP 2027 has eleven groups, each for a different kind of diploma. Group A: 3-year engineering diploma, for Class 10 pass students with at least 35% (BIPE's route). Group B: Agriculture Engineering. Group C: Fashion Designing & Garment Technology, Home Science and Textile Design. Group D: Modern Office Management & Secretarial Practice, and Library & Information Science. Group E (E1, E2): Diploma in Pharmacy (D.Pharm), after Class 12. Group F: PG Diploma in Biotechnology (Tissue Culture). Group G: PG Diplomas for graduates. Group H: Hotel Management & Catering Technology. Group I: Aircraft Maintenance Engineering. Group K (K1–K8): lateral entry to the 2nd year of an engineering diploma, after Class 12 science or ITI. Group L: Post Diploma in Industrial Safety, for engineering-diploma holders.",
       },
       {
         n: "02",
@@ -1058,7 +1061,8 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       {
         n: "01",
         title: "Identify your target Group — BIPE uses Group A",
-        body: "Group A (3-year diploma engineering) is BIPE's path. Eligibility: passed Class 10 (or equivalent) with Mathematics and Science. Other groups serve different programmes — Group K (lateral entry to 2nd-year diploma) requires Class 12 / ITI; Group G (PG Diploma) requires Class 12; Group L (D.Pharm) requires Class 12 with Physics + Chemistry. Always confirm which group matches your target programme BEFORE applying.",
+        // 2 Dec 2026 — corrected against the JEECUP 2027 Information Brochure.
+        body: "Group A (3-year diploma engineering) is BIPE's path. Eligibility in the JEECUP 2027 brochure: Class 10 (or equivalent) passed with at least 35% marks. Other groups serve different programmes — Group K (lateral entry to the 2nd year) needs Class 12 science or ITI; Group G (PG Diplomas) needs a graduate degree; Group E (D.Pharm) needs Class 12 with Physics and Chemistry plus Maths or Biology. Always confirm which group matches your target programme BEFORE applying.",
       },
       {
         n: "02",

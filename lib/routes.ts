@@ -31,7 +31,7 @@ export type RouteKey =
   | "bteupResult" | "bteupFees" | "bteupRegistration"
   | "bteupSyllabus" | "bteupBackPaper" | "bteupGrading"
   | "bteupColleges" | "bteupMigration" | "bteupDuplicateMarksheet"
-  | "bteupStudentLogin" | "polytechnicCollegesInVaranasi";
+  | "bteupStudentLogin" | "polytechnicCollegesInVaranasi" | "upPolytechnic";
 
 // 2026-06-01 — flipped from "https://www.bipevns.org" to apex.
 // 2026-09-06 — canonical moved to the .ac.in domain. bipevns.org now
@@ -1169,6 +1169,21 @@ export const ROUTES: Record<RouteKey, {
       "best polytechnic college in varanasi",
       "engineering colleges in varanasi",
       "वाराणसी पॉलिटेक्निक कॉलेज",
+    ],
+  },
+  // 2 Dec 2026 · SEO audit section 5 — the UP Polytechnic pillar
+  upPolytechnic: {
+    path: "/up-polytechnic",
+    title: "UP Polytechnic 2027 · Admission, Courses, Colleges | BIPE",
+    description: "UP Polytechnic explained: JEECUP 2027 dates and eligibility, the 11 groups, every diploma course and how many colleges teach it, fees, and what comes next.",
+    keywords: [
+      "up polytechnic",
+      "up polytechnic 2027",
+      "up polytechnic admission",
+      "government polytechnic up",
+      "polytechnic courses list",
+      "jeecup groups",
+      "यूपी पॉलिटेक्निक",
     ],
   },
 };

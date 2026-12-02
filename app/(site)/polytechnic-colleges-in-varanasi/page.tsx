@@ -269,6 +269,9 @@ export default function Page() {
             <Link href="/jeecup-cutoff-2026-bipe-vs-government" className="btn btn-ghost btn-lg">
               Cut-offs: BIPE vs government
             </Link>
+            <Link href="/up-polytechnic" className="btn btn-ghost btn-lg">
+              How UP Polytechnic works
+            </Link>
           </div>
         </div>
       </section>

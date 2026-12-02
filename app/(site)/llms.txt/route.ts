@@ -150,6 +150,7 @@ const BTEUP_SERVICES: Entry[] = [
 const CHOOSING: Entry[] = [
   { path: "/private-vs-government-polytechnic", label: "Private vs Government Polytechnic", desc: "Honest comparison for UP students" },
   { path: "/government-polytechnic-in-eastern-up", label: "Government Polytechnics in Eastern UP", desc: "Region directory + how BIPE compares" },
+  { path: "/up-polytechnic", label: "UP Polytechnic guide", desc: "How UP Polytechnic works: JEECUP 2027, the 11 groups, every Group A course, fees, BTEUP" },
   { path: "/polytechnic-colleges-in-varanasi", label: "Polytechnic Colleges in Varanasi", desc: "The 9 Varanasi-district polytechnics in JEECUP 2026 counselling: codes, branches, fees" },
   { path: "/aided-polytechnic-uttar-pradesh", label: "Aided Polytechnics in UP", desc: "Aided-institute landscape" },
   { path: "/jeecup-vs-bcece", label: "JEECUP vs BCECE", desc: "For Bihar students weighing both exams" },
