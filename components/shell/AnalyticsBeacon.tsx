@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useAfterLoadIdle } from "./afterLoadIdle";
 
 /**
  * Client-side wrapper that defers Vercel Analytics until after hydration.
@@ -36,6 +37,14 @@ const Analytics = dynamic(
   { ssr: false },
 );
 
+/**
+ * Dec 2026: mounted with the other trackers, after afterLoadIdle() (page
+ * `load` + idle, or the first tap/scroll/key, 5 s cap) instead of straight
+ * after hydration, so its chunk + /_vercel/insights/script.js aren't in
+ * flight while the homepage hero photo (the LCP element) is loading. It
+ * reports the page view as soon as it mounts, as before.
+ */
 export default function AnalyticsBeacon() {
-  return <Analytics />;
+  const ready = useAfterLoadIdle();
+  return ready ? <Analytics /> : null;
 }

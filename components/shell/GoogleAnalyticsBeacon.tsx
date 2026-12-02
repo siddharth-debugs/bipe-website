@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Script from "next/script";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { ANALYTICS_SESSION } from "@/lib/admissionSeason";
+import { useAfterLoadIdle } from "./afterLoadIdle";
 
 /**
  * Google Analytics 4 integration for BIPE.
@@ -99,15 +98,26 @@ import { ANALYTICS_SESSION } from "@/lib/admissionSeason";
  *
  *   - The consent-mode script is tiny (<1 KB inline) and runs
  *     synchronously before paint. No INP impact.
- *   - gtag.js (via @next/third-parties GoogleAnalytics) defaults to
- *     "afterInteractive" — i.e. it loads RIGHT AFTER hydration, which
- *     still overlaps the early-interaction window and showed up in the
- *     blog INP trace (GSC mobile INP ~240ms, Jun 2026). We therefore
- *     mount <GoogleAnalytics> only once the main thread goes idle
- *     (requestIdleCallback, 3s hard cap) so gtag's ~50 KB parse/exec
- *     stays out of that window. No data loss: the consent script below
- *     installs the dataLayer stub first, so any pageview/event fired
- *     before gtag arrives is QUEUED and processed once it loads.
+ *   - gtag.js loading "afterInteractive" (right after hydration) overlapped
+ *     the early-interaction window and showed up in the blog INP trace
+ *     (GSC mobile INP ~240ms, Jun 2026), so it was moved to idle (Jun
+ *     2026). Dec 2026: idle alone still let its ~180 KB download start
+ *     before the homepage hero photo had painted (mobile Lighthouse LCP
+ *     5.6 s), so it now waits for afterLoadIdle() — the window `load`
+ *     event (which includes the hero) plus an idle moment, or the
+ *     visitor's first tap/scroll/key, whichever comes first, 5 s cap.
+ *     See components/shell/afterLoadIdle.ts.
+ *   - No data loss: the inline script below installs the dataLayer stub
+ *     AND queues `js` + `config` before anything else can run, so the
+ *     page view and every event fired before gtag.js arrives
+ *     (call_click, whatsapp_click, enquiry_submit, apply_submit …) are
+ *     QUEUED behind the config and replayed in order once it loads.
+ *     Queuing `config` here (instead of when gtag.js mounts, as
+ *     @next/third-parties' <GoogleAnalytics> did) also closes a gap
+ *     where an event fired before the mount sat AHEAD of the config in
+ *     the queue — and gtag.js drops those: in a Dec 2026 test a call_click
+ *     fired before the idle mount never reached GA under the old setup,
+ *     and arrives (right after the page_view) under this one.
  *
  * Env var:
  *
@@ -118,36 +128,10 @@ import { ANALYTICS_SESSION } from "@/lib/admissionSeason";
  */
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
-/**
- * True once the browser is idle (or a 3s hard cap elapses). Used to defer
- * mounting gtag.js out of the early-interaction window — see the
- * "Performance / INP" note above. Events fired earlier are safe: the
- * consent <Script> installs the dataLayer queue stub before this runs.
- */
-function useIdleMount(): boolean {
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    let fired = false;
-    const go = () => {
-      if (fired) return;
-      fired = true;
-      setReady(true);
-    };
-    const ric = (
-      window as typeof window & {
-        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      }
-    ).requestIdleCallback;
-    if (ric) ric(go, { timeout: 3000 });
-    else window.setTimeout(go, 1800);
-    const cap = window.setTimeout(go, 3000); // hard cap for engines w/o RIC timeout
-    return () => window.clearTimeout(cap);
-  }, []);
-  return ready;
-}
-
 export default function GoogleAnalyticsBeacon() {
-  const ready = useIdleMount();
+  // True once the page has loaded and gone idle (or the visitor
+  // interacted) — see the "Performance / INP" note above.
+  const ready = useAfterLoadIdle();
   if (!GA_ID) return null;
 
   return (
@@ -161,6 +145,13 @@ export default function GoogleAnalyticsBeacon() {
         included — with admission_session, the session each visit now
         counts toward (2027-28). Register it in GA4 as an event-scoped
         custom dimension to report on it.
+
+        `js` + `config` (Dec 2026) are the two commands the standard
+        gtag snippet queues next — the same ones @next/third-parties'
+        <GoogleAnalytics> used to push when it mounted. Queuing them here,
+        right after consent + set, means the config (and the page_view
+        it sends) always precedes any event in the queue, however late
+        gtag.js itself is loaded below.
       */}
       {/* eslint-disable-next-line @next/next/no-before-interactive-script-outside-document --
           false positive: the rule checks which FILE the <Script> literal sits in, not
@@ -180,10 +171,20 @@ export default function GoogleAnalyticsBeacon() {
             wait_for_update: 500,
           });
           gtag('set', { admission_session: ${JSON.stringify(ANALYTICS_SESSION)} });
+          gtag('js', new Date());
+          gtag('config', ${JSON.stringify(GA_ID)});
         `}
       </Script>
-      {/* gtag.js mounts only after the main thread goes idle (INP). */}
-      {ready && <GoogleAnalytics gaId={GA_ID} />}
+      {/* gtag.js itself loads only after the page has loaded and gone
+          idle, or on the first interaction (LCP + INP). It then drains
+          the queue above in order. */}
+      {ready && (
+        <Script
+          id="ga4-gtag-js"
+          src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`}
+          strategy="afterInteractive"
+        />
+      )}
     </>
   );
 }

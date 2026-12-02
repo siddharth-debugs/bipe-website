@@ -78,9 +78,12 @@ const QUICK_LINKS: QuickLink[] = (
   .sort((a, b) => a.quickLink.priority - b.quickLink.priority)
   .map((r) => ({ label: r.quickLink.label, path: r.path, hint: r.quickLink.hint }));
 
-export function CommandK() {
+export function CommandK({ defaultOpen = false }: { defaultOpen?: boolean } = {}) {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  // CommandKLauncher mounts this only when the visitor first asks for the
+  // palette, so it mounts already open; from then on it owns the hotkey
+  // and the open event itself.
+  const [open, setOpen] = useState(defaultOpen);
   const [q, setQ] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);

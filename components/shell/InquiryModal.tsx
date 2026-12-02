@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 import { FormSelect } from "@/components/ui/FormSelect";
 import { SUCCESS_SEASON_NOTE } from "@/lib/admissionSeason";
 import {
@@ -16,20 +15,15 @@ import {
  * WhatsApp (per owner, Jun 2026); the floating WhatsApp FAB already
  * offers chat for visitors who prefer it.
  *
- * Trigger: engagement-based — fires when the visitor scrolls past ~50% or
- * shows desktop exit-intent (35s fallback), NOT on a blind short timer.
- * Tuned down 8 Jun 2026 after Clarity showed the old full-screen 3s popup
- * interrupting blog readers before they'd read anything. Also gated:
- *   - NEVER on /blog/* — those are the Google-organic landing pages where
- *     a content-covering popup risks the mobile intrusive-interstitial
- *     ranking penalty. The in-content CTA + the WhatsApp FAB carry the ask
- *     there instead.
- *   - frequency-capped — at most once per browsing SESSION (so it
- *     returns on the visitor's next visit, not only after 7 days), and
- *     not for 90 days after they've already submitted a lead.
+ * WHEN it appears (engagement trigger, route gate, frequency cap) is decided
+ * by components/shell/InquiryPopup.tsx, which mounts this component only at
+ * the moment it opens — so this file's chunk (the form, Radix Select) is
+ * never downloaded on page views where the popup doesn't show (Dec 2026).
+ * Mounted = open; `onClose` unmounts it, `onLead` tells the trigger a lead
+ * was left so it stays shut for the rest of the view.
+ *
  * Renders as a dismissible bottom-sheet on mobile (.inq-sheet), not a
- * full-screen takeover. `dismissedRef` also keeps it shut for the rest of
- * the current view once closed.
+ * full-screen takeover.
  *
  * 28 May 2026 — submission logic factored out to the shared
  * <WhatsAppForm /> component + lib/whatsappHandoff utility module
@@ -39,93 +33,27 @@ import {
  * but the persist + analytics + WhatsApp-handoff orchestration now
  * lives in the shared module.
  */
-export function InquiryModal() {
-  const [open, setOpen] = useState(false);
+export function InquiryModal({
+  onClose,
+  onLead,
+}: {
+  /** Close (unmount) the popup and keep it shut for the rest of the view. */
+  onClose: () => void;
+  /** A lead was submitted — the trigger stays shut for the rest of the view. */
+  onLead: () => void;
+}) {
   const [successName, setSuccessName] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
-  // Keeps the popup closed for the rest of this navigation once the
-  // visitor has dismissed or submitted it — the 3s timer would
-  // otherwise re-fire on rerenders that remount the component.
-  const dismissedRef = useRef(false);
-  const pathname = usePathname();
-
-  // ─── Trigger: engagement (#3), gated by route (#1) + freq cap (#2) ──────
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (dismissedRef.current) return;
-    // #1 — never on blog posts (a content-covering interstitial on the
-    // Google-organic landing pages risks the mobile ranking penalty), nor
-    // on pages built around their own primary form — /apply and
-    // /early-registration — where the generic enquiry popup just competes
-    // with the form the visitor came to fill (found in preview, Jun 2026).
-    const NO_POPUP = ["/blog", "/apply", "/early-registration"];
-    if (pathname && NO_POPUP.some((p) => pathname.startsWith(p))) return;
-    // #2 — frequency cap: at most once per BROWSING SESSION (so a
-    // visitor who closes it without enquiring sees it again on their
-    // next visit), and not for 90 days after they've left a real lead.
-    const DAY = 86_400_000;
-    const now = Date.now();
-    try {
-      const lead = Number(localStorage.getItem("bipe_inq_lead") || 0);
-      if (lead && now - lead < 90 * DAY) return;
-      // Session-scoped, not 7-day: clears when the tab/session ends.
-      if (sessionStorage.getItem("bipe_inq_shown")) return;
-    } catch {
-      /* storage blocked (private mode) — fall through and show once */
-    }
-    // #3 — show on ENGAGEMENT, not a blind short timer: when the visitor
-    // scrolls past ~50% (genuine interest) or shows desktop exit-intent. A
-    // long 35s fallback still reaches readers who don't scroll (short
-    // pages) without the old 3s interruption.
-    let done = false;
-    let timer = 0;
-    const cleanup = () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
-      document.removeEventListener("mouseout", onExitIntent);
-    };
-    const fire = () => {
-      if (done || dismissedRef.current) return;
-      done = true;
-      cleanup();
-      setOpen(true);
-      try {
-        // Per-session flag — shows once per visit, returns next session.
-        sessionStorage.setItem("bipe_inq_shown", "1");
-      } catch {
-        /* ignore */
-      }
-    };
-    function onScroll() {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max > 0 && window.scrollY / max >= 0.5) fire();
-    }
-    function onExitIntent(e: MouseEvent) {
-      if (e.clientY <= 0 && !e.relatedTarget) fire();
-    }
-    timer = window.setTimeout(fire, 35000);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    document.addEventListener("mouseout", onExitIntent);
-    return cleanup;
-    // Re-evaluate on SPA navigation so route + cap checks apply per page.
-  }, [pathname]);
-
-  function close() {
-    dismissedRef.current = true;
-    setOpen(false);
-  }
+  const close = onClose;
 
   // ─── Close on Escape ────────────────────────────────────────────────────
   useEffect(() => {
-    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
+      if (e.key === "Escape") onClose();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  if (!open) return null;
+  }, [onClose]);
 
   return (
     <div
@@ -185,15 +113,16 @@ export function InquiryModal() {
             openOnSuccess={false}
             onSuccess={({ name }) => {
               setSuccessName(name.split(" ")[0]);
-              dismissedRef.current = true;
-              // They're a lead now — suppress the popup for 90 days (#2).
+              onLead();
+              // They're a lead now — suppress the popup for 90 days (#2,
+              // read by InquiryPopup).
               try {
                 localStorage.setItem("bipe_inq_lead", String(Date.now()));
               } catch {
                 /* ignore */
               }
               // Give the success state a beat to read, then close.
-              window.setTimeout(() => setOpen(false), 1600);
+              window.setTimeout(onClose, 1600);
             }}
             renderFields={({
               name,

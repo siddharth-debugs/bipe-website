@@ -1,6 +1,8 @@
 "use client";
 
-import Link from "next/link";
+// next/link with its viewport prefetch held until the page has loaded —
+// see PrefetchAfterLoadLink.tsx (Dec 2026, homepage LCP).
+import { PrefetchAfterLoadLink as Link } from "./PrefetchAfterLoadLink";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { ADMISSIONS_LABEL, ENTRANCE_EXAM, INSTITUTE_CODE } from "@/lib/admissionSeason";

@@ -1,5 +1,7 @@
 import React from "react";
-import Link from "next/link";
+// next/link with its viewport prefetch held until the page has loaded —
+// see components/shell/PrefetchAfterLoadLink.tsx (Dec 2026, homepage LCP).
+import { PrefetchAfterLoadLink as Link } from "@/components/shell/PrefetchAfterLoadLink";
 import { Img } from "@/components/ui/Img";
 import { ArrowIcon } from "@/components/shell/Icons";
 import { BIPE_IMG } from "@/lib/images";
