@@ -22,7 +22,9 @@ import next from "eslint-config-next/core-web-vitals";
  */
 const config = [
   {
-    ignores: [".next/**", "out/**", "build/**", "next-env.d.ts"],
+    // .claude/** holds Claude Code worktrees (full copies of the repo, with
+    // their own .next builds); linting them buries real results in noise.
+    ignores: [".next/**", "out/**", "build/**", "next-env.d.ts", ".claude/**"],
   },
   ...next,
 ];
