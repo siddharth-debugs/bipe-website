@@ -105,6 +105,141 @@ import { SUBJECTS_PER_SEMESTER } from "@/lib/branchContent";
 
 export const BTEUP_RESOURCES: BteupResource[] = [
   // ─────────────────────────────────────────────────────────────────
+  // Added 2 Dec 2026 (SEO audit, section 5: "BTEUP student login and
+  // official links hub" — ~160k searches a month across "bteup student
+  // login", "bteup ac in", "upbte nic in", "bteup nic in"). Every address
+  // was opened and checked on 2 Dec 2026: the board's e-Seva student pages
+  // under bteup.ac.in/ESeva/OuterPages/ (login, registration, forgot
+  // password), the homepage menu (Login → Student / Examiner / Institute
+  // Login; Engineering Result) and the old nic.in hosts (no response).
+  // The result host changes between cycles (it was test.bteupexam.co.in
+  // and result.bteexam.com that day), so readers are sent through the
+  // board's homepage link rather than a hard-coded result URL.
+  {
+    slug: "bteup-student-login",
+    shortTitle: "BTEUP Student Login",
+    title: "BTEUP Student Login 2026-27 · Official Links | BIPE 4455",
+    description: "BTEUP student login at bteup.ac.in: your login ID, first-time password, forgot password, result link and every official BTEUP address, with Hindi steps.",
+    keywords: [
+      "BTEUP student login",
+      "bteup login",
+      "student login bteup",
+      "bteup.ac.in login",
+      "bteup ac in",
+      "upbte nic in",
+      "bteup nic in",
+      "BTEUP enrollment number login",
+      "BTEUP forgot password",
+      "BTEUP स्टूडेंट लॉगिन",
+    ],
+    eyebrow: "BTEUP · STUDENT LOGIN & OFFICIAL LINKS",
+    headline: "BTEUP student login —",
+    headlineAccent: "every official link in one place.",
+    lead: "Log in at bteup.ac.in → Login → Student Login with your enrolment number and password. Logging in for the first time? Use Student Registration on the same menu to set a password with your enrolment number, date of birth and mobile number. Below: the steps, every official BTEUP address with what it is for, and the same steps in Hindi. All links were checked on 2 December 2026.",
+    quickStats: [
+      { label: "Login ID", value: "Enrolment number", sub: "Starts with E · on your admit card" },
+      { label: "Where", value: "bteup.ac.in", sub: "Login → Student Login" },
+      { label: "First time", value: "Student Registration", sub: "Enrolment no. + date of birth + mobile" },
+      { label: "Result", value: "No login needed", sub: "Engineering Result · enrolment no." },
+    ],
+    steps: [
+      {
+        n: "01",
+        title: "Open bteup.ac.in",
+        body: "Type bteup.ac.in in your browser. It opens the home page of the Board of Technical Education, Uttar Pradesh. Use only this address, or links from its own menu — look-alike sites are not the board.",
+      },
+      {
+        n: "02",
+        title: "Go to Login → Student Login",
+        body: "In the blue menu bar, point to LOGIN and choose STUDENT LOGIN. Examiner Login and Institute Login in the same menu are for evaluators and colleges, not for students.",
+      },
+      {
+        n: "03",
+        title: "Enter your enrolment number and password",
+        body: "Type your enrolment number exactly as it is printed on your BTEUP admit card or marksheet (it starts with the letter E), then your password, and press Login.",
+      },
+      {
+        n: "04",
+        title: "First time? Set a password with Student Registration",
+        body: "If you have never logged in, open Student Registration from the menu on the login page. Enter your enrolment number with the date of birth and mobile number registered with the board, then follow the on-screen steps to create a password. This only sets up your login — your enrolment with the board itself is done by your institute.",
+      },
+      {
+        n: "05",
+        title: "Forgot your password?",
+        body: "Choose Forgot Password on the same menu, enter your enrolment number, date of birth and registered mobile number, and follow the steps shown. If that mobile number no longer works, contact your institute's exam office.",
+      },
+      {
+        n: "06",
+        title: "Checking a result? No login needed",
+        body: "On the bteup.ac.in home page, click Engineering Result (or Pharmacy Result) in the menu and search with your enrolment number. Our BTEUP result guide explains grades, back papers and revaluation.",
+      },
+    ],
+    checklist: {
+      eyebrow: "हिंदी में",
+      heading: "BTEUP स्टूडेंट लॉगिन के स्टेप",
+      intro: "यही स्टेप हिंदी में — हर स्टेप पूरा होने पर टिक करें।",
+      items: [
+        "ब्राउज़र में bteup.ac.in खोलें — यही बोर्ड की आधिकारिक वेबसाइट है।",
+        "ऊपर के मेनू में LOGIN पर जाएँ और STUDENT LOGIN चुनें।",
+        "अपना एनरोलमेंट नंबर (E से शुरू होता है, एडमिट कार्ड या मार्कशीट पर छपा) और पासवर्ड डालकर Login दबाएँ।",
+        "पहली बार लॉगिन? Student Registration में एनरोलमेंट नंबर, जन्मतिथि और रजिस्टर्ड मोबाइल नंबर डालकर पासवर्ड बनाएँ।",
+        "पासवर्ड भूल गए? Forgot Password में एनरोलमेंट नंबर, जन्मतिथि और रजिस्टर्ड मोबाइल नंबर डालें।",
+        "रिज़ल्ट देखने के लिए लॉगिन ज़रूरी नहीं — होम पेज पर Engineering Result खोलकर एनरोलमेंट नंबर डालें।",
+      ],
+    },
+    contacts: {
+      eyebrow: "OFFICIAL BTEUP ADDRESSES · CHECKED 2 DEC 2026",
+      heading: "Every official BTEUP address",
+      items: [
+        { label: "Board website", value: "bteup.ac.in — Board of Technical Education, Uttar Pradesh", href: "https://bteup.ac.in/" },
+        { label: "Student login", value: "Student Login — enrolment number + password", href: "https://bteup.ac.in/ESeva/OuterPages/StudentLogin.aspx" },
+        { label: "First-time sign-up", value: "Student Registration — set your password with enrolment number, date of birth and mobile", href: "https://bteup.ac.in/ESeva/OuterPages/StudentRegistration.aspx" },
+        { label: "Forgot password", value: "Student Forgot Password — enrolment number, date of birth and mobile", href: "https://bteup.ac.in/ESeva/OuterPages/StudentForgotPassword.aspx" },
+        { label: "Semester result", value: "bteup.ac.in → Engineering Result (search by enrolment number)", href: "https://bteup.ac.in/" },
+        { label: "Find an institute by district", value: "BTEUP institute search — for example, Varanasi district", href: "https://bteup.ac.in/WebApp/InstituteSearch.aspx?District=varanasi" },
+        { label: "Not for students", value: "Examiner Login (bteupexam.co.in) is the board's online evaluation system for teachers; Institute Login (admininstitute.bteupexam.in) is for colleges" },
+        { label: "Old addresses", value: "upbte.nic.in and bteup.nic.in did not open when checked on 2 Dec 2026 — use bteup.ac.in" },
+      ],
+    },
+    faqs: [
+      {
+        q: "What is my BTEUP student login ID?",
+        a: "Your enrolment number. It starts with the letter E and is printed on your BTEUP admit card and marksheet; if you don't have it, ask your institute's exam office.",
+      },
+      {
+        q: "How do I create a BTEUP student login password?",
+        a: "Use Student Registration on the student-login menu at bteup.ac.in. Enter your enrolment number with the date of birth and mobile number registered with the board, then follow the on-screen steps to set a password.",
+      },
+      {
+        q: "I forgot my BTEUP password. What should I do?",
+        a: "Use Forgot Password on the same menu: enter your enrolment number, date of birth and registered mobile number and follow the steps shown. If that mobile number no longer works, your institute's exam office can help.",
+      },
+      {
+        q: "Do I need to log in to check my BTEUP result?",
+        a: "No. Results open from the Engineering Result (or Pharmacy Result) link on the bteup.ac.in home page and are searched by enrolment number.",
+      },
+      {
+        q: "Is upbte.nic.in or bteup.nic.in still the BTEUP website?",
+        a: "No. The board's website is bteup.ac.in. The old upbte.nic.in and bteup.nic.in addresses did not open when we checked on 2 December 2026.",
+      },
+      {
+        q: "What are Examiner Login and Institute Login on the BTEUP website?",
+        a: "They are for evaluators and colleges. Examiner Login opens the board's online evaluation system and Institute Login is for affiliated institutes; students cannot use either.",
+      },
+      {
+        q: "BTEUP स्टूडेंट लॉगिन कैसे करें?",
+        a: "bteup.ac.in खोलें, मेनू में LOGIN → STUDENT LOGIN चुनें और अपना एनरोलमेंट नंबर व पासवर्ड डालें। पहली बार लॉगिन कर रहे हैं तो Student Registration में एनरोलमेंट नंबर, जन्मतिथि और मोबाइल नंबर डालकर पासवर्ड बनाएँ।",
+      },
+      {
+        q: "Is this page BIPE's own portal?",
+        a: "No. Every login listed here belongs to the Board of Technical Education, Uttar Pradesh. BIPE (BTEUP institute code 4455) is one of the board's affiliated polytechnics and lists the official links so students can find them quickly.",
+      },
+    ],
+    ctaTitle: "Studying at BIPE?",
+    ctaBody: "BIPE students can get their enrolment number, and help with a password reset or a result query, from the academic office. Visit Mon-Sat 9am-5pm or WhatsApp +91-7310077788.",
+  },
+
+  // ─────────────────────────────────────────────────────────────────
   {
     slug: "bteup-family-id-registration",
     shortTitle: "BTEUP Family-ID Mandate",

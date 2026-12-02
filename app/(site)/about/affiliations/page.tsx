@@ -427,6 +427,7 @@ export default function Page() {
           >
             {[
               // Phase 3 batch · day-to-day procedural pages
+              ["BTEUP Student Login", "Official links · password help", "/bteup-student-login"],
               ["BTEUP Family ID Mandate", "May 2026 · scholarship gateway", "/bteup-family-id-registration"],
               ["BTEUP Semester Exam Dates", "Odd / even / practical · 2026", "/bteup-semester-exam-dates-2026"],
               ["BTEUP Admit Card", "Download · verify · troubleshoot", "/bteup-admit-card-download"],

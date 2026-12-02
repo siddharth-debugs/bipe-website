@@ -30,6 +30,30 @@ const HINDI_WORDS: ReadonlyArray<readonly [string, string]> = [
   ["है", "hai"],
 ];
 
+/**
+ * Words that carry no topic on their own: Hinglish question glue ("kya",
+ * "hota", "hai"), English stop words and guide boilerplate. A guess must
+ * share at least one real topic word with the post it lands on (see
+ * sharesTopicWord). Added 2 Dec 2026, when publishing "diploma-kya-hota-hai"
+ * made "polytechnic-kitne-sal-ka-hota-hai" land on it through "ka/hota/hai"
+ * alone; without this, every new "...-kya-hota-hai" post would start
+ * collecting unrelated garbled addresses.
+ */
+const FILLER_WORDS: ReadonlySet<string> = new Set([
+  "kya", "hai", "hain", "hota", "hoti", "hote", "ka", "ki", "ke", "ko", "se",
+  "me", "mein", "aur", "kaise", "kare", "karein", "karen", "kar", "kab",
+  "kaun", "kitne", "kitna", "kitni", "si", "sa", "liye", "wala", "wali",
+  "a", "an", "the", "and", "or", "of", "in", "on", "for", "to", "after",
+  "vs", "with", "how", "what", "is", "are", "best", "full", "guide",
+  "complete", "hindi", "english", "step", "by",
+]);
+/**
+ * A topic word this close (0–1) to one in the post's slug counts as shared —
+ * the same typo tolerance the scoring uses, so "polytech" still finds
+ * "polytechnic".
+ */
+const TOPIC_MATCH = 0.6;
+
 /** Below this score the best guess is not trusted (0–1 scale). */
 const MIN_SCORE = 0.5;
 /** The winner must beat the runner-up by this much, or it is a tie. */
@@ -76,6 +100,18 @@ function wordSimilarity(a: string, b: string): number {
   return sim >= 0.6 ? sim : 0;
 }
 
+function isTopicWord(word: string): boolean {
+  return !FILLER_WORDS.has(word) && !/^\d+$/.test(word);
+}
+
+/** True when the request and the slug share at least one real topic word. */
+function sharesTopicWord(asked: string[], words: string[]): boolean {
+  return asked.some(
+    (a) =>
+      isTopicWord(a) && words.some((w) => isTopicWord(w) && wordSimilarity(a, w) >= TOPIC_MATCH),
+  );
+}
+
 /** Share of `from` words that have a match somewhere in `to`. */
 function coverage(from: string[], to: string[]): number {
   if (from.length === 0) return 0;
@@ -98,6 +134,8 @@ export function closestBlogSlug(raw: string, slugs: readonly string[]): string |
   if (asked.length === 0) return null;
 
   const scored = slugs
+    // Filler-only overlap ("...-kya-hota-hai") never makes a post a candidate.
+    .filter((slug) => sharesTopicWord(asked, slug.split("-")))
     .map((slug) => {
       const words = slug.split("-");
       const precision = coverage(asked, words); // how much of the request this post explains

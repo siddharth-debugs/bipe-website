@@ -62,6 +62,7 @@ describe("closestBlogSlug", () => {
       "junior-engineer-eligibility-after-diploma",
     );
     expect(match("polytechnic-polytechnic-vs-iti")).toBe("polytechnic-vs-iti");
+    expect(match("Diploma-Kya-Hota-Hai")).toBe("diploma-kya-hota-hai");
   });
 
   it.each([

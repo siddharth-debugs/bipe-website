@@ -30,7 +30,8 @@ export type RouteKey =
   | "bteupFamilyId" | "bteupAdmitCard" | "bteupExamDates"
   | "bteupResult" | "bteupFees" | "bteupRegistration"
   | "bteupSyllabus" | "bteupBackPaper" | "bteupGrading"
-  | "bteupColleges" | "bteupMigration" | "bteupDuplicateMarksheet";
+  | "bteupColleges" | "bteupMigration" | "bteupDuplicateMarksheet"
+  | "bteupStudentLogin";
 
 // 2026-06-01 — flipped from "https://www.bipevns.org" to apex.
 // 2026-09-06 — canonical moved to the .ac.in domain. bipevns.org now
@@ -1135,6 +1136,23 @@ export const ROUTES: Record<RouteKey, {
       "duplicate marksheet polytechnic UP",
       "BTEUP marksheet damaged",
       "BTEUP डुप्लीकेट मार्कशीट",
+    ],
+  },
+  // 2 Dec 2026 · SEO audit section 5 — official-links hub for the
+  // "bteup student login" / "bteup ac in" / "upbte nic in" searches
+  bteupStudentLogin: {
+    path: "/bteup-student-login",
+    title: "BTEUP Student Login 2026-27 · Official Links | BIPE 4455",
+    description: "BTEUP student login at bteup.ac.in: your login ID, first-time password, forgot password, result link and every official BTEUP address, with Hindi steps.",
+    keywords: [
+      "BTEUP student login",
+      "bteup login",
+      "student login bteup",
+      "bteup.ac.in login",
+      "bteup ac in",
+      "upbte nic in",
+      "bteup nic in",
+      "BTEUP स्टूडेंट लॉगिन",
     ],
   },
 };

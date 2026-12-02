@@ -194,6 +194,202 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   // ─────────────────────────────────────────────────────────────────
+  // 2 Dec 2026 · Hindi · SEO audit section 5 ("Diploma kya hota hai" guide)
+  // Target: "diploma kya hota hai" (14,800 searches/month, Semrush 29 Nov
+  // 2026; BIPE was #13 only by proxy of the polytechnic-kya-hai post).
+  // Answer-first callout, degree/ITI comparison table, JEECUP 2027 dates
+  // copied from lib/admissionSeason.ts (official brochure, read 1 Dec 2026),
+  // fee bands as already published in polytechnic-kya-hai, and the four
+  // public branches. The FAQ block at the end feeds FAQPage JSON-LD
+  // (BODY_FAQ_SLUGS in lib/blogFaqs.ts). If the JEECUP dates or the fee
+  // change, change them here too.
+  {
+    slug: "diploma-kya-hota-hai",
+    lang: "hi-IN",
+    title: "Diploma Kya Hota Hai? — डिप्लोमा की पूरी जानकारी: प्रकार, अवधि, फ़ीस और नौकरी (2027)",
+    category: "Guide · Hindi",
+    date: "2 December 2026",
+    publishedISO: "2026-12-02",
+    readTime: "9 min read",
+    excerpt:
+      "डिप्लोमा क्या होता है, यह degree और ITI से कैसे अलग है, कितने साल का होता है, कितनी फ़ीस लगती है और इसके बाद कौन-सी नौकरी या पढ़ाई मिलती है — 10वीं पास students और parents के लिए आसान हिंदी में।",
+    metaTitle: "Diploma Kya Hota Hai? डिप्लोमा की पूरी जानकारी 2027",
+    metaDescription:
+      "डिप्लोमा क्या होता है? 10वीं के बाद 3 साल का polytechnic diploma — degree और ITI से अंतर, फ़ीस, JEECUP 2027 से admission और diploma के बाद नौकरी।",
+    sections: [
+      {
+        type: "callout",
+        title: "छोटा जवाब",
+        html:
+          "<p style=\"margin: 0;\"><strong>डिप्लोमा</strong> एक छोटा, practical और job-oriented कोर्स है जो किसी एक field का काम सिखाता है। Engineering में इसे <strong>polytechnic diploma</strong> कहते हैं — 10वीं के बाद <strong>3 साल (6 semester)</strong> का कोर्स, जिसका exam और certificate Uttar Pradesh में <strong>BTEUP</strong> (प्राविधिक शिक्षा परिषद, उत्तर प्रदेश) देता है और जिसे <strong>AICTE</strong> की मान्यता होती है। इसके बाद आप Junior Engineer (JE) जैसी नौकरियों के लिए apply कर सकते हैं, या B.Tech के दूसरे साल में सीधे admission (lateral entry) ले सकते हैं।</p>",
+      },
+      { type: "h2", text: "डिप्लोमा का मतलब (Diploma meaning in Hindi)" },
+      {
+        type: "p",
+        html:
+          "डिप्लोमा वह qualification है जो कोई board या संस्था एक तय कोर्स पूरा करने पर देती है। Degree (जैसे B.Tech या B.Sc) के मुकाबले यह कम समय का होता है, और इसमें theory से ज़्यादा <strong>practical काम</strong> — lab, workshop, drawing और projects — पर ज़ोर होता है। इसीलिए diploma पूरा करते ही student सीधे field में काम करने लायक बन जाता है।",
+      },
+      {
+        type: "p",
+        html:
+          "Engineering में यह फ़र्क़ सबसे साफ़ दिखता है: B.Tech की पढ़ाई design, calculation और planning पर ज़्यादा गहराई में जाती है, जबकि diploma engineer site, workshop या plant पर काम को ज़मीन पर उतारना सीखता है। सरकारी विभागों में <em>Junior Engineer</em> की भर्तियों की न्यूनतम योग्यता आम तौर पर इसी diploma की होती है।",
+      },
+      { type: "h2", text: "डिप्लोमा, डिग्री और ITI में क्या अंतर है?" },
+      {
+        type: "table",
+        headers: ["", "ITI", "Polytechnic Diploma", "B.Tech Degree"],
+        rows: [
+          ["कब कर सकते हैं", "8वीं या 10वीं के बाद (trade के हिसाब से)", "10वीं के बाद", "12वीं (PCM) के बाद"],
+          ["अवधि", "1–2 साल", "3 साल (6 semester)", "4 साल (8 semester)"],
+          ["Certificate कौन देता है", "NCVT / SCVT", "राज्य का technical board — UP में BTEUP; AICTE मान्यता", "University — UP में AKTU और दूसरी universities"],
+          ["क्या सिखाता है", "एक trade का हाथ का काम (fitter, electrician आदि)", "एक engineering branch — theory और practical दोनों", "Engineering की गहरी theory, design और research"],
+          ["आगे का रास्ता", "Technician / trade jobs, apprenticeship", "JE भर्तियाँ, private jobs, B.Tech के दूसरे साल में lateral entry", "Engineer / AE भर्तियाँ, GATE, M.Tech"],
+        ],
+        caption: "तीनों रास्ते अच्छे हैं — फ़र्क़ अवधि, खर्च और आगे के रास्ते का है।",
+      },
+      { type: "h2", text: "डिप्लोमा कितने प्रकार के होते हैं?" },
+      {
+        type: "ul",
+        items: [
+          "<strong>Engineering diploma (Polytechnic)</strong> — 10वीं के बाद 3 साल। Civil, Mechanical, Electrical, Computer Science, Electronics जैसी branches। AICTE मान्यता; UP में exam और certificate BTEUP का।",
+          "<strong>Pharmacy diploma (D.Pharm)</strong> — 12वीं के बाद 2 साल; Pharmacy Council of India (PCI) की मान्यता। Pharmacist बनने का रास्ता।",
+          "<strong>दूसरे diploma</strong> — computer applications, hotel management, fashion design जैसे कई कोर्स भी diploma कहलाते हैं। इनकी अवधि और मान्यता कोर्स के हिसाब से अलग होती है — admission से पहले मान्यता देने वाली संस्था ज़रूर जाँचें।",
+        ],
+      },
+      {
+        type: "p",
+        html: "इस गाइड में आगे <strong>engineering (polytechnic) diploma</strong> की बात है।",
+      },
+      { type: "h2", text: "Polytechnic diploma कितने साल का होता है?" },
+      {
+        type: "p",
+        html:
+          "Engineering diploma <strong>3 साल</strong> का होता है, जो <strong>6 semester</strong> में बँटा है। हर semester के आख़िर में BTEUP का exam होता है, और सभी 6 semester पास करने पर BTEUP का diploma मिलता है। हर semester में क्या पढ़ाया जाता है, यह हमारी <a href=\"/blog/polytechnic-syllabus-2026\">polytechnic syllabus गाइड</a> में है।",
+      },
+      {
+        type: "p",
+        html:
+          "जिन students ने <strong>12वीं (PCM) या ITI</strong> पास किया है, वे JEECUP के <strong>lateral entry (Group K)</strong> से सीधे diploma के दूसरे साल में admission ले सकते हैं — तब diploma 2 साल (4 semester) में पूरा होता है।",
+      },
+      { type: "h2", text: "UP में diploma में admission कैसे होता है? (JEECUP 2027)" },
+      {
+        type: "p",
+        html:
+          "Uttar Pradesh के सरकारी, aided और private polytechnic colleges में engineering diploma का admission मुख्य रूप से <strong>JEECUP</strong> (Joint Entrance Examination Council, Uttar Pradesh) की प्रवेश परीक्षा और counselling से होता है:",
+      },
+      {
+        type: "ol",
+        items: [
+          "<strong>Online form भरें</strong> — JEECUP 2027 के form 1 दिसंबर 2026 से 20 अप्रैल 2027 तक jeecup.admissions.nic.in पर भरे जा रहे हैं। Fee ₹300 (SC/ST ₹200)।",
+          "<strong>Entrance exam दें</strong> — JEECUP 2027 की परीक्षा 7 से 15 मई 2027 के बीच होगी; आपकी shift बाद में portal पर बताई जाएगी।",
+          "<strong>Rank देखें</strong> — result में आपकी rank आती है, और counselling इसी rank से होती है।",
+          "<strong>Counselling में college और branch चुनें</strong> — choice filling में सरकारी और private दोनों तरह के colleges भर सकते हैं। BIPE का JEECUP institute code <strong>4455</strong> है।",
+        ],
+      },
+      {
+        type: "p",
+        html:
+          "पूरी जानकारी: <a href=\"/jeecup\">JEECUP 2027 गाइड</a>, <a href=\"/jeecup-eligibility-criteria\">eligibility</a> और <a href=\"/jeecup-registration\">form भरने के steps</a>।",
+      },
+      { type: "h2", text: "डिप्लोमा की फ़ीस कितनी होती है?" },
+      {
+        type: "ul",
+        items: [
+          "<strong>सरकारी polytechnic:</strong> लगभग ₹12,000–22,000/साल — फ़ीस कम, लेकिन सीटें सीमित और rank पर कड़ा competition।",
+          "<strong>Private polytechnic (AFRC-approved):</strong> लगभग ₹25,000–60,000/साल — हर college की फ़ीस राज्य की fee committee (AFRC) तय करती है।",
+          "<strong>BIPE:</strong> ₹30,150/साल — 2026-27 की AFRC-approved tuition fee, सभी branches में एक जैसी।",
+        ],
+      },
+      {
+        type: "p",
+        html:
+          "SC, ST, OBC, EWS और minority students UP सरकार की <a href=\"/scholarships\">post-matric scholarship</a> के लिए apply कर सकते हैं, जिससे net fee और कम हो जाती है। सरकारी और private की पूरी तुलना: <a href=\"/private-vs-government-polytechnic\">सरकारी vs private polytechnic</a>।",
+      },
+      { type: "h2", text: "डिप्लोमा के बाद क्या करें? — नौकरी और आगे की पढ़ाई" },
+      { type: "h3", text: "1. सरकारी नौकरी (Junior Engineer)" },
+      {
+        type: "p",
+        html:
+          "Diploma के बाद आप अपनी branch के हिसाब से <strong>SSC JE, RRB JE, UPPCL JE</strong> और राज्य व केंद्र सरकार के दूसरे विभागों की Junior Engineer भर्तियों में apply कर सकते हैं। ये competitive exams हैं, इसलिए तैयारी semester 5 से शुरू करना अच्छा रहता है। पूरी जानकारी: <a href=\"/blog/government-jobs-after-polytechnic-diploma-2026\">diploma के बाद सरकारी नौकरी</a>।",
+      },
+      { type: "h3", text: "2. Private नौकरी" },
+      {
+        type: "p",
+        html:
+          "Construction, manufacturing, power और IT companies में site supervisor, technician, junior engineer और CAD draftsman जैसी roles मिलती हैं। शुरुआती salary branch, शहर और company पर निर्भर करती है — branch-wise आँकड़े हमारी <a href=\"/blog/polytechnic-salary-2026-hindi\">polytechnic salary गाइड</a> में हैं।",
+      },
+      { type: "h3", text: "3. आगे की पढ़ाई — B.Tech lateral entry" },
+      {
+        type: "p",
+        html:
+          "Diploma के बाद B.Tech सीधे <strong>दूसरे साल</strong> से (lateral entry) कर सकते हैं — यानी 4 की जगह 3 साल में B.Tech। UP में AKTU से जुड़े colleges में यह admission <strong>UPTAC counselling</strong> से होता है; पूरा process हमारी <a href=\"/blog/diploma-ke-baad-btech-aktu-lateral-entry-2026\">B.Tech lateral entry गाइड</a> में है।",
+      },
+      { type: "h2", text: "डिप्लोमा कॉलेज की मान्यता कैसे जाँचें?" },
+      {
+        type: "p",
+        html:
+          "Admission से पहले दो चीज़ें ज़रूर जाँचें: (1) college और उसकी branch को <strong>AICTE की मंज़ूरी</strong> है, और (2) college <strong>BTEUP से affiliated</strong> है। BTEUP की वेबसाइट bteup.ac.in पर district के हिसाब से सभी affiliated institutes की list और उनका institute code मिलता है — तरीका हमारी <a href=\"/bteup-affiliated-colleges-up\">BTEUP affiliated colleges गाइड</a> में है।",
+      },
+      { type: "h2", text: "BIPE में कौन-से diploma courses हैं?" },
+      {
+        type: "p",
+        html:
+          "Banaras Institute of Polytechnic &amp; Engineering (BIPE), Phoolpur, Varanasi — AICTE-approved, BTEUP-affiliated, JEECUP institute code <strong>4455</strong> — में 4 engineering branches में कुल <strong>420 सीटें</strong> हैं:",
+      },
+      {
+        type: "ul",
+        items: [
+          "<a href=\"/courses/civil-engineering\">Civil Engineering</a> — 120 सीटें",
+          "<a href=\"/courses/electrical-engineering\">Electrical Engineering</a> — 120 सीटें",
+          "<a href=\"/courses/mechanical-engineering-production\">Mechanical Engineering (Production)</a> — 120 सीटें",
+          "<a href=\"/courses/computer-science-engineering\">Computer Science &amp; Engineering</a> — 60 सीटें",
+        ],
+      },
+      {
+        type: "p",
+        html:
+          "Branch कैसे चुनें: <a href=\"/blog/polytechnic-me-kaun-si-branch-best-hai-2026\">Polytechnic में कौन-सी branch best है?</a> Campus ख़ुद देखना हो तो <a href=\"/visit\">visit plan करें</a>।",
+      },
+      { type: "h2", text: "अक्सर पूछे जाने वाले सवाल" },
+      { type: "h3", text: "Diploma kya hota hai?" },
+      {
+        type: "p",
+        html:
+          "डिप्लोमा एक practical, job-oriented कोर्स है जो degree से कम समय का होता है। Engineering में polytechnic diploma 10वीं के बाद 3 साल का होता है; UP में इसका exam और certificate BTEUP देता है और इसे AICTE की मान्यता होती है।",
+      },
+      { type: "h3", text: "डिप्लोमा कितने साल का होता है?" },
+      {
+        type: "p",
+        html:
+          "Engineering (polytechnic) diploma 3 साल यानी 6 semester का होता है। 12वीं (PCM) या ITI के बाद lateral entry से दूसरे साल में admission लेने पर यह 2 साल का रह जाता है; pharmacy का D.Pharm 12वीं के बाद 2 साल का होता है।",
+      },
+      { type: "h3", text: "क्या डिप्लोमा, डिग्री के बराबर होता है?" },
+      {
+        type: "p",
+        html:
+          "नहीं, diploma और degree अलग qualifications हैं। लेकिन AICTE-approved engineering diploma से आप Junior Engineer की भर्तियों में apply कर सकते हैं और B.Tech के दूसरे साल में lateral entry ले सकते हैं।",
+      },
+      { type: "h3", text: "10वीं के बाद डिप्लोमा कैसे करें?" },
+      {
+        type: "p",
+        html:
+          "Uttar Pradesh में JEECUP की प्रवेश परीक्षा दें — JEECUP 2027 के form 20 अप्रैल 2027 तक भरे जा सकते हैं और परीक्षा 7–15 मई 2027 के बीच होगी। फिर counselling में अपनी rank के हिसाब से college और branch चुनें; BIPE का code 4455 है।",
+      },
+      { type: "h3", text: "डिप्लोमा और ITI में क्या अंतर है?" },
+      {
+        type: "p",
+        html:
+          "ITI 1–2 साल का trade course है जिसका certificate NCVT/SCVT देता है; polytechnic diploma 3 साल का engineering course है। Diploma के बाद JE भर्तियों और B.Tech lateral entry के रास्ते खुलते हैं।",
+      },
+      { type: "h3", text: "डिप्लोमा की फ़ीस कितनी होती है?" },
+      {
+        type: "p",
+        html:
+          "सरकारी polytechnic में लगभग ₹12,000–22,000 और AFRC-approved private polytechnic में लगभग ₹25,000–60,000 प्रति साल। BIPE की tuition fee ₹30,150 प्रति साल है (2026-27), और पात्र SC/ST/OBC/EWS students को UP सरकार की scholarship मिल सकती है।",
+      },
+    ],
+  },
+  // ─────────────────────────────────────────────────────────────────
   // Jun 2026 · Natural Hinglish · top-of-funnel entry point
   // Target: "10वीं के बाद क्या करें" / "10th ke baad kya kare" — one of the
   // highest-volume decision queries for 10th-pass students in Eastern UP /
@@ -3042,7 +3238,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "No. B.Tech is a 4-year programme after Class 12 with deeper theoretical depth (more advanced maths, dedicated analytical / numerical methods courses, broader elective range). Polytechnic is a 3-year programme after Class 10 with the same hands-on subjects but compressed theory and a different end-goal — graduates are JE-eligible immediately, where B.Tech graduates apply for Engineer (E1) roles. The polytechnic syllabus covers about 60% of the equivalent B.Tech curriculum.",
+          "No. B.Tech is a 4-year degree after Class 12 with more advanced maths and theory; a polytechnic diploma is a 3-year course after Class 10 that covers the same core subjects with less theory and more hands-on work. The diploma makes you eligible for Junior Engineer (JE) posts as soon as you finish.",
       },
       { type: "h3", text: "Can I see the BTE UP exam paper pattern in the syllabus?" },
       {
@@ -3054,7 +3250,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "Mini projects (Sem 5) and final-year projects (Sem 6) are deliberately open-ended — students propose topics, the department reviews them for branch fit, and approved topics get a faculty supervisor. Most BIPE projects each year do exactly this: pick a problem from outside the prescribed syllabus (drone-control, IoT-monitored dairy refrigeration, low-cost solar installation), and use it as the capstone.",
+          "Take it up as your project. The mini project in Semester 5 and the final-year project in Semester 6 are open-ended: you propose the topic, the department checks that it fits your branch, and an approved topic gets a faculty supervisor.",
       },
       { type: "h3", text: "How many subjects do I have to pass each semester?" },
       {
@@ -3310,7 +3506,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "Optional, not required. The BTE UP diploma syllabus is scoped against the same paper pattern these exams test on. What separate coaching adds is structured mock-test schedule and aptitude/reasoning practice (which is a separate paper section). If you already have a study group at college + sit one mock paper a fortnight in the library, formal coaching adds marginal value. Most BIPE alumni who cleared SSC JE / RRB JE did not attend separate coaching.",
+          "No, it is optional. The BTE UP diploma syllabus already covers the technical topics these exams test; what coaching adds is a mock-test schedule and practice for the reasoning section. If you sit a mock paper every fortnight and study with a group at college, formal coaching adds little.",
       },
       { type: "h3", text: "Can I work in a private job while preparing for JE exams?" },
       {
@@ -3322,19 +3518,19 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "Yes — SSC JE is a central-government All-India cadre, so postings can be anywhere in India. CPWD has zones in Delhi, Mumbai, Kolkata, Chennai and most state capitals; MES posts at military installations across the country; BRO posts at border road construction sites. If you specifically want a UP posting, UPPCL JE or UP PWD JE are better fits — both are state cadres and don't transfer outside UP except in special cases.",
+          "Yes. SSC JE recruits for central-government departments such as CPWD, MES and BRO, and postings can be anywhere in India. If you want to stay in UP, state-cadre jobs such as UP PWD JE or UPPCL JE are a better fit.",
       },
       { type: "h3", text: "Is the government job guaranteed after a diploma?" },
       {
         type: "p",
         html:
-          "Absolutely not. The diploma is the <em>eligibility</em>; clearing the exam is a separate competitive process. SSC JE selects ~1,500 from ~3 lakh applicants — about 0.5%. RRB JE selects ~14,000 from ~25 lakh applicants — about 0.6%. The numbers look intimidating but the picture changes when you realise most applicants aren't seriously prepared. A diploma student who studies steadily across Semester 5-6 plus a gap year, sits 4-6 exam attempts and stays patient is in a much smaller pool than \"3 lakh applicants\" — closer to 30-50,000 serious candidates. Many BIPE alumni have cleared in that smaller competitive subset.",
+          "No. The diploma only makes you <em>eligible</em>; the job comes from clearing a competitive exam such as SSC JE, RRB JE or UPPCL JE, where only a small share of applicants is selected. Students who prepare steadily from Semester 5, keep going through a gap year if needed and sit several attempts give themselves the best chance.",
       },
       { type: "h3", text: "Will the JE exam pattern change in the next 2-3 years?" },
       {
         type: "p",
         html:
-          "Likely yes for SSC JE — the SSC has been migrating to computer-based testing (CBT) format across all its exams, and JE will follow. RRB JE is already CBT. UPPCL JE has been CBT for several cycles. The format change doesn't affect the eligibility (BTE UP diploma stays eligible) or the syllabus scope (BTE UP topics stay tested) — just the delivery medium. Practice on CBT mock-test platforms in addition to paper-mode is now the standard prep approach.",
+          "Possibly, but a change in format does not change eligibility: a BTE UP diploma in your branch stays valid for these posts. Most JE exams, including RRB JE and UPPCL JE, are already computer-based, so practise on computer-based mock tests as well as on paper, and check the latest official notification before each cycle.",
       },
 
       {

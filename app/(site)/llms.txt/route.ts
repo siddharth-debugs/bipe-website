@@ -132,6 +132,7 @@ const JEECUP_GUIDES: Entry[] = [
 ];
 
 const BTEUP_SERVICES: Entry[] = [
+  { path: "/bteup-student-login", label: "BTEUP Student Login", desc: "Official BTEUP login, password and result links, checked 2 Dec 2026" },
   { path: "/bteup-result-check", label: "BTEUP Result Check", desc: "Semester result lookup steps" },
   { path: "/bteup-admit-card-download", label: "BTEUP Admit Card", desc: "Exam admit card download" },
   { path: "/bteup-semester-exam-dates-2026", label: "Semester Exam Dates 2026", desc: "BTEUP exam calendar" },
@@ -171,6 +172,7 @@ const FLAGSHIP_GUIDES: { slug: string; label: string; desc: string }[] = [
   { slug: "government-jobs-after-polytechnic-diploma-2026", label: "Government Jobs After Diploma", desc: "JE, RRB, SSC and UPPCL routes" },
   { slug: "polytechnic-salary-in-india-2026", label: "Polytechnic Salary in India 2026", desc: "Branch-wise first salaries" },
   { slug: "polytechnic-kya-hai-aur-kaise-kare", label: "पॉलिटेक्निक क्या है?", desc: "Hindi explainer for first-generation families" },
+  { slug: "diploma-kya-hota-hai", label: "डिप्लोमा क्या होता है?", desc: "Hindi guide: diploma vs degree vs ITI, duration, fees, JEECUP 2027 admission" },
 ];
 
 // Only the rare branch carries an annotation; keyed by slug so a
