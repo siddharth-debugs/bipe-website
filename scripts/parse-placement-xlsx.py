@@ -11,19 +11,29 @@ This is the ONE conversion step in the "placement data design system":
     data/source/all-placed-students.xlsx   (TPO source of truth)
                   ↓ [this script]
     lib/alumni-manifest.json               (structured manifest)
+    lib/placement-summary.json             (its headline totals only)
                   ↓ [lib/placement-stats.ts]
     every public surface that mentions placement numbers
 
 To update placement numbers everywhere on the site, replace the XLSX
-in data/source/, re-run this script, and commit. No need to grep for
-"1,331" across the codebase — the constants in lib/placement-stats.ts
-are derived from the manifest and cascade automatically.
+in data/source/, re-run this script, and commit BOTH JSON files. No need
+to grep for "1,331" across the codebase — the constants in
+lib/placement-stats.ts are derived from the summary and cascade
+automatically.
+
+Why a separate summary (Dec 2026): lib/placement-stats.ts is imported by
+lib/data.ts, which the Nav, Footer and most homepage components use in
+the browser. Importing the full manifest there shipped the whole alumni
+directory (~210 KB of JSON) to every visitor on every page just to read
+a dozen numbers. The summary is those numbers; lib/placement-stats.test.ts
+fails if it ever disagrees with the manifest.
 
 Usage:
     python3 scripts/parse-placement-xlsx.py
 
 Outputs:
     lib/alumni-manifest.json   (the structured manifest)
+    lib/placement-summary.json (the manifest minus `drives` and `alumni`)
 
 Requires:
     pip install openpyxl
@@ -45,6 +55,10 @@ except ImportError:
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SOURCE_XLSX = REPO_ROOT / "data" / "source" / "all-placed-students.xlsx"
 OUTPUT_MANIFEST = REPO_ROOT / "lib" / "alumni-manifest.json"
+OUTPUT_SUMMARY = REPO_ROOT / "lib" / "placement-summary.json"
+# Everything in the manifest except the two big per-row lists. Keep in step
+# with the SUMMARY_KEYS check in lib/placement-stats.test.ts.
+SUMMARY_EXCLUDED_KEYS = ("drives", "alumni")
 
 DATE_PATTERN = re.compile(r"\b(\d{1,2})[\s./-](\d{1,2})[\s./-](\d{2,4})\b")
 
@@ -313,9 +327,15 @@ def main():
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+    summary = {k: v for k, v in manifest.items() if k not in SUMMARY_EXCLUDED_KEYS}
+    OUTPUT_SUMMARY.write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
 
     print()
     print(f"✓ Wrote {OUTPUT_MANIFEST.relative_to(REPO_ROOT)}")
+    print(f"✓ Wrote {OUTPUT_SUMMARY.relative_to(REPO_ROOT)}")
     print()
     print("  Drives                : ", manifest["totalDrives"])
     print("  Named students        : ", manifest["totalAlumni"])

@@ -1,6 +1,7 @@
 "use client";
 
 import { useHydrated } from "@/lib/useHydrated";
+import { preloadCommandK } from "./CommandKLauncher";
 
 /**
  * NavSearchButton — visible affordance in the navbar that opens the ⌘K
@@ -16,6 +17,10 @@ import { useHydrated } from "@/lib/useHydrated";
  * the palette's code back into the initial bundle. It carries its own
  * copy of the tiny SearchIcon for the same reason — a shared icon module
  * would re-couple the two and undo the code-split.
+ *
+ * Since Dec 2026 the palette chunk is fetched only on demand (see
+ * CommandKLauncher). Hover / focus / touchstart here start that fetch a
+ * beat before the click, so the palette still opens without a visible wait.
  */
 function SearchIcon() {
   return (
@@ -55,6 +60,9 @@ export function NavSearchButton() {
     <button
       type="button"
       onClick={open}
+      onPointerEnter={preloadCommandK}
+      onFocus={preloadCommandK}
+      onTouchStart={preloadCommandK}
       className="nav-search-btn"
       aria-label="Search BIPE site (Command-K)"
       title="Search · ⌘K"

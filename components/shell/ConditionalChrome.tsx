@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { AdmissionSeasonBar } from "./AdmissionSeasonBar";
 import { Nav } from "./Nav";
@@ -10,17 +9,19 @@ import { WhatsAppFAB } from "./WhatsAppFAB";
 import { CallFAB } from "./CallFAB";
 import { StickyCTA } from "./StickyCTA";
 import { TrustBadgeStrip } from "./TrustBadgeStrip";
+import { InquiryPopup } from "./InquiryPopup";
+import { CommandKLauncher } from "./CommandKLauncher";
 
-// CommandK (⌘K palette) and InquiryModal (timed enquiry popup) render
-// nothing until the user triggers them (a keypress / the Nav search
-// button / a delay timer). Statically importing them shipped their JS in
-// the initial bundle and hydrated it inside the first long task — wasted
-// main-thread work that inflated INP. Lazy-loading with ssr:false moves
-// both into a chunk that loads AFTER hydration, off the early-interaction
-// critical path; their own listeners/timers attach a beat later, which is
-// imperceptible. (CWV INP work, Jun 2026.)
-const InquiryModal = dynamic(() => import("./InquiryModal").then((m) => m.InquiryModal), { ssr: false });
-const CommandK = dynamic(() => import("./CommandK").then((m) => m.CommandK), { ssr: false });
+// CommandK (⌘K palette) and InquiryModal (enquiry popup) render nothing
+// until the visitor triggers them. Jun 2026 moved both out of the initial
+// bundle with next/dynamic({ ssr: false }) — but that still downloaded and
+// ran their chunks (~120 KB over the wire: the palette's whole search
+// corpus, the popup's form + Radix Select) straight after hydration on
+// every page view, while the homepage hero photo was still loading.
+// Dec 2026: only their triggers ship now. CommandKLauncher listens for
+// Cmd/Ctrl+K and the Nav search button; InquiryPopup holds the popup's
+// engagement/route/frequency rules. Each fetches its real component only
+// at the moment it opens.
 
 /**
  * The public site's Nav + Footer + scroll-reveal observer should NOT
@@ -71,8 +72,8 @@ export function ConditionalChrome({
       <WhatsAppFAB />
       <CallFAB />
       <StickyCTA />
-      <InquiryModal />
-      <CommandK />
+      <InquiryPopup />
+      <CommandKLauncher />
       <RevealObserver />
     </>
   );

@@ -811,6 +811,17 @@ body.no-motion .marquee-track { animation: none; }
 .reveal.in { opacity: 1; transform: none; }
 body.no-motion .reveal { opacity: 1; transform: none; transition: none; }
 
+/* Below-the-fold blocks — homepage sections (components/home/BelowFold.tsx)
+   and the site footer (Dec 2026): skip layout + paint until the visitor
+   scrolls near them. The reserved height (--cv-h phones, --cv-h-lg
+   desktop) keeps the page length realistic before first render; `auto`
+   then remembers the real height. Once on screen they render exactly as
+   before (same geometry, checked against screenshots of both builds). */
+.cv-auto { content-visibility: auto; contain-intrinsic-height: auto var(--cv-h, 900px); }
+@media (min-width: 861px) {
+  .cv-auto { contain-intrinsic-height: auto var(--cv-h-lg, var(--cv-h, 900px)); }
+}
+
 /* Homepage Branches preview cards · May 2026 rewrite.
    Cards are dark-on-dark (var(--ink) section bg) with light borders.
    Hover lifts + sharpens the border + tints with accent. The !important

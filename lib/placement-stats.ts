@@ -3,17 +3,17 @@
  * number on the BIPE website.
  *
  * This module IS the design-system pattern for placement data. All
- * the constants exported below are computed from
- * lib/alumni-manifest.json at module-load time, so when the TPO
- * updates the XLSX in data/source/ and we re-run the parser, every
- * surface that imports from here updates automatically — no grep
- * for stale "1,363" strings, no hand-editing of /placements vs
- * /alumni vs homepage stats.
+ * the constants exported below are computed from the parser's output
+ * at module-load time, so when the TPO updates the XLSX in
+ * data/source/ and we re-run the parser, every surface that imports
+ * from here updates automatically — no grep for stale "1,363"
+ * strings, no hand-editing of /placements vs /alumni vs homepage stats.
  *
  *   data/source/all-placed-students.xlsx          (TPO writes here)
  *                ↓ scripts/parse-placement-xlsx.py
  *   lib/alumni-manifest.json                       (parsed structure)
- *                ↓ this module
+ *   lib/placement-summary.json                     (its headline totals)
+ *                ↓ this module reads the summary
  *   lib/placement-stats.ts  (PLACEMENT_STATS const)
  *                ↓ named-import everywhere
  *   /alumni · /placements · homepage · schema · meta descriptions
@@ -23,9 +23,19 @@
  *   1. Replace data/source/all-placed-students.xlsx with the new
  *      TPO file (or have TPO drop the new file into the same path).
  *   2. Run:    python3 scripts/parse-placement-xlsx.py
- *   3. Commit  data/source/*.xlsx, lib/alumni-manifest.json
- *      (placement-stats.ts itself doesn't change — it reads from
- *      the manifest at module-load).
+ *   3. Commit  data/source/*.xlsx, lib/alumni-manifest.json AND
+ *      lib/placement-summary.json (the parser writes both;
+ *      placement-stats.ts itself doesn't change).
+ *
+ * Why the summary and not the manifest (Dec 2026): this module is
+ * imported by lib/data.ts, which the Nav, Footer, TrustBadgeStrip and
+ * most homepage components use in the BROWSER. Importing the manifest
+ * here shipped the entire alumni directory (~210 KB of JSON, the
+ * `alumni` + `drives` lists) to every visitor on every page, for the
+ * dozen numbers below. lib/placement-summary.json is exactly the
+ * manifest minus those two lists (~1.5 KB), and
+ * lib/placement-stats.test.ts fails if the two files ever disagree.
+ * Pages that need the full lists (/alumni) still import the manifest.
  *
  * The PLACEMENT_CANONICAL block at the bottom is the manual override
  * for marketing-claim numbers (e.g. the "46 recruiters across India"
@@ -36,11 +46,11 @@
  * crawlers see the diff.
  */
 
-import manifest from "@/lib/alumni-manifest.json";
+import summary from "@/lib/placement-summary.json";
 
-// ─── Computed from the manifest ────────────────────────────────────
+// ─── Computed from the manifest's summary ──────────────────────────
 
-const m = manifest as {
+const m = summary as {
   totalAlumni: number;
   totalJoined: number;
   totalOffered: number;

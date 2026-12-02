@@ -18,6 +18,7 @@ import { Testimonials } from "@/components/home/Testimonials";
 import ReviewsCarousel from "@/components/home/ReviewsCarousel";
 import { News } from "@/components/home/News";
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { BelowFold } from "@/components/home/BelowFold";
 
 /**
  * Below-the-fold client components deferred via next/dynamic.
@@ -143,6 +144,12 @@ export default async function HomePage() {
         the backend stats row is verified clean.
       */}
       <StatsBar />
+      {/* Everything from here down starts below the first screen on
+          every viewport, so each section is wrapped in <BelowFold>: the
+          browser skips laying it out until the visitor scrolls near it,
+          which keeps that work (and its fonts and lazy images) out of the
+          window before the hero photo paints. h / hLg = rendered height
+          on phones / desktop, Dec 2026. See components/home/BelowFold.tsx. */}
       {/* Leadership band (Aug 2026) — Chairman, Director, Principal.
           Placed immediately after the numbers and above the recruiter
           marquee: the appointment of Prof. (Dr.) S. P. Tewari, a
@@ -150,31 +157,31 @@ export default async function HomePage() {
           credibility signal on the homepage and was previously not
           represented here at all (the homepage carried no leadership
           surface before this). */}
-      <Leadership />
-      <Recruiters />
+      <BelowFold h={1170} hLg={790}><Leadership /></BelowFold>
+      <BelowFold h={110} hLg={156}><Recruiters /></BelowFold>
       {/* 28 May 2026 — Trust 50% scholarship strip added per user
           direction. Anchors the top-2,000-JEECUP-rank / 50% offer
           right under the recruiter marquee so strong candidates see
           it before they leave the homepage. /scholarships carries the
           full policy + Hindi FAQ; /fees Scenario card 02 carries the
           worked-example net figure (₹15,075/year). */}
-      <ScholarshipStrip />
-      <Countdown />
+      <BelowFold h={420} hLg={273}><ScholarshipStrip /></BelowFold>
+      <BelowFold h={1030} hLg={560}><Countdown /></BelowFold>
       {/* WhyBipe items also pinned to DATA.whyBipe (28 May 2026) for the
           same reason as StatsBar above: the backend CMS still carries the
           stale "Eastern UP-built. Thousands placed." text contradicting
           the canonical 1,363 / regional-positioning instructions. Restore
           items={itemsFromSection<WhyItem>(sWhy)} once the backend admin
           record is brought in line. */}
-      <WhyBipe />
-      <Branches branches={branches} />
-      <JeecupSteps items={itemsFromSection<JeecupStep>(sSteps)} />
-      <CampusLife items={itemsFromSection<Facility>(sFacilities)} />
-      <Testimonials />
-      <InlineApply />
-      <ReviewsCarousel />
-      <News />
-      <FinalCTA />
+      <BelowFold h={1930} hLg={1660}><WhyBipe /></BelowFold>
+      <BelowFold h={1020} hLg={790}><Branches branches={branches} /></BelowFold>
+      <BelowFold h={1500} hLg={840}><JeecupSteps items={itemsFromSection<JeecupStep>(sSteps)} /></BelowFold>
+      <BelowFold h={2430} hLg={1090}><CampusLife items={itemsFromSection<Facility>(sFacilities)} /></BelowFold>
+      <BelowFold h={770} hLg={890}><Testimonials /></BelowFold>
+      <BelowFold h={930} hLg={710}><InlineApply /></BelowFold>
+      <BelowFold h={580} hLg={570}><ReviewsCarousel /></BelowFold>
+      <BelowFold h={1580} hLg={810}><News /></BelowFold>
+      <BelowFold h={1260} hLg={700}><FinalCTA /></BelowFold>
     </div>
   );
 }

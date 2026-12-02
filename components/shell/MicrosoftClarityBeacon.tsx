@@ -36,6 +36,11 @@ import Script from "next/script";
  * afterInteractive, which runs right after hydration and inflated INP /
  * main-thread time (PSI mobile, Jun 2026). Recording starts a moment
  * later, which is immaterial for heatmaps/replays.
+ *
+ * Custom tags set before this runs are NOT lost: lib/analytics.ts installs
+ * Clarity's queue stub (same guard as below) the first time anything calls
+ * clarityTag()/clarityEvent(), and the `c[a]=c[a]||…` in the snippet keeps
+ * that stub, so the tag replays the queued `set`/`event` calls on load.
  */
 const CLARITY_ID = "x1cg48mhiw";
 

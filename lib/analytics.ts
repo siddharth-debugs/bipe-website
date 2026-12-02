@@ -55,11 +55,39 @@ export type AnalyticsParams = Record<string, string | number | boolean | undefin
  * preview — the beacon only injects on the live bipe.ac.in / bipevns.org hosts) and
  * never throws. Clarity API ref: clarity("set", key, value) for tags,
  * clarity("event", name) for custom events.
+ *
+ * Queue stub (Dec 2026): Clarity's tag loads late on purpose
+ * (MicrosoftClarityBeacon, lazyOnload — after the page's own `load`), but
+ * the session tags are set much earlier, on mount (ClaritySessionTags:
+ * language / source / channel / utm_*), and track() can fire before the tag
+ * too. Until now those calls found no window.clarity and were silently
+ * dropped. So on the hosts where the beacon runs, the first call installs
+ * Clarity's own queue stub — the exact function its snippet defines, which
+ * the snippet then keeps (`c[a]=c[a]||…`) — and the tag replays the queue
+ * when it loads. Everywhere else (localhost, Vercel previews, /admin) this
+ * still returns null and every helper stays a no-op.
  */
+type ClarityFn = ((...a: unknown[]) => void) & { q?: unknown[] };
+
+/** Same guard as the beacon's snippet in MicrosoftClarityBeacon.tsx. */
+function clarityRunsHere(): boolean {
+  const { hostname, pathname } = window.location;
+  return (
+    (hostname.endsWith("bipe.ac.in") || hostname.endsWith("bipevns.org")) &&
+    !pathname.startsWith("/admin")
+  );
+}
+
 function clarityApi(): ((...a: unknown[]) => void) | null {
   if (typeof window === "undefined") return null;
   const c = window.clarity;
-  return typeof c === "function" ? c : null;
+  if (typeof c === "function") return c;
+  if (!clarityRunsHere()) return null;
+  const stub: ClarityFn = function (...args: unknown[]) {
+    (stub.q = stub.q || []).push(args);
+  };
+  window.clarity = stub;
+  return stub;
 }
 
 /** Fire a Clarity custom event — becomes a filter in the portal. */

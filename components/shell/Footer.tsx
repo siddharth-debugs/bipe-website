@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { DATA } from "@/lib/data";
@@ -65,7 +66,16 @@ export const Footer = ({ contact }: { contact?: FooterContact } = {}) => {
     aicte: contact?.aicte || DATA.contact.aicte,
   };
   return (
-    <footer className="footer" style={{ position: "relative", overflow: "hidden" }}>
+    // `cv-auto` (Dec 2026): the footer is ~2,870 px tall on a phone and
+    // always below the first screen, so the browser skips laying it out
+    // until the visitor scrolls near it (content-visibility, see the
+    // .cv-auto rule in app/globals.css). --cv-h / --cv-h-lg reserve its
+    // phone / desktop height meanwhile. It already clips its own overflow,
+    // so the paint containment this implies changes nothing visible.
+    <footer
+      className="footer cv-auto"
+      style={{ position: "relative", overflow: "hidden", "--cv-h": "2870px", "--cv-h-lg": "1265px" } as CSSProperties}
+    >
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, opacity: 0.04, backgroundImage: "linear-gradient(var(--paper) 1px, transparent 1px), linear-gradient(90deg, var(--paper) 1px, transparent 1px)", backgroundSize: "96px 96px", pointerEvents: "none" }} />
       <div aria-hidden="true" style={{ position: "absolute", left: "50%", top: "-30%", transform: "translateX(-50%)", width: 900, height: 600, borderRadius: "50%", background: "radial-gradient(ellipse, color-mix(in oklab, var(--brand) 40%, transparent), transparent 65%)", pointerEvents: "none", opacity: 0.5 }} />
 
