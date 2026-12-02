@@ -169,7 +169,7 @@ export default async function HomePage() {
           it before they leave the homepage. /scholarships carries the
           full policy + Hindi FAQ; /fees Scenario card 02 carries the
           worked-example net figure (₹15,075/year). */}
-      <BelowFold h={420} hLg={273}><ScholarshipStrip /></BelowFold>
+      <BelowFold h={470} hLg={298}><ScholarshipStrip /></BelowFold>
       <BelowFold h={1030} hLg={560}><Countdown /></BelowFold>
       {/* WhyBipe items also pinned to DATA.whyBipe (28 May 2026) for the
           same reason as StatsBar above: the backend CMS still carries the
