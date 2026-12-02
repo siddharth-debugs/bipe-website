@@ -205,10 +205,10 @@ export function ApplyView() {
 
             <div style={{ position: "relative" }}>
               <div className="eyebrow" style={{ color: "var(--brand)" }}>Enquiry form · Session 2027-28</div>
-              <h3 className="bipe-h2" style={{ marginTop: 8, fontSize: 32 }}>
+              <h2 className="bipe-h2" style={{ marginTop: 8, fontSize: 32 }}>
                 Register interest in under a minute
                 <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>.</span>
-              </h3>
+              </h2>
               <p className="muted" style={{ marginTop: 8, fontSize: 14, maxWidth: "56ch" }}>
                 Fill in the basics for session 2027-28 — our admissions team will call within 24 hours to guide you on JEECUP 2027 and the branches. Session 2026-27 is closed.
               </p>
@@ -218,7 +218,7 @@ export function ApplyView() {
                   <div className={"field " + (fieldError("name") ? "field-error" : "")}>
                     <label htmlFor="name">
                       Full name
-                      <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, opacity: 0.65, fontSize: 12 }}>· पूरा नाम</span>
+                      <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· पूरा नाम</span>
                     </label>
                     <input
                       {...fieldProps("name")}
@@ -231,7 +231,7 @@ export function ApplyView() {
                   <div className={"field " + (fieldError("phone") ? "field-error" : "")}>
                     <label htmlFor="phone">
                       Mobile number
-                      <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, opacity: 0.65, fontSize: 12 }}>· मोबाइल नंबर</span>
+                      <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· मोबाइल नंबर</span>
                     </label>
                     <input
                       {...fieldProps("phone")}
@@ -253,7 +253,7 @@ export function ApplyView() {
                 <div className={"field " + (fieldError("email") ? "field-error" : "")}>
                   <label htmlFor="email">
                     Email <span style={{ color: "var(--ink-3)" }}>(optional)</span>
-                    <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, opacity: 0.65, fontSize: 12 }}>· ईमेल</span>
+                    <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· ईमेल</span>
                   </label>
                   <input
                     {...fieldProps("email")}
@@ -269,7 +269,7 @@ export function ApplyView() {
                   <div className={"field " + (fieldError("branch") ? "field-error" : "")}>
                     <label htmlFor="branch">
                       Course interest
-                      <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, opacity: 0.65, fontSize: 12 }}>· कोर्स</span>
+                      <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· कोर्स</span>
                     </label>
                     <Controller
                       control={control}
@@ -293,7 +293,7 @@ export function ApplyView() {
                   <div className={"field " + (fieldError("category") ? "field-error" : "")}>
                     <label htmlFor="category">
                       Category <span style={{ color: "var(--ink-3)" }}>(optional)</span>
-                      <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, opacity: 0.65, fontSize: 12 }}>· कैटेगरी</span>
+                      <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· कैटेगरी</span>
                     </label>
                     <Controller
                       control={control}
@@ -323,7 +323,7 @@ export function ApplyView() {
                 <div className={"field " + (fieldError("notes") ? "field-error" : "")}>
                   <label htmlFor="notes">
                     Anything else we should know? <span style={{ color: "var(--ink-3)" }}>(optional)</span>
-                    <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, opacity: 0.65, fontSize: 12 }}>· अतिरिक्त जानकारी</span>
+                    <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· अतिरिक्त जानकारी</span>
                   </label>
                   <textarea
                     {...fieldProps("notes")}

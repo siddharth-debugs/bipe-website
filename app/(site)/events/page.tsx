@@ -391,7 +391,6 @@ export default async function Page() {
               <a
                 key={category}
                 href="#photo-gallery"
-                aria-label={`${label} — ${count} photos`}
                 style={{
                   textDecoration: "none",
                   color: "inherit",

@@ -299,7 +299,7 @@ export default function Page() {
                 <Link href="/grievance" className="btn btn-lg" style={{ background: "color-mix(in oklab, var(--paper) 8%, transparent)", color: "var(--paper)", border: "1px solid color-mix(in oklab, var(--paper) 22%, transparent)", justifyContent: "space-between" }}>
                   Grievance Redressal <ArrowIcon size={16} />
                 </Link>
-                <a href={DATA.contact.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-lg" style={{ background: "#25D366", color: "#fff", border: "none", justifyContent: "space-between" }}>
+                <a href={DATA.contact.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-lg" style={{ background: "#25D366", color: "#0A1A3F", border: "none", justifyContent: "space-between" }}>
                   <WhatsAppIcon /> WhatsApp
                 </a>
               </div>

@@ -684,7 +684,7 @@ export default async function Page() {
                     <div style={{ fontWeight: 600, fontSize: 16 }}>Talk on WhatsApp</div>
                     <div style={{ fontSize: 12, color: "var(--ink-3)", marginTop: 2 }}>Same-day reply · EN / हिं</div>
                   </div>
-                  <span style={{ width: 28, height: 28, borderRadius: 999, background: "#25D366", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <span style={{ width: 28, height: 28, borderRadius: 999, background: "#25D366", color: "#0A1A3F", display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <WhatsAppIcon />
                   </span>
                 </a>

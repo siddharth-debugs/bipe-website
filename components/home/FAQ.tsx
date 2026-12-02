@@ -38,7 +38,7 @@ export const FAQ = ({ items }: { items?: FAQItem[] } = {}) => {
             <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.12em", color: "var(--ink-3)", textTransform: "uppercase", marginBottom: 8 }}>Can&apos;t find it?</div>
             <a href={DATA.contact.whatsapp} target="_blank" rel="noopener noreferrer"
               className="row" style={{ gap: 10, alignItems: "center", textDecoration: "none", color: "var(--ink)", fontWeight: 600, fontSize: 16 }}>
-              <span style={{ width: 32, height: 32, borderRadius: 8, background: "#25D366", color: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center" }}><WhatsAppIcon /></span>
+              <span style={{ width: 32, height: 32, borderRadius: 8, background: "#25D366", color: "#0A1A3F", display: "inline-flex", alignItems: "center", justifyContent: "center" }}><WhatsAppIcon /></span>
               Ask on WhatsApp <span style={{ color: "var(--ink-3)", fontWeight: 400, fontSize: 14 }}>· same-day reply</span>
             </a>
           </div>
@@ -74,7 +74,7 @@ export const FAQ = ({ items }: { items?: FAQItem[] } = {}) => {
                       display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: "inherit",
                     }}>
                     <span>{c}</span>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, opacity: isActive ? 0.7 : 0.5 }}>{String(catCounts[c]).padStart(2, "0")}</span>
+                    <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: isActive ? "inherit" : "var(--ink-3)" }}>{String(catCounts[c]).padStart(2, "0")}</span>
                   </button>
                 );
               })}
@@ -144,14 +144,18 @@ export const FAQ = ({ items }: { items?: FAQItem[] } = {}) => {
                       </svg>
                     </span>
                   </button>
-                  <div style={{ maxHeight: isOpen ? 240 : 0, overflow: "hidden", transition: "max-height .35s var(--ease)" }}>
+                  {/* 2 Dec 2026: inert while collapsed — clipped to 0px, its WhatsApp
+                      link was still in the Tab order. Open height raised 240 → 1200:
+                      on a phone, long answers ran past 240px and the clip hid the
+                      end of the answer and its "Ask on WhatsApp" link. */}
+                  <div inert={!isOpen} style={{ maxHeight: isOpen ? 1200 : 0, overflow: "hidden", transition: "max-height .35s var(--ease)" }}>
                     <div style={{ display: "grid", gridTemplateColumns: "52px 1fr", gap: 0, paddingBottom: 24 }}>
                       <div />
                       <div>
                         <p style={{ color: "var(--ink-2)", fontSize: 15, lineHeight: 1.65, maxWidth: "66ch" }}>{f.a}</p>
                         <div className="row" style={{ marginTop: 14, gap: 14 }}>
                           <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", padding: "4px 10px", borderRadius: 999, background: "var(--brand-soft)", color: "var(--brand)" }}>{f.cat}</span>
-                          <a href={DATA.contact.whatsapp} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: "var(--ink-3)", textDecoration: "none" }}>
+                          <a href={DATA.contact.whatsapp} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: "var(--ink-3)", textDecoration: "none", display: "inline-block", padding: "6px 0" }}>
                             Need more detail? <span style={{ color: "var(--brand)", textDecoration: "underline", textUnderlineOffset: 3 }}>Ask on WhatsApp →</span>
                           </a>
                         </div>

@@ -329,7 +329,7 @@ export function EnquiryForm({ context = "contact" }: EnquiryFormProps = {}) {
             Full name <span style={{ color: "var(--danger)" }}>*</span>
             <span
               lang="hi"
-              style={{ fontWeight: 400, marginLeft: 6, opacity: 0.65, fontSize: 12 }}
+              style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}
             >
               · पूरा नाम
             </span>
@@ -352,7 +352,7 @@ export function EnquiryForm({ context = "contact" }: EnquiryFormProps = {}) {
             Mobile <span style={{ color: "var(--danger)" }}>*</span>
             <span
               lang="hi"
-              style={{ fontWeight: 400, marginLeft: 6, opacity: 0.65, fontSize: 12 }}
+              style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}
             >
               · मोबाइल नंबर
             </span>
@@ -395,7 +395,7 @@ export function EnquiryForm({ context = "contact" }: EnquiryFormProps = {}) {
             </span>
             <span
               lang="hi"
-              style={{ fontWeight: 400, marginLeft: 6, opacity: 0.65, fontSize: 12 }}
+              style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}
             >
               · ईमेल
             </span>
@@ -418,7 +418,7 @@ export function EnquiryForm({ context = "contact" }: EnquiryFormProps = {}) {
             Branch interest <span style={{ color: "var(--danger)" }}>*</span>
             <span
               lang="hi"
-              style={{ fontWeight: 400, marginLeft: 6, opacity: 0.65, fontSize: 12 }}
+              style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}
             >
               · ब्रांच में रुचि
             </span>
@@ -456,7 +456,7 @@ export function EnquiryForm({ context = "contact" }: EnquiryFormProps = {}) {
           </span>
           <span
             lang="hi"
-            style={{ fontWeight: 400, marginLeft: 6, opacity: 0.65, fontSize: 12 }}
+            style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}
           >
             · BIPE के बारे में कैसे जाना?
           </span>
@@ -485,7 +485,7 @@ export function EnquiryForm({ context = "contact" }: EnquiryFormProps = {}) {
           </span>
           <span
             lang="hi"
-            style={{ fontWeight: 400, marginLeft: 6, opacity: 0.65, fontSize: 12 }}
+            style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}
           >
             · आपका संदेश
           </span>

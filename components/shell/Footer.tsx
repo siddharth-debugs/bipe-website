@@ -218,7 +218,7 @@ export const Footer = ({ contact }: { contact?: FooterContact } = {}) => {
               <Link href="/apply" className="btn btn-sm bipe-footer-cta" style={{ background: "var(--paper)", color: "var(--ink)", fontWeight: 600 }}>
                 Apply <ArrowIcon size={11} />
               </Link>
-              <a href={C.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-sm bipe-footer-cta" style={{ background: "#25D366", color: "#fff", border: "none" }}>
+              <a href={C.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-sm bipe-footer-cta" style={{ background: "#25D366", color: "#0A1A3F", border: "none" }}>
                 <WhatsAppIcon /> WhatsApp
               </a>
               <Link href="/visit" className="btn btn-sm bipe-footer-cta" style={{ color: "var(--paper)", border: "1px solid color-mix(in oklab, var(--paper) 28%, transparent)" }}>

@@ -17,10 +17,10 @@ export const StatsBar = ({ items }: { items?: Stat[] } = {}) => {
     <div className="container">
       <div className="reveal bipe-stats" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", border: "1px solid var(--line)", borderRadius: 18, overflow: "hidden", background: "var(--white)" }}>
         {list.map((s, i) => {
-          // Only run the count-up animation on plain integer/comma values
-          // (`1,000`, `120`). Anything with a colon, hyphen, slash etc.
-          // (e.g. `1:20`) is rendered as-is so the original glyphs are
-          // preserved and we don't accidentally print `120`.
+          // Plain integer/comma values (`1,000`, `120`) go through Counter for
+          // Indian digit grouping — it no longer counts up (2 Dec 2026), so
+          // the real figure shows from the first paint. Anything with a colon,
+          // hyphen, slash etc. (e.g. `1:20`) is rendered as-is.
           const isPlainNumber = /^\d[\d,]*\+?$/.test(s.num);
           return (
           <div key={i} style={{ padding: "28px 24px", borderRight: i < 4 ? "1px solid var(--line)" : "none" }}>

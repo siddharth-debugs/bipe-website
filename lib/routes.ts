@@ -321,8 +321,9 @@ export const ROUTES: Record<RouteKey, {
   events: {
     path: "/events",
     // CTR rewrite 26 May 2026 · year + category specifics > "News & Events".
-    title: "BIPE Events 2026 · Tech Talks, Sports, Cultural, Placement Drives",
-    description: "BIPE Phoolpur 2026 calendar: Tech Talk series, placement drives, open-house for Class 10, JEECUP guidance sessions, sports, cultural fests, faculty workshops.",
+    // 2 Dec 2026 · the page lists the Feb 2027 fests, so "2026" read as last year's calendar.
+    title: "BIPE Events 2026-27 · Fests, Sports, Placement Drives",
+    description: "BIPE Phoolpur's 2026-27 calendar: the February fests (Utkarsh, Technofest, Spardha), placement drives, workshops, open houses and JEECUP 2027 guidance.",
   },
   chairman: {
     path: "/chairman",

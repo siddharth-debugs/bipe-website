@@ -257,10 +257,10 @@ export default function Page() {
               </p>
               <span style={{
                 marginTop: 18, display: "inline-flex", alignItems: "center", gap: 8,
-                color: "#25D366", fontWeight: 600, fontSize: 13,
+                color: "#0E7A43", fontWeight: 600, fontSize: 13, // 5.4:1 on white; #25D366 was 2:1
               }}>
                 <WhatsAppIcon /> Open WhatsApp <ArrowIcon size={12} />
-                <span lang="hi" style={{ fontSize: 11, fontWeight: 400, opacity: 0.85, marginLeft: 4 }}>
+                <span lang="hi" style={{ fontSize: 11, fontWeight: 400, marginLeft: 4 }}>
                   · WhatsApp खोलें
                 </span>
               </span>
@@ -296,7 +296,7 @@ export default function Page() {
                 color: "var(--brand)", fontWeight: 600, fontSize: 13,
               }}>
                 Book a campus visit <ArrowIcon size={12} />
-                <span lang="hi" style={{ fontSize: 11, fontWeight: 400, opacity: 0.85, marginLeft: 4 }}>
+                <span lang="hi" style={{ fontSize: 11, fontWeight: 400, marginLeft: 4 }}>
                   · कैंपस विज़िट
                 </span>
               </span>

@@ -1380,7 +1380,7 @@ export default async function Page() {
                     </div>
                   </div>
                   <span style={{
-                    width: 28, height: 28, borderRadius: "50%", background: "#25D366", color: "#fff",
+                    width: 28, height: 28, borderRadius: "50%", background: "#25D366", color: "#0A1A3F",
                     display: "flex", alignItems: "center", justifyContent: "center",
                   }}>
                     <WhatsAppIcon />

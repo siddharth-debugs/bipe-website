@@ -302,6 +302,10 @@ export function Nav() {
       <aside
         className={"nav-drawer" + (drawerOpen ? " is-open" : "")}
         aria-hidden={!drawerOpen}
+        // 2 Dec 2026: closed, the drawer was hidden from screen readers but its
+        // links were still reachable with Tab (Lighthouse aria-hidden-focus).
+        // inert takes the whole closed drawer out of the focus order too.
+        inert={!drawerOpen}
         role="dialog"
       >
         <div className="nav-drawer-header">

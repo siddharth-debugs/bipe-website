@@ -280,10 +280,10 @@ export default function Page() {
                 pointerEvents: "none",
               }} />
               <div style={{ position: "relative" }}>
-                <div className="serif" style={{ fontStyle: "italic", fontWeight: 400, fontSize: 56, color: "#1eaf55", lineHeight: 0.85 }}>
+                <div className="serif" style={{ fontStyle: "italic", fontWeight: 400, fontSize: 56, color: "#0E7A43", lineHeight: 0.85 }}>
                   01
                 </div>
-                <div className="eyebrow" style={{ marginTop: 12, color: "#1eaf55" }}>Fastest</div>
+                <div className="eyebrow" style={{ marginTop: 12, color: "#0E7A43" }}>Fastest</div>
                 <div style={{ marginTop: 6, fontWeight: 700, fontSize: 22, lineHeight: 1.2 }}>WhatsApp</div>
                 <p style={{ marginTop: 10, color: "var(--ink-2)", fontSize: 14, lineHeight: 1.6 }}>
                   Replies in minutes during office hours. Best for quick questions, photos of mark sheets, voice notes in your dialect.
@@ -300,7 +300,7 @@ export default function Page() {
                       (the call line families have long had saved).
                       Earlier "phone consolidation" comment from 28 May
                       retired by this routing change. */}
-                  <div style={{ marginTop: 4, fontFamily: "var(--font-mono)", fontWeight: 700, color: "#1eaf55", fontSize: 18 }}>{C.whatsappPhone}</div>
+                  <div style={{ marginTop: 4, fontFamily: "var(--font-mono)", fontWeight: 700, color: "#0E7A43", fontSize: 18 }}>{C.whatsappPhone}</div>
                 </div>
                 <a href={C.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-wa" style={{ marginTop: 18, width: "100%", justifyContent: "center" }}>
                   <WhatsAppIcon /> Open chat

@@ -488,7 +488,7 @@ export default function Page() {
                     <div style={{ fontWeight: 600, fontSize: 16 }}>Talk on WhatsApp</div>
                     <div style={{ fontSize: 12, color: "color-mix(in oklab, var(--paper) 60%, transparent)", marginTop: 2 }}>EN / हिं · same-day reply</div>
                   </div>
-                  <span style={{ width: 28, height: 28, borderRadius: 999, background: "#25D366", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <span style={{ width: 28, height: 28, borderRadius: 999, background: "#25D366", color: "#0A1A3F", display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <WhatsAppIcon />
                   </span>
                 </a>

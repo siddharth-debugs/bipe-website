@@ -386,7 +386,7 @@ export default function Page() {
           </div>
 
           <div style={{ marginTop: 22, padding: "16px 22px", border: "1px dashed var(--line-2)", borderRadius: 14, fontFamily: "var(--font-mono)", fontSize: 12, letterSpacing: "0.06em", color: "var(--ink-3)", textAlign: "center" }}>
-            On-campus boys&rsquo; hostel · accommodation ₹12,000/year (one-time, non-refundable) + mess ₹4,000/month (paid in advance) — separate from tuition. Full break-up on <Link href="/hostel" style={{ color: "var(--brand)" }}>/hostel</Link>.
+            On-campus boys&rsquo; hostel · accommodation ₹12,000/year (one-time, non-refundable) + mess ₹4,000/month (paid in advance) — separate from tuition. Full break-up on <Link href="/hostel" style={{ color: "var(--brand)", textDecoration: "underline", textUnderlineOffset: 3 }}>/hostel</Link>.
           </div>
         </div>
       </section>

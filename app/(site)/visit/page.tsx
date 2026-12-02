@@ -369,12 +369,12 @@ export default function Page() {
                 : "var(--white)",
             }}>
               <div style={{ padding: "28px 32px" }}>
-                <div className="serif" style={{ fontStyle: "italic", fontWeight: 400, fontSize: 56, color: ch.tone === "wa" ? "#1eaf55" : "var(--brand)", lineHeight: 0.85 }}>
+                <div className="serif" style={{ fontStyle: "italic", fontWeight: 400, fontSize: 56, color: ch.tone === "wa" ? "#0E7A43" : "var(--brand)", lineHeight: 0.85 }}>
                   {ch.num}
                 </div>
               </div>
               <div style={{ padding: "26px 24px" }}>
-                <div className="eyebrow" style={{ color: ch.tone === "wa" ? "#1eaf55" : "var(--brand)" }}>{ch.eyebrow}</div>
+                <div className="eyebrow" style={{ color: ch.tone === "wa" ? "#0E7A43" : "var(--brand)" }}>{ch.eyebrow}</div>
                 <div style={{ marginTop: 6, fontWeight: 700, fontSize: 18 }}>{ch.title}</div>
                 <p style={{ marginTop: 8, color: "var(--ink-2)", fontSize: 14, lineHeight: 1.55, maxWidth: "60ch" }}>
                   {ch.body}

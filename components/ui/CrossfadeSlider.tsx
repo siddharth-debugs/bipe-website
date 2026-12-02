@@ -117,7 +117,7 @@ export const CrossfadeSlider = ({
           bottom: 14,
           display: "flex",
           justifyContent: "center",
-          gap: 8,
+          gap: 0, // the 24px hit areas already space the dots (was 8 between bare dots)
           zIndex: 2,
         }}
       >
@@ -131,20 +131,35 @@ export const CrossfadeSlider = ({
               aria-selected={on}
               aria-label={`Show slide ${i + 1}`}
               onClick={() => setActive(i)}
+              // 2 Dec 2026: the button was the 8px dot itself — too small to tap
+              // (WCAG 2.5.8 wants 24px). The button is now a 24px transparent hit
+              // area and the dot is drawn inside it, so the look is unchanged.
               style={{
-                width: on ? 24 : 8,
-                height: 8,
-                borderRadius: 999,
+                width: on ? 32 : 24,
+                height: 24,
                 border: "none",
                 padding: 0,
                 cursor: "pointer",
-                background: on
-                  ? "var(--paper)"
-                  : "color-mix(in oklab, var(--paper) 45%, transparent)",
-                boxShadow: "0 2px 6px -1px rgba(10,26,63,0.35)",
-                transition: "width .35s cubic-bezier(0.4, 0, 0.2, 1), background .25s",
+                background: "transparent",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
               }}
-            />
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  width: on ? 24 : 8,
+                  height: 8,
+                  borderRadius: 999,
+                  background: on
+                    ? "var(--paper)"
+                    : "color-mix(in oklab, var(--paper) 45%, transparent)",
+                  boxShadow: "0 2px 6px -1px rgba(10,26,63,0.35)",
+                  transition: "width .35s cubic-bezier(0.4, 0, 0.2, 1), background .25s",
+                }}
+              />
+            </button>
           );
         })}
       </div>

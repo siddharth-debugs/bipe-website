@@ -646,7 +646,9 @@ main#main-content:focus {
   --accent-h: 50;
   --accent-c: 0.18;
   --accent: oklch(72% var(--accent-c) var(--accent-h));
-  --accent-deep: oklch(58% var(--accent-c) var(--accent-h));
+  /* 2 Dec 2026: 58% → 54% L. At 58% small orange labels were 4.15:1 on the
+     paper background and 4.18:1 on the blue tints; 54% (#bb4200) is ~4.9:1. */
+  --accent-deep: oklch(54% var(--accent-c) var(--accent-h));
   /* WCAG-AA-safe deeper amber. Phase 1.5 a11y audit (May 2026) caught
      .pill-accent at 3.61 contrast (--accent-deep on the peach
      background); needed ≥ 4.5 for normal text. Dropping L from 58%
@@ -657,7 +659,9 @@ main#main-content:focus {
 
   --ink: #0A1A3F;
   --ink-2: #2B3656;
-  --ink-3: #5A6280;
+  /* 2 Dec 2026: was #5A6280 — 3.8:1 on the tinted panels (WCAG AA needs 4.5).
+     #4A5270 keeps the hierarchy under --ink-2 and passes on every surface. */
+  --ink-3: #4A5270;
   --ink-4: #8A92AC;
   --line: #E4E2DA;
   --line-2: #D4D2C8;
@@ -756,7 +760,20 @@ img { max-width: 100%; display: block; }
 .btn-ghost:hover { border-color: var(--ink); }
 .btn-accent { background: var(--ink); color: #fff; }
 .btn-accent:hover { background: var(--brand-deep); }
-.btn-wa { background: #25D366; color: #fff; }
+/* 2 Dec 2026: white on WhatsApp green is 1.98:1; ink on the same green is 8.6:1
+   (5.9:1 on hover), so the button keeps its recognisable colour and passes AA. */
+.btn-wa { background: #25D366; color: var(--ink); }
+
+/* 2 Dec 2026: links inside running text were told apart by colour alone
+   (brand blue on grey text is ~1.1:1 — WCAG needs 3:1 or a non-colour cue).
+   Plain class-less links in paragraphs and list items get an underline;
+   anything with a class (buttons, cards, chips) or an inline
+   text-decoration keeps its own look. */
+p a:not([class]), li a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
 .btn-wa:hover { background: #1eaf55; }
 .btn-sm { padding: 9px 14px; font-size: 13px; }
 .btn-lg { padding: 18px 28px; font-size: 17px; }
@@ -1316,7 +1333,7 @@ body.no-motion .page-enter { animation: none; }
   height: 60px;
   border-radius: 999px;
   background: #25D366;
-  color: #fff;
+  color: #0A1A3F; /* ink on #25D366: 8.6:1 (white was 2:1) */
   border: none;
   display: flex;
   align-items: center;
@@ -1367,7 +1384,7 @@ body.no-motion .wa-panel { animation: none; }
 
 .wa-panel-head {
   background: #25D366;
-  color: #fff;
+  color: #0A1A3F; /* ink on #25D366: 8.6:1 (white was 2:1) */
   padding: 16px 18px;
   display: flex;
   gap: 12px;
@@ -1435,7 +1452,7 @@ body.no-motion .wa-panel { animation: none; }
   padding: 12px 16px;
   border-radius: 8px;
   background: #25D366;
-  color: #fff;
+  color: #0A1A3F; /* ink on #25D366: 8.6:1 (white was 2:1) */
   border: none;
   font-weight: 600;
   font-size: 14px;
@@ -1454,7 +1471,7 @@ body.no-motion .wa-panel { animation: none; }
   color: var(--ink-3);
   margin-top: 4px;
 }
-.wa-direct a { color: #25D366; font-weight: 600; text-decoration: none; }
+.wa-direct a { color: #0E7A43; font-weight: 600; text-decoration: none; } /* 5.4:1 on white; #25D366 was 2:1 */
 
 /* Keep FAB clear of the centered cta-bar on small screens */
 @media (max-width: 720px) {
@@ -1563,7 +1580,7 @@ body.no-motion .skeleton { animation: none; }
   border-color: var(--danger);
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--danger) 14%, transparent);
 }
-.bipe-select-trigger[data-placeholder] { color: var(--ink-4); }
+.bipe-select-trigger[data-placeholder] { color: var(--ink-3); } /* 2 Dec 2026: --ink-4 placeholder was 4.15:1 */
 .bipe-select-caret {
   color: var(--ink-3);
   flex-shrink: 0;
