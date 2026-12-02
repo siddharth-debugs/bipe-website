@@ -36,6 +36,15 @@ const PAGE_SIZE = 24;
  * - Click a tile → custom lightbox with prev/next + keyboard nav, over
  *   the WHOLE filtered set, not just the revealed tiles
  */
+// Every album in the gallery, named in plain text under it: since the gallery
+// shows PAGE_SIZE tiles until "Show more" (Dec 2026, page weight), captions
+// past the first batch are no longer in the server HTML. This keeps the event
+// names (Freshers Welcome, Engineer's Day, the placement drives ...) readable
+// by visitors and search engines.
+const ALBUMS = Array.from(new Set(EVENT_PHOTOS.map((p) => p.title.trim()).filter(Boolean))).sort((a, b) =>
+  a.localeCompare(b),
+);
+
 export function EventsGallery() {
   const [category, setCategory] = useState<CategoryFilter>("All");
   const [year, setYear] = useState<YearFilter>("All");
@@ -201,6 +210,11 @@ export function EventsGallery() {
           </button>
         </div>
       )}
+
+      <p style={{ marginTop: 18, color: "var(--ink-3)", fontSize: 13.5, lineHeight: 1.7, maxWidth: "95ch" }}>
+        <strong style={{ color: "var(--ink-2)", fontWeight: 600 }}>Albums in this gallery:</strong>{" "}
+        {ALBUMS.join(" · ")}
+      </p>
 
       <Lightbox
         photos={filtered}

@@ -49,6 +49,19 @@ export function PlacementsGallery() {
     return Array.from(ys).sort((a, b) => b - a);
   }, [PLACEMENT_PHOTOS]);
 
+  // Every company in the gallery, named in plain text under it. Since the
+  // gallery shows PAGE_SIZE tiles until "Show more" (Dec 2026, page weight),
+  // captions past the first batch are no longer in the server HTML; this
+  // line keeps every recruiter name readable by visitors and search engines
+  // (owner ruling 3 Sep 2026: recruiter names stay on the site).
+  const COMPANIES = useMemo(
+    () =>
+      Array.from(new Set(PLACEMENT_PHOTOS.map((p) => p.title.trim()).filter(Boolean))).sort((a, b) =>
+        a.localeCompare(b),
+      ),
+    [PLACEMENT_PHOTOS],
+  );
+
   const [branch, setBranch] = useState<BranchFilter>("All");
   const [year, setYear] = useState<YearFilter>("All");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -217,6 +230,13 @@ export function PlacementsGallery() {
             <span className="bipe-labs-more-count">+{remaining}</span>
           </button>
         </div>
+      )}
+
+      {COMPANIES.length > 0 && (
+        <p style={{ marginTop: 18, color: "var(--ink-3)", fontSize: 13.5, lineHeight: 1.7, maxWidth: "95ch" }}>
+          <strong style={{ color: "var(--ink-2)", fontWeight: 600 }}>Companies in these photos:</strong>{" "}
+          {COMPANIES.join(" · ")}
+        </p>
       )}
 
       <Lightbox
