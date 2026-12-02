@@ -137,7 +137,58 @@ const AFFILIATIONS: Affiliation[] = [
   },
 ];
 
+/**
+ * FAQ — rendered in the FAQ section at the foot of the page AND as the
+ * FAQPage JSON-LD, so AI answers quote exactly what readers see. Plain
+ * strings only: they render as text, so an HTML entity here shows up
+ * literally (until Dec 2026 these read "isn&rsquo;t" on the live page).
+ *
+ * The first three (added Dec 2026) restate the AICTE, BTE UP and AFRC cards
+ * above; the last three are the original "honest questions", reordered so
+ * the first sentence answers the question. The fee is labelled 2026-27 —
+ * keep it in step with the AFRC card.
+ */
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "Is BIPE approved by AICTE?",
+    a: `Yes. BIPE holds permanent AICTE approval under Permanent ID ${DATA.contact.aicte}, and its current Extension of Approval (EoA) is listed on card 02 above. You can look the Permanent ID up on the public AICTE Dashboard, where the institute name, location, branches and current EoA all appear.`,
+  },
+  {
+    q: "Is BIPE affiliated to BTE UP?",
+    a: "Yes. BIPE has been affiliated to the Board of Technical Education, Uttar Pradesh (BTE UP) since 2010, under college code 4455 — the same code BIPE appears under in JEECUP counselling. BTE UP sets the syllabus, conducts the semester exams and awards the diploma.",
+  },
+  {
+    q: "What tuition fee has AFRC approved for BIPE?",
+    a: "₹30,150 per academic year for 2026-27. AFRC UP approves the annual tuition fee for every private polytechnic and engineering college in Uttar Pradesh, and its website publishes each institute’s approved fee schedule.",
+  },
+  {
+    q: "Does AICTE / BTE UP approval guarantee a job after the diploma?",
+    a: `No — approval guarantees the diploma is government-recognised and the curriculum is BTEUP-standard; that's the floor, not the ceiling. Job outcomes depend on the institute's placement cell, the student's performance, and the wider labour market. See /placements for BIPE's actual record (${formatPlacements(PLACEMENT_STATS.totalPlacements)} verified placements over 16 years).`,
+  },
+  {
+    q: "If AICTE approval is annual, what happens if it isn’t renewed?",
+    a: "An institute that fails to secure its annual Extension of Approval (EoA) cannot admit new students. AICTE issues the EoA every academic year, and BIPE’s 2026-27 EoA is on file — see card 02 above for the reference number. AICTE publishes EoA letters publicly on its dashboard, so you can confirm any institute’s current-year status before paying fees.",
+  },
+  {
+    q: "Why list seven affiliations? Most institutes show three.",
+    a: "Because AFRC UP, URISE, IRDT and JEECUP are equally real affiliations that affect daily institute operations — AFRC sets the fee, URISE is the UP government’s public listing, IRDT runs faculty training, JEECUP runs admissions. Most institutes list BTE UP + AICTE + AISHE and stop there; listing all seven is transparency, not padding.",
+  },
+];
+
 export default function Page() {
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.a,
+      },
+    })),
+  };
+
   return (
     <div className="page-enter">
       <script
@@ -151,6 +202,10 @@ export default function Page() {
             ]),
           ),
         }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       {/* ── HERO ── */}
       <section
@@ -436,31 +491,18 @@ export default function Page() {
         </div>
       </section>
 
-      {/* ── FAQ + CTA ── */}
+      {/* ── FAQ + CTA ── (FAQPage JSON-LD is built from the same FAQS array) */}
       <section className="section">
         <div className="container">
-          <div className="eyebrow">Three honest questions</div>
-          <h2 className="bipe-h1" style={{ marginTop: 14, maxWidth: "26ch" }}>
-            What this list{" "}
+          <div className="eyebrow">Frequently asked</div>
+          <h2 className="bipe-h1" style={{ marginTop: 14, maxWidth: "30ch" }}>
+            What parents ask —{" "}
             <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
-              doesn&rsquo;t guarantee.
+              and what this list doesn&rsquo;t guarantee.
             </span>
           </h2>
           <div style={{ marginTop: 28, display: "grid", gap: 20, maxWidth: "70ch" }}>
-            {[
-              {
-                q: "Does AICTE / BTE UP approval guarantee a job after the diploma?",
-                a: `No. Approval guarantees the diploma is government-recognised and the curriculum is BTEUP-standard — that's the floor, not the ceiling. Job outcomes depend on the institute's placement cell, the student's performance, and the wider labour market. See /placements for BIPE's actual record (${formatPlacements(PLACEMENT_STATS.totalPlacements)} verified placements over 16 years).`,
-              },
-              {
-                q: "If AICTE approval is annual, what happens if it isn&rsquo;t renewed?",
-                a: "AICTE issues an Extension of Approval (EoA) every academic year. BIPE&rsquo;s 2026-27 EoA is on file — see card 02 above for the reference number. AICTE publishes EoA letters publicly on their dashboard; you can confirm any institute&rsquo;s current-year status before paying fees. Institutes that fail to secure annual EoA cannot admit new students.",
-              },
-              {
-                q: "Why list seven affiliations? Most institutes show three.",
-                a: "Most institutes list BTE UP + AICTE + AISHE and stop there. AFRC UP, URISE, IRDT and JEECUP are equally real affiliations that affect daily institute operations — AFRC sets the fee, URISE is the UP government&rsquo;s public listing, IRDT runs faculty training, JEECUP runs admissions. Listing all seven is transparency, not padding.",
-              },
-            ].map((f, i) => (
+            {FAQS.map((f, i) => (
               <article
                 key={i}
                 style={{

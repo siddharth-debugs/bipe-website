@@ -124,7 +124,54 @@ const MISTAKES: { title: string; body: string }[] = [
   },
 ];
 
+/**
+ * FAQ (Dec 2026) — rendered as the visible FAQ section below AND as the
+ * FAQPage JSON-LD, so AI answers quote exactly what readers see. Every
+ * answer restates a fact already on this page (rounds, schedule note, fee
+ * note, Round 2 freeze/float, choice-filling rules, the other-state note) —
+ * when those change, change these with them.
+ */
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "How many rounds does JEECUP counselling have?",
+    a: "The 2026 cycle ran five main counselling rounds across two phases — Rounds 1–3 for UP-domicile candidates, then Rounds 4–5 open to every state. Expect the same structure in 2027 unless the JEECUP 2027 bulletin says otherwise.",
+  },
+  {
+    q: "When does JEECUP 2027 counselling start?",
+    a: "The council publishes the JEECUP 2027 counselling schedule after the 7–15 May 2027 exam. In the 2026 cycle counselling opened about 10 days after the results, and Round 1 choice filling ran 25–30 June 2026.",
+  },
+  {
+    q: "How much is the JEECUP counselling fee?",
+    a: "In the 2026 cycle it was ₹3,250 — a ₹3,000 seat-acceptance fee, adjusted into tuition, plus ₹250 for counselling — paid online.",
+  },
+  {
+    q: "What is the difference between freeze and float?",
+    a: "Freeze keeps the seat you have been allotted; float keeps you in the running for an upgrade to a better branch or institute in the next round. If you float and don't get upgraded, you keep your earlier seat — so float only if you genuinely prefer the upgrade.",
+  },
+  {
+    q: "How should I fill choices if I want a seat at BIPE?",
+    a: "List BIPE's institute code 4455 against every branch you would accept, with your most-preferred BIPE branch as choice #1, and add other institutes only after all your BIPE choices. The system processes the list top-to-bottom and gives you the highest-ranked choice you qualify for, so the order decides where you land.",
+  },
+  {
+    q: "Can students from Bihar or other states take part in JEECUP counselling?",
+    a: "Yes — no UP domicile certificate is needed. In the 2026 cycle Phase 1 (Rounds 1–3) was for UP-domicile candidates only, and out-of-UP candidates joined from Round 4.",
+  },
+];
+
 export default function Page() {
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.a,
+      },
+    })),
+  };
+
   return (
     <div className="page-enter">
       <script
@@ -139,6 +186,10 @@ export default function Page() {
             ]),
           ),
         }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       {/* ====================================================================== */}
       {/* 1. HERO                                                                 */}
@@ -583,9 +634,53 @@ export default function Page() {
       </section>
 
       {/* ====================================================================== */}
-      {/* 6. RELATED — INTERNAL LINKS                                             */}
+      {/* 6. FAQ (FAQPage JSON-LD built from the same FAQS array)                 */}
       {/* ====================================================================== */}
       <section className="section" style={{ background: "var(--paper-2)" }}>
+        <div className="container">
+          <div className="eyebrow">Frequently asked · JEECUP counselling</div>
+          <h2 className="bipe-h1" style={{ marginTop: 14, maxWidth: "28ch" }}>
+            What families ask{" "}
+            <span
+              className="serif"
+              style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}
+            >
+              before counselling.
+            </span>
+          </h2>
+          <div style={{ marginTop: 28, display: "grid", gap: 14, maxWidth: "78ch" }}>
+            {FAQS.map((f, i) => (
+              <article
+                key={i}
+                className="card"
+                style={{ padding: "22px 26px", background: "var(--paper)" }}
+              >
+                <h3
+                  className="bipe-h3"
+                  style={{ fontSize: 17, lineHeight: 1.35, color: "var(--ink-1)" }}
+                >
+                  {f.q}
+                </h3>
+                <p
+                  style={{
+                    marginTop: 10,
+                    color: "var(--ink-2)",
+                    fontSize: 14,
+                    lineHeight: 1.7,
+                  }}
+                >
+                  {f.a}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================== */}
+      {/* 7. RELATED — INTERNAL LINKS                                             */}
+      {/* ====================================================================== */}
+      <section className="section">
         <div className="container">
           <div className="eyebrow">Related JEECUP guides</div>
           <h2 className="bipe-h1" style={{ marginTop: 14, maxWidth: "28ch" }}>
@@ -678,7 +773,7 @@ export default function Page() {
       </section>
 
       {/* ====================================================================== */}
-      {/* 7. FINAL CTA                                                            */}
+      {/* 8. FINAL CTA                                                            */}
       {/* ====================================================================== */}
       <section className="section" style={{ paddingTop: 56 }}>
         <div className="container">

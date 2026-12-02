@@ -33,6 +33,7 @@ is tempted to skip it.
 | `lib/admin/leads.test.ts` | Inbox grouping. Submissions from one person must merge even when the phone is typed differently, and phone-less submissions must NOT collapse into one fake prospect. |
 | `lib/validation.test.ts` | The gate on every enquiry the site takes. Too strict loses a real prospect, too loose lets junk into the inbox — both fail quietly. |
 | `lib/jeecupBannerRounds.test.ts` | The homepage counselling banner rolls on fixed IST dates and hides itself after the last round. Clock-driven, so a wrong threshold shows the wrong thing to everyone. |
+| `lib/blogFaqs.test.ts` | Blog FAQ text is published twice — on the page and as FAQPage JSON-LD that AI answers quote word for word. Pins that every FAQ'd post keeps 4–6 questions (a reworded in-body FAQ block would otherwise drop its JSON-LD silently), never gets a second FAQ block, and never repeats a retired claim (a UPCET/UPSEE lateral exam, Dairy Engineering, an unlabelled ₹30,150). |
 
 ## Browser tests (`e2e/`)
 
