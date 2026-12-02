@@ -16,7 +16,7 @@ export const Recruiters = () => {
   <section className="section-tight">
     <div className="container" style={{ marginBottom: 18 }}>
       <div className="eyebrow" style={{ textAlign: "center" }}>
-        {formatPlacements(PLACEMENT_STATS.totalPlacements)} alumni placed at
+        {formatPlacements(PLACEMENT_STATS.totalPlacements)} placements at
       </div>
     </div>
     <div className="marquee">

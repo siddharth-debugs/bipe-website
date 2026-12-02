@@ -83,10 +83,10 @@ const REASONS: { roman: string; title: string; body: string; metric: string; met
   },
   {
     roman: "iv",
-    title: `${formatPlacements(PLACEMENT_STATS.totalPlacements)} alumni placed`,
+    title: `${formatPlacements(PLACEMENT_STATS.totalPlacements)} placements`,
     body: "Sixteen years in. Mahindra, Tata Steel, BEL, Indian Railways, Mumbai Metro, JCB, Asian Paints — verifiable placement records, not just photographs.",
     metric: formatPlacements(PLACEMENT_STATS.totalPlacements),
-    metricLabel: "alumni placed",
+    metricLabel: "placements",
   },
 ];
 

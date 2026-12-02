@@ -234,8 +234,8 @@ export const ROUTES: Record<RouteKey, {
     // (2 Dec 2026: to fit 60 characters the placement count moved to the
     // description's first words; all three recruiter names stay here.)
     title: "Polytechnic Placements UP · Mahindra, Tata Steel, BEL | BIPE",
-    description: `${_placed} BIPE alumni placed at Mahindra, Tata Steel, BEL, Indian Railways, Amul, Mother Dairy, UPPCL, Ola Electric. 2,200+ alumni network.`,
-    quickLink: { label: "Placements", hint: `${_placed} alumni placed`, priority: 4 },
+    description: `${_placed} BIPE placements at Mahindra, Tata Steel, BEL, Indian Railways, Amul, Mother Dairy, UPPCL, Ola Electric. 2,200+ alumni network.`,
+    quickLink: { label: "Placements", hint: `${_placed} placements`, priority: 4 },
   },
   alumni: {
     path: "/alumni",
