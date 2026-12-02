@@ -31,7 +31,7 @@ export type RouteKey =
   | "bteupResult" | "bteupFees" | "bteupRegistration"
   | "bteupSyllabus" | "bteupBackPaper" | "bteupGrading"
   | "bteupColleges" | "bteupMigration" | "bteupDuplicateMarksheet"
-  | "bteupStudentLogin";
+  | "bteupStudentLogin" | "polytechnicCollegesInVaranasi";
 
 // 2026-06-01 — flipped from "https://www.bipevns.org" to apex.
 // 2026-09-06 — canonical moved to the .ac.in domain. bipevns.org now
@@ -1153,6 +1153,22 @@ export const ROUTES: Record<RouteKey, {
       "upbte nic in",
       "bteup nic in",
       "BTEUP स्टूडेंट लॉगिन",
+    ],
+  },
+  // 2 Dec 2026 · SEO audit section 5 — Varanasi comparison, built on the
+  // JEECUP 2026 rank report (not BTEUP's out-of-date institute data)
+  polytechnicCollegesInVaranasi: {
+    path: "/polytechnic-colleges-in-varanasi",
+    title: "Polytechnic Colleges in Varanasi 2027 · Full List | BIPE",
+    description: "The 9 polytechnics in Varanasi district that admitted through JEECUP 2026 — 2 government, 7 private — with codes, branches, fees and how to choose.",
+    keywords: [
+      "polytechnic college in varanasi",
+      "polytechnic colleges in varanasi",
+      "government polytechnic varanasi",
+      "private polytechnic college varanasi",
+      "best polytechnic college in varanasi",
+      "engineering colleges in varanasi",
+      "वाराणसी पॉलिटेक्निक कॉलेज",
     ],
   },
 };

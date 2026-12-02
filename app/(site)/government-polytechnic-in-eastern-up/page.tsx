@@ -251,7 +251,9 @@ export default function Page() {
           <p style={{ marginTop: 18, color: "var(--ink-2)", maxWidth: "70ch", lineHeight: 1.7 }}>
             Seven government polytechnics covering BIPE&rsquo;s Eastern UP catchment. Capacity,
             branches and fees per institute below — verify the current academic year&rsquo;s
-            data on each institute&rsquo;s BTE UP listing before applying.
+            data on each institute&rsquo;s BTE UP listing before applying. For every polytechnic
+            inside Varanasi district — government and private, with JEECUP codes and branches — see{" "}
+            <Link href="/polytechnic-colleges-in-varanasi">polytechnic colleges in Varanasi</Link>.
           </p>
           <div style={{ marginTop: 36, display: "grid", gap: 18 }}>
             {POLYTECHNICS.map((p, i) => (

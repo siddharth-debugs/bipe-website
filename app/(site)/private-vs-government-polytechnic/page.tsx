@@ -296,6 +296,9 @@ export default function Page() {
             <Link href="/fees" className="btn btn-ghost btn-lg">
               See BIPE fee structure
             </Link>
+            <Link href="/polytechnic-colleges-in-varanasi" className="btn btn-ghost btn-lg">
+              Every polytechnic in Varanasi
+            </Link>
           </div>
         </div>
       </section>
