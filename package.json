@@ -46,6 +46,9 @@
   "overrides": {
     "next": {
       "postcss": ">=8.5.10"
+    },
+    "exceljs": {
+      "uuid": "^11.1.1"
     }
   },
   "devDependencies": {
