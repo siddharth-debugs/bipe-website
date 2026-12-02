@@ -328,7 +328,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "Admission से पहले दो चीज़ें ज़रूर जाँचें: (1) college और उसकी branch को <strong>AICTE की मंज़ूरी</strong> है, और (2) college <strong>BTEUP से affiliated</strong> है। BTEUP की वेबसाइट bteup.ac.in पर district के हिसाब से सभी affiliated institutes की list और उनका institute code मिलता है — तरीका हमारी <a href=\"/bteup-affiliated-colleges-up\">BTEUP affiliated colleges गाइड</a> में है।",
+          "Admission से पहले दो चीज़ें ज़रूर जाँचें: (1) college और उसकी branch को <strong>AICTE की मंज़ूरी</strong> है, और (2) college <strong>BTEUP से affiliated</strong> है और JEECUP counselling की college list में उसका institute code है। जाँचने का तरीका हमारी <a href=\"/bteup-affiliated-colleges-up\">BTEUP affiliated colleges गाइड</a> में है।",
       },
       { type: "h2", text: "BIPE में कौन-से diploma courses हैं?" },
       {

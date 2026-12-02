@@ -112,6 +112,9 @@ export const BTEUP_RESOURCES: BteupResource[] = [
   // under bteup.ac.in/ESeva/OuterPages/ (login, registration, forgot
   // password), the homepage menu (Login → Student / Examiner / Institute
   // Login; Engineering Result) and the old nic.in hosts (no response).
+  // BTEUP's institute pages are deliberately not linked: the owner says the
+  // board's institute data is out of date (2 Dec 2026), and BIPE's own
+  // record there does not match its current branches.
   // The result host changes between cycles (it was test.bteupexam.co.in
   // and result.bteexam.com that day), so readers are sent through the
   // board's homepage link rather than a hard-coded result URL.
@@ -196,7 +199,6 @@ export const BTEUP_RESOURCES: BteupResource[] = [
         { label: "First-time sign-up", value: "Student Registration — set your password with enrolment number, date of birth and mobile", href: "https://bteup.ac.in/ESeva/OuterPages/StudentRegistration.aspx" },
         { label: "Forgot password", value: "Student Forgot Password — enrolment number, date of birth and mobile", href: "https://bteup.ac.in/ESeva/OuterPages/StudentForgotPassword.aspx" },
         { label: "Semester result", value: "bteup.ac.in → Engineering Result (search by enrolment number)", href: "https://bteup.ac.in/" },
-        { label: "Find an institute by district", value: "BTEUP institute search — for example, Varanasi district", href: "https://bteup.ac.in/WebApp/InstituteSearch.aspx?District=varanasi" },
         { label: "Not for students", value: "Examiner Login (bteupexam.co.in) is the board's online evaluation system for teachers; Institute Login (admininstitute.bteupexam.in) is for colleges" },
         { label: "Old addresses", value: "upbte.nic.in and bteup.nic.in did not open when checked on 2 Dec 2026 — use bteup.ac.in" },
       ],
