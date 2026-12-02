@@ -211,8 +211,9 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "10वीं के बाद confusion? 11th-12th, ITI, या Polytechnic — कौन सा रास्ता सही है? Eastern UP और बिहार के students के लिए एक honest हिन्दी गाइड — हर option की अवधि, कमाई, और 10वीं के बाद सीधे इंजीनियर बनने का सबसे छोटा रास्ता।",
     metaTitle: "10वीं के बाद क्या करें? · Polytechnic Guide 2027",
+    // 2 Dec 2026 · shortened to ≤60/≤160
     metaDescription:
-      "10वीं के बाद 11th-12th, ITI या Polytechnic? तीनों की honest तुलना — अवधि, fees और naukri का scope। Polytechnic 3-साल का diploma है — JEECUP 2027 से सीधा engineer बनें।",
+      "10वीं के बाद 11th-12th, ITI या Polytechnic? तीनों की honest तुलना — अवधि, fees, naukri scope। 3-साल का Polytechnic diploma — JEECUP 2027 से सीधा engineer बनें।",
     sections: [
       {
         type: "callout",
@@ -344,8 +345,9 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Mechanical, Electrical, Civil या Computer Science — Polytechnic में कौन सी branch चुनें? हर branch की scope, naukri, और किसके लिए सही है — Eastern UP / Bihar के students के लिए एक honest हिन्दी गाइड।",
     metaTitle: "Polytechnic की कौन सी Branch सबसे अच्छी है? · 2027",
+    // 2 Dec 2026 · shortened to ≤60/≤160
     metaDescription:
-      "Mechanical, Electrical, Civil या CSE — Polytechnic में कौन सी branch best है? हर branch की naukri scope और किसके लिए सही — एक honest हिन्दी comparison (BIPE 4455, 4 branches)।",
+      "Mechanical, Electrical, Civil या CSE — Polytechnic में कौन सी branch best है? हर branch की naukri scope और किसके लिए सही — honest हिन्दी comparison, BIPE 4455।",
     sections: [
       {
         type: "callout",
@@ -462,10 +464,11 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "10 min read",
     excerpt:
       "Mechanical ya Computer Science engineering diploma — kaunsi branch sahi hai aapke liye? Honest comparison · career outcomes, salary, growth, aptitude fit। BIPE alumni real examples।",
+    // 2 Dec 2026 · shortened to ≤60/≤160
     metaTitle:
-      "Mechanical ya CSE · Branch Choose Karne Ka Guide 2027 | BIPE Hinglish",
+      "Mechanical ya CSE · Branch Choose Karne Ka Guide 2027 | BIPE",
     metaDescription:
-      "Confused between Mechanical aur Computer Science engineering diploma? Honest comparison · career outcomes, salary, growth, aptitude fit। Real BIPE alumni examples + decision framework।",
+      "Mechanical ya Computer Science diploma? Honest comparison — career outcomes, salary, growth, aptitude fit। Real BIPE alumni examples + decision framework।",
     sections: [
       { type: "h2", text: "Branch chunें — sabse pehla badaa decision" },
       {
@@ -685,10 +688,11 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "11 min read",
     excerpt:
       "Diploma ke baad B.Tech karna hai? AKTU lateral entry 2027 ka full process — UPTAC counselling (CUET-UG ya diploma marks), eligibility, top colleges, fee, career impact। Honest decision framework with BIPE alumni examples।",
+    // 2 Dec 2026 · shortened to ≤60/≤160
     metaTitle:
-      "Diploma ke baad B.Tech · AKTU Lateral Entry 2027 | BIPE Hinglish",
+      "Diploma ke baad B.Tech · AKTU Lateral Entry 2027 | BIPE",
     metaDescription:
-      "Diploma ke baad B.Tech ka sahi rasta · AKTU lateral entry 2027 · UPTAC counselling, eligibility, top colleges, fees, career outcomes। Honest framework + BIPE alumni examples।",
+      "Diploma ke baad B.Tech ka sahi rasta · AKTU lateral entry 2027 · UPTAC counselling, eligibility, top colleges, fees, career outcomes। BIPE alumni examples।",
     sections: [
       { type: "h2", text: "Diploma ke baad B.Tech · sahi sawaal, sahi rasta" },
       {
@@ -903,10 +907,11 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "9 min read",
     excerpt:
       "JEECUP 2026 form bharna confusing lagta hai? Step-by-step Hinglish guide — registration kaise karein, kaun se documents chahiye, fee kaise pay karein, common errors aur unka fix। Parents ke liye bhi readable।",
+    // 2 Dec 2026 · shortened to ≤60/≤160
     metaTitle:
-      "JEECUP form kaise bharein 2026 · Step-by-step Application Guide | BIPE",
+      "JEECUP form kaise bharein 2026 · Step-by-step Guide | BIPE",
     metaDescription:
-      "JEECUP 2026 form bharne ka full step-by-step Hinglish guide — registration, documents, fee, photo upload, common errors। Parents bhi padh sakte hain। BIPE Varanasi (4455)।",
+      "JEECUP 2026 form bharne ka step-by-step guide — registration, documents, fee, photo upload, common errors। Parents bhi padh sakte hain। BIPE Varanasi (4455)।",
     sections: [
       { type: "h2", text: "JEECUP 2026 form band — ab agle cycle ki taiyari" },
       {
@@ -1116,10 +1121,11 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "10 min read",
     excerpt:
       "Diploma ke baad confusion natural hai. 5 paths hain — government job se private placement, B.Tech lateral entry se business तक। Honest framework + real BIPE alumni examples।",
+    // 2 Dec 2026 · shortened to ≤60/≤160
     metaTitle:
-      "पॉलिटेक्निक के बाद क्या करें · Career options 2027 | BIPE 4455",
+      "पॉलिटेक्निक के बाद क्या करें · Career options 2027 | BIPE",
     metaDescription:
-      "Diploma ke baad 5 career paths — government job, private placement, B.Tech lateral entry, higher diploma, business। Real BIPE alumni examples + honest decision framework।",
+      "Diploma ke baad 5 career paths — government job, private placement, B.Tech lateral entry, higher diploma, business। BIPE alumni examples + honest framework।",
     sections: [
       { type: "h2", text: "Diploma ke baad — confusion natural hai, lekin paths clear hain" },
       {
@@ -1402,10 +1408,11 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "11 min read",
     excerpt:
       "A screenshot walkthrough of the JEECUP 2026 application — sign-in, instructions, DPDP consent, personal details, qualification, document uploads, preview and fee payment. Bilingual EN/Hindi portal, written for first-generation engineering families in Eastern UP.",
+    // 2 Dec 2026 · shortened to ≤60/≤160
     metaTitle:
-      "JEECUP 2026 application form — step-by-step guide with screenshots | BIPE",
+      "JEECUP 2026 application form — step-by-step guide | BIPE",
     metaDescription:
-      "Fill the JEECUP 2026 application form correctly the first time. Screenshot-by-screenshot walkthrough of the official portal — sign-in, DPDP consent, registration, qualification, photo upload, preview, fee payment.",
+      "Fill the JEECUP 2026 application form right the first time: a screenshot walkthrough of the official portal — sign-in, DPDP consent, photo upload, fee payment.",
     sections: [
       {
         type: "callout",
@@ -1686,10 +1693,11 @@ export const BLOG_POSTS: BlogPost[] = [
     // syllabus winner-pattern showed works, and kept "| BIPE"
     // because this is a transactional query (users want a credible
     // source, not a Wikipedia-style definition).
+    // 2 Dec 2026 · shortened to ≤60/≤160
     metaTitle:
-      "B.Tech Lateral Entry after Diploma — AKTU 2027 · Skip 1st Year | BIPE",
+      "B.Tech Lateral Entry after Diploma — AKTU 2027 | BIPE",
     metaDescription:
-      "Skip B.Tech 1st year: BTEUP diploma holders → direct AKTU 2nd year B.Tech via UPTAC counselling (CUET-UG or diploma marks). Seats, branch mapping, ~₹70k/year fees, and when it's worth it.",
+      "Skip B.Tech 1st year: BTEUP diploma holders join AKTU 2nd year via UPTAC (CUET-UG or diploma marks). 10% seat cap, ~₹70k/yr fees, and when it's worth it.",
     sections: [
       {
         type: "p",
@@ -1881,10 +1889,11 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "7 min read",
     excerpt:
       "The three technical-education paths open to a Class 10 student in India — a polytechnic diploma, an ITI trade certificate, or a B.Tech after Class 12. Duration, eligibility, careers, and which student each route suits.",
+    // 2 Dec 2026 · shortened to ≤60/≤160
     metaTitle:
-      "Diploma vs ITI vs B.Tech after Class 10 — Eastern UP guide | BIPE",
+      "Diploma vs ITI vs B.Tech after Class 10 — UP guide | BIPE",
     metaDescription:
-      "Polytechnic diploma vs ITI trade certificate vs B.Tech degree — duration, eligibility, careers, government job eligibility and lateral-entry options for students after Class 10.",
+      "Polytechnic diploma vs ITI trade certificate vs B.Tech degree after Class 10 — duration, eligibility, careers, government jobs and lateral-entry options.",
     sections: [
       {
         type: "p",
@@ -1967,10 +1976,12 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "8 min read",
     excerpt:
       "A 3-year BTEUP diploma is the eligibility floor for Junior Engineer cadres at SSC, RRB, UPPCL, UP PWD and several state utilities. Here's the verified list of exams, branches, age limits, exam patterns and where BIPE alumni have landed.",
+    // 2 Dec 2026 · shortened to ≤60/≤160 ("| BIPE" restored — it was
+    // cut only for length on 1 Aug, not as a CTR choice)
     metaTitle:
-      "Junior Engineer eligibility after diploma — SSC JE, RRB JE, UPPCL",
+      "Junior Engineer eligibility after diploma — SSC, RRB | BIPE",
     metaDescription:
-      "Polytechnic diploma holders are eligible for SSC JE, RRB JE, UPPCL and state PWD Junior Engineer exams. Branches, age limits, exam patterns and verified BIPE alumni placements in these cadres.",
+      "Diploma holders qualify for SSC JE, RRB JE, UPPCL and state PWD Junior Engineer exams — branches, age limits, exam patterns, and BIPE alumni in these cadres.",
     sections: [
       {
         type: "p",
@@ -2066,10 +2077,11 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "9 min read",
     excerpt:
       "Two years of actual BIPE admission data — 342 rows from the JEECUP rank lists for 2024-25 and 2025-26, broken down by branch. Closing ranks for Group A (regular post-10th) sit comfortably in the 100,000–170,000 band; Group K (lateral entry) tightens to 1,000–7,500. What that means for your choice filling.",
+    // 2 Dec 2026 · shortened to ≤60/≤160
     metaTitle:
-      "JEECUP rank for BIPE 4455 — real closing ranks 2024-25 and 2025-26 | BIPE",
+      "JEECUP rank for BIPE 4455 — closing ranks 2024-25, 2025-26",
     metaDescription:
-      "Real BIPE Varanasi closing ranks under JEECUP institute code 4455 for 2024-25 and 2025-26, per branch. Group A regular admissions and Group K lateral entry data. Honest counsel for choice filling.",
+      "Real BIPE Varanasi closing ranks under JEECUP code 4455, 2024-25 and 2025-26, by branch — Group A regular and Group K lateral entry — for your choice filling.",
     sections: [
       {
         type: "callout",
@@ -2276,10 +2288,11 @@ export const BLOG_POSTS: BlogPost[] = [
     // and replaces the everything-and-the-kitchen-sink description
     // with 4 concrete numbers (3 साल · ₹30,150 · 4 branches · JEECUP)
     // that survive SERP truncation.
+    // 2 Dec 2026 · shortened to ≤60/≤160 (still brand-free, per v2 above)
     metaTitle:
-      "Polytechnic Kya Hota Hai? — 3 साल का Diploma · JEECUP 2027 Guide",
+      "Polytechnic Kya Hota Hai? — 3 साल का Diploma · JEECUP 2027",
     metaDescription:
-      "पॉलिटेक्निक 10वीं के बाद का 3 साल का AICTE-approved diploma course है। Mechanical, Electrical, Civil, CSE — 4 branches में admission। फीस ₹30,150/साल (2026-27, AFRC)। JEECUP entrance। B.Tech lateral entry possible।",
+      "पॉलिटेक्निक 10वीं के बाद 3 साल का AICTE-approved diploma है। 4 branches — Mechanical, Electrical, Civil, CSE। फीस ₹30,150/साल (2026-27, AFRC)। JEECUP entrance।",
     sections: [
       {
         type: "callout",
@@ -2522,10 +2535,11 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "13 min read",
     excerpt:
       "12वीं के बाद बच्चे के लिए सबसे अच्छा रास्ता क्या है? Eastern UP और बिहार के परिवारों के लिए एक हिन्दी-first गाइड — सरकारी नौकरी, B.Tech, स्वरोज़गार, और तेज़ Junior Engineer placement के लिए पॉलिटेक्निक डिप्लोमा के 12 रास्ते।",
+    // 2 Dec 2026 · shortened to ≤60/≤160
     metaTitle:
-      "Career options after 12th — polytechnic diploma routes in UP | BIPE",
+      "Career options after 12th — polytechnic routes in UP | BIPE",
     metaDescription:
-      "Honest guide to career options after 12th via the polytechnic route in UP — Junior Engineer, Indian Railways, UPPCL, B.Tech lateral entry, IT and software services, self-employment. Hindi + English. BIPE Phoolpur.",
+      "Career options after 12th via the polytechnic route in UP — Junior Engineer, Railways, UPPCL, B.Tech lateral entry, IT jobs, self-employment. Hindi + English.",
     sections: [
       {
         type: "callout",
@@ -2654,10 +2668,11 @@ export const BLOG_POSTS: BlogPost[] = [
     // wasn't in the snippet at all. v2 front-loads that answer in
     // both title and description so the SERP itself resolves the
     // "same or different?" question.
+    // 2 Dec 2026 · shortened to ≤60/≤160
     metaTitle:
-      "Polytechnic vs ITI 2027 — Diploma vs Trade Certificate | BIPE",
+      "Polytechnic vs ITI 2027: Diploma vs Trade Certificate | BIPE",
     metaDescription:
-      "Polytechnic = 3-year engineer-grade diploma (JEECUP, ₹35k JE jobs, B.Tech lateral entry). ITI = 1-2 year trade certificate (₹15-20k craftsman jobs). Branch-wise comparison for UP/Bihar families.",
+      "Polytechnic: 3-year engineer-grade diploma (JEECUP, ₹35k JE jobs, B.Tech lateral entry). ITI: 1-2 year trade certificate (₹15-20k jobs). For UP/Bihar families.",
     sections: [
       {
         type: "callout",
@@ -2827,10 +2842,11 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "13 min read",
     excerpt:
       "What you'll actually study in a 3-year BTE UP polytechnic diploma — semester-by-semester subject lists for Mechanical, Civil, Electrical and Computer Science Engineering. Marks distribution, theory vs practical, where to find the official gazette. Written for parents and Class 10 students choosing a branch.",
+    // 2 Dec 2026 · shortened to ≤60/≤160
     metaTitle:
-      "Polytechnic syllabus 2026 — full subject list, all branches | BIPE",
+      "Polytechnic syllabus 2026 — subjects for all branches | BIPE",
     metaDescription:
-      "BTE UP polytechnic syllabus 2026 — full semester-by-semester subject lists for Mechanical (343), Civil (322), Electrical (328) and Computer Science (355). Theory + practical, internal + external marks, official gazette links.",
+      "BTE UP polytechnic syllabus 2026: semester-wise subjects for Mechanical, Civil, Electrical and Computer Science — theory, practical, internal + external marks.",
     sections: [
       {
         type: "callout",
@@ -3100,10 +3116,11 @@ export const BLOG_POSTS: BlogPost[] = [
     // "| BIPE", kept "Sarkari Naukri" (matches the transliterated
     // query), and front-loaded the five exam names + the ₹35-44k
     // basic anchor that families actually care about.
+    // 2 Dec 2026 · shortened to ≤60/≤160 (still brand-free, per the note above)
     metaTitle:
-      "Polytechnic ke baad Sarkari Naukri 2026 — SSC JE, RRB JE, UPPCL JE ₹35-44k",
+      "Polytechnic ke baad Sarkari Naukri 2026 — SSC/RRB JE ₹35-44k",
     metaDescription:
-      "3-साल पॉलिटेक्निक diploma के बाद सरकारी नौकरी — SSC JE ₹35,400 basic, RRB JE Railways, UPPCL JE, UP PWD, Army Technical Entry। Branch-wise eligibility और Year-3 preparation timeline।",
+      "पॉलिटेक्निक diploma के बाद सरकारी नौकरी — SSC JE ₹35,400 basic, RRB JE, UPPCL JE, UP PWD, Army Technical Entry। Branch-wise eligibility और Year-3 prep timeline।",
     sections: [
       {
         type: "callout",
@@ -3355,10 +3372,11 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "15 min read",
     excerpt:
       "Branch-by-branch starting salaries for BTE UP polytechnic diploma engineers in 2026 — government JE cadre ₹35-44k, Tier-1 private ₹18-25k, regional industry ₹12-22k. Real BIPE alumni earning curves at year 3, 5 and 10. Honest ranges, anchored to 1,363 verified placements.",
+    // 2 Dec 2026 · shortened to ≤60/≤160
     metaTitle:
-      "Polytechnic salary in India 2026 — diploma engineer pay scale BTE UP | BIPE",
+      "Polytechnic salary in India 2026 — diploma pay scale | BIPE",
     metaDescription:
-      "What does a polytechnic diploma engineer actually earn in 2026? Government JE (₹35-44k), Tier-1 private (₹18-25k), regional industry (₹12-22k). Branch-wise, 3/5/10 year arcs, real BIPE alumni data from 1,363 verified placements.",
+      "What a polytechnic diploma engineer earns in 2026, by branch: govt JE ₹35-44k, Tier-1 private ₹18-25k, regional industry ₹12-22k a month — BIPE alumni data.",
     sections: [
       {
         type: "callout",
@@ -3618,10 +3636,11 @@ export const BLOG_POSTS: BlogPost[] = [
     // matched the transliterated question form, and front-loaded
     // the three salary anchors (₹35-44k / ₹18-25k / ₹12-22k) that
     // are the actual reason a parent clicks this result.
+    // 2 Dec 2026 · shortened to ≤60/≤160 (still brand-free, per the note above)
     metaTitle:
-      "Polytechnic Salary 2026 — सरकारी JE ₹35-44k · Private ₹18-25k",
+      "Polytechnic Salary 2026 — सरकारी JE ₹35-44k, Private ₹18-25k",
     metaDescription:
-      "पॉलिटेक्निक के बाद कितनी सैलरी मिलती है? सरकारी JE ₹35-44k/महीना, Tier-1 private (Mahindra, Tata) ₹18-25k, regional manufacturing ₹12-22k। ब्रांच और साल के हिसाब से पूरी range — हिन्दी में।",
+      "पॉलिटेक्निक के बाद कितनी सैलरी मिलती है? सरकारी JE ₹35-44k/महीना, Tier-1 private (Mahindra, Tata) ₹18-25k, regional ₹12-22k। ब्रांच और साल के हिसाब से range।",
     sections: [
       {
         type: "callout",

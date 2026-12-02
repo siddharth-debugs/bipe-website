@@ -28,9 +28,10 @@ const MAPS_DIRECTIONS = "https://www.google.com/maps/search/?api=1&query=BIPE+Ph
 const MAPS_EMBED = "https://maps.google.com/maps?q=BIPE+Phoolpur+Varanasi&t=&z=15&ie=UTF8&iwloc=&output=embed";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = "Polytechnic in Phoolpur · BIPE Varanasi Campus | Directions & Map";
+  // 2 Dec 2026 · shortened to ≤60/≤160
+  const title = "Polytechnic in Phoolpur · BIPE Varanasi · Directions & Map";
   const description =
-    "BIPE — the AICTE-approved polytechnic in Phoolpur, Varanasi. 6-acre campus on the Phoolpur–Parsara road, off NH-56. Khalishpur Railway Station 1.8 km, LBS Airport 14.1 km, ~35 min auto from Varanasi Cantt.";
+    "BIPE is the AICTE-approved polytechnic in Phoolpur, Varanasi — 6-acre campus off NH-56, 1.8 km from Khalishpur station, ~35 min by auto from Varanasi Cantt.";
   return {
     title,
     description,
