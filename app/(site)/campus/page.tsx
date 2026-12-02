@@ -149,7 +149,8 @@ export default async function Page() {
                 </span>
               </h1>
               <p className="lead" style={{ marginTop: 22, maxWidth: "54ch" }}>
-                Our 6-acre Phoolpur campus houses four BTEUP branches, 40 faculty and 550+ students. Library, 120-computer lab, electrical-machines and hydraulics labs, the survey yard, mechanical workshops, boys&rsquo; hostel and a sports ground — all within one boundary.
+                Our 6-acre Phoolpur campus houses four BTEUP branches, 40 faculty and 550+ students. Library, 120-computer lab, electrical-machines and hydraulics labs, the survey yard, mechanical workshops, boys&rsquo; hostel and a sports ground — all within one boundary.{" "}
+                <Link href="/campus/phoolpur" style={{ color: "var(--brand)" }}>How to reach Phoolpur</Link>.
               </p>
               <div className="row" style={{ marginTop: 28, gap: 12, flexWrap: "wrap" }}>
                 <Link href="/visit" className="btn btn-primary btn-lg">Book a campus visit <ArrowIcon size={16} /></Link>

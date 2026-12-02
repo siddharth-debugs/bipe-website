@@ -472,7 +472,8 @@ export default function Page() {
               </h2>
             </div>
             <p style={{ color: "var(--ink-2)", maxWidth: "44ch", justifySelf: "end", textAlign: "right" }}>
-              Drop the address into your maps app and the route will surface NH-56 → Phoolpur → Parsara → Gajokhar. The campus sits behind the secondary school.
+              Drop the address into your maps app and the route will surface NH-56 → Phoolpur → Parsara → Gajokhar. The campus sits behind the secondary school.{" "}
+              <Link href="/campus/phoolpur" style={{ color: "var(--brand)" }}>Full Phoolpur route guide</Link>.
             </p>
           </div>
 

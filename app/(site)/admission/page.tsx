@@ -319,6 +319,11 @@ export default async function Page() {
               }}>
                 jeecup.admissions.nic.in <ArrowIcon size={12} />
               </a>
+              <p style={{ color: "var(--ink-2)", marginTop: 18, fontSize: 14.5, lineHeight: 1.7 }}>
+                What rank reaches BIPE? Compare the{" "}
+                <Link href="/jeecup-cutoff-2026-bipe-vs-government" style={{ color: "var(--brand)" }}>2026 cut-offs, BIPE vs government</Link>, or try the{" "}
+                <Link href="/jeecup-rank-predictor" style={{ color: "var(--brand)" }}>JEECUP rank predictor</Link>.
+              </p>
             </div>
             <ol className="card" style={{
               listStyle: "none",
