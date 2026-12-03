@@ -963,10 +963,14 @@ export const ROUTES: Record<RouteKey, {
   // students search for — distinct from the JEECUP cluster
   // (entrance-exam-side procedures).
   // ─────────────────────────────────────────────────────────────────
+  // 3 Dec 2026 · year-rolled. Pages tied to the running session say
+  // 2026-27 and name 2027 for the next event (even-semester exams, admit
+  // cards, results, fees; the January/July back-paper sittings). Pages
+  // that are not tied to a year dropped it.
   // 2 Dec 2026 · shortened to ≤60/≤160
   bteupFamilyId: {
     path: "/bteup-family-id-registration",
-    title: "BTEUP Family ID Registration 2026 · How to Link | BIPE 4455",
+    title: "BTEUP Family ID Registration · How to Link | BIPE 4455",
     description: "UP's new Family ID mandate for BTEUP students — how to register, link to your BTEUP record, and unlock state scholarships. Step-by-step from BIPE.",
     keywords: [
       "BTEUP Family ID",
@@ -980,8 +984,8 @@ export const ROUTES: Record<RouteKey, {
   // 2 Dec 2026 · shortened to ≤60/≤160
   bteupAdmitCard: {
     path: "/bteup-admit-card-download",
-    title: "BTEUP Admit Card 2026 · Semester Exam Download | BIPE 4455",
-    description: "Download BTEUP semester exam admit card from bteup.ac.in — login, verify, troubleshoot common errors. Released ~2 weeks before each exam cycle.",
+    title: "BTEUP Admit Card 2026-27 · Sem Exam Download | BIPE 4455",
+    description: "Download your BTEUP semester admit card from bteup.ac.in — login, verify, fix errors. Even-semester cards are usually out in April 2027, ~2 weeks before exams.",
     keywords: [
       "BTEUP admit card",
       "BTEUP admit card download",
@@ -994,12 +998,13 @@ export const ROUTES: Record<RouteKey, {
   // 2 Dec 2026 · shortened to ≤60/≤160
   bteupExamDates: {
     path: "/bteup-semester-exam-dates-2026",
-    title: "BTEUP Semester Exam Dates 2026 · Odd/Even Cycle | BIPE 4455",
-    description: "BTEUP exam calendar 2026 — odd semester (Nov), even semester (late Apr-May), practical exam window, supplementary cycle. Verified pattern from bteup.ac.in.",
+    title: "BTEUP Semester Exam Dates 2026-27 · Odd/Even | BIPE 4455",
+    description: "BTEUP exam calendar 2026-27 — odd semester (Nov), even semester (late Apr-May 2027), practicals, supplementary cycle. Verified pattern from bteup.ac.in.",
     keywords: [
       "BTEUP exam date",
       "BTEUP semester exam dates",
       "BTEUP exam dates 2026",
+      "BTEUP exam dates 2027",
       "BTEUP exam calendar",
       "BTEUP एग्जाम डेट",
       "polytechnic semester exam UP",
@@ -1008,22 +1013,24 @@ export const ROUTES: Record<RouteKey, {
   // 2 Dec 2026 · shortened to ≤60/≤160
   bteupResult: {
     path: "/bteup-result-check",
-    title: "BTEUP Result 2026 · Semester, Grace, Revaluation | BIPE 4455",
-    description: "Check BTEUP semester result at bteup.ac.in — marksheet download, grade explainer, grace marks, revaluation. Result timeline ~6 weeks post-exam.",
+    title: "BTEUP Result 2026-27 · Odd & Even Semester | BIPE 4455",
+    description: "Check your BTEUP semester result at bteup.ac.in — marksheet, grades, grace marks, revaluation. The 2026-27 even-semester result usually follows in June 2027.",
     keywords: [
       "BTEUP result",
       "BTEUP result 2026",
+      "BTEUP result 2027",
       "BTEUP semester result",
       "BTEUP marksheet download",
       "BTEUP रिजल्ट 2026",
+      "BTEUP रिजल्ट 2027",
       "polytechnic semester result UP",
     ],
   },
   // 2 Dec 2026 · shortened to ≤60/≤160
   bteupFees: {
     path: "/bteup-exam-fees-payment",
-    title: "BTEUP Exam Fees Payment 2026 · Online Guide | BIPE 4455",
-    description: "Pay BTEUP semester exam fees online — portal guide, fee structure, late-fee window, payment-failed troubleshooting. From the BIPE academic office.",
+    title: "BTEUP Exam Fees Payment 2026-27 · Online Guide | BIPE 4455",
+    description: "Pay BTEUP exam fees online — portal guide, fee structure, late-fee window, failed payments. Next up: the 2026-27 even-semester exam fee, due in 2027.",
     keywords: [
       "BTEUP exam fees",
       "BTEUP fees payment",
@@ -1035,11 +1042,12 @@ export const ROUTES: Record<RouteKey, {
   // 2 Dec 2026 · shortened to ≤60/≤160
   bteupRegistration: {
     path: "/bteup-student-registration",
-    title: "BTEUP Student Registration 2026 · Annual Process | BIPE 4455",
+    title: "BTEUP Student Registration 2026-27 · Documents | BIPE 4455",
     description: "BTEUP annual student registration — documents you submit, when, and how BIPE coordinates with BTEUP. Required for every diploma student every year.",
     keywords: [
       "BTEUP student registration",
       "BTEUP registration 2026",
+      "BTEUP registration 2027",
       "BTEUP annual registration",
       "BTEUP enrollment",
       "BTEUP रजिस्ट्रेशन",
@@ -1055,11 +1063,12 @@ export const ROUTES: Record<RouteKey, {
   // 2 Dec 2026 · shortened to ≤60/≤160
   bteupSyllabus: {
     path: "/bteup-syllabus-2026",
-    title: "BTEUP Syllabus 2026 · Branch & Semester-wise | BIPE 4455",
-    description: "Complete BTEUP 2026 syllabus — branch + semester structure, theory + practical breakdown, NEP-aligned changes, where to download official PDFs. From BIPE.",
+    title: "BTEUP Syllabus 2026-27 · Branch & Semester-wise | BIPE 4455",
+    description: "Complete BTEUP 2026-27 syllabus — branch + semester structure, theory + practical breakdown, NEP-aligned changes, where to download official PDFs. From BIPE.",
     keywords: [
       "BTEUP syllabus",
       "BTEUP syllabus 2026",
+      "BTEUP syllabus 2027",
       "BTEUP polytechnic syllabus",
       "BTEUP curriculum",
       "polytechnic syllabus UP",
@@ -1070,8 +1079,8 @@ export const ROUTES: Record<RouteKey, {
   // 2 Dec 2026 · shortened to ≤60/≤160
   bteupBackPaper: {
     path: "/bteup-back-paper-supplementary-process",
-    title: "BTEUP Back Paper 2026 · Supplementary Exam Guide | BIPE 4455",
-    description: "BTEUP back paper / supplementary guide — eligibility, registration, fees, timeline. Clear backlogs without losing a year. From the BIPE academic office.",
+    title: "BTEUP Back Paper 2026-27 · Supplementary Guide | BIPE 4455",
+    description: "BTEUP back paper / supplementary guide — the 2026-27 sittings are usually in January and July 2027. Eligibility, registration, fees, timeline. From BIPE.",
     keywords: [
       "BTEUP back paper",
       "BTEUP supplementary exam",
@@ -1084,7 +1093,7 @@ export const ROUTES: Record<RouteKey, {
   // 2 Dec 2026 · shortened to ≤60/≤160
   bteupGrading: {
     path: "/bteup-grading-cgpa-calculation",
-    title: "BTEUP Grading System 2026 · CGPA & Percentage | BIPE 4455",
+    title: "BTEUP Grading System · CGPA & Percentage | BIPE 4455",
     description: "BTEUP grading scale, mark-to-grade mapping, SGPA + CGPA formula, percentage conversion for B.Tech lateral entry. Complete guide from BIPE.",
     keywords: [
       "BTEUP grading",
@@ -1099,7 +1108,7 @@ export const ROUTES: Record<RouteKey, {
   // 2 Dec 2026 · shortened to ≤60/≤160
   bteupColleges: {
     path: "/bteup-affiliated-colleges-up",
-    title: "BTEUP Affiliated Colleges in UP 2026 · Verify | BIPE 4455",
+    title: "BTEUP Affiliated Colleges in UP · How to Verify | BIPE 4455",
     description: "BTEUP-affiliated polytechnic colleges across Uttar Pradesh — government, aided, private categories. How to verify any college's affiliation. BIPE's place.",
     keywords: [
       "BTEUP affiliated colleges",
@@ -1113,7 +1122,7 @@ export const ROUTES: Record<RouteKey, {
   // 2 Dec 2026 · shortened to ≤60/≤160
   bteupMigration: {
     path: "/bteup-migration-noc-process",
-    title: "BTEUP Migration NOC 2026 · College Transfer | BIPE 4455",
+    title: "BTEUP Migration NOC · College Transfer | BIPE 4455",
     description: "BTEUP migration + No Objection Certificate process — transfer between affiliated colleges, documents required, timeline, fees. From the BIPE academic office.",
     keywords: [
       "BTEUP migration",
@@ -1127,7 +1136,7 @@ export const ROUTES: Record<RouteKey, {
   // 2 Dec 2026 · shortened to ≤60/≤160
   bteupDuplicateMarksheet: {
     path: "/bteup-duplicate-marksheet-application",
-    title: "BTEUP Duplicate Marksheet 2026 · How to Apply | BIPE 4455",
+    title: "BTEUP Duplicate Marksheet · How to Apply | BIPE 4455",
     description: "Lost or damaged your BTEUP marksheet? Application process, fees, affidavit / FIR requirements, 4-6 week timeline. Step-by-step from BIPE.",
     keywords: [
       "BTEUP duplicate marksheet",

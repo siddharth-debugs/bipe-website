@@ -245,7 +245,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
   {
     slug: "bteup-family-id-registration",
     shortTitle: "BTEUP Family-ID Mandate",
-    title: "BTEUP Family ID Registration 2026 · Step-by-step Linking Guide | BIPE 4455",
+    title: "BTEUP Family ID Registration · Step-by-step Linking Guide | BIPE 4455",
     description: "UP government's new Family ID mandate for BTEUP students — how to register, link to your BTEUP student record, common errors, and how it unlocks state scholarships and UP-specific benefits.",
     keywords: [
       "BTEUP Family ID",
@@ -256,7 +256,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
       "UP Family ID polytechnic",
       "Family ID BTEUP कैसे जोड़ें",
     ],
-    eyebrow: "BTEUP 2026 · FAMILY ID MANDATE",
+    eyebrow: "BTEUP · FAMILY ID MANDATE",
     headline: "BTEUP Family ID linking —",
     headlineAccent: "the new state-scholarship gateway.",
     lead: "Starting the 2026-27 academic session, the UP government requires all BTEUP-affiliated diploma students to link their state-issued Family ID (परिवार पहचान पत्र) to their BTEUP student record. The mandate gates access to state scholarships, UP-only benefit schemes, and certain placement-cell endorsements. This page walks through registration, linking, and the common pitfalls that delay verification.",
@@ -345,7 +345,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
   {
     slug: "bteup-admit-card-download",
     shortTitle: "BTEUP Admit Card",
-    title: "BTEUP Admit Card 2026 · Semester Exam Download Guide | BIPE 4455",
+    title: "BTEUP Admit Card 2026-27 · Semester Exam Download Guide | BIPE 4455",
     description: "Download your BTEUP semester exam admit card from bteup.ac.in — login flow, verification steps, troubleshooting common errors. Released approximately 2 weeks before each exam cycle.",
     keywords: [
       "BTEUP admit card",
@@ -353,13 +353,14 @@ export const BTEUP_RESOURCES: BteupResource[] = [
       "BTEUP semester exam admit card",
       "BTEUP hall ticket",
       "BTEUP 2026 admit card",
+      "BTEUP 2027 admit card",
       "BTEUP एडमिट कार्ड",
       "polytechnic semester admit card UP",
     ],
-    eyebrow: "BTEUP 2026 · ADMIT CARD GUIDE",
+    eyebrow: "BTEUP 2026-27 · ADMIT CARD GUIDE",
     headline: "BTEUP semester admit card —",
     headlineAccent: "download, verify, troubleshoot.",
-    lead: "BTEUP semester exam admit cards are released on bteup.ac.in approximately 2 weeks before each exam cycle (typically late October for odd-sem theory, April for even-sem theory). This page walks through the download flow, the details to verify against your registration, and what to do if something doesn't match.",
+    lead: "BTEUP semester exam admit cards are released on bteup.ac.in approximately 2 weeks before each exam cycle (typically late October for odd-sem theory, April for even-sem theory). Next up in the 2026-27 session: the even-semester cards, usually out in April 2027 — BTEUP confirms the date on bteup.ac.in. This page walks through the download flow, the details to verify against your registration, and what to do if something doesn't match.",
     quickStats: [
       { label: "Released", value: "~2 weeks pre-exam", sub: "Watch bteup.ac.in" },
       { label: "Login", value: "Student portal", sub: "Roll number + password" },
@@ -400,8 +401,8 @@ export const BTEUP_RESOURCES: BteupResource[] = [
     ],
     faqs: [
       {
-        q: "When will the BTEUP 2026 admit card be released?",
-        a: "Approximately 2 weeks before each exam cycle begins. Odd-semester theory admit cards typically release in late October, before the November papers; even-semester theory in April, before the papers that run from late April into May. Practical exam admit cards release ~10 days before practicals start (which can be at the institute itself, not a central centre). Watch the bteup.ac.in homepage banner for exact dates.",
+        q: "When will the BTEUP 2026-27 even-semester admit card be released?",
+        a: "Usually in April 2027, about 2 weeks before the even-semester theory papers, which run from late April into May 2027. BTEUP announces the exact date — watch the bteup.ac.in homepage banner. The pattern is the same every year: odd-semester theory admit cards release in late October, before the November papers, and even-semester cards in April. Practical exam admit cards release ~10 days before practicals start (which can be at the institute itself, not a central centre).",
       },
       {
         q: "I forgot my BTEUP password — how do I download my admit card?",
@@ -428,22 +429,23 @@ export const BTEUP_RESOURCES: BteupResource[] = [
   {
     slug: "bteup-semester-exam-dates-2026",
     shortTitle: "BTEUP Semester Exam Dates",
-    title: "BTEUP Semester Exam Dates 2026 · Odd + Even Cycle Calendar | BIPE 4455",
-    description: "BTEUP semester exam calendar 2026 — odd semester (Nov) and even semester (late Apr-May) windows, practical schedule, supplementary cycle. Verified from bteup.ac.in.",
+    title: "BTEUP Semester Exam Dates 2026-27 · Odd + Even Cycle Calendar | BIPE 4455",
+    description: "BTEUP semester exam calendar 2026-27 — odd semester (Nov) and even semester (late Apr-May 2027) windows, practical schedule, supplementary cycle. Verified from bteup.ac.in.",
     keywords: [
       "BTEUP exam date",
       "BTEUP semester exam dates",
       "BTEUP exam dates 2026",
+      "BTEUP exam dates 2027",
       "BTEUP odd semester exam",
       "BTEUP even semester exam",
       "BTEUP exam calendar",
       "BTEUP एग्जाम डेट",
       "polytechnic semester exam UP",
     ],
-    eyebrow: "BTEUP 2026 · EXAM CALENDAR",
+    eyebrow: "BTEUP 2026-27 · EXAM CALENDAR",
     headline: "BTEUP semester exams —",
     headlineAccent: "when each cycle runs.",
-    lead: "BTEUP runs two main exam cycles a year — odd semester (theory typically in November, covering Sem 1, 3, 5) and even semester (theory from late April into May, covering Sem 2, 4, 6). Plus practical exams within each cycle and a supplementary cycle for backlog clearance. Specific 2026 dates are published per cycle by BTEUP — this page lays out the typical calendar pattern + where to find the latest schedule.",
+    lead: "BTEUP runs two main exam cycles a year — odd semester (theory typically in November, covering Sem 1, 3, 5) and even semester (theory from late April into May, covering Sem 2, 4, 6). Plus practical exams within each cycle and a supplementary cycle for backlog clearance. In the 2026-27 session the even-semester papers come next, from late April into May 2027 on the usual pattern. Exact dates are published per cycle by BTEUP — this page lays out the typical calendar pattern + where to find the latest schedule.",
     quickStats: [
       { label: "Odd sem theory", value: "November", sub: "Sem 1, 3, 5 · annual" },
       { label: "Even sem theory", value: "Apr – May", sub: "Sem 2, 4, 6 · annual" },
@@ -454,7 +456,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
       {
         n: "01",
         title: "Check the BTEUP official calendar (the only authoritative source)",
-        body: "Visit bteup.ac.in's 'Notice Board' or 'Examination' section. BTEUP publishes the per-cycle calendar approximately 6 weeks before each cycle starts. Specific 2026 dates may shift from year to year. Third-party sites often republish stale or guessed dates — go to the source.",
+        body: "Visit bteup.ac.in's 'Notice Board' or 'Examination' section. BTEUP publishes the per-cycle calendar approximately 6 weeks before each cycle starts, and exact dates shift from year to year — check there for the 2027 even-semester dates. Third-party sites often republish stale or guessed dates — go to the source.",
       },
       {
         n: "02",
@@ -484,8 +486,8 @@ export const BTEUP_RESOURCES: BteupResource[] = [
     ],
     faqs: [
       {
-        q: "Where can I find the BTEUP 2026 exam date sheet?",
-        a: "Only on bteup.ac.in's official Notice Board or Examination section. The board uploads the per-cycle date sheet about 6 weeks before each cycle starts. Do NOT rely on dates listed on Careers360, Shiksha, or aggregator sites — those frequently lag or guess.",
+        q: "Where can I find the BTEUP 2026-27 exam date sheet?",
+        a: "Only on bteup.ac.in's official Notice Board or Examination section. The board uploads the per-cycle date sheet about 6 weeks before each cycle starts — for the even-semester papers of late April–May 2027, that is about 6 weeks before the first paper. Do NOT rely on dates listed on Careers360, Shiksha, or aggregator sites — those frequently lag or guess.",
       },
       {
         q: "Are odd and even semester exams in the same month every year?",
@@ -501,7 +503,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
       },
       {
         q: "What is the BTEUP supplementary exam cycle?",
-        a: "A re-attempt window for students who failed a subject (got 'CT' or 'AB' grade) or fell short on attendance. Held twice a year — January, after the December odd-semester result, and July, after the June even-semester result (for even-sem backlogs). Supplementary registration is fee-paid (~₹200-500 per subject), and the window is short (~2 weeks). Track BTEUP notifications carefully.",
+        a: "A re-attempt window for students who failed a subject (got 'CT' or 'AB' grade) or fell short on attendance. Held twice a year — January, after the December odd-semester result, and July, after the June even-semester result (for even-sem backlogs); for the 2026-27 session that means January 2027 and July 2027. Supplementary registration is fee-paid (~₹200-500 per subject), and the window is short (~2 weeks). Track BTEUP notifications carefully.",
       },
     ],
     ctaTitle: "Worried about your exam prep?",
@@ -512,22 +514,24 @@ export const BTEUP_RESOURCES: BteupResource[] = [
   {
     slug: "bteup-result-check",
     shortTitle: "BTEUP Result Check",
-    title: "BTEUP Result 2026 · Semester Result Check + Grace / Revaluation | BIPE 4455",
+    title: "BTEUP Result 2026-27 · Semester Result Check + Grace / Revaluation | BIPE 4455",
     description: "Check your BTEUP semester result at bteup.ac.in — login, marksheet download, understand grades, apply for grace marks or revaluation. Result timeline typically ~6 weeks post-exam.",
     keywords: [
       "BTEUP result",
       "BTEUP result 2026",
+      "BTEUP result 2027",
       "BTEUP semester result",
       "BTEUP result check",
       "BTEUP marksheet download",
       "BTEUP रिजल्ट 2026",
+      "BTEUP रिजल्ट 2027",
       "BTEUP result kaise check kare",
       "polytechnic semester result UP",
     ],
-    eyebrow: "BTEUP 2026 · RESULT CHECK GUIDE",
+    eyebrow: "BTEUP 2026-27 · RESULT CHECK GUIDE",
     headline: "BTEUP semester result —",
     headlineAccent: "from result page to marksheet.",
-    lead: "BTEUP semester results follow about six weeks after the exam cycle closes — odd-semester results in December, even-semester results in June. The result includes subject-wise marks, grades, attendance, and pass / fail status per subject. This page walks through the check flow, marksheet download, and what to do if you spot an error.",
+    lead: "BTEUP semester results follow about six weeks after the exam cycle closes — odd-semester results in December, even-semester results in June (for the 2026-27 session, June 2027). The result includes subject-wise marks, grades, attendance, and pass / fail status per subject. This page walks through the check flow, marksheet download, and what to do if you spot an error.",
     quickStats: [
       { label: "Released", value: "~6 weeks post-exam", sub: "Watch bteup.ac.in" },
       { label: "Where", value: "bteup.ac.in", sub: "Result tab · student portal" },
@@ -568,8 +572,8 @@ export const BTEUP_RESOURCES: BteupResource[] = [
     ],
     faqs: [
       {
-        q: "When will BTEUP 2026 semester results be declared?",
-        a: "About six weeks after each cycle closes. Odd-semester theory runs in November and the result declares in December; even-semester theory runs from late April into May and the result declares in June. Exact dates announced on bteup.ac.in. Allow extra time for any cycle disrupted by holidays or special circumstances.",
+        q: "When will the BTEUP 2026-27 semester results be declared?",
+        a: "About six weeks after each cycle closes. Odd-semester theory runs in November and the result declares in December; even-semester theory runs from late April into May and the result declares in June — so the 2026-27 even-semester result is due in June 2027 on that pattern. Exact dates announced on bteup.ac.in. Allow extra time for any cycle disrupted by holidays or special circumstances.",
       },
       {
         q: "What does 'CT' or 'AB' on my BTEUP result mean?",
@@ -600,7 +604,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
   {
     slug: "bteup-exam-fees-payment",
     shortTitle: "BTEUP Exam Fees Payment",
-    title: "BTEUP Exam Fees Payment 2026 · Online Portal Guide | BIPE 4455",
+    title: "BTEUP Exam Fees Payment 2026-27 · Online Portal Guide | BIPE 4455",
     description: "Pay your BTEUP semester exam fees online — portal guide, fee structure (theory + practical + supplementary), late-fee window, payment-failed troubleshooting.",
     keywords: [
       "BTEUP exam fees",
@@ -611,10 +615,10 @@ export const BTEUP_RESOURCES: BteupResource[] = [
       "BTEUP एग्जाम फीस",
       "BTEUP fee payment kaise kare",
     ],
-    eyebrow: "BTEUP 2026 · EXAM FEES PAYMENT",
+    eyebrow: "BTEUP 2026-27 · EXAM FEES PAYMENT",
     headline: "BTEUP exam fee payment —",
     headlineAccent: "portal, deadlines, troubleshooting.",
-    lead: "BTEUP exam fees are paid online per cycle through the official portal at bteup.ac.in. The fee covers theory, practical, and administrative components, with a separate fee for supplementary subjects and revaluation requests. This page walks through the payment flow, the typical fee structure, deadlines (including late-fee window), and what to do if a payment fails.",
+    lead: "BTEUP exam fees are paid online per cycle through the official portal at bteup.ac.in. The fee covers theory, practical, and administrative components, with a separate fee for supplementary subjects and revaluation requests. Next up in the 2026-27 session is the even-semester exam fee, paid in 2027 ahead of the late April–May papers. This page walks through the payment flow, the typical fee structure, deadlines (including late-fee window), and what to do if a payment fails.",
     quickStats: [
       { label: "Portal", value: "bteup.ac.in", sub: "Student fee section" },
       { label: "Payment methods", value: "UPI · card · netbanking", sub: "Online only" },
@@ -655,12 +659,12 @@ export const BTEUP_RESOURCES: BteupResource[] = [
     ],
     faqs: [
       {
-        q: "What is the BTEUP exam fee for 2026?",
+        q: "What is the BTEUP exam fee for 2026-27?",
         a: "Fees vary by semester, branch, and number of practical subjects. As a rough indicator: theory fee ~₹100-200 per subject + practical fee ~₹150-250 per subject + central administrative fee ~₹300-500 per cycle. Total per cycle is typically ₹1,200-2,500 depending on subject count. Supplementary fees are per-paper and additional. Check the current cycle's official fee notification at bteup.ac.in for the exact amount.",
       },
       {
         q: "When is the BTEUP fee payment deadline?",
-        a: "Approximately 4-6 weeks before each exam cycle starts. There's also a LATE-FEE window after the regular deadline — typically 2 weeks long, with an additional ~₹500-1,000 late fee added. After the late-fee window closes, you CANNOT pay or attempt the exam in that cycle. Plan to pay 1-2 weeks before the regular deadline.",
+        a: "Approximately 4-6 weeks before each exam cycle starts — for the 2026-27 even semester, that falls in 2027, a few weeks before the late-April papers; BTEUP announces the exact dates on bteup.ac.in. There's also a LATE-FEE window after the regular deadline — typically 2 weeks long, with an additional ~₹500-1,000 late fee added. After the late-fee window closes, you CANNOT pay or attempt the exam in that cycle. Plan to pay 1-2 weeks before the regular deadline.",
       },
       {
         q: "I missed the BTEUP fee payment deadline — what now?",
@@ -687,18 +691,19 @@ export const BTEUP_RESOURCES: BteupResource[] = [
   {
     slug: "bteup-student-registration",
     shortTitle: "BTEUP Student Registration",
-    title: "BTEUP Student Registration 2026 · Annual Process + Documents | BIPE 4455",
-    description: "BTEUP annual student registration 2026 — how BIPE handles registration for every diploma student each year, what you need to submit, and how the BTEUP student record links to scholarships and exams.",
+    title: "BTEUP Student Registration 2026-27 · Annual Process + Documents | BIPE 4455",
+    description: "BTEUP annual student registration 2026-27 — how BIPE handles registration for every diploma student each year, what you need to submit, and how the BTEUP student record links to scholarships and exams.",
     keywords: [
       "BTEUP student registration",
       "BTEUP registration 2026",
+      "BTEUP registration 2027",
       "BTEUP annual registration",
       "BTEUP enrollment",
       "BTEUP roll number registration",
       "BTEUP रजिस्ट्रेशन",
       "polytechnic student registration UP",
     ],
-    eyebrow: "BTEUP 2026 · STUDENT REGISTRATION",
+    eyebrow: "BTEUP 2026-27 · STUDENT REGISTRATION",
     headline: "BTEUP student registration —",
     headlineAccent: "annual, mandatory, BIPE-coordinated.",
     lead: "Every diploma student affiliated with BTEUP must be registered annually at the start of each academic session. At BIPE, the registration is coordinated by the academic office — we collect your documents, submit them to BTEUP, and pass back your student credentials (roll number, login). This page explains what you submit, when, and how the registration unlocks downstream activities like exam attempts and scholarship eligibility.",
@@ -799,12 +804,13 @@ export const BTEUP_RESOURCES: BteupResource[] = [
 
   {
     slug: "bteup-syllabus-2026",
-    shortTitle: "BTEUP Syllabus 2026",
-    title: "BTEUP Syllabus 2026 · Branch-wise + Semester-wise Curriculum | BIPE 4455",
-    description: "Complete BTEUP 2026 syllabus — branch-by-branch (Mechanical, Electrical, Civil, CSE) and semester-by-semester. Download official PDFs, theory + practical breakdown, NEP-aligned changes.",
+    shortTitle: "BTEUP Syllabus 2026-27",
+    title: "BTEUP Syllabus 2026-27 · Branch-wise + Semester-wise Curriculum | BIPE 4455",
+    description: "Complete BTEUP 2026-27 syllabus — branch-by-branch (Mechanical, Electrical, Civil, CSE) and semester-by-semester. Download official PDFs, theory + practical breakdown, NEP-aligned changes.",
     keywords: [
       "BTEUP syllabus",
       "BTEUP syllabus 2026",
+      "BTEUP syllabus 2027",
       "BTEUP polytechnic syllabus",
       "BTEUP curriculum",
       "polytechnic syllabus UP",
@@ -812,8 +818,8 @@ export const BTEUP_RESOURCES: BteupResource[] = [
       "BTEUP सिलेबस",
       "बीटीईयूपी पाठ्यक्रम",
     ],
-    eyebrow: "BTEUP 2026 · SYLLABUS GUIDE",
-    headline: "BTEUP 2026 syllabus —",
+    eyebrow: "BTEUP 2026-27 · SYLLABUS GUIDE",
+    headline: "BTEUP 2026-27 syllabus —",
     headlineAccent: "branch + semester, end-to-end.",
     lead: "BTEUP publishes a 6-semester syllabus for each of its 40+ affiliated diploma branches. This page covers the structural pattern of the syllabus (theory + practical + internal weightage), where to download official PDFs, and the branch-by-branch contour for BIPE's four BTEUP-affiliated branches (Mechanical, Electrical, Civil, CSE).",
     quickStats: [
@@ -882,8 +888,8 @@ export const BTEUP_RESOURCES: BteupResource[] = [
       },
       {
         n: "05",
-        title: "Check the 2026 NEP-aligned revisions",
-        body: "BTEUP began aligning select branches to NEP 2020 from the 2024-25 intake onwards. Changes include: a new 'Multi-disciplinary' elective slot in semester 4, AI / IoT topics in CSE syllabus, sustainable-engineering modules in Civil and Mechanical. If you're a 2025 or 2026 intake, your syllabus reflects these updates.",
+        title: "Check the NEP-aligned revisions",
+        body: "BTEUP began aligning select branches to NEP 2020 from the 2024-25 intake onwards. Changes include: a new 'Multi-disciplinary' elective slot in semester 4, AI / IoT topics in CSE syllabus, sustainable-engineering modules in Civil and Mechanical. If you're a 2025 or 2026 intake, your syllabus reflects these updates. Joining in 2027? Check the syllabus BTEUP publishes for the 2027-28 intake.",
       },
       {
         n: "06",
@@ -937,21 +943,22 @@ export const BTEUP_RESOURCES: BteupResource[] = [
   {
     slug: "bteup-back-paper-supplementary-process",
     shortTitle: "BTEUP Back Paper · Supplementary",
-    title: "BTEUP Back Paper 2026 · Supplementary Exam Process | BIPE 4455",
+    title: "BTEUP Back Paper 2026-27 · Supplementary Exam Process | BIPE 4455",
     description: "BTEUP back paper / supplementary exam guide — eligibility, registration, fees, timeline. How to clear backlogs without losing a year. From the BIPE academic office.",
     keywords: [
       "BTEUP back paper",
       "BTEUP supplementary exam",
       "BTEUP backlog process",
       "BTEUP supply exam 2026",
+      "BTEUP supply exam 2027",
       "BTEUP fail subject re-exam",
       "BTEUP बैक पेपर",
       "polytechnic supplementary UP",
     ],
-    eyebrow: "BTEUP 2026 · BACK PAPER + SUPPLEMENTARY",
+    eyebrow: "BTEUP 2026-27 · BACK PAPER + SUPPLEMENTARY",
     headline: "BTEUP back paper —",
     headlineAccent: "clear it, don't carry it.",
-    lead: "A backlog (failed subject) in BTEUP is recoverable — but only if you act in the supplementary cycle window. This page walks through the back-paper / supplementary process: when the cycle runs, how to register, what it costs, and how BIPE's academic office helps students clear backlogs without losing a year of graduation.",
+    lead: "A backlog (failed subject) in BTEUP is recoverable — but only if you act in the supplementary cycle window. For the 2026-27 session the sittings usually fall in January 2027 (odd-semester backlogs) and July 2027 (even-semester backlogs). This page walks through the back-paper / supplementary process: when the cycle runs, how to register, what it costs, and how BIPE's academic office helps students clear backlogs without losing a year of graduation.",
     quickStats: [
       { label: "Cycles per year", value: "2", sub: "January (odd-sem backlogs) + July (even-sem)" },
       { label: "Fee per paper", value: "₹200-500", sub: "Plus admin charges · varies by cycle" },
@@ -1037,7 +1044,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
   {
     slug: "bteup-grading-cgpa-calculation",
     shortTitle: "BTEUP Grading + CGPA",
-    title: "BTEUP Grading System 2026 · CGPA Calculation Guide | BIPE 4455",
+    title: "BTEUP Grading System · CGPA Calculation Guide | BIPE 4455",
     description: "BTEUP grading scale, percentage-to-grade mapping, SGPA + CGPA calculation formula. How to read your marksheet and compute your overall diploma percentage for B.Tech lateral entry.",
     keywords: [
       "BTEUP grading",
@@ -1049,7 +1056,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
       "polytechnic CGPA formula",
       "BTEUP ग्रेड",
     ],
-    eyebrow: "BTEUP 2026 · GRADING + CGPA",
+    eyebrow: "BTEUP · GRADING + CGPA",
     headline: "BTEUP grading system —",
     headlineAccent: "marks to grade to CGPA.",
     lead: "BTEUP uses a 10-point grading scale alongside raw marks. Your final diploma marksheet shows subject-wise grades, SGPA (per semester) and CGPA (cumulative across 6 semesters). This page explains the mark-to-grade mapping, the SGPA / CGPA formulas, and how to convert CGPA to percentage for B.Tech lateral-entry forms.",
@@ -1125,7 +1132,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
   {
     slug: "bteup-affiliated-colleges-up",
     shortTitle: "BTEUP Affiliated Colleges",
-    title: "BTEUP Affiliated Colleges in UP 2026 · Full List + How to Verify | BIPE 4455",
+    title: "BTEUP Affiliated Colleges in UP · Full List + How to Verify | BIPE 4455",
     description: "Comprehensive guide to BTEUP-affiliated polytechnic colleges across Uttar Pradesh — government, aided, private. How to verify any college's BTEUP affiliation status and what affiliation actually guarantees.",
     keywords: [
       "BTEUP affiliated colleges",
@@ -1136,7 +1143,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
       "list of BTEUP colleges",
       "BTEUP affiliation verification",
     ],
-    eyebrow: "BTEUP 2026 · AFFILIATED COLLEGES",
+    eyebrow: "BTEUP · AFFILIATED COLLEGES",
     headline: "BTEUP-affiliated colleges in UP —",
     headlineAccent: "verify, compare, choose.",
     lead: "BTEUP affiliates ~1,500+ polytechnic colleges across Uttar Pradesh — government, aided, and private. Not every college claiming polytechnic status is BTEUP-affiliated. This page explains the affiliation system, how to verify any college's status, and the three categories you'll encounter during JEECUP counselling.",
@@ -1197,7 +1204,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
       },
       {
         q: "Why does the list change year to year?",
-        a: "New colleges get affiliated, some lose affiliation, some merge or close. The annual JEECUP institute-code list also updates — colleges may be added or dropped based on counselling participation. For 2026-27 cycle, work from the current-year BTEUP list, not last year's.",
+        a: "New colleges get affiliated, some lose affiliation, some merge or close. The annual JEECUP institute-code list also updates — colleges may be added or dropped based on counselling participation. For admission in session 2027-28, work from the current year's list, not last year's.",
       },
       {
         q: "How does BIPE compare to other BTEUP colleges in Eastern UP?",
@@ -1212,7 +1219,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
   {
     slug: "bteup-migration-noc-process",
     shortTitle: "BTEUP Migration · NOC",
-    title: "BTEUP Migration NOC 2026 · Transfer Process Guide | BIPE 4455",
+    title: "BTEUP Migration NOC · Transfer Process Guide | BIPE 4455",
     description: "BTEUP migration / NOC (No Objection Certificate) process — how to transfer between BTEUP-affiliated colleges, why students migrate, documents required, timeline, fees. From the BIPE academic office.",
     keywords: [
       "BTEUP migration",
@@ -1223,7 +1230,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
       "BTEUP migration process",
       "BTEUP NOC application",
     ],
-    eyebrow: "BTEUP 2026 · MIGRATION + NOC",
+    eyebrow: "BTEUP · MIGRATION + NOC",
     headline: "BTEUP migration —",
     headlineAccent: "transfer without losing a year.",
     lead: "Family relocation, course mismatch, financial circumstances — students sometimes need to transfer between BTEUP-affiliated colleges mid-diploma. BTEUP allows migration with a No Objection Certificate (NOC) from the current college. This page walks through the process, eligibility, and what to expect at BIPE on both ends (students migrating out, or transferring in).",
@@ -1312,7 +1319,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
   {
     slug: "bteup-duplicate-marksheet-application",
     shortTitle: "BTEUP Duplicate Marksheet",
-    title: "BTEUP Duplicate Marksheet 2026 · Application + Reissue Process | BIPE 4455",
+    title: "BTEUP Duplicate Marksheet · Application + Reissue Process | BIPE 4455",
     description: "Lost or damaged your BTEUP marksheet? Step-by-step application process for duplicate / reissued marksheet — fees, affidavit, FIR requirement, timeline. From the BIPE academic office.",
     keywords: [
       "BTEUP duplicate marksheet",
@@ -1323,7 +1330,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
       "BTEUP डुप्लीकेट मार्कशीट",
       "BTEUP transcript request",
     ],
-    eyebrow: "BTEUP 2026 · DUPLICATE MARKSHEET",
+    eyebrow: "BTEUP · DUPLICATE MARKSHEET",
     headline: "BTEUP duplicate marksheet —",
     headlineAccent: "lost, damaged, or just needed extras.",
     lead: "Lost the original marksheet ahead of a B.Tech interview? Damaged by water or fire? Need additional certified copies for a placement application? BTEUP issues duplicate marksheets via the institute (BIPE) — this page walks through the application, fees, affidavit / FIR requirements, and the typical 4-6 week timeline.",
