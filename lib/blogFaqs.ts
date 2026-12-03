@@ -69,7 +69,7 @@ export const BLOG_FAQS: Record<string, BlogFaq[]> = {
   "polytechnic-salary-2026-hindi": [
     {
       q: "पॉलिटेक्निक के बाद शुरुआती सैलरी कितनी मिलती है?",
-      a: "2026 में एक diploma engineer की शुरुआती in-hand सैलरी ₹12,000 से ₹44,000/महीना के बीच होती है। आप इस range में कहाँ पहुँचेंगे, यह पाँच चीज़ों पर निर्भर करता है — branch, track (सरकारी या private), employer tier, शहर और interview के दिन आप क्या demonstrate कर सकते हैं।",
+      a: "2026 के आँकड़ों के हिसाब से एक diploma engineer की शुरुआती in-hand सैलरी ₹12,000 से ₹44,000/महीना के बीच होती है। आप इस range में कहाँ पहुँचेंगे, यह पाँच चीज़ों पर निर्भर करता है — branch, track (सरकारी या private), employer tier, शहर और interview के दिन आप क्या demonstrate कर सकते हैं।",
     },
     {
       q: "सरकारी JE की सैलरी कितनी होती है?",
@@ -152,7 +152,7 @@ export const BLOG_FAQS: Record<string, BlogFaq[]> = {
   "polytechnic-salary-in-india-2026": [
     {
       q: "What is the starting salary after a polytechnic diploma?",
-      a: "Between ₹12,000 and ₹44,000 per month in-hand in 2026. Where you land depends on five things: branch, track (government vs private), employer tier, geography and what you can demonstrate on day one of the interview.",
+      a: "Between ₹12,000 and ₹44,000 per month in-hand, on 2026 figures. Where you land depends on five things: branch, track (government vs private), employer tier, geography and what you can demonstrate on day one of the interview.",
     },
     {
       q: "How much does a government Junior Engineer earn after a diploma?",

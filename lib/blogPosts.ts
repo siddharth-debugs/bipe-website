@@ -1096,30 +1096,31 @@ export const BLOG_POSTS: BlogPost[] = [
       { hreflang: "en-IN", slug: "how-to-fill-jeecup-2026-application-form-step-by-step" },
       { hreflang: "hi-IN", slug: "jeecup-form-kaise-bharein-2026-step-by-step" },
     ],
-    title: "JEECUP form kaise bharein 2026 — Step-by-step Hinglish guide",
+    title: "JEECUP form kaise bharein 2027 — Step-by-step Hinglish guide",
     category: "Admission · Hinglish",
     date: "27 May 2026",
     publishedISO: "2026-05-27",
     readTime: "9 min read",
     excerpt:
-      "JEECUP 2026 form bharna confusing lagta hai? Step-by-step Hinglish guide — registration kaise karein, kaun se documents chahiye, fee kaise pay karein, common errors aur unka fix। Parents ke liye bhi readable।",
+      "JEECUP 2027 form (1 December 2026 se 20 April 2027 tak khula) bharna confusing lagta hai? Step-by-step Hinglish guide — registration kaise karein, kaun se documents chahiye, fee kaise pay karein, common errors aur unka fix। Parents ke liye bhi readable।",
     // 2 Dec 2026 · shortened to ≤60/≤160
+    // 3 Dec 2026 · rolled to JEECUP 2027 (dates as in lib/admissionSeason.ts)
     metaTitle:
-      "JEECUP form kaise bharein 2026 · Step-by-step Guide | BIPE",
+      "JEECUP form kaise bharein 2027 · Step-by-step Guide | BIPE",
     metaDescription:
-      "JEECUP 2026 form bharne ka step-by-step guide — registration, documents, fee, photo upload, common errors। Parents bhi padh sakte hain। BIPE Varanasi (4455)।",
+      "JEECUP 2027 form (20 April 2027 tak) bharne ka step-by-step guide — registration, documents, fee, photo, common errors। Parents bhi padh sakte hain। BIPE 4455।",
     sections: [
-      { type: "h2", text: "JEECUP 2026 form band — ab agle cycle ki taiyari" },
+      { type: "h2", text: "JEECUP 2027 ka form khula hai — 20 April 2027 tak" },
       {
         type: "p",
         html:
-          "JEECUP 2026 registration 15 January se 20 May तक चली — extended deadline ke baad band। Uske baad ke 5 counselling rounds bhi August 2026 mein poore ho gaye, aur BIPE mein 2026-27 session ki koi seat baaki nahi hai — ab sabko JEECUP 2027 ka wait karna padega। Yeh post un families ke liye hai jo <strong>agle cycle</strong> (session 2027-28) mein form bharne wale hain।",
+          "JEECUP 2027 ka online form <strong>1 December 2026 se 20 April 2027</strong> tak <strong>jeecup.admissions.nic.in</strong> par khula hai। Exam sabhi groups ke liye 7 se 15 May 2027 ke beech hoga — aapki shift baad mein portal par announce hogi। Application fee ₹300 hai (SC/ST ₹200)। Result aur counselling ki dates abhi announce nahi hui hain। Yeh post un families ke liye hai jo session 2027-28 ke liye yeh form bhar rahe hain।",
       },
       {
         type: "callout",
-        title: "JEECUP 2027 ka form",
+        title: "Yeh steps 2026 ke portal ke hain",
         html:
-          "JEECUP 2027 ka form 1 December 2026 se 20 April 2027 tak khula hai, aur exam 7–15 May 2027 ko hoga। Neeche ke steps 2026 ke form ke hain — har saal steps lagbhag same rehte hain, lekin koi bhi badlaav <strong>jeecup.admissions.nic.in</strong> par hi check karein।",
+          "Neeche ke steps 2026 ke portal ke hisaab se likhe gaye the — 2027 ke portal ke screenshots add kiye jaayenge। Jab tak official notice kuch alag na kahe, 2027 mein bhi yahi flow maan kar chalein; phir bhi koi bhi badlaav <strong>jeecup.admissions.nic.in</strong> par hi check karein।",
       },
       {
         type: "p",
@@ -1188,7 +1189,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "JEECUP mein 12 groups hain (A se L तक)। Har group different programmes ke liye hai। BIPE ka 3-year diploma <strong>Group A</strong> mein aata hai — Class-10-pass students ke liye। Agar aapne Class 10 के baad diploma karना hai, aap Group A choose karenge।",
+          "JEECUP 2027 mein 11 groups hain (A se L तक — Group J nahi hai)। Har group different programmes ke liye hai। BIPE ka 3-year diploma <strong>Group A</strong> mein aata hai — Class-10-pass students ke liye। Agar aapne Class 10 के baad diploma karना hai, aap Group A choose karenge।",
       },
       {
         type: "p",
@@ -1240,7 +1241,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "Application fee · ₹300 (General / OBC) ya ₹200 (SC / ST / Physically Handicapped)। Online payment hota hai — UPI, debit card, credit card, ya net banking se।",
+          "JEECUP 2027 application fee · ₹300 (General / OBC) ya ₹200 (SC / ST), har form ke liye। Online payment hota hai — UPI, debit card, credit card, ya net banking se।",
       },
       {
         type: "p",
@@ -1276,7 +1277,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "Form bharne ka pressure khatam — ab admit card ka wait। 2026 cycle mein exam window <strong>02-09 June 2026</strong> tha, aur admit card usse pehle isi portal par aata hai। Agle cycle ki exact tareekhein JEECUP ke official portal (jeecup.admissions.nic.in) par announce hoti hain — wahin login karke admit card download karें।",
+          "Form bharne ka pressure khatam — ab admit card ka wait। JEECUP 2027 ka exam <strong>7 se 15 May 2027</strong> ke beech hoga (2026 cycle mein yeh 02-09 June 2026 tha), aur admit card usse pehle isi portal par aata hai। Aapki shift aur admit card ki tareekh JEECUP ke official portal (jeecup.admissions.nic.in) par announce hogi — wahin login karke admit card download karें।",
       },
       {
         type: "p",
@@ -1297,7 +1298,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "p",
-        html: "All the best · agle JEECUP cycle ke liye। 🌱",
+        html: "All the best · JEECUP 2027 ke liye। 🌱",
       },
     ],
   },
@@ -1597,32 +1598,34 @@ export const BLOG_POSTS: BlogPost[] = [
       { hreflang: "en-IN", slug: "how-to-fill-jeecup-2026-application-form-step-by-step" },
       { hreflang: "hi-IN", slug: "jeecup-form-kaise-bharein-2026-step-by-step" },
     ],
-    title: "How to fill the JEECUP 2026 application form — step-by-step with screenshots",
+    title: "How to fill the JEECUP 2027 application form — step-by-step with screenshots",
     category: "Admission · JEECUP",
     date: "19 May 2026",
     publishedISO: "2026-05-19",
     readTime: "11 min read",
     excerpt:
-      "A screenshot walkthrough of the JEECUP 2026 application — sign-in, instructions, DPDP consent, personal details, qualification, document uploads, preview and fee payment. Bilingual EN/Hindi portal, written for first-generation engineering families in Eastern UP.",
+      "A step-by-step walkthrough of the JEECUP 2027 application form, open until 20 April 2027 — sign-in, instructions, DPDP consent, personal details, qualification, document uploads, preview and fee payment, with screenshots from the 2026 edition of the bilingual EN/Hindi portal. Written for first-generation engineering families in Eastern UP.",
     // 2 Dec 2026 · shortened to ≤60/≤160
+    // 3 Dec 2026 · rolled to JEECUP 2027 (dates as in lib/admissionSeason.ts);
+    // the screenshots are still the 2026 portal's, and the post says so
     metaTitle:
-      "JEECUP 2026 application form — step-by-step guide | BIPE",
+      "JEECUP 2027 application form — step-by-step guide | BIPE",
     metaDescription:
-      "Fill the JEECUP 2026 application form right the first time: a screenshot walkthrough of the official portal — sign-in, DPDP consent, photo upload, fee payment.",
+      "Fill the JEECUP 2027 application form right the first time — it is open until 20 April 2027. Step-by-step: sign-in, DPDP consent, photo upload, fee payment.",
     sections: [
       {
         type: "callout",
-        title: "JEECUP 2027 update",
-        html: "The JEECUP 2027 application form is open from 1 December 2026 to 20 April 2027, and the exam runs 7–15 May 2027. The walkthrough below uses the 2026 form — the steps are usually the same each year, but check any changes on <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> before you apply.",
+        title: "The JEECUP 2027 form is open",
+        html: "The JEECUP 2027 application form is open on <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> from 1 December 2026 to 20 April 2027. The exam for all groups will be held between 7 and 15 May 2027, with shifts announced later on the portal. The application fee is ₹300 (SC/ST ₹200). Result and counselling dates have not been announced yet. <strong>About the screenshots:</strong> the screen-by-screen steps below were recorded on the 2026 portal, and 2027 screenshots will be added — expect the same flow on the 2027 portal unless the official notice says otherwise.",
       },
       {
         type: "p",
-        html: "The JEECUP 2026 application form (the UPJEE Polytechnic exam, conducted by the Joint Entrance Examination Council (Polytechnic), Uttar Pradesh) is the single gateway into BIPE — and into every BTEUP-affiliated polytechnic across UP. The portal is bilingual (English / Hindi), reasonably structured, and free to use — but the volume of consent forms, eligibility checks, document specs and verification steps catches families off guard every year. This post walks through the application from sign-in to fee payment with screenshots from the 2026 cycle, so you know exactly what each screen expects before you start.",
+        html: "The JEECUP 2027 application form (the UPJEE Polytechnic exam, conducted by the Joint Entrance Examination Council (Polytechnic), Uttar Pradesh) is the single gateway into BIPE — and into every BTEUP-affiliated polytechnic across UP. The portal is bilingual (English / Hindi), reasonably structured, and free to use — but the volume of consent forms, eligibility checks, document specs and verification steps catches families off guard every year. This post walks through the application from sign-in to fee payment with screenshots from the 2026 cycle, so you know exactly what each screen expects before you start.",
       },
       {
         type: "callout",
         title: "Scope of this guide",
-        html: "The JEECUP 2026 cycle is over — registration closed on 20 May 2026 and the five counselling rounds finished in August 2026, so this walkthrough now stands as preparation for JEECUP 2027 and the 2027-28 session. It covers the <strong>application form</strong> stage — sign-in through fee payment. It does NOT cover choice-filling (where you add BIPE's institute code <strong>4455</strong>), seat allotment, or reporting at the institute — those happen in a separate counselling cycle <em>after</em> the JEECUP exam results are declared. For that flow, see <a href=\"/jeecup\">/jeecup</a>. Screenshots below are from the JEECUP 2026 portal; the exact button labels and field order may change year to year — always cross-check against <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> for the current cycle.",
+        html: "This guide covers the <strong>application form</strong> stage of JEECUP 2027, for session 2027-28 — sign-in through fee payment. It does NOT cover choice-filling (where you add BIPE's institute code <strong>4455</strong>), seat allotment, or reporting at the institute — those happen in a separate counselling cycle <em>after</em> the JEECUP exam results are declared. For that flow, see <a href=\"/jeecup\">/jeecup</a>. Screenshots below are from the JEECUP 2026 portal; the exact button labels and field order may change year to year — always cross-check against <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> for the current cycle.",
       },
       { type: "h2", text: "What you need before you start" },
       {
@@ -1651,7 +1654,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: "h2", text: "Step 2 — Read the Instructions and the fee schedule" },
       {
         type: "p",
-        html: "The first page after clicking <em>Fresh Candidate Registration</em> is the <strong>Instructions and Procedure</strong> page. It's bilingual (EN/Hindi), and worth reading line by line — it confirms the minimum age (14 on or before 01/07/2026), the rule about applying to maximum three groups (one in Group-A, one in E1/E2, one in others), and the examination fees:",
+        html: "The first page after clicking <em>Fresh Candidate Registration</em> is the <strong>Instructions and Procedure</strong> page. It's bilingual (EN/Hindi), and worth reading line by line. On the 2026 portal it confirmed the minimum age (14 on or before 01/07/2026 — check the 2027 page for this cycle's cut-off date), the rule about applying to maximum three groups (one in Group-A, one in E1/E2, one in others), and the examination fees:",
       },
       {
         type: "image",
@@ -1771,7 +1774,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: "h2", text: "Step 11 — Contact details and exam centre preference" },
       {
         type: "p",
-        html: "After Qualification, the form moves to <strong>Contact Detail</strong> (address, mobile, email — already partly filled from registration) and <strong>Exam Center Details</strong> (a list of preferred exam cities; pick the one nearest to where you'll be during the exam window — 02–09 June in the 2026 cycle).",
+        html: "After Qualification, the form moves to <strong>Contact Detail</strong> (address, mobile, email — already partly filled from registration) and <strong>Exam Center Details</strong> (a list of preferred exam cities; pick the one nearest to where you'll be during the exam window — 7–15 May 2027 for JEECUP 2027; it was 02–09 June in the 2026 cycle).",
       },
       {
         type: "image",
@@ -1833,7 +1836,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "<strong>Confirmation slip</strong> — download immediately after payment. Carries your Application Number, transaction ID, and the option to print.",
           "<strong>Admit card</strong> — released 7–10 days before the exam date. Download separately when announced.",
           "<strong>Exam</strong> — held at the exam centre you preferred (subject to capacity). 150-minute CBT, Class-10 syllabus in maths/physics/chemistry, no negative marking.",
-          "<strong>Results</strong> — declared roughly 2–3 weeks after the exam. Your rank determines counselling order.",
+          "<strong>Results</strong> — declared roughly 2–3 weeks after the exam; the JEECUP 2027 result date will be announced on jeecup.admissions.nic.in. Your rank determines counselling order.",
           "<strong>Counselling</strong> — separate cycle, starts roughly a month after results. This is where you fill institute choices including <strong>BIPE 4455</strong>. See <a href=\"/jeecup\">/jeecup</a> for the full counselling walkthrough.",
         ],
       },
@@ -3031,18 +3034,19 @@ export const BLOG_POSTS: BlogPost[] = [
   // pages use.
   {
     slug: "polytechnic-syllabus-2026",
-    title: "Polytechnic syllabus 2026 — subject-by-subject guide for all 4 BTE UP branches at BIPE",
+    title: "Polytechnic syllabus 2027 — subject-by-subject guide for all 4 BTE UP branches at BIPE",
     category: "Curriculum · BTE UP",
     date: "20 May 2026",
     publishedISO: "2026-05-20",
     readTime: "13 min read",
     excerpt:
-      "What you'll actually study in a 3-year BTE UP polytechnic diploma — semester-by-semester subject lists for Mechanical, Civil, Electrical and Computer Science Engineering. Marks distribution, theory vs practical, where to find the official gazette. Written for parents and Class 10 students choosing a branch.",
+      "Polytechnic syllabus 2027: what you'll actually study in a 3-year BTE UP polytechnic diploma — semester-by-semester subject lists for Mechanical, Civil, Electrical and Computer Science Engineering. Marks distribution, theory vs practical, where to find the official gazette. Written for parents and Class 10 students choosing a branch for session 2027-28.",
     // 2 Dec 2026 · shortened to ≤60/≤160
+    // 3 Dec 2026 · rolled to 2027; subject lists still as checked 20 May 2026
     metaTitle:
-      "Polytechnic syllabus 2026 — subjects for all branches | BIPE",
+      "Polytechnic syllabus 2027 — subjects for all branches | BIPE",
     metaDescription:
-      "BTE UP polytechnic syllabus 2026: semester-wise subjects for Mechanical, Civil, Electrical and Computer Science — theory, practical, internal + external marks.",
+      "BTE UP polytechnic syllabus 2027: semester-wise subjects for Mechanical, Civil, Electrical and Computer Science — theory, practical, internal + external marks.",
     sections: [
       {
         type: "callout",
@@ -3268,7 +3272,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "<em>Last updated 20 May 2026 against the current BTE UP gazette. If you spot a subject we've missed or one that was renamed in the latest revision, write to <a href=\"mailto:info@bipe.ac.in\">info@bipe.ac.in</a> — we update branch pages on a rolling basis.</em>",
+          "<em>Last updated 20 May 2026 against the current BTE UP gazette. Joining in session 2027-28? Confirm the syllabus BTE UP publishes for your intake year on bteup.ac.in. If you spot a subject we've missed or one that was renamed in the latest revision, write to <a href=\"mailto:info@bipe.ac.in\">info@bipe.ac.in</a> — we update branch pages on a rolling basis.</em>",
       },
       {
         type: "callout",
@@ -3299,13 +3303,13 @@ export const BLOG_POSTS: BlogPost[] = [
   //     timeline. Branches link to /courses/[branch] for specifics.
   {
     slug: "government-jobs-after-polytechnic-diploma-2026",
-    title: "Government jobs after polytechnic diploma — full 2026 exam pipeline for UP & Bihar",
+    title: "Government jobs after polytechnic diploma 2027 — full exam pipeline for UP & Bihar",
     category: "Career · Government Jobs",
     date: "21 May 2026",
     publishedISO: "2026-05-21",
     readTime: "12 min read",
     excerpt:
-      "Which government exams a 3-year BTE UP polytechnic diploma makes you eligible for — SSC JE, RRB JE, UPPCL JE, UP PWD, Indian Army Technical Entry, Indian Navy SSR/AA. Branch-by-branch eligibility, salary scales, preparation timeline. Written for first-generation engineering families.",
+      "The 2027 guide to which government exams a 3-year BTE UP polytechnic diploma makes you eligible for — SSC JE, RRB JE, UPPCL JE, UP PWD, Indian Army Technical Entry, Indian Navy SSR/AA. Branch-by-branch eligibility, salary scales, preparation timeline. Written for first-generation engineering families.",
     // CTR rewrite · 28 May 2026 — same playbook. 90-day GSC: 1,588
     // imps / 8 clicks / 0.50% CTR, dominated by "government job after
     // polytechnic" + "diploma competitive exams" variants. Dropped
@@ -3313,10 +3317,11 @@ export const BLOG_POSTS: BlogPost[] = [
     // query), and front-loaded the five exam names + the ₹35-44k
     // basic anchor that families actually care about.
     // 2 Dec 2026 · shortened to ≤60/≤160 (still brand-free, per the note above)
+    // 3 Dec 2026 · rolled to 2027; pay figures unchanged (as checked in 2026)
     metaTitle:
-      "Polytechnic ke baad Sarkari Naukri 2026 — SSC/RRB JE ₹35-44k",
+      "Polytechnic ke baad Sarkari Naukri 2027 — SSC/RRB JE ₹35-44k",
     metaDescription:
-      "पॉलिटेक्निक diploma के बाद सरकारी नौकरी — SSC JE ₹35,400 basic, RRB JE, UPPCL JE, UP PWD, Army Technical Entry। Branch-wise eligibility और Year-3 prep timeline।",
+      "पॉलिटेक्निक diploma के बाद सरकारी नौकरी 2027 — SSC JE ₹35,400 basic, RRB JE, UPPCL JE, UP PWD, Army Technical Entry। Branch-wise eligibility और Year-3 prep।",
     sections: [
       {
         type: "callout",
@@ -3375,7 +3380,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "The Railway Recruitment Board (RRB) runs the largest diploma-eligible government engineering exam in India by volume. <strong>~14,000 JE vacancies in the most recent 2024 cycle</strong> across Civil, Mechanical, Electrical, Signal & Telecommunications and IT specialisations. Indian Railways is the single biggest employer of polytechnic diploma graduates in the country.",
+          "The Railway Recruitment Board (RRB) runs the largest diploma-eligible government engineering exam in India by volume. <strong>~14,000 JE vacancies in the 2024 cycle</strong> across Civil, Mechanical, Electrical, Signal & Telecommunications and IT specialisations. Indian Railways is the single biggest employer of polytechnic diploma graduates in the country.",
       },
       {
         type: "table",
@@ -3542,7 +3547,7 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "callout",
         title: "Choosing a branch with government jobs in mind?",
         html:
-          "See BIPE's four branches at <a href=\"/courses\">/courses</a> — Civil, Electrical, Mechanical (Production) and Computer Science &amp; Engineering. The per-branch pages list the specific JE exams each one is eligible for; Civil / Mechanical / Electrical have the broadest pipelines. To register interest for the 2027-28 session via JEECUP 2027 (2026-27 is closed), use <a href=\"/apply\">/apply</a> · call admissions at <a href=\"tel:+919415202879\">+91-9415202879</a>.",
+          "See BIPE's four branches at <a href=\"/courses\">/courses</a> — Civil, Electrical, Mechanical (Production) and Computer Science &amp; Engineering. The per-branch pages list the specific JE exams each one is eligible for; Civil / Mechanical / Electrical have the broadest pipelines. To register interest for the 2027-28 session via JEECUP 2027 (the form is open on jeecup.admissions.nic.in until 20 April 2027; 2026-27 is closed), use <a href=\"/apply\">/apply</a> · call admissions at <a href=\"tel:+919415202879\">+91-9415202879</a>.",
       },
     ],
   },
@@ -3561,18 +3566,19 @@ export const BLOG_POSTS: BlogPost[] = [
       { hreflang: "en-IN", slug: "polytechnic-salary-in-india-2026" },
       { hreflang: "hi-IN", slug: "polytechnic-salary-2026-hindi" },
     ],
-    title: "Polytechnic salary in India 2026 — what a BTE UP diploma engineer actually earns",
+    title: "Polytechnic salary in India 2027 — what a BTE UP diploma engineer actually earns",
     category: "Career · Salary & Outcomes",
     date: "21 May 2026",
     publishedISO: "2026-05-21",
     readTime: "15 min read",
     excerpt:
-      "Branch-by-branch starting salaries for BTE UP polytechnic diploma engineers in 2026 — government JE cadre ₹35-44k, Tier-1 private ₹18-25k, regional industry ₹12-22k. Real BIPE alumni earning curves at year 3, 5 and 10. Honest ranges, anchored to 1,363 verified placements.",
+      "Polytechnic salary 2027: branch-by-branch starting salaries for BTE UP polytechnic diploma engineers — government JE cadre ₹35-44k, Tier-1 private ₹18-25k, regional industry ₹12-22k (ranges as of 2026). Real BIPE alumni earning curves at year 3, 5 and 10. Honest ranges, anchored to 1,363 verified placements.",
     // 2 Dec 2026 · shortened to ≤60/≤160
+    // 3 Dec 2026 · rolled to 2027; the ₹ ranges stay labelled as 2026 figures
     metaTitle:
-      "Polytechnic salary in India 2026 — diploma pay scale | BIPE",
+      "Polytechnic salary in India 2027 — diploma pay scale | BIPE",
     metaDescription:
-      "What a polytechnic diploma engineer earns in 2026, by branch: govt JE ₹35-44k, Tier-1 private ₹18-25k, regional industry ₹12-22k a month — BIPE alumni data.",
+      "Polytechnic salary 2027: what a diploma engineer earns by branch — govt JE ₹35-44k, Tier-1 private ₹18-25k, regional ₹12-22k a month (2026 figures, BIPE data).",
     sections: [
       {
         type: "callout",
@@ -3596,7 +3602,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "If you find a website telling you that <em>polytechnic engineers earn ₹45,000/month</em> as a single flat number, close the tab. The truth is that a diploma engineer's starting salary in 2026 sits anywhere between <strong>₹12,000 and ₹44,000 per month in-hand</strong>, and which end of that range you land on depends on five things: branch, track (government vs private), employer tier, geography and what you can demonstrate on day one of the interview.",
+          "If you find a website telling you that <em>polytechnic engineers earn ₹45,000/month</em> as a single flat number, close the tab. The truth is that a diploma engineer's starting salary — on the 2026 figures used throughout this page — sits anywhere between <strong>₹12,000 and ₹44,000 per month in-hand</strong>, and which end of that range you land on depends on five things: branch, track (government vs private), employer tier, geography and what you can demonstrate on day one of the interview.",
       },
 
       // ============== H2: The five salary tracks ==============
@@ -3679,7 +3685,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "By year 5, the salary picture stops being about branch and tier and starts being about <strong>what specialisation you've added on top of the diploma</strong>. A diploma alone in 2026 is your entry ticket; what you've built on it determines where you sit five years in.",
+          "By year 5, the salary picture stops being about branch and tier and starts being about <strong>what specialisation you've added on top of the diploma</strong>. A diploma alone in 2027 is your entry ticket; what you've built on it determines where you sit five years in.",
       },
       {
         type: "ul",
@@ -3797,7 +3803,7 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "callout",
         title: "Salary is a planning question. Plan with us.",
         html:
-          "If you're a Class 10 / Class 12 student or family member trying to model what the diploma actually returns financially, two next steps. <strong>Visit <a href=\"/placements\">/placements</a></strong> for the full branch-wise breakdown and the named alumni profiles. <strong>Visit campus</strong> &mdash; book on <a href=\"/visit\">/visit</a> &mdash; and talk to current third-year students who are in placement season right now. Their concrete answers about specific company offers will be far more useful than any blog post. To register interest for session 2027-28 via JEECUP 2027 (2026-27 is closed), use <a href=\"/apply\">/apply</a>, or WhatsApp the admissions team at <a href=\"https://wa.me/917310077788\">+91-7310077788</a> in Hindi or English. Hindi readers: <a href=\"/blog/polytechnic-salary-2026-hindi\">पॉलिटेक्निक सैलरी 2026 — हिन्दी गाइड</a>.",
+          "If you're a Class 10 / Class 12 student or family member trying to model what the diploma actually returns financially, two next steps. <strong>Visit <a href=\"/placements\">/placements</a></strong> for the full branch-wise breakdown and the named alumni profiles. <strong>Visit campus</strong> &mdash; book on <a href=\"/visit\">/visit</a> &mdash; and talk to current third-year students who are in placement season right now. Their concrete answers about specific company offers will be far more useful than any blog post. To register interest for session 2027-28 via JEECUP 2027 (the form is open on jeecup.admissions.nic.in until 20 April 2027; 2026-27 is closed), use <a href=\"/apply\">/apply</a>, or WhatsApp the admissions team at <a href=\"https://wa.me/917310077788\">+91-7310077788</a> in Hindi or English. Hindi readers: <a href=\"/blog/polytechnic-salary-2026-hindi\">पॉलिटेक्निक सैलरी 2027 — हिन्दी गाइड</a>.",
       },
     ],
   },
@@ -3817,13 +3823,13 @@ export const BLOG_POSTS: BlogPost[] = [
       { hreflang: "en-IN", slug: "polytechnic-salary-in-india-2026" },
       { hreflang: "hi-IN", slug: "polytechnic-salary-2026-hindi" },
     ],
-    title: "पॉलिटेक्निक के बाद सैलरी 2026 — एक diploma engineer कितना कमाता है",
+    title: "पॉलिटेक्निक के बाद सैलरी 2027 — एक diploma engineer कितना कमाता है",
     category: "Career · Hindi",
     date: "21 May 2026",
     publishedISO: "2026-05-21",
     readTime: "12 min read",
     excerpt:
-      "पॉलिटेक्निक डिप्लोमा के बाद सच्ची शुरुआती सैलरी कितनी होती है — सरकारी JE ₹35-44 हज़ार, Tier-1 private ₹18-25 हज़ार, क्षेत्रीय उद्योग ₹12-22 हज़ार। साल 3, 5 और 10 बाद की कमाई, BIPE के असली alumni के example, और सच्ची range — आसान हिन्दी में।",
+      "पॉलिटेक्निक सैलरी 2027: डिप्लोमा के बाद सच्ची शुरुआती सैलरी कितनी होती है — सरकारी JE ₹35-44 हज़ार, Tier-1 private ₹18-25 हज़ार, क्षेत्रीय उद्योग ₹12-22 हज़ार (2026 के आँकड़े)। साल 3, 5 और 10 बाद की कमाई, BIPE के असली alumni के example, और सच्ची range — आसान हिन्दी में।",
     // CTR rewrite · 28 May 2026 — same playbook as the kya-hota-hai
     // P0 rewrite. 90-day GSC: 4,612 impressions / 37 clicks / 0.80%
     // CTR, dominated by transliterated "polytechnic ki salary",
@@ -3833,10 +3839,11 @@ export const BLOG_POSTS: BlogPost[] = [
     // the three salary anchors (₹35-44k / ₹18-25k / ₹12-22k) that
     // are the actual reason a parent clicks this result.
     // 2 Dec 2026 · shortened to ≤60/≤160 (still brand-free, per the note above)
+    // 3 Dec 2026 · rolled to 2027; the ₹ ranges stay labelled as 2026 figures
     metaTitle:
-      "Polytechnic Salary 2026 — सरकारी JE ₹35-44k, Private ₹18-25k",
+      "Polytechnic Salary 2027 — सरकारी JE ₹35-44k, Private ₹18-25k",
     metaDescription:
-      "पॉलिटेक्निक के बाद कितनी सैलरी मिलती है? सरकारी JE ₹35-44k/महीना, Tier-1 private (Mahindra, Tata) ₹18-25k, regional ₹12-22k। ब्रांच और साल के हिसाब से range।",
+      "पॉलिटेक्निक के बाद कितनी सैलरी मिलती है? सरकारी JE ₹35-44k/महीना, Tier-1 private (Mahindra, Tata) ₹18-25k, regional ₹12-22k। 2026 के आँकड़े, 2027 के लिए।",
     sections: [
       {
         type: "callout",
@@ -3860,7 +3867,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "अगर कोई website आपसे कहती है कि <em>पॉलिटेक्निक करने पर ₹45,000/महीना मिलता है</em> — एक ही flat number — तो उस tab को बंद कर दीजिए। सच यह है कि 2026 में एक diploma engineer की शुरुआती in-hand सैलरी <strong>₹12,000 से ₹44,000/महीना</strong> के बीच कहीं भी हो सकती है — और आप किस तरफ पहुँचेंगे, यह पाँच चीज़ों पर निर्भर करता है: branch, track (सरकारी या private), employer tier, शहर और interview के दिन आप क्या demonstrate कर सकते हैं।",
+          "अगर कोई website आपसे कहती है कि <em>पॉलिटेक्निक करने पर ₹45,000/महीना मिलता है</em> — एक ही flat number — तो उस tab को बंद कर दीजिए। सच यह है कि — इस पेज के 2026 के आँकड़ों के हिसाब से — एक diploma engineer की शुरुआती in-hand सैलरी <strong>₹12,000 से ₹44,000/महीना</strong> के बीच कहीं भी हो सकती है — और आप किस तरफ पहुँचेंगे, यह पाँच चीज़ों पर निर्भर करता है: branch, track (सरकारी या private), employer tier, शहर और interview के दिन आप क्या demonstrate कर सकते हैं।",
       },
 
       // ============== H2: Five salary tracks ==============
@@ -3938,7 +3945,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "5 साल पर salary की picture branch और tier से ज़्यादा <strong>आपने डिप्लोमा के ऊपर कौन-सी specialisation add की है</strong> — इस पर निर्भर हो जाती है। 2026 में डिप्लोमा अकेला आपका entry ticket है; उसके ऊपर आपने क्या बनाया, यह तय करता है कि 5 साल बाद आप कहाँ खड़े होंगे।",
+          "5 साल पर salary की picture branch और tier से ज़्यादा <strong>आपने डिप्लोमा के ऊपर कौन-सी specialisation add की है</strong> — इस पर निर्भर हो जाती है। 2027 में डिप्लोमा अकेला आपका entry ticket है; उसके ऊपर आपने क्या बनाया, यह तय करता है कि 5 साल बाद आप कहाँ खड़े होंगे।",
       },
       {
         type: "ul",
@@ -4012,7 +4019,7 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "callout",
         title: "सैलरी एक planning का सवाल है — साथ planning कीजिए",
         html:
-          "अगर आप Class 10 / Class 12 student हैं या परिवार में कोई — और डिप्लोमा वाक़ई financially क्या देगा, यह model करना चाहते हैं — तो दो step। <strong>देखें <a href=\"/placements\">/placements</a></strong> पूरी branch-wise breakdown और named alumni profiles के लिए। <strong>Campus visit करें</strong> — book करें <a href=\"/visit\">/visit</a> पर — और current third-year students से बात करें जो अभी placement season में हैं। उनके specific company offers के concrete answers किसी blog post से ज़्यादा useful होंगे। 2026-27 सत्र में प्रवेश बंद हो चुका है — JEECUP counselling अगस्त 2026 में ख़त्म हुई और अब कोई सीट बाकी नहीं। 2027-28 सत्र (JEECUP 2027) के लिए अपनी रुचि दर्ज करें <a href=\"/apply\">/apply</a> पर, या WhatsApp <a href=\"https://wa.me/917310077788\">+91-7310077788</a> Hindi या English में। English readers: <a href=\"/blog/polytechnic-salary-in-india-2026\">English version of this guide</a>.",
+          "अगर आप Class 10 / Class 12 student हैं या परिवार में कोई — और डिप्लोमा वाक़ई financially क्या देगा, यह model करना चाहते हैं — तो दो step। <strong>देखें <a href=\"/placements\">/placements</a></strong> पूरी branch-wise breakdown और named alumni profiles के लिए। <strong>Campus visit करें</strong> — book करें <a href=\"/visit\">/visit</a> पर — और current third-year students से बात करें जो अभी placement season में हैं। उनके specific company offers के concrete answers किसी blog post से ज़्यादा useful होंगे। 2027-28 सत्र (JEECUP 2027 — फ़ॉर्म jeecup.admissions.nic.in पर 20 अप्रैल 2027 तक खुला है) के लिए अपनी रुचि दर्ज करें <a href=\"/apply\">/apply</a> पर, या WhatsApp <a href=\"https://wa.me/917310077788\">+91-7310077788</a> Hindi या English में। 2026-27 सत्र में प्रवेश बंद हो चुका है — JEECUP counselling अगस्त 2026 में ख़त्म हुई और अब कोई सीट बाकी नहीं। English readers: <a href=\"/blog/polytechnic-salary-in-india-2026\">English version of this guide</a>.",
       },
     ],
   },

@@ -168,11 +168,11 @@ const CAMPUS: Entry[] = [
 const FLAGSHIP_GUIDES: { slug: string; label: string; desc: string }[] = [
   { slug: "diploma-vs-iti-vs-btech-after-class-10", label: "Diploma vs ITI vs B.Tech", desc: "Which route after Class 10" },
   { slug: "diploma-to-btech-lateral-entry-up-aktu", label: "Lateral Entry to B.Tech (AKTU)", desc: "Diploma → 2nd-year B.Tech in UP" },
-  { slug: "how-to-fill-jeecup-2026-application-form-step-by-step", label: "How to Fill the JEECUP 2026 Form", desc: "Step-by-step application guide" },
-  { slug: "jeecup-form-kaise-bharein-2026-step-by-step", label: "JEECUP फॉर्म कैसे भरें 2026", desc: "Hindi version of the form guide" },
+  { slug: "how-to-fill-jeecup-2026-application-form-step-by-step", label: "How to Fill the JEECUP 2027 Form", desc: "Step-by-step application guide (2026 portal screenshots)" },
+  { slug: "jeecup-form-kaise-bharein-2026-step-by-step", label: "JEECUP फॉर्म कैसे भरें 2027", desc: "Hindi version of the form guide" },
   { slug: "jeecup-rank-vs-bipe-4455-cutoffs-2024-2025", label: "JEECUP Rank vs BIPE 4455 Cutoffs", desc: "Real 2024-25 closing ranks" },
   { slug: "government-jobs-after-polytechnic-diploma-2026", label: "Government Jobs After Diploma", desc: "JE, RRB, SSC and UPPCL routes" },
-  { slug: "polytechnic-salary-in-india-2026", label: "Polytechnic Salary in India 2026", desc: "Branch-wise first salaries" },
+  { slug: "polytechnic-salary-in-india-2026", label: "Polytechnic Salary in India 2027", desc: "Branch-wise first salaries (2026 figures)" },
   { slug: "polytechnic-kya-hai-aur-kaise-kare", label: "पॉलिटेक्निक क्या है?", desc: "Hindi explainer for first-generation families" },
   { slug: "diploma-kya-hota-hai", label: "डिप्लोमा क्या होता है?", desc: "Hindi guide: diploma vs degree vs ITI, duration, fees, JEECUP 2027 admission" },
 ];
