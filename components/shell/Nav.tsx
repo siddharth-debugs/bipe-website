@@ -7,16 +7,18 @@ import { PrefetchAfterLoadLink as Link } from "./PrefetchAfterLoadLink";
 import { usePathname } from "next/navigation";
 import { DATA } from "@/lib/data";
 import { useLang, type Lang } from "@/lib/lang";
-import { hindiHrefFor, twinOf } from "@/lib/langTwins";
+import { hindiHrefFor, normalisePath, twinOf } from "@/lib/langTwins";
 import { ArrowIcon, WhatsAppIcon } from "./Icons";
 import { BrandMark } from "./BrandMark";
 import { NavSearchButton } from "./NavSearchButton";
 
 const routeForPath = (pathname: string): string => {
-  // A Hindi page (/hi, /hi/fees) highlights the same menu item as its
-  // English twin.
-  const p = pathname === "/hi" ? "/" : pathname.startsWith("/hi/") ? pathname.slice(3) : pathname;
-  if (p === "/" || p === "") return "home";
+  // normalisePath: "/index" (Vercel's background regeneration of "/") is
+  // the home page — see lib/langTwins.ts. A Hindi page (/hi, /hi/fees)
+  // highlights the same menu item as its English twin.
+  const n = normalisePath(pathname);
+  const p = n === "/hi" ? "/" : n.startsWith("/hi/") ? n.slice(3) : n;
+  if (p === "/") return "home";
   return p.replace(/^\//, "").split("/")[0] || "home";
 };
 
