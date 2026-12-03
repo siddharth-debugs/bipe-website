@@ -2,6 +2,8 @@
 
 import React, { useRef, useState } from "react";
 import { BRANCH_OPTIONS } from "@/lib/formOptions";
+import { useLang } from "@/lib/lang";
+import { NETWORK_ERROR_HI, SUBMIT_FAILED_HI, toHindiMessage } from "@/lib/formsHi";
 import { trackMetaEvent } from "@/lib/metaEvents";
 import { Honeypot } from "@/components/shell/Honeypot";
 import {
@@ -125,6 +127,10 @@ export function WhatsAppForm({
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const honeypotRef = useRef<HTMLInputElement | null>(null);
+  // Dec 2026: on a page served in Hindi the validation and failure
+  // messages are Hindi. What the form SUBMITS does not change.
+  const { lang } = useLang();
+  const say = (en: string) => (lang === "hi" ? toHindiMessage(en) ?? en : en);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -134,17 +140,17 @@ export function WhatsAppForm({
     // Validate. Phone is only required when the consumer asks for it
     // (modal flow); FAB uses name + course only.
     if (cleanName.length < 2) {
-      setErrorMsg("Please enter your name.");
+      setErrorMsg(say("Please enter your name."));
       setStatus("error");
       return;
     }
     if (requirePhone && !/^[6-9]\d{9}$/.test(cleanPhone)) {
-      setErrorMsg("Please enter a valid 10-digit Indian mobile number.");
+      setErrorMsg(say("Please enter a valid 10-digit Indian mobile number."));
       setStatus("error");
       return;
     }
     if (requireBranch && !branch) {
-      setErrorMsg("Please select your course interest to continue.");
+      setErrorMsg(say("Please select your course interest to continue."));
       setStatus("error");
       return;
     }
@@ -168,7 +174,11 @@ export function WhatsAppForm({
     if (!result.ok) {
       // Surface the error but DON'T block the WhatsApp handoff —
       // losing telemetry is better than losing the lead entirely.
-      setErrorMsg(result.error);
+      setErrorMsg(
+        lang === "hi"
+          ? /network/i.test(result.error) ? NETWORK_ERROR_HI : SUBMIT_FAILED_HI
+          : result.error,
+      );
       setStatus("error");
       // The handoff URL is still buildable client-side even if
       // persist failed, so we surface that to consumers via

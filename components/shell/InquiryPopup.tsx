@@ -62,7 +62,7 @@ export function InquiryPopup() {
     // on pages built around their own primary form — /apply and
     // /early-registration — where the generic enquiry popup just competes
     // with the form the visitor came to fill (found in preview, Jun 2026).
-    const NO_POPUP = ["/blog", "/apply", "/early-registration"];
+    const NO_POPUP = ["/blog", "/apply", "/hi/apply", "/early-registration"];
     if (pathname && NO_POPUP.some((p) => pathname.startsWith(p))) return;
     // #2 — frequency cap: at most once per BROWSING SESSION (so a
     // visitor who closes it without enquiring sees it again on their

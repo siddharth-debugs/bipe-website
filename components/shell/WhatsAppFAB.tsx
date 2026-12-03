@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { FORM_SEASON_NOTICE_SHORT } from "@/lib/admissionSeason";
+import { FORM_SEASON_NOTICE_SHORT, FORM_SEASON_NOTICE_SHORT_HI } from "@/lib/admissionSeason";
+import { useLang } from "@/lib/lang";
+import { BRANCH_LABEL_HI } from "@/lib/formsHi";
 import {
   WhatsAppForm,
   type WhatsAppFormRenderProps,
@@ -38,6 +40,10 @@ export const WA_TOGGLE_EVENT = "bipe:toggle-whatsapp";
 
 export function WhatsAppFAB() {
   const [open, setOpen] = useState(false);
+  // Dec 2026: Hindi wording on pages served in Hindi. The branch values and
+  // the WhatsApp message the visitor sends are unchanged.
+  const { lang } = useLang();
+  const hi = lang === "hi";
   const panelRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -73,7 +79,11 @@ export function WhatsAppFAB() {
       {/* Floating button */}
       <button
         type="button"
-        aria-label={open ? "Close WhatsApp chat" : "Chat with BIPE on WhatsApp"}
+        aria-label={
+          hi
+            ? open ? "WhatsApp चैट बंद करें" : "WhatsApp पर BIPE से बात करें"
+            : open ? "Close WhatsApp chat" : "Chat with BIPE on WhatsApp"
+        }
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         className="wa-fab"
@@ -92,7 +102,7 @@ export function WhatsAppFAB() {
 
       {/* Chat panel */}
       {open && (
-        <div className="wa-panel" role="dialog" aria-label="WhatsApp enquiry" ref={panelRef}>
+        <div className="wa-panel" role="dialog" aria-label={hi ? "WhatsApp पूछताछ" : "WhatsApp enquiry"} ref={panelRef}>
           <div className="wa-panel-head">
             <div className="wa-avatar" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -101,15 +111,15 @@ export function WhatsAppFAB() {
             </div>
             <div>
               <div className="wa-panel-title">BIPE Sampark</div>
-              <div className="wa-panel-sub">Admission Enquiry &amp; Assistance</div>
+              <div className="wa-panel-sub">{hi ? "प्रवेश पूछताछ और सहायता" : "Admission Enquiry & Assistance"}</div>
               {/* The FAB is reachable from every page and was the one lead
                   surface with no cycle context at all. */}
-              <div className="wa-panel-sub" style={{ opacity: 0.85 }}>{FORM_SEASON_NOTICE_SHORT}</div>
+              <div className="wa-panel-sub" style={{ opacity: 0.85 }}>{hi ? FORM_SEASON_NOTICE_SHORT_HI : FORM_SEASON_NOTICE_SHORT}</div>
             </div>
             <button
               type="button"
               className="wa-panel-close"
-              aria-label="Close WhatsApp chat"
+              aria-label={hi ? "WhatsApp चैट बंद करें" : "Close WhatsApp chat"}
               onClick={() => setOpen(false)}
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
@@ -121,7 +131,9 @@ export function WhatsAppFAB() {
 
           <div className="wa-panel-body">
             <div className="wa-bubble">
-              Namaste! Welcome to BIPE Varanasi. How can we help you today?
+              {hi
+                ? "नमस्ते! BIPE वाराणसी में आपका स्वागत है। हम आपकी क्या मदद कर सकते हैं?"
+                : "Namaste! Welcome to BIPE Varanasi. How can we help you today?"}
               <div className="wa-bubble-meta">BIPE Sampark</div>
             </div>
           </div>
@@ -144,20 +156,20 @@ export function WhatsAppFAB() {
                 <input
                   type="text"
                   required
-                  placeholder="Your name"
+                  placeholder={hi ? "आपका नाम" : "Your name"}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  aria-label="Your name"
+                  aria-label={hi ? "आपका नाम" : "Your name"}
                 />
                 <select
                   required
                   value={branch}
                   onChange={(e) => setBranch(e.target.value)}
-                  aria-label="Course interest"
+                  aria-label={hi ? "कोर्स में रुचि" : "Course interest"}
                 >
-                  <option value="" disabled>Select course interest…</option>
+                  <option value="" disabled>{hi ? "कोर्स चुनें…" : "Select course interest…"}</option>
                   {branchOptions.map((b) => (
-                    <option key={b} value={b}>{b}</option>
+                    <option key={b} value={b}>{hi ? BRANCH_LABEL_HI[b] ?? b : b}</option>
                   ))}
                 </select>
                 {status === "error" && errorMsg && (
@@ -170,10 +182,10 @@ export function WhatsAppFAB() {
                     <line x1="22" y1="2" x2="11" y2="13" />
                     <polygon points="22 2 15 22 11 13 2 9 22 2" />
                   </svg>
-                  Chat on WhatsApp
+                  {hi ? "WhatsApp पर बात करें" : "Chat on WhatsApp"}
                 </button>
                 <div className="wa-direct">
-                  Or call directly: <a href="tel:+919415202879">+91 94152 02879</a>
+                  {hi ? "या सीधे कॉल करें:" : "Or call directly:"} <a href="tel:+919415202879">+91 94152 02879</a>
                 </div>
               </div>
             )}

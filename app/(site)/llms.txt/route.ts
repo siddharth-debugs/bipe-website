@@ -83,7 +83,7 @@ const EXTRA_PATHS = new Set(["/campus/phoolpur"]);
 // Sitemap-advertised paths deliberately NOT linked from llms.txt: the
 // homepage (it's the H1 subject), the bare conversion form, and legal
 // boilerplate an AI assistant never needs to cite.
-const EXCLUDED_PATHS = new Set(["/", "/apply", "/privacy", "/terms"]);
+const EXCLUDED_PATHS = new Set(["/", "/apply", "/hi/apply", "/privacy", "/terms"]);
 
 type Entry = { path: string; label: string; desc: string };
 

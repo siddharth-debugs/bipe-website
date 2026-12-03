@@ -278,7 +278,7 @@ export function Nav() {
                 <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--accent)" }} />
                 Admissions 2027-28 · enquiries open
               </span>
-              <Link href="/apply" style={{ color: "var(--brand)", textDecoration: "none", fontWeight: 600 }}>Enquire for 2027-28 →</Link>
+              <Link href={hrefIn(lang, "/apply")} style={{ color: "var(--brand)", textDecoration: "none", fontWeight: 600 }}>Enquire for 2027-28 →</Link>
             </div>
           </NavMenuWrap>
 
@@ -314,7 +314,7 @@ export function Nav() {
 
         <div className="row" style={{ alignItems: "center", gap: 10 }}>
           <NavSearchButton />
-          <Link href="/apply" className="btn btn-primary btn-sm" style={{ paddingLeft: 14, paddingRight: 14, whiteSpace: "nowrap" }}>
+          <Link href={hrefIn(lang, "/apply")} className="btn btn-primary btn-sm" style={{ paddingLeft: 14, paddingRight: 14, whiteSpace: "nowrap" }}>
             <span className="hide-md">Enquire for 2027-28</span>
             <span style={{ display: "none" }} className="show-md">Enquire</span>
             <ArrowIcon size={14} />
@@ -371,7 +371,7 @@ export function Nav() {
           {/* 30 Nov 2026: one enquiry button, not two stacked ones going to
               two different forms ("Enquire for 2027-28" and "Admissions
               enquiry") — the drawer opened with a choice nobody needed. */}
-          <Link href="/apply" className="btn btn-primary" style={{ justifyContent: "center" }} onClick={() => setDrawerOpen(false)}>
+          <Link href={hrefIn(lang, "/apply")} className="btn btn-primary" style={{ justifyContent: "center" }} onClick={() => setDrawerOpen(false)}>
             {lang === "hi" ? "सत्र 2027-28 के लिए पूछताछ" : "Enquire for 2027-28"} <ArrowIcon size={14} />
           </Link>
           {twin ? (

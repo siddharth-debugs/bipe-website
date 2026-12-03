@@ -141,6 +141,19 @@ export const FORM_SEASON_NOTICE_SHORT =
     ? `Enquiries for session ${OPEN_SESSION}`
     : `Session ${OPEN_SESSION} · ${ENTRANCE_EXAM}`;
 
+/** Hindi versions of the two notices above, for forms on Hindi pages. */
+export const FORM_SEASON_NOTICE_HI =
+  PHASE === "counselling"
+    ? `सत्र ${OPEN_SESSION} के लिए ${ENTRANCE_EXAM} के ज़रिए पूछताछ शुरू है।`
+    : PHASE === "jeecup_open"
+      ? `यह पूछताछ सत्र ${OPEN_SESSION} के लिए है। ${ENTRANCE_EXAM} का रजिस्ट्रेशन ${toHindiDate(JEECUP_REG_CLOSES)} तक खुला है — एडमिशन टीम फ़ॉर्म भरने और कोड ${INSTITUTE_CODE} चुनने में मदद कर सकती है।`
+      : `यह पूछताछ सत्र ${OPEN_SESSION} के लिए है, ${ENTRANCE_EXAM} के ज़रिए। सत्र ${CLOSED_SESSION} बंद है।`;
+
+export const FORM_SEASON_NOTICE_SHORT_HI =
+  PHASE === "enquiry"
+    ? `सत्र ${OPEN_SESSION} के लिए पूछताछ`
+    : `सत्र ${OPEN_SESSION} · ${ENTRANCE_EXAM}`;
+
 /* ── After the form is submitted ────────────────────────────────────── */
 
 /** Appended to every success message — the last thing a visitor reads. */
@@ -148,6 +161,12 @@ export const SUCCESS_SEASON_NOTE =
   PHASE === "counselling"
     ? `The call is about session ${OPEN_SESSION}.`
     : `The call is about session ${OPEN_SESSION} and the ${ENTRANCE_EXAM} route to BIPE, code ${INSTITUTE_CODE}.`;
+
+/** Hindi version, for forms on Hindi pages. */
+export const SUCCESS_SEASON_NOTE_HI =
+  PHASE === "counselling"
+    ? `कॉल सत्र ${OPEN_SESSION} के बारे में होगी।`
+    : `कॉल सत्र ${OPEN_SESSION} और ${ENTRANCE_EXAM} से BIPE (कोड ${INSTITUTE_CODE}) में प्रवेश के बारे में होगी।`;
 
 /* ── Consent lines ──────────────────────────────────────────────────── */
 

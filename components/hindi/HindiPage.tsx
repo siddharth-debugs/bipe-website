@@ -197,7 +197,7 @@ export default function HindiPage({ data }: { data: HindiPageData }) {
           </h1>
           <p className="lead" style={{ marginTop: 20, maxWidth: "66ch" }}>{data.lead}</p>
           <div className="row" style={{ marginTop: 26, gap: 12, flexWrap: "wrap" }}>
-            <Link href="/apply" className="btn btn-primary btn-lg">
+            <Link href="/hi/apply" className="btn btn-primary btn-lg">
               सत्र {data.session} के लिए पूछताछ करें <ArrowIcon size={16} />
             </Link>
             <a href={C.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-wa btn-lg">
@@ -271,7 +271,7 @@ export default function HindiPage({ data }: { data: HindiPageData }) {
               </p>
             </div>
             <div style={{ display: "grid", gap: 12 }}>
-              <Link href="/apply" className="btn btn-primary btn-lg" style={{ justifyContent: "space-between" }}>
+              <Link href="/hi/apply" className="btn btn-primary btn-lg" style={{ justifyContent: "space-between" }}>
                 पूछताछ फ़ॉर्म भरें <ArrowIcon size={16} />
               </Link>
               <a href={C.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-wa btn-lg" style={{ justifyContent: "space-between" }}>
