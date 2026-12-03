@@ -56,7 +56,8 @@ import sitemap from "@/app/sitemap";
  *
  * Facts that remain MANUAL literals (verified in the 2 Sep 2026 audit;
  * no code source exists for them). When one changes on its page, change
- * it here in the same commit: campus size (6 acres) · faculty count and
+ * it here in the same commit — and in lib/hindiPages.ts, whose Hindi
+ * pages (Dec 2026) repeat several of them: campus size (6 acres) · faculty count and
  * mentor ratio (40, 1:20, home visits) · hostel costs and the
  * girls'-hostel status · Eastern-UP and Bihar catchment lists · Bihar
  * road distances · founded 2010 / Purwanchal Educational Trust ·
@@ -163,6 +164,15 @@ const CAMPUS: Entry[] = [
   { path: "/campus/phoolpur", label: "Phoolpur Campus", desc: "Location, how to reach, distances from Varanasi" },
   { path: "/visit", label: "Visit", desc: "Book a campus visit" },
   { path: "/events", label: "Events", desc: "Academic, sports, cultural and placement events" },
+];
+
+// Dec 2026 · Hindi twins of five key pages (app/(hi)/hi/*, lib/hindiPages.ts).
+const HINDI_PAGES: Entry[] = [
+  { path: "/hi", label: "BIPE — हिंदी में", desc: "Hindi home page: branches, admission steps, scholarships, campus" },
+  { path: "/hi/admission", label: "प्रवेश (Admission)", desc: "Hindi: JEECUP 2027 dates, six steps, eligibility, documents, seats" },
+  { path: "/hi/fees", label: "फ़ीस (Fees)", desc: "Hindi: AFRC tuition, fee break-up, hostel, scholarships, refunds" },
+  { path: "/hi/courses", label: "कोर्स (Courses)", desc: "Hindi: the four BTEUP branches, seats, careers after the diploma" },
+  { path: "/hi/contact", label: "संपर्क (Contact)", desc: "Hindi: phone, WhatsApp, email, address, office hours, directions" },
 ];
 
 const FLAGSHIP_GUIDES: { slug: string; label: string; desc: string }[] = [
@@ -450,6 +460,12 @@ ALP, UPPCL, SSC JE, UP Police.
 ## Key Pages
 
 ${entryLines(KEY_PAGES)}
+
+## Hindi Pages (हिंदी)
+
+The same information in Hindi, at its own URLs (hreflang hi-IN):
+
+${entryLines(HINDI_PAGES)}
 
 ## JEECUP 2027 Guides
 

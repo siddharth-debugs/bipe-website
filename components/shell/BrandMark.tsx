@@ -11,9 +11,9 @@ import { Logo } from "./Logo";
  *
  * Hidden on small phones where the logo alone is enough.
  */
-export const BrandMark = () => (
+export const BrandMark = ({ href = "/" }: { href?: string }) => (
   <Link
-    href="/"
+    href={href}
     className="brand-mark"
     aria-label="BIPE — Banaras Institute of Polytechnic & Engineering — Home"
     style={{ display: "inline-flex", alignItems: "center", gap: 12, textDecoration: "none" }}

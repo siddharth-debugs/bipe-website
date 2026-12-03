@@ -1127,7 +1127,10 @@ body.no-motion .jeecup-result-cta::after { animation: none; }
   border-radius: 999px;
   padding: 2px;
 }
-.nav-utility .nav-utility-lang button {
+/* Dec 2026: the switch items are a link to the page's twin in the other
+   language plus a plain marker for the current one (lib/langTwins.ts), no
+   longer two <button>s — hence `> *` rather than `button`. */
+.nav-utility .nav-utility-lang > * {
   padding: 3px 10px;
   border-radius: 999px;
   border: none;
@@ -1135,13 +1138,16 @@ body.no-motion .jeecup-result-cta::after { animation: none; }
   font-family: inherit;
   font-size: 11px;
   letter-spacing: 0.08em;
+  text-decoration: none;
   background: transparent;
   color: color-mix(in oklab, var(--paper) 65%, transparent);
   transition: background .15s, color .15s;
 }
-.nav-utility .nav-utility-lang button[data-on="true"] {
+.nav-utility .nav-utility-lang > a:hover { color: var(--paper); }
+.nav-utility .nav-utility-lang > [data-on="true"] {
   background: var(--paper);
   color: var(--ink);
+  cursor: default;
 }
 .nav-inner {
   display: flex; align-items: center; justify-content: space-between;
@@ -2848,26 +2854,32 @@ body.no-motion .skeleton { animation: none; }
   border-radius: 999px;
   padding: 3px;
 }
-.nav-drawer-lang button {
-  /* Audit §3 mobile tap targets — each button is a real touch
+.nav-drawer-lang > * {
+  /* Audit §3 mobile tap targets — each item is a real touch
      target on phones, so the hit area must clear 48×48 (Google
-     mobile-friendly) while the visual pill stays compact. */
+     mobile-friendly) while the visual pill stays compact.
+     A link + a marker since Dec 2026 (see .nav-utility-lang). */
   min-height: 48px;
   min-width: 60px;
   padding: 10px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 999px;
   border: none;
   cursor: pointer;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.1em;
+  text-decoration: none;
   background: transparent;
   color: var(--ink-3);
   transition: background .15s, color .15s;
 }
-.nav-drawer-lang button[data-on="true"] {
+.nav-drawer-lang > [data-on="true"] {
   background: var(--ink);
   color: var(--paper);
+  cursor: default;
 }
 
 /* The middle scrolling region — only this scrolls */
@@ -3567,4 +3579,32 @@ body.no-motion .skeleton { animation: none; }
 @media (max-width: 768px) {
   /* Clear the mobile StickyCTA bar, mirroring .wa-fab's 84px offset. */
   .call-fab { left: 16px; bottom: 84px; height: 44px; padding: 0 14px; font-size: 13.5px; }
+}
+
+/* ───────────────────────────────────────────────────────────────────────
+   Hindi pages (app/(hi)/hi/*, Dec 2026). Devanagari needs room:
+   - no negative letter-spacing — it squeezes conjuncts and matras together;
+   - taller line-height — matras sit above and below the line, and the
+     display headings' 1.02 clips them when a heading wraps;
+   - no uppercase or wide tracking on eyebrows (meaningless in Devanagari);
+   - Devanagari fonts named explicitly after Geist, which has none, so each
+     platform uses its best one instead of whatever the fallback chain finds.
+   Scoped to .hi-page so no English page changes.
+   ─────────────────────────────────────────────────────────────────────── */
+.hi-page {
+  font-family: var(--font-sans), "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", "Mangal", sans-serif;
+}
+.hi-page .bipe-h1,
+.hi-page .bipe-h2,
+.hi-page .bipe-h3 { letter-spacing: 0; line-height: 1.3; }
+.hi-page .lead { line-height: 1.7; }
+.hi-page p,
+.hi-page li,
+.hi-page td { line-height: 1.75; }
+.hi-page .eyebrow {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }

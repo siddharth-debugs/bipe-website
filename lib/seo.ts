@@ -45,6 +45,26 @@ export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
   };
 }
 
+/**
+ * hreflang for a route. Every page declares its own language; a page with
+ * a twin (ROUTES[*].twin — the Hindi pages under /hi and their English
+ * originals) also declares the twin, and both point x-default at the
+ * English one. Built from the route pair, so the two sides cannot disagree.
+ */
+function languagesFor(slug: RouteKey): Record<string, string> {
+  const r = ROUTES[slug];
+  const twin = r.twin ? ROUTES[r.twin] : undefined;
+  const en = r.lang === "hi-IN" ? twin : r;
+  const hi = r.lang === "hi-IN" ? r : twin;
+  if (!en || !hi) {
+    // English page without a Hindi version — unchanged since May 2026:
+    // en-IN + x-default only. Declaring hi-IN for an English URL would be
+    // hreflang-lying (flagged by the audit as an E-E-A-T penalty risk).
+    return { "en-IN": r.path, "x-default": r.path };
+  }
+  return { "en-IN": en.path, "hi-IN": hi.path, "x-default": en.path };
+}
+
 export async function metadataFor(slug: RouteKey): Promise<Metadata> {
   const r = ROUTES[slug];
   const canonical = `${SITE_URL.replace(/\/$/, "")}${r.path}`;
@@ -66,21 +86,12 @@ export async function metadataFor(slug: RouteKey): Promise<Metadata> {
     ...(r.keywords && r.keywords.length ? { keywords: r.keywords } : {}),
     alternates: {
       canonical: r.path,
-      // en-IN + x-default. The site has a client-side EN/हिंदी toggle
-      // (lib/lang.tsx) that swaps a handful of nav strings via
-      // localStorage, but the SSR HTML — which is what Google crawls —
-      // is always English. Declaring hi-IN here would be hreflang-lying:
-      // the audit's E-E-A-T section flagged it as a real penalty risk.
-      // Re-add hi-IN only when a genuine /hi/* SSR path exists.
-      //
-      // x-default added May 2026 (Phase 2 audit response). Tells Google
-      // "this English page is also the fallback for any unmapped
-      // language" — completes the hreflang set without claiming we
-      // have alternate-language URLs.
-      languages: {
-        "en-IN": r.path,
-        "x-default": r.path,
-      },
+      // Dec 2026: genuine server-rendered Hindi pages now exist under
+      // /hi, so pages with a twin declare en-IN + hi-IN; every other page
+      // keeps en-IN + x-default (see languagesFor above). x-default was
+      // added May 2026 (Phase 2 audit response): the English page is the
+      // fallback for any unmapped language.
+      languages: languagesFor(slug),
     },
     // Routes flagged `noindex` (e.g. the /early-registration conversion LP)
     // render noindex,follow so they don't compete in organic search; a
@@ -92,7 +103,8 @@ export async function metadataFor(slug: RouteKey): Promise<Metadata> {
       url: canonical,
       siteName: "BIPE",
       type: "website",
-      locale: "en_IN",
+      locale: r.lang === "hi-IN" ? "hi_IN" : "en_IN",
+      ...(r.twin ? { alternateLocale: [r.lang === "hi-IN" ? "en_IN" : "hi_IN"] } : {}),
       images: [ogImage],
     },
     twitter: {

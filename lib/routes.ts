@@ -1,4 +1,7 @@
 import { PLACEMENT_STATS, formatPlacements } from "@/lib/placement-stats";
+import { DATA, PUBLIC_BRANCHES, PUBLIC_SEATS } from "@/lib/data";
+import { CLOSED_SESSION, OPEN_SESSION, ENTRANCE_EXAM, INSTITUTE_CODE, JEECUP_REG_CLOSES, JEECUP_EXAM_WINDOW } from "@/lib/admissionSeason";
+import { ADDRESS_HI_SHORT, OFFICE_HOURS_HI, branchShortHi, joinHi, toHindiDate } from "@/lib/hindi";
 
 // 29 May 2026 — title/description literals that mention placement
 // counts are now interpolated from PLACEMENT_STATS so a TPO XLSX
@@ -7,6 +10,12 @@ import { PLACEMENT_STATS, formatPlacements } from "@/lib/placement-stats";
 const _placed = formatPlacements(PLACEMENT_STATS.totalPlacements);
 const _recruiters = PLACEMENT_STATS.totalRecruiters;
 const _endYear = PLACEMENT_STATS.endYear;
+
+// Hindi pages (Dec 2026) — sourced values for their titles/descriptions,
+// so these roll with lib/data.ts and lib/admissionSeason.ts like the
+// English ones. Declared before ROUTES: it reads them while initialising.
+const _hiFee = PUBLIC_BRANCHES[0]?.fee ?? "";
+const _hiBranches = joinHi(PUBLIC_BRANCHES.map((b) => branchShortHi(b.hi)));
 
 export type RouteKey =
   | "home" | "about" | "courses" | "admission" | "apply" | "visit"
@@ -31,7 +40,9 @@ export type RouteKey =
   | "bteupResult" | "bteupFees" | "bteupRegistration"
   | "bteupSyllabus" | "bteupBackPaper" | "bteupGrading"
   | "bteupColleges" | "bteupMigration" | "bteupDuplicateMarksheet"
-  | "bteupStudentLogin" | "polytechnicCollegesInVaranasi" | "upPolytechnic";
+  | "bteupStudentLogin" | "polytechnicCollegesInVaranasi" | "upPolytechnic"
+  // Hindi pages, Dec 2026 (app/(hi)/hi/*) — each the `twin` of an English route.
+  | "hiHome" | "hiAdmission" | "hiFees" | "hiCourses" | "hiContact";
 
 // 2026-06-01 — flipped from "https://www.bipevns.org" to apex.
 // 2026-09-06 — canonical moved to the .ac.in domain. bipevns.org now
@@ -89,6 +100,18 @@ export const ROUTES: Record<RouteKey, {
    * as canonical for others) while still passing internal link equity.
    */
   noindex?: boolean;
+  /**
+   * Page language when it is not English. Only the Hindi pages under
+   * /hi set it; lib/seo.ts uses it for og:locale and hreflang.
+   */
+  lang?: "hi-IN";
+  /**
+   * The same page in the other language. Set on BOTH sides of a pair
+   * (home ↔ hiHome). lib/seo.ts then emits en-IN + hi-IN hreflang on
+   * both, and lib/langTwins.test.ts checks the pairs agree with the
+   * nav's EN/हिं switch (lib/langTwins.ts).
+   */
+  twin?: RouteKey;
 }> = {
   // 30 Nov 2026 · rolled to session 2027-28
   earlyRegistration: {
@@ -102,6 +125,7 @@ export const ROUTES: Record<RouteKey, {
   // 2 Dec 2026 · shortened to ≤60/≤160
   home: {
     path: "/",
+    twin: "hiHome",
     // CTR rewrite 29 May 2026 · added "& Engineering" to the title
     // to capture "engineering colleges in varanasi" (1,000/mo,
     // current rank #18) alongside the original "polytechnic college
@@ -150,6 +174,7 @@ export const ROUTES: Record<RouteKey, {
   // 2 Dec 2026 · shortened to ≤60/≤160
   courses: {
     path: "/courses",
+    twin: "hiCourses",
     // CTR rewrite 29 May 2026 · "polytechnic course" (18,100/mo) is
     // the highest-volume query this page can credibly target — was
     // missed by the previous "Diploma Courses" framing. New title
@@ -162,6 +187,7 @@ export const ROUTES: Record<RouteKey, {
   // 30 Nov 2026 · rolled to session 2027-28
   admission: {
     path: "/admission",
+    twin: "hiAdmission",
     // CTR rewrite 29 May 2026 · "polytechnic admission" (14,800/mo)
     // is the dominant transactional query this page should win. The
     // earlier title compressed straight to "Admission 2026-27" which
@@ -210,6 +236,7 @@ export const ROUTES: Record<RouteKey, {
   // 2 Dec 2026 · shortened to ≤60/≤160
   contact: {
     path: "/contact",
+    twin: "hiContact",
     // CTR rewrite 26 May 2026 · lead with phone (most-searched contact
     // signal) instead of generic "Phone, Email, Address" label.
     title: "Contact BIPE Varanasi · +91-9415202879 · info@bipe.ac.in",
@@ -261,6 +288,7 @@ export const ROUTES: Record<RouteKey, {
   // 30 Nov 2026 · rolled to session 2027-28
   fees: {
     path: "/fees",
+    twin: "hiFees",
     // Year modifier "2026-27" added to capture the seasonal query —
     // May 2026 keyword audit P1 #8. Fees are per academic year, so
     // "2026-27" matches the cycle better than bare "2026".
@@ -1194,6 +1222,60 @@ export const ROUTES: Record<RouteKey, {
       "jeecup groups",
       "यूपी पॉलिटेक्निक",
     ],
+  },
+  // ── Hindi pages · Dec 2026 ─────────────────────────────────────────
+  // Real Hindi pages at their own URLs (app/(hi)/hi/*), each the twin of
+  // an English route. Owner asked 3 Dec 2026 for the EN/हिं switch to
+  // change the page, not just the menu labels.
+  hiHome: {
+    path: "/hi",
+    lang: "hi-IN",
+    twin: "home",
+    title: `वाराणसी में पॉलिटेक्निक कॉलेज | BIPE (कोड ${INSTITUTE_CODE})`,
+    description: `BIPE वाराणसी: AICTE से मान्यता प्राप्त पॉलिटेक्निक, BTEUP की ${PUBLIC_BRANCHES.length} डिप्लोमा ब्रांच, JEECUP कोड ${INSTITUTE_CODE}। सत्र ${OPEN_SESSION} में एडमिशन ${ENTRANCE_EXAM} से होगा।`,
+    keywords: [
+      "पॉलिटेक्निक कॉलेज वाराणसी",
+      "वाराणसी में पॉलिटेक्निक",
+      "बीआईपीई वाराणसी",
+      "पॉलिटेक्निक एडमिशन 2027",
+      `JEECUP कोड ${INSTITUTE_CODE}`,
+      "polytechnic college varanasi hindi",
+    ],
+  },
+  hiAdmission: {
+    path: "/hi/admission",
+    lang: "hi-IN",
+    twin: "admission",
+    title: `पॉलिटेक्निक एडमिशन ${OPEN_SESSION} · ${ENTRANCE_EXAM} | BIPE`,
+    description: `BIPE वाराणसी में एडमिशन: ${ENTRANCE_EXAM} फ़ॉर्म ${toHindiDate(JEECUP_REG_CLOSES)} तक, परीक्षा ${toHindiDate(JEECUP_EXAM_WINDOW)}, काउंसलिंग में कोड ${INSTITUTE_CODE} चुनें। योग्यता, दस्तावेज़ और तारीखें।`,
+    keywords: [
+      "पॉलिटेक्निक में एडमिशन कैसे लें",
+      "पॉलिटेक्निक एडमिशन 2027",
+      "JEECUP 2027",
+      "वाराणसी पॉलिटेक्निक एडमिशन",
+      `कॉलेज कोड ${INSTITUTE_CODE}`,
+    ],
+  },
+  hiFees: {
+    path: "/hi/fees",
+    lang: "hi-IN",
+    twin: "fees",
+    title: `BIPE पॉलिटेक्निक फ़ीस · ₹${_hiFee} सालाना (${CLOSED_SESSION})`,
+    description: `BIPE वाराणसी की फ़ीस: ${CLOSED_SESSION} में ट्यूशन ₹${_hiFee} प्रति वर्ष (AFRC), हर ब्रांच में एक जैसी। कोई कैपिटेशन या डोनेशन नहीं। स्कॉलरशिप, हॉस्टल और रिफ़ंड नियम।`,
+  },
+  hiCourses: {
+    path: "/hi/courses",
+    lang: "hi-IN",
+    twin: "courses",
+    title: `पॉलिटेक्निक कोर्स वाराणसी · BTEUP की ${PUBLIC_BRANCHES.length} ब्रांच | BIPE`,
+    description: `BIPE वाराणसी के 3 साल के डिप्लोमा कोर्स: ${_hiBranches}। कुल ${PUBLIC_SEATS} सीटें, 10वीं पास के बाद JEECUP से एडमिशन।`,
+  },
+  hiContact: {
+    path: "/hi/contact",
+    lang: "hi-IN",
+    twin: "contact",
+    title: `BIPE वाराणसी संपर्क · ${DATA.contact.phone} · हिंदी में बात करें`,
+    description: `BIPE से संपर्क: फ़ोन ${DATA.contact.phone}, WhatsApp ${DATA.contact.whatsappPhone}, ईमेल ${DATA.contact.email}। पता: ${ADDRESS_HI_SHORT}। ${OFFICE_HOURS_HI}।`,
   },
 };
 

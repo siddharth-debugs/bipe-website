@@ -6,29 +6,56 @@ import React from "react";
 import { PrefetchAfterLoadLink as Link } from "./PrefetchAfterLoadLink";
 import { usePathname } from "next/navigation";
 import { DATA } from "@/lib/data";
-import { useLang } from "@/lib/lang";
+import { useLang, type Lang } from "@/lib/lang";
+import { hindiHrefFor, twinOf } from "@/lib/langTwins";
 import { ArrowIcon, WhatsAppIcon } from "./Icons";
 import { BrandMark } from "./BrandMark";
 import { NavSearchButton } from "./NavSearchButton";
 
 const routeForPath = (pathname: string): string => {
-  if (pathname === "/" || pathname === "") return "home";
-  return pathname.replace(/^\//, "").split("/")[0] || "home";
+  // A Hindi page (/hi, /hi/fees) highlights the same menu item as its
+  // English twin.
+  const p = pathname === "/hi" ? "/" : pathname.startsWith("/hi/") ? pathname.slice(3) : pathname;
+  if (p === "/" || p === "") return "home";
+  return p.replace(/^\//, "").split("/")[0] || "home";
 };
+
+/** On a Hindi page, menu links lead to the Hindi version where one exists. */
+const hrefIn = (lang: Lang, to: string) => (lang === "hi" ? hindiHrefFor(to) : to);
 
 const NavLink = ({ to, label, hi, currentRoute }: { to: string; label: string; hi?: string; currentRoute: string }) => {
   const { lang } = useLang();
   const id = to === "/" ? "home" : to.replace(/^\//, "");
   const active = currentRoute === id;
   return (
-    <Link href={to} className={"nav-link " + (active ? "active" : "")}>
+    <Link href={hrefIn(lang, to)} className={"nav-link " + (active ? "active" : "")}>
       {lang === "hi" && hi ? hi : label}
     </Link>
   );
 };
 
+/**
+ * EN / हिं — a link to this page in the other language, and a marker for
+ * the one being read. Rendered only where a twin exists (lib/langTwins.ts):
+ * a switch that changes nothing is what the owner reported as broken.
+ */
+const LangSwitch = ({ lang, twinHref, hiLabel }: { lang: Lang; twinHref: string; hiLabel: string }) => (
+  <>
+    {lang === "en" ? (
+      <span data-on="true" aria-current="true">EN</span>
+    ) : (
+      <Link href={twinHref} hrefLang="en-IN" lang="en" aria-label="Read this page in English">EN</Link>
+    )}
+    {lang === "hi" ? (
+      <span data-on="true" aria-current="true">{hiLabel}</span>
+    ) : (
+      <Link href={twinHref} hrefLang="hi-IN" lang="hi" aria-label="यह पेज हिंदी में पढ़ें">{hiLabel}</Link>
+    )}
+  </>
+);
+
 const MegaItem = ({ to, title, desc, icon }: { to: string; title: string; desc: string; icon: string }) => (
-  <Link href={to} className="nav-mega-item">
+  <MegaItemLink to={to}>
     <div className="nav-mega-icon">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
         <path d={icon} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
@@ -39,8 +66,18 @@ const MegaItem = ({ to, title, desc, icon }: { to: string; title: string; desc: 
       <div className="nav-mega-desc">{desc}</div>
     </div>
     <span className="nav-mega-arrow"><ArrowIcon size={14} /></span>
-  </Link>
+  </MegaItemLink>
 );
+
+/** The mega-menu link, Hindi-aware like NavLink. */
+const MegaItemLink = ({ to, children }: { to: string; children: React.ReactNode }) => {
+  const { lang } = useLang();
+  return (
+    <Link href={hrefIn(lang, to)} className="nav-mega-item">
+      {children}
+    </Link>
+  );
+};
 
 /**
  * Controlled hover dropdown. Stays open while the cursor is over either the
@@ -119,7 +156,8 @@ function NavMenuWrap({ trigger, children }: { trigger: React.ReactNode; children
 export function Nav() {
   const pathname = usePathname() || "/";
   const route = routeForPath(pathname);
-  const { lang, setLang } = useLang();
+  const { lang } = useLang();
+  const twin = twinOf(pathname);
   const C = DATA.contact;
   const [drawerOpen, setDrawerOpen] = React.useState(false);
 
@@ -171,18 +209,21 @@ export function Nav() {
               <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#25D366", boxShadow: "0 0 0 3px color-mix(in oklab, #25D366 22%, transparent)" }} />
               WhatsApp
             </a>
-            <span className="nav-utility-divider" />
-            <div className="nav-utility-lang">
-              <button onClick={() => setLang("en")} data-on={lang === "en"} aria-pressed={lang === "en"}>EN</button>
-              <button onClick={() => setLang("hi")} data-on={lang === "hi"} aria-pressed={lang === "hi"}>हिं</button>
-            </div>
+            {twin ? (
+              <>
+                <span className="nav-utility-divider" />
+                <div className="nav-utility-lang">
+                  <LangSwitch lang={lang} twinHref={twin.href} hiLabel="हिं" />
+                </div>
+              </>
+            ) : null}
           </div>
         </div>
       </div>
 
       <div className="nav-inner">
         <div className="row" style={{ alignItems: "center", gap: 18 }}>
-          <BrandMark />
+          <BrandMark href={lang === "hi" ? "/hi" : "/"} />
         </div>
 
         <div className="nav-links primary">
@@ -213,7 +254,7 @@ export function Nav() {
 
           <NavMenuWrap
             trigger={
-              <Link href="/admission" className={"nav-link " + (["admission", "fees", "scholarships", "jeecup", "apply", "documents"].includes(route) ? "active" : "")}>
+              <Link href={hrefIn(lang, "/admission")} className={"nav-link " + (["admission", "fees", "scholarships", "jeecup", "apply", "documents"].includes(route) ? "active" : "")}>
                 {lang === "hi" ? "प्रवेश" : "Admission"}<span className="nav-caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
               </Link>
             }
@@ -311,7 +352,7 @@ export function Nav() {
         role="dialog"
       >
         <div className="nav-drawer-header">
-          <BrandMark />
+          <BrandMark href={lang === "hi" ? "/hi" : "/"} />
           <button
             type="button"
             onClick={() => setDrawerOpen(false)}
@@ -329,12 +370,13 @@ export function Nav() {
               two different forms ("Enquire for 2027-28" and "Admissions
               enquiry") — the drawer opened with a choice nobody needed. */}
           <Link href="/apply" className="btn btn-primary" style={{ justifyContent: "center" }} onClick={() => setDrawerOpen(false)}>
-            Enquire for 2027-28 <ArrowIcon size={14} />
+            {lang === "hi" ? "सत्र 2027-28 के लिए पूछताछ" : "Enquire for 2027-28"} <ArrowIcon size={14} />
           </Link>
-          <div className="nav-drawer-lang">
-            <button onClick={() => setLang("en")} data-on={lang === "en"} aria-pressed={lang === "en"}>EN</button>
-            <button onClick={() => setLang("hi")} data-on={lang === "hi"} aria-pressed={lang === "hi"}>हिंदी</button>
-          </div>
+          {twin ? (
+            <div className="nav-drawer-lang">
+              <LangSwitch lang={lang} twinHref={twin.href} hiLabel="हिंदी" />
+            </div>
+          ) : null}
         </div>
 
         <div className="nav-drawer-scroll">
@@ -349,7 +391,7 @@ export function Nav() {
                   return (
                     <Link
                       key={item.to}
-                      href={item.to}
+                      href={hrefIn(lang, item.to)}
                       // Close the drawer on tap. Without this, tapping a
                       // link to the CURRENT page (e.g. "Academics" while
                       // already on /courses) does nothing user-visible:
@@ -374,10 +416,10 @@ export function Nav() {
 
         <div className="nav-drawer-footer">
           <a href={`tel:${C.phone}`} className="btn btn-ghost" style={{ justifyContent: "center" }} onClick={() => setDrawerOpen(false)}>
-            Call {C.phone}
+            {lang === "hi" ? "कॉल करें" : "Call"} {C.phone}
           </a>
           <a href={C.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-wa" style={{ justifyContent: "center" }} onClick={() => setDrawerOpen(false)}>
-            <WhatsAppIcon /> WhatsApp admissions
+            <WhatsAppIcon /> {lang === "hi" ? "WhatsApp पर बात करें" : "WhatsApp admissions"}
           </a>
         </div>
       </aside>
