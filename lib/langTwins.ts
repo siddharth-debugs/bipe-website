@@ -23,10 +23,22 @@ export const LANG_TWINS: ReadonlyArray<{ en: string; hi: string }> = [
   { en: "/blog/polytechnic-salary-in-india-2026", hi: "/blog/polytechnic-salary-2026-hindi" },
 ];
 
-function normalise(pathname: string): string {
+/**
+ * Path without query, hash or trailing slash; "/" for the home page.
+ *
+ * "/index" is the home page too. When Vercel regenerates "/" in the
+ * background (every page is ISR — the CMS fetch revalidates every 300 s),
+ * usePathname() in that server render returns "/index", while the browser
+ * then hydrates with "/". The nav's server HTML had no EN/हिं switch and
+ * no active Home item, and the browser's did: React error #418 on the
+ * live home page after the 3 Dec 2026 deploy, which threw away the
+ * server HTML. Anything that keys on the path must go through this.
+ */
+export function normalisePath(pathname: string): string {
   const p = pathname.split(/[?#]/)[0].replace(/\/+$/, "");
-  return p === "" ? "/" : p;
+  return p === "" || p === "/index" ? "/" : p;
 }
+const normalise = normalisePath;
 
 /** The same page in the other language, or null when there is none. */
 export function twinOf(pathname: string): { lang: "en" | "hi"; href: string } | null {

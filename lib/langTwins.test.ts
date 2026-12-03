@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LANG_TWINS, hindiHrefFor, twinOf } from "./langTwins";
+import { LANG_TWINS, hindiHrefFor, normalisePath, twinOf } from "./langTwins";
 import { ROUTES, type RouteKey } from "./routes";
 import { BLOG_POSTS } from "./blogPosts";
 import { metadataFor } from "./seo";
@@ -56,6 +56,15 @@ describe("English ↔ Hindi twins", () => {
     expect(twinOf("/about")).toBeNull();
     expect(hindiHrefFor("/contact")).toBe("/hi/contact");
     expect(hindiHrefFor("/about")).toBe("/about");
+  });
+
+  it('treats "/index" as the home page (Vercel\'s background regeneration of "/")', () => {
+    // React #418 on the live home page, 3 Dec 2026: the regenerated HTML
+    // was rendered with usePathname() === "/index".
+    expect(normalisePath("/index")).toBe("/");
+    expect(normalisePath("")).toBe("/");
+    expect(normalisePath("/fees/")).toBe("/fees");
+    expect(twinOf("/index")).toEqual({ lang: "hi", href: "/hi" });
   });
 });
 

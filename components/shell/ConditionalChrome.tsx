@@ -11,6 +11,7 @@ import { StickyCTA } from "./StickyCTA";
 import { TrustBadgeStrip } from "./TrustBadgeStrip";
 import { InquiryPopup } from "./InquiryPopup";
 import { CommandKLauncher } from "./CommandKLauncher";
+import { normalisePath } from "@/lib/langTwins";
 
 // CommandK (⌘K palette) and InquiryModal (enquiry popup) render nothing
 // until the visitor triggers them. Jun 2026 moved both out of the initial
@@ -41,7 +42,13 @@ export function ConditionalChrome({
   children: React.ReactNode;
   contact?: FooterContact;
 }) {
-  const path = usePathname() ?? "/";
+  // normalisePath turns "/index" — what usePathname() returns when Vercel
+  // regenerates the home page in the background — back into "/". Without
+  // it the regenerated home page was served with the plain top trust strip
+  // instead of "top-home", so phones got the strip above the hero again
+  // (undoing the 2 Dec 2026 LCP fix) and the HTML disagreed with the
+  // browser's render. See lib/langTwins.ts.
+  const path = normalisePath(usePathname() ?? "/");
   const isAdmin = path.startsWith("/admin");
   // Ad landing pages (/lp/*) run chrome-free — one message, one form, no nav
   // or footer to leak the click. The page supplies its own minimal layout.
