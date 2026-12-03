@@ -584,7 +584,7 @@ export const ROUTES: Record<RouteKey, {
   // 30 Nov 2026 · rolled to session 2027-28
   polytechnicInChandauli: {
     path: "/polytechnic-in-chandauli",
-    title: "Polytechnic in Chandauli · BIPE Varanasi · 40 km, JEECUP 4455",
+    title: "Polytechnic in Chandauli · BIPE Varanasi 40 km · JEECUP 4455",
     description: "Polytechnic for Chandauli — BIPE Phoolpur 40 km via NH-7. DDU Junction commute. Mechanical for Railways RRB JE. 2027-28 enquiries · 2026-27 AFRC ₹30,150/yr.",
     keywords: [
       "polytechnic in Chandauli",

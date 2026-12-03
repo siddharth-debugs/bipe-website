@@ -508,7 +508,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "शुरुआती salary branch और company पर depend करती है — typically ₹15,000–₹30,000/महीना से शुरू, और सरकारी Junior Engineer posts में काफ़ी ज़्यादा। विस्तार से — <a href=\"/blog/polytechnic-salary-2026-hindi\">पॉलिटेक्निक salary 2026</a>।",
+          "शुरुआती salary branch और company पर depend करती है — typically ₹15,000–₹30,000/महीना से शुरू, और सरकारी Junior Engineer posts में काफ़ी ज़्यादा। विस्तार से — <a href=\"/blog/polytechnic-salary-2026-hindi\">पॉलिटेक्निक salary 2027</a>।",
       },
       { type: "h3", text: "Polytechnic vs ITI — कौन बेहतर है?" },
       {
@@ -2450,7 +2450,7 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "ul",
         items: [
           "Read the <a href=\"/jeecup\">JEECUP guidance page</a> — six-step counselling timeline from application to reporting.",
-          "Read the <a href=\"/blog/how-to-fill-jeecup-2026-application-form-step-by-step\">JEECUP 2026 form walkthrough</a> — screenshot-by-screenshot of the application portal.",
+          "Read the <a href=\"/blog/how-to-fill-jeecup-2026-application-form-step-by-step\">JEECUP 2027 form walkthrough</a> — screenshot-by-screenshot of the application portal.",
           "Browse the <a href=\"/courses\">four BIPE branches</a> at BIPE 4455 with full lab + curriculum detail.",
           "Talk to admissions: <a href=\"tel:+919415202879\">+91-9415202879</a> · <a href=\"mailto:info@bipe.ac.in\">info@bipe.ac.in</a> · <a href=\"https://wa.me/917310077788\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>.",
           "Enquire for 2027-28: <a href=\"/apply\">/apply</a> — admission for 2026-27 is closed, but the form registers your interest for the next JEECUP cycle and still gets you a personal call within 24 hours.",
@@ -2646,7 +2646,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "हर step के लिए screenshot के साथ विस्तृत मार्गदर्शिका के लिए देखें: <a href=\"/blog/how-to-fill-jeecup-2026-application-form-step-by-step\">JEECUP 2026 application form — step-by-step guide with screenshots</a>।",
+          "हर step के लिए screenshot के साथ विस्तृत मार्गदर्शिका के लिए देखें: <a href=\"/blog/how-to-fill-jeecup-2026-application-form-step-by-step\">JEECUP 2027 application form — step-by-step guide with screenshots</a>।",
       },
       {
         type: "h2",
@@ -2691,7 +2691,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "ul",
         items: [
-          "<strong>AICTE-approved permanent ID 1-488233171</strong> — आप <a href=\"https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php\" target=\"_blank\" rel=\"noopener\">AICTE की वेबसाइट</a> पर खुद verify कर सकते हैं।",
+          "<strong>AICTE-approved permanent ID 1-488233171</strong> — आप <a href=\"https://www.aicte.gov.in/\" target=\"_blank\" rel=\"noopener\">AICTE की वेबसाइट</a> पर खुद verify कर सकते हैं।",
           "<strong>BTEUP-affiliated कॉलेज कोड 4455</strong> — सभी शाखाएँ Board of Technical Education से मान्यता प्राप्त।",
           "<strong>AFRC-approved tuition fee ₹30,150/साल (2026-27)</strong> — कोई capitation fee नहीं, कोई छुपी फीस नहीं।",
           "<strong>Boys' hostel on-campus</strong> — furnished कमरे, mess, 24×7 security, resident warden।",
@@ -3380,7 +3380,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "The Railway Recruitment Board (RRB) runs the largest diploma-eligible government engineering exam in India by volume. <strong>~14,000 JE vacancies in the 2024 cycle</strong> across Civil, Mechanical, Electrical, Signal & Telecommunications and IT specialisations. Indian Railways is the single biggest employer of polytechnic diploma graduates in the country.",
+          "The Railway Recruitment Board (RRB) runs the largest diploma-eligible government engineering exam in India by volume. <strong>7,951 posts in its 2024 JE notification (CEN 03/2024)</strong> across Civil, Mechanical, Electrical, Signal & Telecommunications and IT specialisations. Indian Railways is the single biggest employer of polytechnic diploma graduates in the country.",
       },
       {
         type: "table",

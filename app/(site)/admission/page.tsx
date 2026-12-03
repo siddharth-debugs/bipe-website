@@ -323,6 +323,10 @@ export default async function Page() {
                 What rank reaches BIPE? Compare the{" "}
                 <Link href="/jeecup-cutoff-2026-bipe-vs-government" style={{ color: "var(--brand)" }}>2026 cut-offs, BIPE vs government</Link>, or try the{" "}
                 <Link href="/jeecup-rank-predictor" style={{ color: "var(--brand)" }}>JEECUP rank predictor</Link>.
+                New to all this? Start with{" "}
+                <Link href="/up-polytechnic" style={{ color: "var(--brand)" }}>how UP Polytechnic works</Link>{" "}
+                and the{" "}
+                <Link href="/polytechnic-colleges-in-varanasi" style={{ color: "var(--brand)" }}>polytechnic colleges in Varanasi</Link>.
               </p>
             </div>
             <ol className="card" style={{

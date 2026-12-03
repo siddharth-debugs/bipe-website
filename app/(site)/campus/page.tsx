@@ -414,16 +414,15 @@ export default async function Page() {
       {/* ====================================================================== */}
       <section className="section" style={{ background: "var(--ink)", color: "var(--paper)", position: "relative", overflow: "hidden" }}>
         {/* Decorative background image — aria-hidden parent removes
-            the entire subtree from the accessibility tree, so the
-            empty label="" on the inner <Img> is intentional. Adding
-            alt text here would be wrong: screen readers would
-            announce a decorative photo as if it were a content
-            image, double-narrating the sports section that already
-            has its own heading + body copy. */}
+            the entire subtree from the accessibility tree, so screen
+            readers never announce this image. The alt text is there
+            only because Bing's Site Scan counts an empty alt as
+            "missing" (3 Dec 2026); it is never read aloud. No caption
+            label on purpose: the section has its own heading + copy. */}
         <div aria-hidden="true" style={{
           position: "absolute", inset: 0, opacity: 0.18, pointerEvents: "none",
         }}>
-          <Img src={BIPE_IMG.sportsGround} label="" style={{ height: "100%", width: "100%", borderRadius: 0 }} />
+          <Img src={BIPE_IMG.sportsGround} alt="BIPE sports ground" style={{ height: "100%", width: "100%", borderRadius: 0 }} />
         </div>
         <div aria-hidden="true" style={{
           position: "absolute", inset: 0,

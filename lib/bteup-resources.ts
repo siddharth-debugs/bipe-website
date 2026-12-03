@@ -1161,13 +1161,13 @@ export const BTEUP_RESOURCES: BteupResource[] = [
       },
       {
         n: "02",
-        title: "Verify any college's BTEUP affiliation on bteup.ac.in",
-        body: "Visit bteup.ac.in → 'Affiliated Colleges' or 'Institute Directory' (menu label varies by year). Enter the college name or JEECUP institute code. The result shows: affiliation status (Active / Renewal / Withdrawn), AICTE approval reference, sanctioned branches and seat intake per branch, and the date of last inspection. If a college claims BTEUP affiliation but doesn't show here, it's NOT affiliated.",
+        title: "Check the college in JEECUP's counselling documents",
+        body: "Every BTEUP-affiliated polytechnic that admits through JEECUP appears in JEECUP's counselling documents on jeecup.admissions.nic.in — the institute list, the seat matrix and the opening and closing rank report — with its institute code and the branches it is admitting to that year. If a college is missing there, ask it for its current BTEUP affiliation letter and AICTE approval letter before you pay anything.",
       },
       {
         n: "03",
-        title: "Cross-check AICTE approval at facilities.aicte-india.org",
-        body: "AICTE approval is separate from BTEUP affiliation. A legitimate polytechnic needs both. Search by institute name or AICTE Permanent ID on the AICTE public dashboard at facilities.aicte-india.org/dashboard/pages/angulardashboard.php. The result shows current-year EoA (Extension of Approval) status. BIPE's AICTE Permanent ID is 1-488233171 — you can verify ours there as a reference example.",
+        title: "Cross-check the AICTE approval letter",
+        body: "AICTE approval is separate from BTEUP affiliation, and a legitimate polytechnic needs both. Ask the college for its current AICTE Extension of Approval (EoA) letter, check that the year, the branches and the AICTE Permanent ID on it match what you were told, and look the college up on AICTE's website, aicte.gov.in. BIPE's AICTE Permanent ID is 1-488233171, and its approval letters are on its Approvals page.",
       },
       {
         n: "04",
@@ -1188,7 +1188,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
     faqs: [
       {
         q: "Where do I find the complete BTEUP-affiliated college list?",
-        a: "bteup.ac.in's 'Institute Directory' or 'Affiliated Colleges' section. It's the authoritative source. Third-party sites (Careers360, Shiksha) republish it but often with stale data. For latest verification, go directly to BTEUP.",
+        a: "JEECUP's counselling documents on jeecup.admissions.nic.in list every institute taking part that year, with its code and the branches it admits to — the most current public record. Third-party sites (Careers360, Shiksha) often show stale courses and fees, so ask any college for its current AICTE approval and BTEUP affiliation letters.",
       },
       {
         q: "How do I know if a BTEUP-affiliated college is also good?",
@@ -1212,7 +1212,7 @@ export const BTEUP_RESOURCES: BteupResource[] = [
       },
     ],
     ctaTitle: "Verifying BIPE before applying?",
-    ctaBody: "BIPE's AICTE Permanent ID is 1-488233171 (verify at facilities.aicte-india.org) · JEECUP code 4455 (verify at jeecup.admissions.nic.in) · BTEUP-affiliated (verify at bteup.ac.in). All three are independently checkable. WhatsApp +91-7310077788 if you want help verifying any of them.",
+    ctaBody: "BIPE's AICTE Permanent ID is 1-488233171 (approval letters on our Approvals page) · JEECUP code 4455 (in JEECUP's counselling documents at jeecup.admissions.nic.in) · BTEUP-affiliated. WhatsApp +91-7310077788 if you want copies of any of them.",
   },
 
   // ─────────────────────────────────────────────────────────────────

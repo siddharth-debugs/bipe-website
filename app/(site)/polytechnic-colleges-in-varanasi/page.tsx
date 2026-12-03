@@ -41,6 +41,8 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 
 const CHECKED_ON = "2 December 2026";
+/** When the Google ratings and listing statuses in the table were read. */
+const RATINGS_CHECKED_ON = "3 December 2026";
 
 interface College {
   code: string;
@@ -49,13 +51,22 @@ interface College {
   type: string;
   branches: string;
   note?: string;
+  /** Google Maps rating as shown on 3 Dec 2026 (stars, number of reviews). */
+  rating?: { stars: number; reviews: number };
+  /** Shown instead of a rating when Google shows the listing's status (owner: show it). */
+  googleStatus?: string;
 }
 
+// Google ratings: each college's Google Maps listing, read 3 Dec 2026 (SHEAT and
+// SAMS: their polytechnic/main listing, not the smaller second listings). Ratings
+// move daily — refresh them with the JEECUP 2027 update, and keep the date in the
+// caption in step. Sri Bhagwat: no listing could be confirmed, so no rating.
 const BIPE_BRANCHES = PUBLIC_BRANCHES.map((b) => b.name).join(" · ");
 
 const COLLEGES: College[] = [
   {
     code: "4478",
+    rating: { stars: 3.9, reviews: 21 },
     name: "Government Polytechnic, Kuru Pindra",
     area: "Pindra",
     type: "Government",
@@ -63,6 +74,7 @@ const COLLEGES: College[] = [
   },
   {
     code: "4401",
+    rating: { stars: 4.1, reviews: 374 },
     name: "Government Girls Polytechnic, Varanasi",
     area: "Varanasi",
     type: "Government · girls only",
@@ -71,6 +83,7 @@ const COLLEGES: College[] = [
   },
   {
     code: "4455",
+    rating: { stars: 4.5, reviews: 447 },
     name: "Banaras Institute of Polytechnic & Engineering (BIPE)",
     area: "Gajokhar, Phoolpur",
     type: "Private",
@@ -79,6 +92,7 @@ const COLLEGES: College[] = [
   },
   {
     code: "4439",
+    rating: { stars: 3.8, reviews: 560 },
     name: "Ambition Institute of Technology",
     area: "G.T. Road, Padao",
     type: "Private",
@@ -87,6 +101,7 @@ const COLLEGES: College[] = [
   },
   {
     code: "4496",
+    googleStatus: "Shown as temporarily closed on Google",
     name: "Dr. Vijay Institute of Education & Technology",
     area: "Bhandaha Kala, Kaithi",
     type: "Private · minority",
@@ -94,6 +109,7 @@ const COLLEGES: College[] = [
   },
   {
     code: "4841",
+    googleStatus: "Shown as temporarily closed on Google",
     name: "Raj Polytechnic",
     area: "Siswa, Babatpur",
     type: "Private",
@@ -102,6 +118,7 @@ const COLLEGES: College[] = [
   },
   {
     code: "4426",
+    rating: { stars: 3.7, reviews: 6 },
     name: "SAMS Institute of Technology",
     area: "Shivpur Tarna, Babatpur Airport Road",
     type: "Private",
@@ -109,6 +126,7 @@ const COLLEGES: College[] = [
   },
   {
     code: "4468",
+    rating: { stars: 3.8, reviews: 517 },
     name: "Saraswati Higher Education & Technical College of Engineering and Management (SHEAT)",
     area: "Airport Road, Babatpur",
     type: "Private",
@@ -123,6 +141,19 @@ const COLLEGES: College[] = [
     branches: "Civil · Electrical · Mechanical · Mechanical (Production)",
   },
 ];
+
+/** "Rated 4.5 from 447 Google reviews — the highest …" only while the rows say so. */
+const BIPE_RATING_LINE = (() => {
+  const bipe = COLLEGES.find((c) => c.code === "4455");
+  if (!bipe?.rating) return null;
+  const base = `Rated ${bipe.rating.stars.toFixed(1)} from ${bipe.rating.reviews.toLocaleString("en-IN")} Google reviews`;
+  const wellReviewed = COLLEGES.filter((c) => c.rating && c.rating.reviews > 30);
+  const topStars = Math.max(...wellReviewed.map((c) => c.rating!.stars));
+  const soleTop = wellReviewed.filter((c) => c.rating!.stars === topStars).length === 1;
+  return bipe.rating.reviews > 30 && bipe.rating.stars === topStars && soleTop
+    ? `${base} — the highest rating among the colleges above with more than 30 reviews (${RATINGS_CHECKED_ON}).`
+    : `${base} (${RATINGS_CHECKED_ON}).`;
+})();
 
 const GOVT = COLLEGES.filter((c) => c.type.startsWith("Government")).length;
 const PRIVATE = COLLEGES.length - GOVT;
@@ -296,13 +327,14 @@ export default function Page() {
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 760 }}>
               <caption style={{ captionSide: "bottom", textAlign: "left", paddingTop: 12, color: "var(--ink-3)", fontSize: 12.5 }}>
                 Source: JEECUP 2026 opening &amp; closing rank report (jeecup.admissions.nic.in), read{" "}
-                {CHECKED_ON}. BIPE: {OPEN_SESSION} branches.
+                {CHECKED_ON}. BIPE: {OPEN_SESSION} branches. Google ratings (number of reviews in brackets) and listing status as shown on Google on {RATINGS_CHECKED_ON}.
               </caption>
               <thead>
                 <tr style={{ borderBottom: "2px solid var(--line)" }}>
                   <th scope="col" style={thStyle}>Code</th>
                   <th scope="col" style={thStyle}>College</th>
                   <th scope="col" style={thStyle}>Type</th>
+                  <th scope="col" style={thStyle}>Google rating</th>
                   <th scope="col" style={thStyle}>Engineering branches</th>
                 </tr>
               </thead>
@@ -321,6 +353,11 @@ export default function Page() {
                       <div style={{ fontWeight: 400, fontSize: 12.5, color: "var(--ink-3)", marginTop: 2 }}>{c.area}</div>
                     </th>
                     <td style={tdStyle}>{c.type}</td>
+                    <td style={{ ...tdStyle, whiteSpace: "nowrap" }}>
+                      {c.rating
+                        ? `${c.rating.stars.toFixed(1)} ★ (${c.rating.reviews.toLocaleString("en-IN")})`
+                        : c.googleStatus ?? "—"}
+                    </td>
                     <td style={tdStyle}>
                       {c.branches}
                       {c.note ? (
@@ -416,6 +453,7 @@ export default function Page() {
               {PUBLIC_BRANCHES.length} branches, {PUBLIC_SEATS} seats:{" "}
               {PUBLIC_BRANCHES.map((b) => `${b.name} (${b.seats})`).join(", ")}.
             </li>
+            {BIPE_RATING_LINE ? <li>{BIPE_RATING_LINE}</li> : null}
             <li>AFRC-approved tuition of ₹30,150 a year (2026-27), the same for every branch.</li>
             <li>AICTE-approved, BTEUP-affiliated, with an on-campus boys&rsquo; hostel.</li>
             <li>

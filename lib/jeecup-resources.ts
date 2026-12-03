@@ -872,7 +872,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     eyebrow: "JEECUP 2027 · SYLLABUS BREAKDOWN",
     headline: "JEECUP 2027 syllabus —",
     headlineAccent: "topic-by-topic, group-by-group.",
-    lead: "JEECUP 2026 was conducted across 12 groups (A through L) — each with a distinct syllabus — and JEECUP 2027 is expected to keep the same structure; the official 2027 syllabus is awaited. BIPE's 3-year diploma uses Group A — Class 10 Maths, Physics, Chemistry. This page covers Group A in full detail, plus a brief on the other 11 groups so you can pick the right one if you're considering a non-diploma path.",
+    lead: "JEECUP 2027 has eleven groups (A to L; there is no Group J), each with its own paper — the JEECUP 2027 Information Brochure on jeecup.admissions.nic.in sets them out. BIPE's 3-year diploma uses Group A — Class 10 Maths, Physics, Chemistry. This page covers Group A in full detail, plus a brief on the other ten groups so you can pick the right one if you're considering a different diploma.",
     quickStats: [
       { label: "Total groups", value: "12 (A–L)", sub: "Different syllabi per group" },
       { label: "Group A · BIPE", value: "Class 10 syllabus", sub: "Maths · Physics · Chemistry" },
@@ -1050,7 +1050,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     eyebrow: "JEECUP 2027 · ELIGIBILITY GUIDE",
     headline: "JEECUP 2027 eligibility —",
     headlineAccent: "kaun apply kar sakta hai.",
-    lead: "JEECUP 2027 is the entrance route into session 2027-28. Under the 2026 rules it is open to candidates from any state (not just UP), with different eligibility criteria for each of the 12 groups — confirm the details in the official 2027 notification when it is published. This page covers Group A (BIPE's 3-year diploma · Class 10 pass) in full detail plus a quick summary of the other 11 groups, age limits, domicile rules, and reserved-category considerations.",
+    lead: "JEECUP 2027 is the entrance route into session 2027-28. Under the 2026 rules it was open to candidates from any state (not just UP); the JEECUP 2027 Information Brochure on jeecup.admissions.nic.in has this year's rules, which differ across its eleven groups. This page covers Group A (BIPE's 3-year diploma · Class 10 pass with at least 35%) in full detail plus a quick summary of the other ten groups, age limits, domicile rules, and reserved-category considerations.",
     quickStats: [
       { label: "Group A eligibility", value: "Class 10 pass", sub: "Maths + Science compulsory" },
       { label: "Minimum marks", value: "35% aggregate", sub: "General · lower for reserved" },

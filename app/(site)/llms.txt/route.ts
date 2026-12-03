@@ -175,6 +175,16 @@ const FLAGSHIP_GUIDES: { slug: string; label: string; desc: string }[] = [
   { slug: "polytechnic-salary-in-india-2026", label: "Polytechnic Salary in India 2027", desc: "Branch-wise first salaries (2026 figures)" },
   { slug: "polytechnic-kya-hai-aur-kaise-kare", label: "पॉलिटेक्निक क्या है?", desc: "Hindi explainer for first-generation families" },
   { slug: "diploma-kya-hota-hai", label: "डिप्लोमा क्या होता है?", desc: "Hindi guide: diploma vs degree vs ITI, duration, fees, JEECUP 2027 admission" },
+  { slug: "10th-ke-baad-kya-kare-polytechnic-2026", label: "10वीं के बाद क्या करें?", desc: "Hindi guide: Class 11-12 vs ITI vs polytechnic after Class 10" },
+  { slug: "polytechnic-me-kaun-si-branch-best-hai-2026", label: "Polytechnic की कौन सी branch best है?", desc: "Hindi comparison of Civil, Electrical, Mechanical and CSE" },
+  { slug: "mechanical-ya-computer-science-kaunsi-branch-chunein", label: "Mechanical ya Computer Science?", desc: "Hinglish guide to choosing between the two branches" },
+  { slug: "polytechnic-vs-iti", label: "Polytechnic vs ITI", desc: "Which to choose after Class 10, with UP pay scales" },
+  { slug: "career-options-after-12th-polytechnic-up", label: "Career options after Class 12", desc: "Where a polytechnic diploma fits after Class 12 in UP" },
+  { slug: "polytechnic-syllabus-2026", label: "Polytechnic Syllabus 2027", desc: "Semester-wise BTEUP subjects for the four branches" },
+  { slug: "polytechnic-salary-2026-hindi", label: "पॉलिटेक्निक सैलरी 2027", desc: "Hindi salary guide (2026 figures)" },
+  { slug: "junior-engineer-eligibility-after-diploma", label: "Junior Engineer eligibility after diploma", desc: "Which JE posts a diploma qualifies you for" },
+  { slug: "polytechnic-ke-baad-kya-karein-career-options-2026", label: "पॉलिटेक्निक के बाद क्या करें", desc: "Career paths after the diploma (Hindi/Hinglish)" },
+  { slug: "diploma-ke-baad-btech-aktu-lateral-entry-2026", label: "Diploma ke baad B.Tech (Hinglish)", desc: "AKTU lateral entry through UPTAC counselling" },
 ];
 
 // Only the rare branch carries an annotation; keyed by slug so a

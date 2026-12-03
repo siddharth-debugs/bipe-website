@@ -247,7 +247,6 @@ export const DATA: DataShape = {
     { name: "Instagram", handle: "bipevns",          url: "https://www.instagram.com/bipevns/" },
     { name: "X",         handle: "bipeinstitute",    url: "https://x.com/bipeinstitute" },
     { name: "YouTube",   handle: "BIPE Varanasi",    url: "https://www.youtube.com/channel/UCrMRSVL5ugbXLPXVcqLI4Og" },
-    { name: "LinkedIn",  handle: "bipe-varanasi",    url: "https://www.linkedin.com/school/bipe-varanasi/" },
     // Wikidata entity (created May 2026 — Q139892164). Listing the
     // canonical Wikidata URL in schema.org `sameAs` is THE explicit
     // signal to Google/Bing/AI assistants that "this domain IS the
@@ -269,8 +268,7 @@ export const DATA: DataShape = {
     { name: "Google Business Profile", handle: "Banaras Institute of Polytechnic & Engineering", url: "https://maps.app.goo.gl/fa1zNXmZuRg7Si139" },
   ],
   regulators: [
-    { name: "AICTE", full: "All India Council for Technical Education", url: "https://www.aicte-india.org/" },
-    { name: "AICTE Dashboard", full: "AICTE Approval Dashboard (Public)", url: "https://facilities.aicte-india.org/dashboard/pages/angulardashboard.php" },
+    { name: "AICTE", full: "All India Council for Technical Education", url: "https://www.aicte.gov.in/" },
     { name: "BTEUP", full: "Board of Technical Education, Uttar Pradesh", url: "https://bteup.ac.in/" },
     { name: "JEECUP", full: "Joint Entrance Examination Council, UP — Polytechnic", url: "https://jeecup.admissions.nic.in/" },
     { name: "AFRC UP", full: "Admission & Fee Regulatory Committee, UP", url: "http://afrcup2018.in/" },

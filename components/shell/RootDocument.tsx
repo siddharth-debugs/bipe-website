@@ -191,7 +191,7 @@ function buildOrgJsonLd(branches: Branch[], contact: PublicContact): Record<stri
           recognizedBy: {
             "@type": "Organization",
             name: "All India Council for Technical Education (AICTE)",
-            url: "https://www.aicte-india.org/",
+            url: "https://www.aicte.gov.in/",
           },
         },
         {
