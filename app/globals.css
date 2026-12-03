@@ -3608,3 +3608,14 @@ body.no-motion .skeleton { animation: none; }
   letter-spacing: 0.01em;
   text-transform: none;
 }
+
+/* Site chrome on pages served in Hindi (/hi/*, Hindi blog posts; Dec 2026).
+   The footer, season bar, trust strip and phone CTA bar set mono,
+   upper-case, widely tracked labels — several of them as inline styles.
+   Fine for Latin, broken for Devanagari: tracking pulls conjuncts and
+   matras apart and upper-casing means nothing. Reset both on Hindi pages
+   only; !important because the values being overridden are inline. */
+html[lang^="hi"] :is(.footer, .season-bar, .trust-strip, .cta-bar) :is(div, span, a, p) {
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}

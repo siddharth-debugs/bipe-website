@@ -5,7 +5,8 @@
 import { PrefetchAfterLoadLink as Link } from "./PrefetchAfterLoadLink";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { ADMISSIONS_LABEL, ENTRANCE_EXAM, INSTITUTE_CODE } from "@/lib/admissionSeason";
+import { ADMISSIONS_LABEL, ADMISSIONS_LABEL_HI, ENTRANCE_EXAM, INSTITUTE_CODE } from "@/lib/admissionSeason";
+import { useLang } from "@/lib/lang";
 import { WA_TOGGLE_EVENT } from "@/components/shell/WhatsAppFAB";
 
 /**
@@ -23,6 +24,9 @@ import { WA_TOGGLE_EVENT } from "@/components/shell/WhatsAppFAB";
  */
 export const StickyCTA = () => {
   const pathname = usePathname() ?? "/";
+  // Dec 2026: Hindi wording on pages served in Hindi (/hi/*, Hindi blog posts).
+  const { lang } = useLang();
+  const hi = lang === "hi";
   const hidden = pathname.startsWith("/apply") || pathname.startsWith("/early-registration");
 
   // 30 Nov 2026: on phones the floating WhatsApp bubble sat on top of the
@@ -41,15 +45,22 @@ export const StickyCTA = () => {
   // adapts to context. The sub-line stays short enough not to be cut off
   // on a 360-pixel phone.
   const onJeecup = pathname.startsWith("/jeecup");
-  const copy = {
-    title: onJeecup ? `${ENTRANCE_EXAM} · code ${INSTITUTE_CODE}` : ADMISSIONS_LABEL,
-    sub: onJeecup ? "Plan your choices with us" : `Enquiries open · code ${INSTITUTE_CODE}`,
-    href: "/early-registration",
-    cta: "Enquire",
-  };
+  const copy = hi
+    ? {
+        title: ADMISSIONS_LABEL_HI,
+        sub: `पूछताछ शुरू · कोड ${INSTITUTE_CODE}`,
+        href: "/early-registration",
+        cta: "पूछताछ",
+      }
+    : {
+        title: onJeecup ? `${ENTRANCE_EXAM} · code ${INSTITUTE_CODE}` : ADMISSIONS_LABEL,
+        sub: onJeecup ? "Plan your choices with us" : `Enquiries open · code ${INSTITUTE_CODE}`,
+        href: "/early-registration",
+        cta: "Enquire",
+      };
 
   return (
-    <div className="cta-bar" role="region" aria-label="Admissions">
+    <div className="cta-bar" role="region" aria-label={hi ? "प्रवेश" : "Admissions"}>
       <div className="cta-bar-text">
         <div className="cta-bar-title">{copy.title}</div>
         <div className="cta-bar-sub">{copy.sub}</div>
@@ -58,7 +69,7 @@ export const StickyCTA = () => {
         type="button"
         className="cta-bar-wa"
         data-wa-trigger=""
-        aria-label="Chat with BIPE on WhatsApp"
+        aria-label={hi ? "WhatsApp पर BIPE से बात करें" : "Chat with BIPE on WhatsApp"}
         onClick={() => window.dispatchEvent(new Event(WA_TOGGLE_EVENT))}
       >
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
