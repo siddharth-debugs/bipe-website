@@ -27,7 +27,7 @@ export const StickyCTA = () => {
   // Dec 2026: Hindi wording on pages served in Hindi (/hi/*, Hindi blog posts).
   const { lang } = useLang();
   const hi = lang === "hi";
-  const hidden = pathname.startsWith("/apply") || pathname.startsWith("/early-registration");
+  const hidden = pathname.startsWith("/apply") || pathname.startsWith("/hi/apply") || pathname.startsWith("/early-registration");
 
   // 30 Nov 2026: on phones the floating WhatsApp bubble sat on top of the
   // hero and form buttons. While this bar is showing, the bubble hides
@@ -49,7 +49,7 @@ export const StickyCTA = () => {
     ? {
         title: ADMISSIONS_LABEL_HI,
         sub: `पूछताछ शुरू · कोड ${INSTITUTE_CODE}`,
-        href: "/early-registration",
+        href: "/hi/apply",
         cta: "पूछताछ",
       }
     : {

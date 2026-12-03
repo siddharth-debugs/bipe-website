@@ -42,7 +42,7 @@ export type RouteKey =
   | "bteupColleges" | "bteupMigration" | "bteupDuplicateMarksheet"
   | "bteupStudentLogin" | "polytechnicCollegesInVaranasi" | "upPolytechnic"
   // Hindi pages, Dec 2026 (app/(hi)/hi/*) — each the `twin` of an English route.
-  | "hiHome" | "hiAdmission" | "hiFees" | "hiCourses" | "hiContact";
+  | "hiHome" | "hiAdmission" | "hiFees" | "hiCourses" | "hiContact" | "hiApply";
 
 // 2026-06-01 — flipped from "https://www.bipevns.org" to apex.
 // 2026-09-06 — canonical moved to the .ac.in domain. bipevns.org now
@@ -212,6 +212,7 @@ export const ROUTES: Record<RouteKey, {
   // 2 Dec 2026 · shortened to ≤60/≤160
   apply: {
     path: "/apply",
+    twin: "hiApply",
     // CTR rewrite 26 May 2026 · "4-step form" stale (Siddharth flattened
     // to single-step in commit cedbe1a). Lead with "Free Application" —
     // power word that lifts CTR on transactional intent. Hindi support
@@ -1269,6 +1270,13 @@ export const ROUTES: Record<RouteKey, {
     twin: "courses",
     title: `पॉलिटेक्निक कोर्स वाराणसी · BTEUP की ${PUBLIC_BRANCHES.length} ब्रांच | BIPE`,
     description: `BIPE वाराणसी के 3 साल के डिप्लोमा कोर्स: ${_hiBranches}। कुल ${PUBLIC_SEATS} सीटें, 10वीं पास के बाद JEECUP से एडमिशन।`,
+  },
+  hiApply: {
+    path: "/hi/apply",
+    lang: "hi-IN",
+    twin: "apply",
+    title: `BIPE पूछताछ फ़ॉर्म · सत्र ${OPEN_SESSION} · कोड ${INSTITUTE_CODE}`,
+    description: `BIPE वाराणसी में सत्र ${OPEN_SESSION} के लिए पूछताछ: नाम, मोबाइल और कोर्स भरें। एडमिशन टीम 24 घंटे में कॉल करके ${ENTRANCE_EXAM} फ़ॉर्म में मदद करेगी।`,
   },
   hiContact: {
     path: "/hi/contact",

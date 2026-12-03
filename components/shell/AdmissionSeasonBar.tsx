@@ -124,11 +124,11 @@ export function AdmissionSeasonBar() {
           <span className="season-bar-action">{hi ? SEASON_BAR_ACTION_HI : SEASON_BAR_ACTION}</span>
           {hi ? null : <span className="season-bar-hindi" lang="hi">{SEASON_BAR_HINDI}</span>}
           {/* Phones: one line, and the line itself is the call to action. */}
-          <Link href="/apply" className="season-bar-inline-cta">
+          <Link href={hi ? "/hi/apply" : "/apply"} className="season-bar-inline-cta">
             {hi ? "पूछताछ" : "Enquire"} <span aria-hidden="true">→</span>
           </Link>
         </p>
-        <Link href="/apply" className="season-bar-cta">
+        <Link href={hi ? "/hi/apply" : "/apply"} className="season-bar-cta">
           {hi ? ENQUIRE_LABEL_HI : ENQUIRE_LABEL}
         </Link>
         <button

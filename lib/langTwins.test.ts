@@ -71,8 +71,8 @@ describe("English ↔ Hindi twins", () => {
 describe("Hindi route metadata", () => {
   const hiKeys = routeKeys.filter((k) => ROUTES[k].lang === "hi-IN");
 
-  it("there are five Hindi pages", () => {
-    expect(hiKeys.sort()).toEqual(["hiAdmission", "hiContact", "hiCourses", "hiFees", "hiHome"]);
+  it("there are six Hindi pages", () => {
+    expect(hiKeys.sort()).toEqual(["hiAdmission", "hiApply", "hiContact", "hiCourses", "hiFees", "hiHome"]);
   });
 
   it("titles fit in 60 characters and descriptions in 160", () => {

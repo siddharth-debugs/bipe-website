@@ -17,6 +17,15 @@ import {
   CATEGORY_OPTIONS,
   type ApplyFormData,
 } from "@/lib/validation";
+import { CLOSED_SESSION, ENTRANCE_EXAM, OPEN_SESSION } from "@/lib/admissionSeason";
+import type { Lang } from "@/lib/lang";
+import {
+  BRANCH_LABEL_HI,
+  CATEGORY_LABEL_HI,
+  NETWORK_ERROR_HI,
+  SUBMIT_FAILED_HI,
+  toHindiMessage,
+} from "@/lib/formsHi";
 
 type SubmitStatus =
   | { state: "idle" }
@@ -24,7 +33,15 @@ type SubmitStatus =
   | { state: "success"; ref: string }
   | { state: "error"; message: string };
 
-export function ApplyView() {
+/**
+ * `lang` (Dec 2026): "hi" renders this same form in Hindi for /hi/apply.
+ * Only what the visitor reads changes; the submitted payload (field names,
+ * English option values, formType) is identical, so /api/submit, the CRM
+ * and the admin Inbox see no difference.
+ */
+export function ApplyView({ lang = "en" }: { lang?: Lang } = {}) {
+  const hi = lang === "hi";
+  const t = (en: string, hiText: string) => (hi ? hiText : en);
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>({ state: "idle" });
   const honeypotRef = useRef<HTMLInputElement | null>(null);
 
@@ -76,7 +93,7 @@ export function ApplyView() {
         }
         setSubmitStatus({
           state: "error",
-          message: json.error ?? "Submission failed. Please try again.",
+          message: hi ? SUBMIT_FAILED_HI : json.error ?? "Submission failed. Please try again.",
         });
         return;
       }
@@ -95,14 +112,15 @@ export function ApplyView() {
     } catch {
       setSubmitStatus({
         state: "error",
-        message: "Network error. Try again or WhatsApp us.",
+        message: hi ? NETWORK_ERROR_HI : "Network error. Try again or WhatsApp us.",
       });
     }
   };
 
   const fieldError = (k: keyof ApplyFormData): string | undefined => {
     const e = errors[k as keyof typeof errors];
-    return e?.message ? String(e.message) : undefined;
+    if (!e?.message) return undefined;
+    return hi ? toHindiMessage(String(e.message)) : String(e.message);
   };
 
   const REQUIRED: ReadonlySet<keyof ApplyFormData> = new Set([
@@ -145,25 +163,32 @@ export function ApplyView() {
           }}>
             ✓
           </div>
-          <div className="eyebrow" style={{ marginTop: 28, color: "var(--brand)" }}>Enquiry received</div>
-          <h2 className="bipe-h1" style={{ marginTop: 14 }}>
-            Got it,{" "}
-            <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
-              {(name?.split(" ")[0]) || "friend"}.
-            </span>
-          </h2>
+          <div className="eyebrow" style={{ marginTop: 28, color: "var(--brand)" }}>{t("Enquiry received", "पूछताछ मिल गई")}</div>
+          {hi ? (
+            <h2 className="bipe-h1" style={{ marginTop: 14 }}>
+              धन्यवाद,{" "}
+              <span style={{ color: "var(--brand)" }}>{(name?.split(" ")[0]) || "मित्र"}!</span>
+            </h2>
+          ) : (
+            <h2 className="bipe-h1" style={{ marginTop: 14 }}>
+              Got it,{" "}
+              <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
+                {(name?.split(" ")[0]) || "friend"}.
+              </span>
+            </h2>
+          )}
           <p className="lead" style={{ marginTop: 18, margin: "18px auto 0", maxWidth: "52ch" }}>
-            Reference{" "}
+            {t("Reference", "रेफ़रेंस")}{" "}
             <b style={{ color: "var(--brand)", fontFamily: "var(--font-mono)" }}>
               {submitStatus.ref}
             </b>
-            . Our admissions cell will call within 24 hours.
+            {t(". Our admissions cell will call within 24 hours.", "। हमारी एडमिशन टीम 24 घंटे के भीतर आपको कॉल करेगी।")}
           </p>
           <div className="row" style={{ justifyContent: "center", marginTop: 36, flexWrap: "wrap" }}>
             <a href={DATA.contact.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-wa btn-lg">
-              <WhatsAppIcon /> Continue on WhatsApp
+              <WhatsAppIcon /> {t("Continue on WhatsApp", "WhatsApp पर बात जारी रखें")}
             </a>
-            <Link href="/" className="btn btn-ghost btn-lg">Back to home</Link>
+            <Link href={hi ? "/hi" : "/"} className="btn btn-ghost btn-lg">{t("Back to home", "होम पेज पर जाएँ")}</Link>
           </div>
         </div>
       </section>
@@ -204,25 +229,27 @@ export function ApplyView() {
             }} />
 
             <div style={{ position: "relative" }}>
-              <div className="eyebrow" style={{ color: "var(--brand)" }}>Enquiry form · Session 2027-28</div>
+              <div className="eyebrow" style={{ color: "var(--brand)" }}>{t(`Enquiry form · Session ${OPEN_SESSION}`, `पूछताछ फ़ॉर्म · सत्र ${OPEN_SESSION}`)}</div>
               <h2 className="bipe-h2" style={{ marginTop: 8, fontSize: 32 }}>
-                Register interest in under a minute
-                <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>.</span>
+                {t("Register interest in under a minute", "एक मिनट में अपनी जानकारी भेजें")}
+                {hi ? "।" : <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>.</span>}
               </h2>
               <p className="muted" style={{ marginTop: 8, fontSize: 14, maxWidth: "56ch" }}>
-                Fill in the basics for session 2027-28 — our admissions team will call within 24 hours to guide you on JEECUP 2027 and the branches. Session 2026-27 is closed.
+                {t(
+                  `Fill in the basics for session ${OPEN_SESSION} — our admissions team will call within 24 hours to guide you on ${ENTRANCE_EXAM} and the branches. Session ${CLOSED_SESSION} is closed.`,
+                  `सत्र ${OPEN_SESSION} के लिए ज़रूरी जानकारी भरें — हमारी एडमिशन टीम 24 घंटे के भीतर कॉल करके ${ENTRANCE_EXAM} और ब्रांच के बारे में मार्गदर्शन करेगी। सत्र ${CLOSED_SESSION} बंद है।`,
+                )}
               </p>
 
               <div className="grid" style={{ gap: 18, marginTop: 28 }}>
                 <div className="grid bipe-form-row" style={{ gridTemplateColumns: "1fr 1fr" }}>
                   <div className={"field " + (fieldError("name") ? "field-error" : "")}>
                     <label htmlFor="name">
-                      Full name
-                      <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· पूरा नाम</span>
+                      {hi ? "पूरा नाम" : <>Full name<span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· पूरा नाम</span></>}
                     </label>
                     <input
                       {...fieldProps("name")}
-                      placeholder="e.g. Aarav Yadav"
+                      placeholder={t("e.g. Aarav Yadav", "जैसे: आरव यादव")}
                       autoComplete="name"
                       {...register("name")}
                     />
@@ -230,8 +257,7 @@ export function ApplyView() {
                   </div>
                   <div className={"field " + (fieldError("phone") ? "field-error" : "")}>
                     <label htmlFor="phone">
-                      Mobile number
-                      <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· मोबाइल नंबर</span>
+                      {hi ? "मोबाइल नंबर" : <>Mobile number<span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· मोबाइल नंबर</span></>}
                     </label>
                     <input
                       {...fieldProps("phone")}
@@ -252,8 +278,7 @@ export function ApplyView() {
 
                 <div className={"field " + (fieldError("email") ? "field-error" : "")}>
                   <label htmlFor="email">
-                    Email <span style={{ color: "var(--ink-3)" }}>(optional)</span>
-                    <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· ईमेल</span>
+                    {hi ? <>ईमेल <span style={{ color: "var(--ink-3)" }}>(वैकल्पिक)</span></> : <>Email <span style={{ color: "var(--ink-3)" }}>(optional)</span><span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· ईमेल</span></>}
                   </label>
                   <input
                     {...fieldProps("email")}
@@ -268,8 +293,7 @@ export function ApplyView() {
                 <div className="grid bipe-form-row" style={{ gridTemplateColumns: "1fr 1fr" }}>
                   <div className={"field " + (fieldError("branch") ? "field-error" : "")}>
                     <label htmlFor="branch">
-                      Course interest
-                      <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· कोर्स</span>
+                      {hi ? "कोर्स में रुचि" : <>Course interest<span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· कोर्स</span></>}
                     </label>
                     <Controller
                       control={control}
@@ -283,8 +307,8 @@ export function ApplyView() {
                           invalid={!!fieldError("branch")}
                           required
                           describedBy={fieldError("branch") ? "branch-err" : undefined}
-                          placeholder="Choose a course…"
-                          options={BRANCH_OPTIONS.map((b) => ({ value: b, label: b }))}
+                          placeholder={t("Choose a course…", "कोर्स चुनें…")}
+                          options={BRANCH_OPTIONS.map((b) => ({ value: b, label: hi ? BRANCH_LABEL_HI[b] ?? b : b }))}
                         />
                       )}
                     />
@@ -292,8 +316,7 @@ export function ApplyView() {
                   </div>
                   <div className={"field " + (fieldError("category") ? "field-error" : "")}>
                     <label htmlFor="category">
-                      Category <span style={{ color: "var(--ink-3)" }}>(optional)</span>
-                      <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· कैटेगरी</span>
+                      {hi ? <>कैटेगरी <span style={{ color: "var(--ink-3)" }}>(वैकल्पिक)</span></> : <>Category <span style={{ color: "var(--ink-3)" }}>(optional)</span><span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· कैटेगरी</span></>}
                     </label>
                     <Controller
                       control={control}
@@ -304,14 +327,14 @@ export function ApplyView() {
                           value={field.value || ""}
                           onValueChange={field.onChange}
                           onBlur={field.onBlur}
-                          placeholder="Select category (or skip)"
-                          options={CATEGORY_OPTIONS.map((c) => ({ value: c, label: c }))}
+                          placeholder={t("Select category (or skip)", "कैटेगरी चुनें (या छोड़ दें)")}
+                          options={CATEGORY_OPTIONS.map((c) => ({ value: c, label: hi ? CATEGORY_LABEL_HI[c] ?? c : c }))}
                         />
                       )}
                     />
                     {fieldError("category") && <span id="category-err" role="alert" className="error-msg">{fieldError("category")}</span>}
                     <span className="muted" style={{ fontSize: 11.5, marginTop: 4, display: "block" }}>
-                      Only for fee &amp; scholarship guidance — skip if unsure.
+                      {t("Only for fee & scholarship guidance — skip if unsure.", "सिर्फ़ फ़ीस और स्कॉलरशिप की सही जानकारी देने के लिए — पक्का न हो तो छोड़ दें।")}
                     </span>
                   </div>
                 </div>
@@ -322,13 +345,12 @@ export function ApplyView() {
 
                 <div className={"field " + (fieldError("notes") ? "field-error" : "")}>
                   <label htmlFor="notes">
-                    Anything else we should know? <span style={{ color: "var(--ink-3)" }}>(optional)</span>
-                    <span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· अतिरिक्त जानकारी</span>
+                    {hi ? <>कुछ और बताना चाहें? <span style={{ color: "var(--ink-3)" }}>(वैकल्पिक)</span></> : <>Anything else we should know? <span style={{ color: "var(--ink-3)" }}>(optional)</span><span lang="hi" style={{ fontWeight: 400, marginLeft: 6, color: "var(--ink-3)", fontSize: 12 }}>· अतिरिक्त जानकारी</span></>}
                   </label>
                   <textarea
                     {...fieldProps("notes")}
                     rows={3}
-                    placeholder="Questions, scholarship eligibility, hostel preference, anything…"
+                    placeholder={t("Questions, scholarship eligibility, hostel preference, anything…", "आपके सवाल, स्कॉलरशिप, हॉस्टल की ज़रूरत — कुछ भी…")}
                     {...register("notes")}
                   />
                   {fieldError("notes") && <span id="notes-err" role="alert" className="error-msg">{fieldError("notes")}</span>}
@@ -359,14 +381,17 @@ export function ApplyView() {
                   disabled={isSubmitting}
                   style={{ width: "100%", justifyContent: "center" }}
                 >
-                  {isSubmitting ? "Sending…" : <>Send my details <ArrowIcon /></>}
+                  {isSubmitting ? t("Sending…", "भेजा जा रहा है…") : <>{t("Send my details", "मेरी जानकारी भेजें")} <ArrowIcon /></>}
                 </button>
               </div>
             </div>
           </div>
 
           <p className="muted" style={{ marginTop: 18, fontSize: 12, textAlign: "center" }}>
-            By submitting, you agree to be contacted by BIPE Admissions about admission to the next session, 2027-28. We don&apos;t share your details.
+            {t(
+              `By submitting, you agree to be contacted by BIPE Admissions about admission to the next session, ${OPEN_SESSION}. We don't share your details.`,
+              `फ़ॉर्म भेजकर आप सहमति देते हैं कि BIPE की एडमिशन टीम अगले सत्र ${OPEN_SESSION} में प्रवेश के बारे में आपसे संपर्क कर सकती है। हम आपकी जानकारी किसी और को नहीं देते।`,
+            )}
           </p>
         </form>
       </div>

@@ -314,7 +314,7 @@ export const Footer = ({ contact, lang = "en" }: { contact?: FooterContact; lang
               {t("Take the next step", "अगला कदम")}
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-              <Link href="/apply" className="btn btn-sm bipe-footer-cta" style={{ background: "var(--paper)", color: "var(--ink)", fontWeight: 600 }}>
+              <Link href={to("/apply")} className="btn btn-sm bipe-footer-cta" style={{ background: "var(--paper)", color: "var(--ink)", fontWeight: 600 }}>
                 {t("Apply", "पूछताछ करें")} <ArrowIcon size={11} />
               </Link>
               <a href={C.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-sm bipe-footer-cta" style={{ background: "#25D366", color: "#0A1A3F", border: "none" }}>
