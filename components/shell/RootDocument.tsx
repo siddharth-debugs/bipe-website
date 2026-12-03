@@ -586,15 +586,17 @@ export default async function RootDocument({
           pages deep; keyboard + screen-reader users need this.
         */}
         <a href="#main-content" className="skip-link">
-          Skip to main content
+          {lang.startsWith("hi") ? "मुख्य सामग्री पर जाएँ" : "Skip to main content"}
         </a>
-        <LangProvider>
+        {/* The page's own language (the root layout's `lang`), so the nav
+            labels and the EN/हिं switch follow the page — see lib/lang.tsx. */}
+        <LangProvider lang={lang.toLowerCase().startsWith("hi") ? "hi" : "en"}>
           <ConditionalChrome contact={footerContact}>{children}</ConditionalChrome>
           {/*
             Every analytics tracker, in one component that renders nothing
             on /admin. See components/shell/PublicTelemetry.tsx — it stays
             inside LangProvider because ClaritySessionTags tags the session
-            with the visitor's chosen language.
+            with the language of the page being read.
           */}
           <PublicTelemetry />
         </LangProvider>

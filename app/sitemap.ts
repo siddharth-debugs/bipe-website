@@ -14,20 +14,31 @@ const HIGH_PRIORITY = new Set([
   "/mandatory-disclosure",
 ]);
 
+const absolute = (path: string) => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   const routeEntries = Object.values(ROUTES)
     // Skip noindex routes (e.g. /early-registration) — don't submit a URL
     // we're telling Google not to index.
     .filter((r) => !r.noindex)
-    .map((r) => ({
-    // Canonical for the homepage is SITE_URL with no trailing slash — match it
-    // here so the sitemap and rendered <link rel="canonical"> agree.
-    url: r.path === "/" ? SITE_URL : `${SITE_URL}${r.path}`,
-    lastModified,
-    changeFrequency: r.path === "/" ? ("daily" as const) : ("weekly" as const),
-    priority: r.path === "/" ? 1 : HIGH_PRIORITY.has(r.path) ? 0.9 : 0.7,
-  }));
+    .map((r) => {
+      // Dec 2026 · a page with a Hindi/English twin lists both, matching
+      // the hreflang its <head> declares (lib/seo.ts languagesFor).
+      const twin = r.twin ? ROUTES[r.twin] : undefined;
+      const [en, hi] = r.lang === "hi-IN" ? [twin, r] : [r, twin];
+      return {
+        // Canonical for the homepage is SITE_URL with no trailing slash — match it
+        // here so the sitemap and rendered <link rel="canonical"> agree.
+        url: absolute(r.path),
+        lastModified,
+        changeFrequency: r.path === "/" ? ("daily" as const) : ("weekly" as const),
+        priority: r.path === "/" ? 1 : HIGH_PRIORITY.has(r.path) ? 0.9 : 0.7,
+        ...(en && hi
+          ? { alternates: { languages: { "en-IN": absolute(en.path), "hi-IN": absolute(hi.path), "x-default": absolute(en.path) } } }
+          : {}),
+      };
+    });
 
   // Per-branch landing pages under /courses/[slug] — high priority since
   // they target long-tail BTEUP keyword clusters ("civil engineering
