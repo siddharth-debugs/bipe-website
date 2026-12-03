@@ -6,7 +6,7 @@ import { metadataFor } from "./seo";
 import { ADDRESS_HI, OFFICE_HOURS_HI, branchShortHi, joinHi, toHindiDate, toHindiFee } from "./hindi";
 import { DATA, PUBLIC_BRANCHES } from "./data";
 import { OFFICE_HOURS } from "./content";
-import { JEECUP_EXAM_WINDOW, JEECUP_FEE, JEECUP_REG_CLOSES, JEECUP_REG_OPENED } from "./admissionSeason";
+import { ADMISSIONS_LABEL_HI, ENQUIRE_LABEL_HI, INSTITUTE_CODE, JEECUP_EXAM_WINDOW, JEECUP_FEE, JEECUP_REG_CLOSES, JEECUP_REG_OPENED, OPEN_SESSION, SEASON_BAR_ACTION_HI, SEASON_BAR_HINDI, SEASON_BAR_STATUS_HI, SEASON_BAR_STATUS_SHORT_HI } from "./admissionSeason";
 
 const routeKeys = Object.keys(ROUTES) as RouteKey[];
 
@@ -129,5 +129,21 @@ describe("Hindi helpers stay in step with their English sources", () => {
       expect(s).not.toMatch(/इंजीनियरिंग$/);
     }
     expect(joinHi(["क", "ख", "ग"])).toBe("क, ख और ग");
+  });
+});
+
+describe("Hindi site chrome wording (season bar, phone CTA bar)", () => {
+  const lines = { SEASON_BAR_STATUS_HI, SEASON_BAR_STATUS_SHORT_HI, SEASON_BAR_ACTION_HI, SEASON_BAR_HINDI, ADMISSIONS_LABEL_HI, ENQUIRE_LABEL_HI };
+
+  it("has no English month names left in it", () => {
+    for (const [name, text] of Object.entries(lines)) {
+      expect(text, name).not.toMatch(/January|February|March|April|May|June|July|August|September|October|November|December/);
+    }
+  });
+
+  it("names the open session, and the action line carries the institute code", () => {
+    expect(ADMISSIONS_LABEL_HI).toContain(OPEN_SESSION);
+    expect(ENQUIRE_LABEL_HI).toContain(OPEN_SESSION);
+    expect(SEASON_BAR_ACTION_HI).toContain(INSTITUTE_CODE);
   });
 });

@@ -8,12 +8,17 @@ import {
   OPEN_SESSION,
   PHASE,
   ENQUIRE_LABEL,
+  ENQUIRE_LABEL_HI,
   SEASON_BAR_STATUS,
+  SEASON_BAR_STATUS_HI,
   SEASON_BAR_STATUS_SHORT,
+  SEASON_BAR_STATUS_SHORT_HI,
   SEASON_BAR_ACTION,
+  SEASON_BAR_ACTION_HI,
   SEASON_BAR_HINDI,
   SEASON_BAR_VISIBLE,
 } from "@/lib/admissionSeason";
+import { useLang } from "@/lib/lang";
 
 /**
  * Site-wide admission-cycle status bar.
@@ -100,33 +105,37 @@ export function AdmissionSeasonBar() {
     getSnapshot,
     getServerSnapshot,
   );
+  // Dec 2026: on a page served in Hindi (/hi/*, Hindi blog posts) the bar
+  // speaks Hindi, and the extra Hindi line beside the English goes away.
+  const { lang } = useLang();
+  const hi = lang === "hi";
 
   if (!SEASON_BAR_VISIBLE || dismissed) return null;
 
   return (
-    <aside className="season-bar" aria-label="Admission cycle status">
+    <aside className="season-bar" aria-label={hi ? "प्रवेश की स्थिति" : "Admission cycle status"}>
       <div className="season-bar-inner">
         <p className="season-bar-text">
-          <span className="season-bar-status season-bar-status--long">{SEASON_BAR_STATUS}</span>
-          <span className="season-bar-status season-bar-status--short">{SEASON_BAR_STATUS_SHORT}</span>
+          <span className="season-bar-status season-bar-status--long">{hi ? SEASON_BAR_STATUS_HI : SEASON_BAR_STATUS}</span>
+          <span className="season-bar-status season-bar-status--short">{hi ? SEASON_BAR_STATUS_SHORT_HI : SEASON_BAR_STATUS_SHORT}</span>
           <span className="season-bar-sep" aria-hidden="true">
             ·
           </span>
-          <span className="season-bar-action">{SEASON_BAR_ACTION}</span>
-          <span className="season-bar-hindi" lang="hi">{SEASON_BAR_HINDI}</span>
+          <span className="season-bar-action">{hi ? SEASON_BAR_ACTION_HI : SEASON_BAR_ACTION}</span>
+          {hi ? null : <span className="season-bar-hindi" lang="hi">{SEASON_BAR_HINDI}</span>}
           {/* Phones: one line, and the line itself is the call to action. */}
           <Link href="/apply" className="season-bar-inline-cta">
-            Enquire <span aria-hidden="true">→</span>
+            {hi ? "पूछताछ" : "Enquire"} <span aria-hidden="true">→</span>
           </Link>
         </p>
         <Link href="/apply" className="season-bar-cta">
-          {ENQUIRE_LABEL}
+          {hi ? ENQUIRE_LABEL_HI : ENQUIRE_LABEL}
         </Link>
         <button
           type="button"
           onClick={persistDismissal}
           className="season-bar-close"
-          aria-label="Dismiss admission cycle notice"
+          aria-label={hi ? "यह सूचना बंद करें" : "Dismiss admission cycle notice"}
         >
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
             <path

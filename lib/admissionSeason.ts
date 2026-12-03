@@ -1,3 +1,5 @@
+import { toHindiDate } from "@/lib/hindi";
+
 /**
  * Admission-cycle status — one source for every "which session?" string
  * the visitor-facing surfaces show.
@@ -96,8 +98,28 @@ export const SEASON_BAR_ACTION =
 /** Hindi line shown beside the English on wide screens. */
 export const SEASON_BAR_HINDI =
   PHASE === "jeecup_open"
-    ? `${ENTRANCE_EXAM} का फ़ॉर्म खुल गया है — अंतिम तिथि 20 अप्रैल`
+    ? `${ENTRANCE_EXAM} का फ़ॉर्म खुल गया है — अंतिम तिथि ${toHindiDate(JEECUP_REG_CLOSES_SHORT)}`
     : `सत्र ${OPEN_SESSION} के लिए पूछताछ शुरू`;
+
+/* ── Hindi pages (Dec 2026) ─────────────────────────────────────────────
+   On a page served in Hindi (/hi/*, Hindi blog posts) the bar, the phone
+   CTA bar and the footer speak Hindi. Same phases, same sources as the
+   English lines above — change them together. */
+
+export const SEASON_BAR_STATUS_HI =
+  PHASE === "jeecup_open"
+    ? `${ENTRANCE_EXAM} का रजिस्ट्रेशन खुला है`
+    : `सत्र ${OPEN_SESSION} के लिए पूछताछ शुरू`;
+
+export const SEASON_BAR_STATUS_SHORT_HI =
+  PHASE === "jeecup_open"
+    ? `${ENTRANCE_EXAM} फ़ॉर्म खुला है`
+    : `सत्र ${OPEN_SESSION} की पूछताछ शुरू`;
+
+export const SEASON_BAR_ACTION_HI =
+  PHASE === "jeecup_open"
+    ? `अंतिम तिथि ${toHindiDate(JEECUP_REG_CLOSES_SHORT)} · jeecup.admissions.nic.in पर आवेदन करें, फिर BIPE कोड ${INSTITUTE_CODE} चुनें · सत्र ${OPEN_SESSION}`
+    : `${ENTRANCE_EXAM} के ज़रिए · BIPE कोड ${INSTITUTE_CODE} · सत्र ${CLOSED_SESSION} बंद है`;
 
 /* ── Inside every lead form, above the fields ───────────────────────── */
 
@@ -139,6 +161,10 @@ export const ADMISSIONS_LABEL = `Admissions ${OPEN_SESSION}`;
 
 /** Primary call to action wording on every enquiry button. */
 export const ENQUIRE_LABEL = `Enquire for ${OPEN_SESSION}`;
+
+/** Hindi versions of the two labels above, for pages served in Hindi. */
+export const ADMISSIONS_LABEL_HI = `प्रवेश ${OPEN_SESSION}`;
+export const ENQUIRE_LABEL_HI = `सत्र ${OPEN_SESSION} के लिए पूछताछ`;
 
 /** Analytics: the session a visit or enquiry counts toward. */
 export const ANALYTICS_SESSION = OPEN_SESSION;

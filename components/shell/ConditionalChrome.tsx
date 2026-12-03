@@ -12,6 +12,7 @@ import { TrustBadgeStrip } from "./TrustBadgeStrip";
 import { InquiryPopup } from "./InquiryPopup";
 import { CommandKLauncher } from "./CommandKLauncher";
 import { normalisePath } from "@/lib/langTwins";
+import { useLang } from "@/lib/lang";
 
 // CommandK (⌘K palette) and InquiryModal (enquiry popup) render nothing
 // until the visitor triggers them. Jun 2026 moved both out of the initial
@@ -49,6 +50,10 @@ export function ConditionalChrome({
   // (undoing the 2 Dec 2026 LCP fix) and the HTML disagreed with the
   // browser's render. See lib/langTwins.ts.
   const path = normalisePath(usePathname() ?? "/");
+  // The page's language: the footer and the trust strip are not client
+  // components on their own (the homepage renders a strip from the server),
+  // so they get it as a prop rather than reading the context.
+  const { lang } = useLang();
   const isAdmin = path.startsWith("/admin");
   // Ad landing pages (/lp/*) run chrome-free — one message, one form, no nav
   // or footer to leak the click. The page supplies its own minimal layout.
@@ -74,9 +79,9 @@ export function ConditionalChrome({
       <AdmissionSeasonBar />
       <Nav />
       {/* Homepage: on phones the strip moves below the hero (TrustBadgeStrip). */}
-      <TrustBadgeStrip placement={path === "/" ? "top-home" : "top"} />
+      <TrustBadgeStrip placement={path === "/" ? "top-home" : "top"} lang={lang} />
       <main id="main-content" tabIndex={-1}>{children}</main>
-      <Footer contact={contact} />
+      <Footer contact={contact} lang={lang} />
       <WhatsAppFAB />
       <CallFAB />
       <StickyCTA />

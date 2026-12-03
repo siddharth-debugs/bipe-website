@@ -2,6 +2,8 @@
 // see PrefetchAfterLoadLink.tsx (Dec 2026, homepage LCP).
 import { PrefetchAfterLoadLink as Link } from "./PrefetchAfterLoadLink";
 import { PLACEMENT_STATS, formatPlacements } from "@/lib/placement-stats";
+import { hindiHrefFor } from "@/lib/langTwins";
+import type { Lang } from "@/lib/lang";
 
 /**
  * Site-wide trust-badge strip · 6 institutional credentials.
@@ -57,19 +59,21 @@ interface Badge {
   /** Short Hindi label (Dec 2026, Hindi parity — the audience is largely Hindi-medium). */
   hi: string;
   detail: string;
+  /** The detail line on pages served in Hindi (/hi/*, Hindi blog posts). Keep in step with `detail`. */
+  hiDetail: string;
   href: string;
 }
 
 const _placed = formatPlacements(PLACEMENT_STATS.totalPlacements);
 
 const BADGES: Badge[] = [
-  { label: "AICTE Approved", hi: "AICTE मान्यता", detail: "Permanent ID 1-488233171", href: "/about/affiliations" },
-  { label: "BTEUP Affiliated", hi: "BTEUP से संबद्ध", detail: "JEECUP code 4455", href: "/about/affiliations" },
-  { label: "AISHE Registered", hi: "AISHE पंजीकृत", detail: "Ministry of Education", href: "/about/affiliations" },
+  { label: "AICTE Approved", hi: "AICTE मान्यता", detail: "Permanent ID 1-488233171", hiDetail: "स्थायी ID 1-488233171", href: "/about/affiliations" },
+  { label: "BTEUP Affiliated", hi: "BTEUP से संबद्ध", detail: "JEECUP code 4455", hiDetail: "JEECUP कोड 4455", href: "/about/affiliations" },
+  { label: "AISHE Registered", hi: "AISHE पंजीकृत", detail: "Ministry of Education", hiDetail: "शिक्षा मंत्रालय", href: "/about/affiliations" },
   // The fee carries its session, like everywhere else on the site.
-  { label: "AFRC Compliant", hi: "AFRC स्वीकृत फ़ीस", detail: "₹30,150/year · 2026-27", href: "/fees" },
-  { label: "Since 2010", hi: "2010 से", detail: "16 years on record", href: "/about" },
-  { label: `${_placed} Placements`, hi: `${_placed} प्लेसमेंट`, detail: "2,200+ alumni network", href: "/placements" },
+  { label: "AFRC Compliant", hi: "AFRC स्वीकृत फ़ीस", detail: "₹30,150/year · 2026-27", hiDetail: "₹30,150 प्रति वर्ष · 2026-27", href: "/fees" },
+  { label: "Since 2010", hi: "2010 से", detail: "16 years on record", hiDetail: "16 साल का रिकॉर्ड", href: "/about" },
+  { label: `${_placed} Placements`, hi: `${_placed} प्लेसमेंट`, detail: "2,200+ alumni network", hiDetail: "2,200+ पूर्व छात्र", href: "/placements" },
 ];
 
 /**
@@ -82,25 +86,32 @@ const BADGES: Badge[] = [
  */
 export function TrustBadgeStrip({
   placement = "top",
-}: { placement?: "top" | "top-home" | "after-hero" } = {}) {
+  lang = "en",
+}: {
+  placement?: "top" | "top-home" | "after-hero";
+  /** The page's language (ConditionalChrome passes it). In Hindi the badges
+   *  read in Hindi only, and the fee badge leads to /hi/fees. */
+  lang?: Lang;
+} = {}) {
+  const hi = lang === "hi";
   const variant =
     placement === "top-home" ? " trust-strip--top-home" : placement === "after-hero" ? " trust-strip--after-hero" : "";
   return (
     <div
       className={`trust-strip${variant}`}
       role="region"
-      aria-label="BIPE institutional credentials"
+      aria-label={hi ? "BIPE की संस्थागत मान्यताएँ" : "BIPE institutional credentials"}
     >
       <div className="trust-strip-inner">
         {BADGES.map((b) => (
-          <Link key={b.label} href={b.href} className="trust-pill">
+          <Link key={b.label} href={hi ? hindiHrefFor(b.href) : b.href} className="trust-pill">
             <span className="trust-pill-head">
               <VerifiedTick />
-              <span className="trust-pill-label">{b.label}</span>
-              <span className="trust-pill-hi" lang="hi">{b.hi}</span>
+              <span className="trust-pill-label">{hi ? b.hi : b.label}</span>
+              {hi ? null : <span className="trust-pill-hi" lang="hi">{b.hi}</span>}
             </span>
             <span className="trust-pill-divider" aria-hidden="true" />
-            <span className="trust-pill-detail">{b.detail}</span>
+            <span className="trust-pill-detail">{hi ? b.hiDetail : b.detail}</span>
           </Link>
         ))}
       </div>

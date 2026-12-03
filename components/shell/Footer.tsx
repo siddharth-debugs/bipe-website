@@ -5,6 +5,10 @@ import { DATA } from "@/lib/data";
 import { ArrowIcon, WhatsAppIcon, PhoneIcon } from "./Icons";
 import { BackToTop } from "./BackToTop";
 import { OFFICE_HOURS_COMPACT } from "@/lib/content";
+import { CLOSED_SESSION, OPEN_SESSION } from "@/lib/admissionSeason";
+import { ADDRESS_HI } from "@/lib/hindi";
+import { hindiHrefFor } from "@/lib/langTwins";
+import type { Lang } from "@/lib/lang";
 
 /**
  * Subset of the live ContactInfo singleton the Footer actually renders.
@@ -23,9 +27,9 @@ export interface FooterContact {
   aicte: string;
 }
 
-const Col = ({ heading, items }: { heading: string; items: [string, string][] }) => (
+const Col = ({ heading, items, hi = false }: { heading: string; items: [string, string][]; hi?: boolean }) => (
   <div>
-    <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.16em", textTransform: "uppercase", color: "color-mix(in oklab, var(--paper) 50%, transparent)", marginBottom: 18, paddingBottom: 10, borderBottom: "1px solid color-mix(in oklab, var(--paper) 12%, transparent)" }}>{heading}</div>
+    <div style={{ fontFamily: "var(--font-mono)", fontSize: hi ? 12 : 10, letterSpacing: "0.16em", textTransform: "uppercase", color: "color-mix(in oklab, var(--paper) 50%, transparent)", marginBottom: 18, paddingBottom: 10, borderBottom: "1px solid color-mix(in oklab, var(--paper) 12%, transparent)" }}>{heading}</div>
     <div style={{ display: "flex", flexDirection: "column", gap: 11, fontSize: 14 }}>
       {items.map(([label, route]) => (
         <Link key={label + route} href={route} style={{ color: "color-mix(in oklab, var(--paper) 78%, transparent)", textDecoration: "none", display: "inline-block" }}>{label}</Link>
@@ -34,7 +38,83 @@ const Col = ({ heading, items }: { heading: string; items: [string, string][] })
   </div>
 );
 
-export const Footer = ({ contact }: { contact?: FooterContact } = {}) => {
+type LinkRow = [en: string, hi: string, route: string];
+
+const COLUMNS: { heading: [en: string, hi: string]; items: LinkRow[] }[] = [
+  {
+    heading: ["Academics", "शैक्षणिक"],
+    items: [
+      ["All branches", "सभी ब्रांच", "/courses"],
+      ["Placements", "प्लेसमेंट", "/placements"],
+      ["Alumni", "पूर्व छात्र", "/alumni"],
+      ["Computer Science & Engineering", "कंप्यूटर साइंस एंड इंजीनियरिंग", "/courses/computer-science-engineering"],
+      ["Civil Engineering", "सिविल इंजीनियरिंग", "/courses/civil-engineering"],
+      ["Electrical Engineering", "इलेक्ट्रिकल इंजीनियरिंग", "/courses/electrical-engineering"],
+      ["Mechanical Engineering (Production)", "मैकेनिकल इंजीनियरिंग (प्रोडक्शन)", "/courses/mechanical-engineering-production"],
+    ],
+  },
+  // Admission column — 2026-05-20: added JEECUP Counselling (high-value
+  // 18,100/mo head term page that had no footer link previously) and
+  // JEECUP from Bihar (geo landing).
+  {
+    heading: ["Admission", "प्रवेश"],
+    items: [
+      ["Admission", "प्रवेश", "/admission"],
+      ["Fees", "फ़ीस", "/fees"],
+      ["Scholarships", "छात्रवृत्ति", "/scholarships"],
+      ["Documents", "दस्तावेज़", "/documents"],
+      ["JEECUP Guidance", "JEECUP मार्गदर्शन", "/jeecup"],
+      ["JEECUP Counselling", "JEECUP काउंसलिंग", "/jeecup-counselling"],
+      ["JEECUP from Bihar", "बिहार से JEECUP", "/jeecup-from-bihar"],
+      ["Admission from Bihar", "बिहार से प्रवेश", "/admission-from-bihar"],
+      ["Apply now", "आवेदन करें", "/apply"],
+    ],
+  },
+  // About & Campus — 2026-05-20: added Affiliations & Approvals
+  // (consolidated 7-affiliation page) and Why BIPE (category-leader brand
+  // page). Both were route-live but unlinked.
+  {
+    heading: ["About & Campus", "परिचय और कैंपस"],
+    items: [
+      ["About", "हमारे बारे में", "/about"],
+      ["Affiliations & Approvals", "मान्यता और संबद्धता", "/about/affiliations"],
+      ["Why BIPE", "BIPE क्यों", "/why-bipe"],
+      ["Private vs Government", "प्राइवेट vs सरकारी", "/private-vs-government-polytechnic"],
+      ["Chairman", "अध्यक्ष", "/chairman"],
+      ["Director", "निदेशक", "/director"],
+      ["Principal", "प्रधानाचार्य", "/principal"],
+      ["Teaching", "शिक्षण", "/teaching"],
+      ["Facilities", "सुविधाएँ", "/campus"],
+      ["Hostel", "छात्रावास", "/hostel"],
+      ["Faculty", "संकाय", "/faculty"],
+      ["Events", "इवेंट्स", "/events"],
+      ["FAQ", "सामान्य प्रश्न", "/faq"],
+      ["Blog", "ब्लॉग", "/blog"],
+    ],
+  },
+  // Compliances — 2026-05-20: added AI Policy (route exists, required
+  // reading for AI-content disclosure but had no nav entry).
+  {
+    heading: ["Compliances", "अनुपालन"],
+    items: [
+      ["Approvals", "स्वीकृतियाँ", "/approvals"],
+      ["Mandatory Disclosure", "अनिवार्य प्रकटीकरण", "/mandatory-disclosure"],
+      ["Anti-Ragging", "एंटी-रैगिंग", "/anti-ragging"],
+      ["Grievance", "शिकायत निवारण", "/grievance"],
+      ["AI Policy", "AI नीति", "/ai-policy"],
+      ["Privacy", "गोपनीयता", "/privacy"],
+      ["Terms", "नियम व शर्तें", "/terms"],
+    ],
+  },
+];
+
+export const Footer = ({ contact, lang = "en" }: { contact?: FooterContact; lang?: Lang } = {}) => {
+  // Dec 2026: on a page served in Hindi (/hi/*, Hindi blog posts) the
+  // footer reads in Hindi and its links lead to the Hindi version of a
+  // page where one exists. ConditionalChrome passes the page's language.
+  const hi = lang === "hi";
+  const t = (en: string, hiText: string) => (hi ? hiText : en);
+  const to = (route: string) => (hi ? hindiHrefFor(route) : route);
   // Prefer the server-fetched live contact (threaded via app/layout.tsx
   // → ConditionalChrome). Fall back to DATA.contact for anything the
   // live object doesn't supply or when the prop is omitted entirely
@@ -101,7 +181,9 @@ export const Footer = ({ contact }: { contact?: FooterContact } = {}) => {
               animation: "pulse 2s infinite",
               display: "inline-block",
             }} />
-            <span style={{ color: "var(--accent)", fontWeight: 600 }}>Admissions 2027-28 · Enquiries Open · 2026-27 Closed</span>
+            <span style={{ color: "var(--accent)", fontWeight: 600 }}>
+              {t(`Admissions ${OPEN_SESSION} · Enquiries Open · ${CLOSED_SESSION} Closed`, `प्रवेश ${OPEN_SESSION} · पूछताछ शुरू · ${CLOSED_SESSION} बंद`)}
+            </span>
           </div>
           <div style={{ color: "color-mix(in oklab, var(--paper) 50%, transparent)" }}>
             JEECUP {C.jeecup}
@@ -182,8 +264,8 @@ export const Footer = ({ contact }: { contact?: FooterContact } = {}) => {
               paddingLeft: 20,
               borderLeft: "1px solid color-mix(in oklab, var(--paper) 14%, transparent)",
             }}>
-              <div className="serif" style={{
-                fontStyle: "italic",
+              <div className={hi ? undefined : "serif"} style={{
+                fontStyle: hi ? "normal" : "italic",
                 fontSize: "clamp(18px, 1.8vw, 24px)",
                 lineHeight: 1.1,
                 color: "color-mix(in oklab, var(--paper) 92%, transparent)",
@@ -191,7 +273,11 @@ export const Footer = ({ contact }: { contact?: FooterContact } = {}) => {
                 textAlign: "right",
                 letterSpacing: "-0.015em",
               }}>
-                Engineers <span style={{ color: "var(--accent)" }}>begin</span> here.
+                {hi ? (
+                  <>इंजीनियर बनने की शुरुआत <span style={{ color: "var(--accent)" }}>यहीं से।</span></>
+                ) : (
+                  <>Engineers <span style={{ color: "var(--accent)" }}>begin</span> here.</>
+                )}
               </div>
               <BackToTop />
             </div>
@@ -220,22 +306,22 @@ export const Footer = ({ contact }: { contact?: FooterContact } = {}) => {
           }}>
             <div style={{
               fontFamily: "var(--font-mono)",
-              fontSize: 9.5,
+              fontSize: hi ? 12 : 9.5,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
               color: "color-mix(in oklab, var(--paper) 55%, transparent)",
             }}>
-              Take the next step
+              {t("Take the next step", "अगला कदम")}
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               <Link href="/apply" className="btn btn-sm bipe-footer-cta" style={{ background: "var(--paper)", color: "var(--ink)", fontWeight: 600 }}>
-                Apply <ArrowIcon size={11} />
+                {t("Apply", "पूछताछ करें")} <ArrowIcon size={11} />
               </Link>
               <a href={C.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-sm bipe-footer-cta" style={{ background: "#25D366", color: "#0A1A3F", border: "none" }}>
                 <WhatsAppIcon /> WhatsApp
               </a>
               <Link href="/visit" className="btn btn-sm bipe-footer-cta" style={{ color: "var(--paper)", border: "1px solid color-mix(in oklab, var(--paper) 28%, transparent)" }}>
-                Visit
+                {t("Visit", "कैंपस देखें")}
               </Link>
             </div>
           </div>
@@ -268,12 +354,12 @@ export const Footer = ({ contact }: { contact?: FooterContact } = {}) => {
             <div style={{ minWidth: 0 }}>
               <div style={{
                 fontFamily: "var(--font-mono)",
-                fontSize: 9.5,
+                fontSize: hi ? 12 : 9.5,
                 letterSpacing: "0.16em",
                 textTransform: "uppercase",
                 color: "color-mix(in oklab, var(--paper) 55%, transparent)",
               }}>
-                Call admissions
+                {t("Call admissions", "एडमिशन के लिए कॉल करें")}
               </div>
               <div style={{
                 fontFamily: "var(--font-mono)",
@@ -321,12 +407,12 @@ export const Footer = ({ contact }: { contact?: FooterContact } = {}) => {
             <div style={{ minWidth: 0 }}>
               <div style={{
                 fontFamily: "var(--font-mono)",
-                fontSize: 9.5,
+                fontSize: hi ? 12 : 9.5,
                 letterSpacing: "0.16em",
                 textTransform: "uppercase",
                 color: "color-mix(in oklab, var(--paper) 55%, transparent)",
               }}>
-                Email · {OFFICE_HOURS_COMPACT}
+                {hi ? "ईमेल · सोम–शनि · 9–5" : `Email · ${OFFICE_HOURS_COMPACT}`}
               </div>
               <div style={{
                 fontFamily: "var(--font-mono)",
@@ -345,29 +431,23 @@ export const Footer = ({ contact }: { contact?: FooterContact } = {}) => {
 
         <div className="bipe-grid-4" style={{ padding: "56px 0 40px", display: "grid", gridTemplateColumns: "1.3fr 1fr 1fr 1fr 1fr", gap: 48, alignItems: "start" }}>
           <div>
-            <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.16em", textTransform: "uppercase", color: "color-mix(in oklab, var(--paper) 50%, transparent)", marginBottom: 18, paddingBottom: 10, borderBottom: "1px solid color-mix(in oklab, var(--paper) 12%, transparent)" }}>Address</div>
+            <div style={{ fontFamily: "var(--font-mono)", fontSize: hi ? 12 : 10, letterSpacing: "0.16em", textTransform: "uppercase", color: "color-mix(in oklab, var(--paper) 50%, transparent)", marginBottom: 18, paddingBottom: 10, borderBottom: "1px solid color-mix(in oklab, var(--paper) 12%, transparent)" }}>{t("Address", "पता")}</div>
             <p style={{ fontSize: 14, color: "color-mix(in oklab, var(--paper) 75%, transparent)", lineHeight: 1.7, maxWidth: 280 }}>
-              {C.address}
+              {hi ? ADDRESS_HI : C.address}
             </p>
-            <Link href="/contact" className="row" style={{ gap: 8, alignItems: "center", marginTop: 18, color: "var(--paper)", textDecoration: "none", fontSize: 13, fontWeight: 600 }}>
-              <span>Get directions</span>
+            <Link href={to("/contact")} className="row" style={{ gap: 8, alignItems: "center", marginTop: 18, color: "var(--paper)", textDecoration: "none", fontSize: 13, fontWeight: 600 }}>
+              <span>{t("Get directions", "रास्ता देखें")}</span>
               <ArrowIcon size={12} />
             </Link>
           </div>
-          <Col heading="Academics" items={[["All branches", "/courses"], ["Placements", "/placements"], ["Alumni", "/alumni"], ["Computer Science & Engineering", "/courses/computer-science-engineering"], ["Civil Engineering", "/courses/civil-engineering"], ["Electrical Engineering", "/courses/electrical-engineering"], ["Mechanical Engineering (Production)", "/courses/mechanical-engineering-production"]]} />
-          {/* Admission column — 2026-05-20: added JEECUP Counselling
-              (high-value 18,100/mo head term page that had no footer
-              link previously) and JEECUP from Bihar (geo landing). */}
-          <Col heading="Admission" items={[["Admission", "/admission"], ["Fees", "/fees"], ["Scholarships", "/scholarships"], ["Documents", "/documents"], ["JEECUP Guidance", "/jeecup"], ["JEECUP Counselling", "/jeecup-counselling"], ["JEECUP from Bihar", "/jeecup-from-bihar"], ["Admission from Bihar", "/admission-from-bihar"], ["Apply now", "/apply"]]} />
-          {/* About & Campus — 2026-05-20: added Affiliations &
-              Approvals (consolidated 7-affiliation page) and Why BIPE
-              (category-leader brand page). Both were route-live but
-              unlinked. */}
-          <Col heading="About & Campus" items={[["About", "/about"], ["Affiliations & Approvals", "/about/affiliations"], ["Why BIPE", "/why-bipe"], ["Private vs Government", "/private-vs-government-polytechnic"], ["Chairman", "/chairman"], ["Director", "/director"], ["Principal", "/principal"], ["Teaching", "/teaching"], ["Facilities", "/campus"], ["Hostel", "/hostel"], ["Faculty", "/faculty"], ["Events", "/events"], ["FAQ", "/faq"], ["Blog", "/blog"]]} />
-          {/* Compliances — 2026-05-20: added AI Policy (route exists,
-              required reading for AI-content disclosure but had no nav
-              entry). */}
-          <Col heading="Compliances" items={[["Approvals", "/approvals"], ["Mandatory Disclosure", "/mandatory-disclosure"], ["Anti-Ragging", "/anti-ragging"], ["Grievance", "/grievance"], ["AI Policy", "/ai-policy"], ["Privacy", "/privacy"], ["Terms", "/terms"]]} />
+          {COLUMNS.map((c) => (
+            <Col
+              key={c.heading[0]}
+              heading={t(c.heading[0], c.heading[1])}
+              hi={hi}
+              items={c.items.map(([en, hiLabel, route]) => [t(en, hiLabel), to(route)] as [string, string])}
+            />
+          ))}
         </div>
 
         {/* Programmatic SEO clusters previously lived here (Eastern UP
@@ -398,8 +478,8 @@ export const Footer = ({ contact }: { contact?: FooterContact } = {}) => {
           display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 18,
         }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-            <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: "color-mix(in oklab, var(--paper) 55%, transparent)" }}>
-              Follow BIPE
+            <span style={{ fontFamily: "var(--font-mono)", fontSize: hi ? 12 : 10, letterSpacing: "0.18em", textTransform: "uppercase", color: "color-mix(in oklab, var(--paper) 55%, transparent)" }}>
+              {t("Follow BIPE", "BIPE को फ़ॉलो करें")}
             </span>
             {DATA.social
               // DATA.social is the canonical sameAs source for schema.org
@@ -425,15 +505,15 @@ export const Footer = ({ contact }: { contact?: FooterContact } = {}) => {
                 color: "var(--paper)", textDecoration: "none",
                 fontSize: 13, fontWeight: 600,
               }}>
-                <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: "color-mix(in oklab, var(--paper) 55%, transparent)" }}>{s.name}</span>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: hi ? 12 : 10, letterSpacing: "0.12em", textTransform: "uppercase", color: "color-mix(in oklab, var(--paper) 55%, transparent)" }}>{s.name}</span>
                 <span>@{s.handle}</span>
               </a>
             ))}
           </div>
-          <div className="row" style={{ gap: 18, fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", flexWrap: "wrap" }}>
-            <Link href="/terms" style={{ color: "color-mix(in oklab, var(--paper) 65%, transparent)", textDecoration: "none" }}>Terms</Link>
+          <div className="row" style={{ gap: 18, fontFamily: "var(--font-mono)", fontSize: hi ? 12 : 10, letterSpacing: "0.14em", textTransform: "uppercase", flexWrap: "wrap" }}>
+            <Link href="/terms" style={{ color: "color-mix(in oklab, var(--paper) 65%, transparent)", textDecoration: "none" }}>{t("Terms", "नियम व शर्तें")}</Link>
             <span style={{ color: "color-mix(in oklab, var(--paper) 30%, transparent)" }}>·</span>
-            <Link href="/privacy" style={{ color: "color-mix(in oklab, var(--paper) 65%, transparent)", textDecoration: "none" }}>Privacy</Link>
+            <Link href="/privacy" style={{ color: "color-mix(in oklab, var(--paper) 65%, transparent)", textDecoration: "none" }}>{t("Privacy", "गोपनीयता")}</Link>
           </div>
         </div>
 
@@ -455,17 +535,17 @@ export const Footer = ({ contact }: { contact?: FooterContact } = {}) => {
             lineHeight: 1.5,
           }}>
             <Link href="/approvals" style={{ color: "color-mix(in oklab, var(--paper) 85%, transparent)", textDecoration: "none" }}>
-              Affiliated to BTE UP · Approved by AICTE · Code 4455
+              {t(`Affiliated to BTE UP · Approved by AICTE · Code ${C.jeecup}`, `BTE UP से संबद्ध · AICTE से स्वीकृत · कोड ${C.jeecup}`)}
             </Link>
           </p>
         </div>
 
         <div style={{ padding: "20px 0 28px", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 14, fontSize: 12, color: "color-mix(in oklab, var(--paper) 55%, transparent)", alignItems: "center", borderTop: "1px solid color-mix(in oklab, var(--paper) 14%, transparent)" }}>
-          <div>© 2026 Banaras Institute of Polytechnic &amp; Engineering.</div>
+          <div>{t("© 2026 Banaras Institute of Polytechnic & Engineering.", "© 2026 बनारस इंस्टीट्यूट ऑफ़ पॉलिटेक्निक एंड इंजीनियरिंग।")}</div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
-            <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", color: "color-mix(in oklab, var(--paper) 45%, transparent)" }}>
-              Phoolpur · Varanasi · since 2010
+            <div style={{ fontFamily: "var(--font-mono)", fontSize: hi ? 12 : 10, letterSpacing: "0.14em", textTransform: "uppercase", color: "color-mix(in oklab, var(--paper) 45%, transparent)" }}>
+              {t("Phoolpur · Varanasi · since 2010", "फूलपुर · वाराणसी · 2010 से")}
             </div>
 
             {/* Designed & developed credit */}
@@ -478,12 +558,12 @@ export const Footer = ({ contact }: { contact?: FooterContact } = {}) => {
             }}>
               <span style={{
                 fontFamily: "var(--font-mono)",
-                fontSize: 10,
+                fontSize: hi ? 12 : 10,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
                 color: "color-mix(in oklab, var(--paper) 45%, transparent)",
               }}>
-                Designed &amp; developed by
+                {t("Designed & developed by", "डिज़ाइन और डेवलपमेंट")}
               </span>
               <a
                 href="https://sortstring.com"
