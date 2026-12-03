@@ -382,7 +382,8 @@ export default async function BlogPostPage(
       "@type": "Organization",
       "@id": `${SITE_URL}#org`,
       name: "Banaras Institute of Polytechnic & Engineering",
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/bipe-logo.svg` },
+      // Same square logo as the #org entity in RootDocument.
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },
     },
     image: cover
       ? {
