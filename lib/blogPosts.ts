@@ -194,6 +194,210 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   // ─────────────────────────────────────────────────────────────────
+  // 3 Dec 2026 · Hindi · weekly article
+  // Target: "polytechnic me admission kaise le" (87 impressions, position ~7,
+  // 0 clicks) + "diploma ka admission kab hota hai" (65 impressions, 0 clicks)
+  // — Search Console, 28 days to 30 Nov 2026. No BIPE page answered either.
+  // Step-by-step how-to. JEECUP 2027 facts from the official Information
+  // Brochure 2027 (jeecup.admissions.nic.in, read 3 Dec 2026): forms
+  // 1 Dec 2026–20 Apr 2027, fee ₹300 / SC-ST ₹200 (non-refundable), exam
+  // 7–15 May 2027, Group A = Class 10 with 35%, minimum age 14 on 1 Jul 2027,
+  // max 3 applications, 4 exam-district choices, all counselling online,
+  // admission (minority institutes included) only through counselling.
+  // Dates also live in lib/admissionSeason.ts — if they change, change both.
+  {
+    slug: "polytechnic-me-admission-kaise-le",
+    lang: "hi-IN",
+    title: "Polytechnic Me Admission Kaise Le? — पॉलिटेक्निक में admission की पूरी प्रक्रिया (JEECUP 2027)",
+    category: "Admission · Hindi",
+    date: "3 December 2026",
+    publishedISO: "2026-12-03",
+    readTime: "8 min read",
+    excerpt:
+      "पॉलिटेक्निक में admission कैसे लें — eligibility, JEECUP 2027 का form, exam, result, counselling, documents और fees — 10वीं पास students और parents के लिए 6 आसान steps में, official brochure से जाँची हुई जानकारी।",
+    metaTitle: "Polytechnic Me Admission Kaise Le? पूरी प्रक्रिया 2027",
+    metaDescription:
+      "Polytechnic में admission कैसे लें? 10वीं के बाद JEECUP 2027 form (20 अप्रैल 2027 तक), exam, counselling, documents और fees — 6 आसान steps में पूरी जानकारी।",
+    sections: [
+      {
+        type: "callout",
+        title: "छोटा जवाब",
+        html:
+          "<p style=\"margin: 0;\">Uttar Pradesh में <strong>polytechnic में admission JEECUP से होता है</strong> — 10वीं (कम से कम 35% अंक) पास करके JEECUP 2027 का online form <strong>1 दिसंबर 2026 से 20 अप्रैल 2027</strong> तक jeecup.admissions.nic.in पर भरें (fee ₹300, SC/ST ₹200), <strong>7–15 मई 2027</strong> के बीच exam दें, और result की rank से online counselling में college और branch चुनें। सरकारी, private और minority — हर polytechnic में admission सिर्फ़ इसी counselling से होता है।</p>",
+      },
+      {
+        type: "p",
+        html:
+          "हर साल बहुत-सी families पूछती हैं — <strong>polytechnic me admission kaise le</strong>, form कब भरें, कितने नंबर चाहिए और direct admission मिलता है या नहीं। इस गाइड में पूरा रास्ता छह steps में है। हर तारीख़ और नियम JEECUP की official <em>Information Brochure 2027</em> से लिया गया है, जिसे हमने 3 दिसंबर 2026 को पढ़ा।",
+      },
+      { type: "h2", text: "Polytechnic में admission कैसे लें — 6 steps एक नज़र में" },
+      {
+        type: "table",
+        headers: ["Step", "क्या करना है", "कब (JEECUP 2027)"],
+        rows: [
+          ["1. Eligibility", "10वीं पास, कम से कम 35% अंक; 1 जुलाई 2027 को उम्र कम से कम 14 साल", "अभी जाँच लें"],
+          ["2. Online form", "jeecup.admissions.nic.in पर registration, fee जमा", "1 दिसंबर 2026 – 20 अप्रैल 2027"],
+          ["3. Entrance exam", "Admit card download करके exam दें", "7–15 मई 2027 के बीच"],
+          ["4. Result और rank", "Rank card download करें", "अभी घोषित नहीं"],
+          ["5. Counselling", "Online choice filling, seat allotment, freeze/float", "Result के बाद (पिछले साल June–July)"],
+          ["6. Documents और fees", "Document verification, fee जमा करके seat पक्की करें", "हर round की तय तारीख़ों में"],
+        ],
+        caption: "Result और counselling की 2027 की तारीख़ें JEECUP ने अभी घोषित नहीं की हैं।",
+      },
+      { type: "h2", text: "Step 1: Eligibility — कौन admission ले सकता है?" },
+      {
+        type: "ul",
+        items: [
+          "<strong>पढ़ाई:</strong> Engineering diploma (JEECUP <strong>Group A</strong>) के लिए 10वीं कक्षा कम से कम <strong>35% अंकों</strong> के साथ पास होनी चाहिए। जो students 2027 में 10वीं का exam दे रहे हैं, वे भी अभी form भर सकते हैं।",
+          "<strong>उम्र:</strong> 1 जुलाई 2027 को कम से कम 14 साल — यानी जन्म 1 जुलाई 2013 या उससे पहले हुआ हो।",
+          "<strong>दूसरे राज्य (जैसे Bihar):</strong> UP का domicile ज़रूरी नहीं; ऐसे candidates JEECUP की open/general category में आते हैं। पूरी जानकारी: <a href=\"/admission-from-bihar\">Bihar से admission</a>।",
+          "<strong>12वीं या ITI पास:</strong> JEECUP <strong>Group K (lateral entry)</strong> से सीधे diploma के दूसरे साल में admission ले सकते हैं।",
+        ],
+      },
+      { type: "h2", text: "Step 2: JEECUP 2027 का form भरें" },
+      {
+        type: "p",
+        html:
+          "Form सिर्फ़ <strong>jeecup.admissions.nic.in</strong> पर online भरा जाता है — 1 दिसंबर 2026 से 20 अप्रैल 2027 तक (141 दिन)। Form में अपनी जानकारी, 10वीं के अंक, category, course group और exam के लिए <strong>चार ज़िले</strong> (पसंद के क्रम में) भरने होते हैं।",
+      },
+      {
+        type: "ul",
+        items: [
+          "<strong>Fee:</strong> General/OBC ₹300, SC/ST ₹200 हर application पर — net banking, debit/credit card या UPI से। यह fee किसी भी हालत में वापस नहीं होती।",
+          "<strong>कितने form:</strong> एक candidate ज़्यादा से ज़्यादा तीन applications कर सकता है। Engineering diploma के लिए Group A चुनें।",
+          "<strong>Category ध्यान से भरें:</strong> जो reservation category form में भरेंगे, उसका सही certificate counselling के समय original में दिखाना होगा — वरना reservation का फ़ायदा नहीं मिलेगा।",
+        ],
+      },
+      {
+        type: "p",
+        html:
+          "Screen-by-screen तरीका: <a href=\"/jeecup-registration\">JEECUP registration गाइड</a> और हिंदी में <a href=\"/blog/jeecup-form-kaise-bharein-2026-step-by-step\">JEECUP form कैसे भरें</a>।",
+      },
+      { type: "h2", text: "Step 3: Entrance exam दें" },
+      {
+        type: "p",
+        html:
+          "JEECUP 2027 का exam <strong>7 से 15 मई 2027</strong> के बीच होगा; आपकी तारीख़ और shift बाद में portal पर बताई जाएगी। Admit card portal पर अपना Aadhaar नंबर डालकर download होगा। Group A के paper में 100 सवाल होते हैं, हर सवाल के 4 विकल्प — आधा हिस्सा गणित (Mathematics) का और आधा Physics व Chemistry का, सब 10वीं के स्तर का। Exam center JEECUP तय करता है और बाद में बदला नहीं जाता। Paper का पूरा ढाँचा: <a href=\"/jeecup-exam-pattern\">JEECUP exam pattern</a>।",
+      },
+      { type: "h2", text: "Step 4: Result और rank" },
+      {
+        type: "p",
+        html:
+          "Exam कई shifts में होता है, इसलिए JEECUP अंकों का normalisation करके merit list (rank) बनाता है। Rank पाने के लिए JEECUP के तय न्यूनतम qualifying अंक लाना ज़रूरी है। Result jeecup.admissions.nic.in पर आता है — 2027 के result की तारीख़ अभी घोषित नहीं हुई है। Result के बाद rank card download करके रख लें; counselling इसी rank से होती है।",
+      },
+      { type: "h2", text: "Step 5: Counselling और choice filling" },
+      {
+        type: "p",
+        html:
+          "Counselling के सारे चरण <strong>online</strong> होते हैं। आप portal पर login करके अपनी पसंद के college और branch पसंद के क्रम में भरते हैं। फिर computer आपकी rank और category के हिसाब से आपकी पहली choice से शुरू करके देखता है कि सीट मिल सकती है या नहीं — नहीं, तो अगली choice। पिछले साल (2026) counselling June–July में पाँच rounds में हुई थी।",
+      },
+      {
+        type: "ul",
+        items: [
+          "<strong>ज़्यादा choices भरें:</strong> सिर्फ़ 2–3 बड़े सरकारी colleges भरकर रुक जाना सबसे आम गलती है। अपनी rank के हिसाब से सरकारी और private दोनों तरह के colleges भरें।",
+          "<strong>Freeze या Float:</strong> सीट मिलने पर freeze करें तो वही सीट पक्की; float करें तो अगले round में बेहतर choice का मौका रहता है। समझकर चुनें — <a href=\"/jeecup-counselling\">counselling गाइड</a>।",
+          "<strong>Direct admission नहीं:</strong> Brochure के मुताबिक minority संस्थानों में भी admission सिर्फ़ counselling से होगा; admission का कोई दूसरा तरीका मान्य नहीं। कोई \"direct admission\" या \"management seat\" का वादा करे तो सावधान रहें।",
+        ],
+      },
+      { type: "h2", text: "Step 6: Documents और fees" },
+      {
+        type: "p",
+        html:
+          "सीट मिलने के बाद document verification और fee से सीट पक्की होती है। ये documents (original + 2 self-attested photocopies) पहले से तैयार रखें:",
+      },
+      {
+        type: "ul",
+        items: [
+          "10वीं की marksheet और certificate",
+          "Aadhaar card",
+          "JEECUP form का printout और rank card / allotment letter",
+          "Category certificate (SC/ST/OBC), EWS के लिए income certificate, और UP-quota के लिए domicile — तहसील से बनने में 1–2 हफ़्ते लगते हैं, इसलिए अभी apply करें",
+          "Transfer और character certificate, passport size photos",
+        ],
+      },
+      {
+        type: "p",
+        html:
+          "पूरी checklist: <a href=\"/jeecup-document-verification-checklist\">JEECUP document checklist</a>। <strong>Fees:</strong> सरकारी polytechnic में लगभग ₹12,000–22,000 और AFRC-approved private polytechnic में लगभग ₹25,000–60,000 प्रति साल लगते हैं। BIPE की tuition fee <strong>₹30,150 प्रति साल (2026-27)</strong> है, सभी branches में एक जैसी; 2027-28 की fee AFRC counselling से पहले notify करेगी — <a href=\"/fees\">fees का पूरा breakdown</a>। पात्र SC/ST/OBC/EWS/minority students को UP सरकार की <a href=\"/scholarships\">post-matric scholarship</a> मिल सकती है।",
+      },
+      { type: "h2", text: "Diploma का admission कब होता है? — पूरा calendar" },
+      {
+        type: "table",
+        headers: ["महीना", "क्या होता है"],
+        rows: [
+          ["दिसंबर 2026 – 20 अप्रैल 2027", "JEECUP 2027 का online form"],
+          ["7–15 मई 2027", "Entrance exam"],
+          ["June 2027 (expected)", "Result — पिछले cycle के हिसाब से; official तारीख़ अभी नहीं आई"],
+          ["June–July 2027 (expected)", "Online counselling rounds, seat allotment, document verification"],
+          ["अगस्त 2027 (expected)", "BTEUP calendar के हिसाब से classes शुरू — 2026-27 session 1 अगस्त 2026 को शुरू हुआ था"],
+        ],
+        caption: "\"Expected\" वाली तारीख़ें पिछले साल पर आधारित हैं; पक्की तारीख़ें jeecup.admissions.nic.in पर देखें।",
+      },
+      {
+        type: "p",
+        html:
+          "यानी diploma में admission <strong>साल में एक बार</strong> होता है, और उसकी शुरुआत दिसंबर में form से होती है। जो student अप्रैल की आख़िरी तारीख़ चूक जाता है, उसे अगले साल तक रुकना पड़ सकता है — इसलिए form जल्दी भरें।",
+      },
+      { type: "h2", text: "BIPE Varanasi में admission कैसे लें?" },
+      {
+        type: "p",
+        html:
+          "Banaras Institute of Polytechnic &amp; Engineering (BIPE), Phoolpur, Varanasi — AICTE-approved और BTEUP-affiliated — में admission भी JEECUP counselling से ही होता है। Choice filling में BIPE का institute code <strong>4455</strong> भरें। 2026-27 session की सीटें भर चुकी हैं; अभी की सारी enquiries 2027-28 session के लिए हैं। चार branches में कुल <strong>420 सीटें</strong> हैं:",
+      },
+      {
+        type: "ul",
+        items: [
+          "<a href=\"/courses/civil-engineering\">Civil Engineering</a> — 120 सीटें",
+          "<a href=\"/courses/electrical-engineering\">Electrical Engineering</a> — 120 सीटें",
+          "<a href=\"/courses/mechanical-engineering-production\">Mechanical Engineering (Production)</a> — 120 सीटें",
+          "<a href=\"/courses/computer-science-engineering\">Computer Science &amp; Engineering</a> — 60 सीटें",
+        ],
+      },
+      {
+        type: "p",
+        html:
+          "Google पर BIPE की rating 4.5 stars है (447 reviews) — 30 से ज़्यादा reviews वाले Varanasi polytechnics में सबसे ऊँची (3 दिसंबर 2026 को देखा गया)। सभी Varanasi polytechnics की तुलना: <a href=\"/polytechnic-colleges-in-varanasi\">Varanasi के polytechnic colleges</a>।",
+      },
+      { type: "h2", text: "अक्सर पूछे जाने वाले सवाल (FAQ)" },
+      { type: "h3", text: "Polytechnic me admission kaise le?" },
+      {
+        type: "p",
+        html:
+          "Uttar Pradesh में polytechnic में admission JEECUP से होता है। 10वीं (कम से कम 35% अंक) के बाद JEECUP 2027 का online form 20 अप्रैल 2027 तक jeecup.admissions.nic.in पर भरें, 7–15 मई 2027 के बीच exam दें, फिर result की rank से online counselling में college और branch चुनें। सीट मिलने पर documents verify कराकर fee जमा करें।",
+      },
+      { type: "h3", text: "Diploma ka admission kab hota hai?" },
+      {
+        type: "p",
+        html:
+          "Diploma में admission साल में एक बार होता है। JEECUP 2027 का form 1 दिसंबर 2026 से 20 अप्रैल 2027 तक भरा जा रहा है और exam 7–15 मई 2027 के बीच होगा। पिछले साल के हिसाब से counselling June–July में और classes अगस्त में शुरू होने की उम्मीद है; पक्की तारीख़ें JEECUP घोषित करेगा।",
+      },
+      { type: "h3", text: "क्या polytechnic में बिना exam के direct admission मिलता है?" },
+      {
+        type: "p",
+        html:
+          "नहीं। JEECUP 2027 की brochure के मुताबिक UP के polytechnic संस्थानों में — minority संस्थान भी — admission सिर्फ़ JEECUP counselling से होगा, और admission का कोई दूसरा तरीका मान्य नहीं है। इसलिए JEECUP का form भरना और exam देना ज़रूरी है।",
+      },
+      { type: "h3", text: "Polytechnic admission के लिए 10वीं में कितने नंबर चाहिए?" },
+      {
+        type: "p",
+        html:
+          "Engineering diploma (Group A) के लिए 10वीं में कम से कम 35% अंक चाहिए, और 1 जुलाई 2027 को उम्र कम से कम 14 साल होनी चाहिए। जो students 2027 में 10वीं का exam दे रहे हैं, वे भी अभी JEECUP का form भर सकते हैं। सीट आख़िर में आपकी JEECUP rank से मिलती है।",
+      },
+      { type: "h3", text: "JEECUP form की fee कितनी है?" },
+      {
+        type: "p",
+        html:
+          "JEECUP 2027 की application fee General और OBC के लिए ₹300 और SC/ST के लिए ₹200 प्रति application है। यह fee online — net banking, card या UPI से — जमा होती है और किसी भी हालत में वापस नहीं होती। एक candidate ज़्यादा से ज़्यादा तीन applications कर सकता है।",
+      },
+      { type: "h2", text: "अगला कदम" },
+      {
+        type: "p",
+        html:
+          "JEECUP 2027 का form अभी खुला है — आज ही भरें। BIPE (code 4455) में 2027-28 admission के बारे में कोई भी सवाल हो तो <a href=\"/apply\">enquiry form भरें</a>, या WhatsApp करें <strong>+91-7310077788</strong> पर, या call करें <strong>+91-9415202879</strong> पर। हमारी admission team हिंदी में बात करती है।",
+      },
+    ],
+  },
+  // ─────────────────────────────────────────────────────────────────
   // 2 Dec 2026 · Hindi · SEO audit section 5 ("Diploma kya hota hai" guide)
   // Target: "diploma kya hota hai" (14,800 searches/month, Semrush 29 Nov
   // 2026; BIPE was #13 only by proxy of the polytechnic-kya-hai post).
@@ -289,7 +493,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "पूरी जानकारी: <a href=\"/jeecup\">JEECUP 2027 गाइड</a>, <a href=\"/jeecup-eligibility-criteria\">eligibility</a> और <a href=\"/jeecup-registration\">form भरने के steps</a>।",
+          "Step-by-step: <a href=\"/blog/polytechnic-me-admission-kaise-le\">polytechnic में admission कैसे लें</a>। पूरी जानकारी: <a href=\"/jeecup\">JEECUP 2027 गाइड</a>, <a href=\"/jeecup-eligibility-criteria\">eligibility</a> और <a href=\"/jeecup-registration\">form भरने के steps</a>।",
       },
       { type: "h2", text: "डिप्लोमा की फ़ीस कितनी होती है?" },
       {
@@ -483,7 +687,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "उत्तर प्रदेश में सभी polytechnic संस्थानों में admission <strong>JEECUP</strong> (Joint Entrance Examination Council, UP — Polytechnic) के through होता है। 10वीं पास students Group A के लिए apply करते हैं, exam online (CBT) होता है, और rank के आधार पर counselling में सीट मिलती है। BIPE का institute code <strong>4455</strong> है। JEECUP 2027 का registration 1 दिसंबर 2026 से 20 अप्रैल 2027 तक खुला है और exam 7 से 15 मई 2027 के बीच होगा — official जानकारी <strong>jeecup.admissions.nic.in</strong> पर देखें। पूरी प्रक्रिया — <a href=\"/jeecup\">JEECUP गाइड</a> और <a href=\"/jeecup-counselling\">counselling गाइड</a>।",
+          "उत्तर प्रदेश में सभी polytechnic संस्थानों में admission <strong>JEECUP</strong> (Joint Entrance Examination Council, UP — Polytechnic) के through होता है। 10वीं पास students Group A के लिए apply करते हैं, exam online (CBT) होता है, और rank के आधार पर counselling में सीट मिलती है। BIPE का institute code <strong>4455</strong> है। JEECUP 2027 का registration 1 दिसंबर 2026 से 20 अप्रैल 2027 तक खुला है और exam 7 से 15 मई 2027 के बीच होगा — official जानकारी <strong>jeecup.admissions.nic.in</strong> पर देखें। पूरी प्रक्रिया — <a href=\"/blog/polytechnic-me-admission-kaise-le\">polytechnic में admission कैसे लें (6 steps)</a>, <a href=\"/jeecup\">JEECUP गाइड</a> और <a href=\"/jeecup-counselling\">counselling गाइड</a>।",
       },
       { type: "h2", text: "BIPE Varanasi — घर के पास, सही फ़ैसला" },
       {

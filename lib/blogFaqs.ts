@@ -241,6 +241,7 @@ export const BODY_FAQ_SLUGS: readonly string[] = [
   "polytechnic-me-kaun-si-branch-best-hai-2026",
   "10th-ke-baad-kya-kare-polytechnic-2026",
   "diploma-kya-hota-hai",
+  "polytechnic-me-admission-kaise-le",
 ];
 
 const FAQ_HEADING = /frequently asked questions|अक्सर पूछे जाने वाले/i;
