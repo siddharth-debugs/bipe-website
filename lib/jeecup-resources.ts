@@ -146,23 +146,23 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     eyebrow: "JEECUP 2027 · ONLINE REGISTRATION GUIDE",
     headline: "JEECUP 2027 registration —",
     headlineAccent: "step-by-step from form to fee.",
-    lead: "JEECUP 2027 registration is the route into session 2027-28, and it is open now: the official JEECUP 2027 brochure gives the window as 1 December 2026 to 20 April 2027, with the exam between 7 and 15 May 2027. Apply only on jeecup.admissions.nic.in. This page walks through the full application flow — eligibility, form sections, document upload, fee payment, what to do if you hit errors — based on how the form worked in 2026; the 2027 form follows the same process.",
+    lead: "JEECUP 2027 registration is the route into session 2027-28, and it is open now: the official JEECUP 2027 brochure gives the window as 1 December 2026 to 20 April 2027, with the exam between 7 and 15 May 2027. Apply only on jeecup.admissions.nic.in. This page walks through the full application flow — eligibility, form sections, document upload, fee payment, what to do if you hit errors — checked against the live 2027 form in December 2026.",
     quickStats: [
       { label: "Portal", value: "jeecup.admissions.nic.in", sub: "Official · UPJEE" },
       { label: "2027 window", value: "1 Dec – 20 Apr", sub: "Registration open now · 141 days" },
-      { label: "Fee · General / OBC", value: "₹300", sub: "SC/ST ₹200 · paid online" },
-      { label: "Fee · SC/ST/PH (2026)", value: "₹200", sub: "Same payment methods" },
+      { label: "Fee · General / OBC", value: "₹300", sub: "Per group · plus bank charges" },
+      { label: "Fee · SC / ST", value: "₹200", sub: "Per group · paid online" },
     ],
     steps: [
       {
         n: "01",
         title: "Visit the JEECUP portal and start a new registration",
-        body: "The JEECUP 2027 form is open from 1 December 2026 to 20 April 2027 — go to jeecup.admissions.nic.in. Click the 'New Registration' link. You will enter your name (matching your Class 10 marksheet exactly), date of birth, mobile number, email address, and create a password. Save the application number that the portal generates — you will need it for the admit card download and every subsequent step.",
+        body: "The JEECUP 2027 form is open from 1 December 2026 to 20 April 2027 — go to jeecup.admissions.nic.in and open 'Online Application Form for UPJEE (Polytechnic) 2027'. On the sign-in page, click 'New Candidate Registration'. You will enter your name, father's name, mother's name and date of birth (all matching your Class 10 records exactly), gender, your Aadhaar choice, mobile number and email address, and create a password. An OTP goes to your mobile and email; verify either one and the portal shows your 12-digit Application Number. Save it — you will need it for the admit card download and every subsequent step.",
       },
       {
         n: "02",
         title: "Fill the personal details and academic information",
-        body: "Enter your father's name, mother's name, address, category (General / SC / ST / OBC / EWS / Minority), nationality, domicile state. Then add your Class 10 details: school name, board (UP Board / CBSE / ICSE / others), passing year, total marks, percentage. Lateral-entry candidates (Group K) add their Class 12 / ITI / diploma details too.",
+        body: "Sign in, confirm the consent form, then work through the dashboard. The Application Form asks for nationality, State of Eligibility (UP domicile or not), religion, category (General / OBC / SC / ST / EWS), sub-category and a few yes/no questions (colour blindness, place of residence, minority, APAAR ID). Qualification Details takes your Class 10 record: passing status, passing year, roll number, board, maximum and obtained marks — the portal works out the percentage. Lateral-entry candidates (Group K) enter their Class 12 / ITI details instead. Your address goes in the Contact Detail section.",
       },
       {
         n: "03",
@@ -171,23 +171,23 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
       {
         n: "04",
-        title: "Pick exam centre preferences",
-        body: "JEECUP lets you pick 3 exam-centre preferences. Pick centres realistic for your travel logistics — preferably your home district or a major adjacent district. Eastern UP centres include Varanasi, Jaunpur, Mau, Ghazipur, Azamgarh, Mirzapur, Sonbhadra. Bihar and other out-of-state applicants can choose Patna, Gaya, Bhagalpur, Muzaffarpur.",
+        title: "Pick four exam cities",
+        body: "The 2027 form asks for four examination cities in order of preference, and they must all be different. The JEECUP 2027 brochure says centres are generally in big cities, the Council can allot any district in the state, and an allotted centre is not changed. Pick districts you can reach easily — Eastern UP options on the form include Varanasi (Kashi), Chandauli, Azamgarh and Jaunpur. The exam districts are in Uttar Pradesh, so Bihar applicants also choose UP districts; Chandauli and Varanasi are the closest for families near the Bihar border.",
       },
       {
         n: "05",
-        title: "Upload documents and photograph",
-        body: "Required: passport-size colour photograph (JPG, 15-200 KB, white background, recent), signature (JPG, 15-200 KB), Class 10 marksheet (PDF, under 2 MB). Most rejected applications fail here — verify size, format and clarity before clicking upload. The portal sometimes shows 'upload failed' for files just outside spec.",
+        title: "Upload the photograph and signature",
+        body: "Required: passport-size colour photograph (JPG/JPEG, 15-200 KB, 3.5 × 4.5 cm, white background, recent) and signature (JPG/JPEG, 15-200 KB, 3.5 × 1.5 cm). A live photograph is optional. The 2027 form does not ask you to upload your marksheet — you type its details instead. Most rejected applications fail here — verify size, format and clarity before clicking upload. The portal sometimes shows 'upload failed' for files just outside spec.",
       },
       {
         n: "06",
-        title: "Pay the application fee online",
-        body: "Pay the fee via UPI, debit / credit card, or net banking — in 2026 it was ₹300 (General / OBC) or ₹200 (SC / ST / Physically Handicapped); the 2027 fee will be confirmed in the official notification. Save the payment receipt. If your fee shows 'pending' for more than 24 hours, raise a ticket via the JEECUP helpline — do not pay twice (the portal will record the double payment but refund processing takes weeks).",
+        title: "Preview, then final submit",
+        body: "Open Preview & Final Submit and check every detail one final time — names, date of birth, category, exam group, exam cities, photo and signature. JEECUP's 2027 instructions say you can correct your details until you pay the fee; once the fee is paid, they cannot be edited.",
       },
       {
         n: "07",
-        title: "Lock the form and download the application copy",
-        body: "Review every detail one final time — names, date of birth, category, exam group, centres, document uploads. Once you click 'Final Submit' the form cannot be edited (a correction window opens later for limited fields). Download the application PDF and print 2 copies for your records and for counselling document verification.",
+        title: "Pay the fee and download the confirmation page",
+        body: "Pay online — ₹300 (General / OBC) or ₹200 (SC / ST) per group, plus bank charges — through one of five bank gateways (net banking, UPI, debit or credit card). The payment page expires after 10 minutes. If you pay but no confirmation appears, JEECUP's instructions say that transaction is cancelled and refunded and you must pay again — but check your dashboard first, and don't pay twice if 'Pay Registration Fee' already shows Completed. Then download the Confirmation Page and print 2 copies for your records and for counselling document verification.",
       },
     ],
     checklist: {
@@ -195,10 +195,10 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       heading: "What you'll need before starting the form",
       intro: "Many applications stall because a required document is missing or in the wrong format. Gather these BEFORE you open the registration form:",
       items: [
-        "Class 10 marksheet (PDF, under 2 MB, all pages clearly legible)",
+        "Class 10 marksheet (to copy your roll number, board and marks from — the 2027 form doesn't ask you to upload it)",
         "Aadhaar number (the number itself, no PDF needed for registration — only for counselling)",
-        "Passport-size colour photograph (JPG, 15-200 KB, white background, taken in the last 6 months)",
-        "Signature on white paper (JPG, 15-200 KB, black or blue ink only)",
+        "Passport-size colour photograph (JPG/JPEG, 15-200 KB, 3.5 × 4.5 cm, white background, taken in the last 6 months)",
+        "Signature on white paper (JPG/JPEG, 15-200 KB, 3.5 × 1.5 cm, black or blue ink only)",
         "Caste certificate scan (if claiming SC / ST / OBC reservation) — even if not required at registration, you'll need it within 48 hours of allotment",
         "Income certificate (if claiming EWS or scholarship)",
         "Active mobile number that you control (OTPs go here)",
@@ -213,7 +213,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
       {
         q: "I made an error in my form. Can I correct it?",
-        a: "JEECUP usually opens a correction window for limited fields (name spelling, photograph, signature) approximately 1 week after registration closes. Major fields like date of birth, category, and exam group are typically NOT correctable. Watch the jeecup.admissions.nic.in homepage for the correction-window dates.",
+        a: "Before you pay the fee, yes — sign in and edit the section from your dashboard. JEECUP's 2027 instructions say your details can be changed only until the fee is paid; after payment they cannot be edited. So read the Preview page carefully before paying. If JEECUP announces any later correction facility, it will be on the jeecup.admissions.nic.in homepage.",
       },
       {
         q: "Can I apply for BIPE without sitting JEECUP?",
@@ -221,7 +221,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
       {
         q: "What is the JEECUP application fee?",
-        a: "In the 2026 cycle it was ₹300 for General / OBC / Minority candidates and ₹200 for SC / ST / Physically Handicapped candidates. The JEECUP 2027 fee will be confirmed in the official notification on jeecup.admissions.nic.in. Payable online via UPI, debit / credit card, or net banking. The portal accepts payment in INR only.",
+        a: "For JEECUP 2027 it is ₹300 for General / OBC candidates and ₹200 for SC / ST candidates, per group you apply for, plus bank charges (JEECUP 2027 brochure and portal instructions). Payable online via net banking, UPI, debit or credit card. The portal accepts payment in INR only.",
       },
       {
         q: "I'm a Bihar resident — can I apply via JEECUP for BIPE?",
@@ -233,7 +233,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
     ],
     ctaTitle: "Planning for JEECUP 2027?",
-    ctaBody: "Register your interest in session 2027-28 now — WhatsApp the admissions office or use the BIPE enquiry form, and we'll help with your JEECUP 2027 form once the official dates are out. Session 2026-27 is closed.",
+    ctaBody: "Register your interest in session 2027-28 now — WhatsApp the admissions office or use the BIPE enquiry form, and we'll help with your JEECUP 2027 form, which is open until 20 April 2027. Session 2026-27 is closed.",
   },
 
   // ─────────────────────────────────────────────────────────────────
@@ -271,7 +271,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       {
         n: "02",
         title: "Log in with your application credentials",
-        body: "Enter your application number (the 8-digit number you got at registration) and your password. If you forgot the password, use the 'Forgot Password' link — it sends a reset link to your registered email/mobile.",
+        body: "Enter your application number (the 12-digit number you got at registration) and your password. If you forgot the password, use the 'Forgot Password' link — it sends a reset link to your registered email/mobile.",
       },
       {
         n: "03",
@@ -324,7 +324,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
       {
         q: "My exam centre is far from home — can I change it?",
-        a: "JEECUP does not allow exam-centre changes after the admit card is released. You picked your 3 preferences during registration, and the system allocates based on availability. Plan to travel and stay overnight near the centre the night before. Do NOT skip the exam over distance — it's a 1-year setback to re-apply.",
+        a: "No — the JEECUP 2027 brochure says a centre allotted by the Council will not be changed. You picked four exam cities in order of preference during registration, and the Council can allot any district in the state. Plan to travel and stay overnight near the centre the night before. Do NOT skip the exam over distance — it's a 1-year setback to re-apply.",
       },
       {
         q: "What if I lose my admit card on exam day?",
@@ -781,7 +781,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     lead: "Most JEECUP 2027 issues — payment failures, admit-card download errors, result-portal crashes, allotment confusion — resolve via the official JEECUP helpline. This page lists the verified contact channels, expected response times, and an honest assessment of when to call which channel. BIPE counsellor support is also listed at the bottom for issues that need institute-side help.",
     quickStats: [
       { label: "Official portal", value: "jeecup.admissions.nic.in", sub: "All official notices" },
-      { label: "Helpline hours", value: "Mon-Sat · 10am-5pm", sub: "Closed Sundays + holidays" },
+      { label: "Helpline hours", value: "10am-5pm · working days", sub: "As listed on the 2027 portal" },
       { label: "Response time", value: "Same day for portal issues", sub: "Slower for fee/marks disputes" },
       { label: "BIPE counsellor", value: "+91-9415202879 · call · +91-7310077788 · WhatsApp", sub: "EN / हिंदी" },
     ],
@@ -789,9 +789,11 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       eyebrow: "Official JEECUP helpline channels",
       heading: "Direct contacts (verified)",
       items: [
-        { label: "Official portal banner", value: "jeecup.admissions.nic.in (helpline number changes annually — always verify on the homepage banner at result time)", href: "https://jeecup.admissions.nic.in" },
-        { label: "Official email (general)", value: "Contact via the 'Help / Contact' form on the JEECUP portal — direct email IDs are published per cycle" },
-        { label: "Office address", value: "Joint Entrance Examination Council (UP), Director's Office at the Board of Technical Education building, Lucknow" },
+        { label: "JEECUP helpline (2027 portal)", value: "0522-2630106, 2630667, 2630695, 2636589 · 10am-5pm on working days", href: "tel:+915222630106" },
+        { label: "JEECUP helpline email", value: "jeecuphelp@gmail.com", href: "mailto:jeecuphelp@gmail.com" },
+        { label: "Written queries (after you register)", value: "Query Redressal System → 'Submit Your Query' inside your JEECUP login" },
+        { label: "Official portal", value: "jeecup.admissions.nic.in — notices, the application form and your login", href: "https://jeecup.admissions.nic.in" },
+        { label: "Office address", value: "The Secretary, Joint Entrance Examination Council, Uttar Pradesh, 1 Guru Govind Singh Marg, Charbagh, Lucknow 226001" },
         { label: "BIPE counsellor (institute-side issues)", value: "+91-9415202879 (call) · +91-7310077788 (WhatsApp) · EN / हिंदी", href: "https://wa.me/917310077788" },
         { label: "BIPE email (admissions support)", value: "info@bipe.ac.in", href: "mailto:info@bipe.ac.in" },
       ],
@@ -804,13 +806,13 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
       {
         n: "02",
-        title: "Use the portal's 'Contact / Help' form for written issues",
-        body: "Better than phone for issues that need investigation (payment not credited, marks mismatch, certificate validation). Submit with your application number, the specific issue, screenshots if possible. Response typically same-day to 48 hours.",
+        title: "Use 'Submit Your Query' inside your login for written issues",
+        body: "Once you've registered, the Query Redressal System in your JEECUP login ('Submit Your Query', then 'View Query Status') is better than phone for issues that need investigation (payment not credited, marks mismatch, certificate validation). Include your application number, the specific issue and screenshots if possible.",
       },
       {
         n: "03",
-        title: "Call the helpline number listed on the portal homepage",
-        body: "The official helpline number is published on jeecup.admissions.nic.in homepage during the live cycle (registration, admit-card, result, counselling). It changes year to year — always verify, don't rely on old numbers from third-party sites. Mon-Sat 10am-5pm, IST.",
+        title: "Call the JEECUP helpline",
+        body: "The 2027 portal lists 0522-2630106, 2630667, 2630695 and 2636589, from 10am to 5pm on working days, and the email jeecuphelp@gmail.com. Numbers can change between cycles — if one doesn't connect, check the instructions on jeecup.admissions.nic.in, and don't rely on old numbers from third-party sites.",
       },
       {
         n: "04",
@@ -826,15 +828,15 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
     faqs: [
       {
         q: "What is the official JEECUP helpline number?",
-        a: "The official JEECUP helpline number is published on jeecup.admissions.nic.in homepage during each live cycle (registration, admit-card, result, counselling). It changes year to year. Always verify the current number from the official portal banner — do NOT use numbers from third-party aggregator sites, as those are often outdated or fraudulent.",
+        a: "For JEECUP 2027 the portal lists 0522-2630106, 2630667, 2630695 and 2636589 (10am to 5pm on working days) and the email jeecuphelp@gmail.com. The numbers can change between cycles, so if one doesn't work, check the official portal — do NOT use numbers from third-party aggregator sites, as those are often outdated or fraudulent.",
       },
       {
         q: "JEECUP didn't credit my fee payment — what do I do?",
-        a: "Wait 24 hours first (banking delays are common). After 24 hours: log in to the JEECUP portal, go to 'Payment Status' → if it shows 'Pending', raise a ticket via the Help form. Include your payment transaction number, bank, date, amount. JEECUP usually reconciles within 5-7 working days. Do NOT pay twice — the second payment will be flagged and refunds take weeks.",
+        a: "First sign in and look at your dashboard: if 'Pay Registration Fee' shows Completed, the payment went through, so download your Confirmation Page and do not pay again. If you paid but no confirmation page was generated, JEECUP's 2027 instructions say that transaction is cancelled, the money is refunded to your account, and you have to pay again until the confirmation page appears. For anything still unresolved, use 'Submit Your Query' in your login with your transaction number, bank, date and amount, or call the helpline.",
       },
       {
         q: "I can't log in to the JEECUP portal — what should I try?",
-        a: "Standard fixes: clear browser cache, try a different browser (Chrome works most reliably with JEECUP), check if your application number is correct (8 digits), reset password via the 'Forgot Password' link. If none work, the portal may be under maintenance — try after 2 hours. If the issue persists, contact the helpline.",
+        a: "Standard fixes: clear browser cache, try a different browser (Chrome works most reliably with JEECUP), check if your application number is correct (12 digits on the 2027 portal), reset password via the 'Forgot Password' link. If none work, the portal may be under maintenance — try after 2 hours. If the issue persists, contact the helpline.",
       },
       {
         q: "I missed a counselling round deadline — can BIPE help?",

@@ -713,7 +713,7 @@ export default function Page() {
                 href: "/blog/how-to-fill-jeecup-2026-application-form-step-by-step",
                 eyebrow: "Application form",
                 title: "How to fill the JEECUP 2027 application form",
-                body: "Screenshot-by-screenshot walkthrough of the 2026 portal, registration to fee payment — the 2027 form usually follows the same steps.",
+                body: "Screenshot-by-screenshot walkthrough of the live 2027 portal, from registration to the confirmation page.",
               },
               {
                 href: "/jeecup",

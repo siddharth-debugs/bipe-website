@@ -1304,11 +1304,15 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Admission · Hinglish",
     date: "27 May 2026",
     publishedISO: "2026-05-27",
-    readTime: "9 min read",
+    readTime: "11 min read",
     excerpt:
-      "JEECUP 2027 form (1 December 2026 se 20 April 2027 tak khula) bharna confusing lagta hai? Step-by-step Hinglish guide — registration kaise karein, kaun se documents chahiye, fee kaise pay karein, common errors aur unka fix। Parents ke liye bhi readable।",
+      "JEECUP 2027 form (1 December 2026 se 20 April 2027 tak khula) bharna confusing lagta hai? Step-by-step Hinglish guide, 2027 portal ke screenshots ke saath — registration kaise karein, kaun se documents chahiye, fee kaise pay karein, common errors aur unka fix। Parents ke liye bhi readable।",
     // 2 Dec 2026 · shortened to ≤60/≤160
     // 3 Dec 2026 · rolled to JEECUP 2027 (dates as in lib/admissionSeason.ts)
+    // 4 Dec 2026 · 2027 portal screenshots added (same set as the English
+    // post) and the steps corrected to the 2027 form: OTP on mobile OR email,
+    // 12-digit application number, 4 exam cities in UP, no marksheet upload,
+    // final submit before the fee, edits only until the fee is paid
     metaTitle:
       "JEECUP form kaise bharein 2027 · Step-by-step Guide | BIPE",
     metaDescription:
@@ -1322,9 +1326,9 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "callout",
-        title: "Yeh steps 2026 ke portal ke hain",
+        title: "Screenshots 2027 ke portal ke hain",
         html:
-          "Neeche ke steps 2026 ke portal ke hisaab se likhe gaye the — 2027 ke portal ke screenshots add kiye jaayenge। Jab tak official notice kuch alag na kahe, 2027 mein bhi yahi flow maan kar chalein; phir bhi koi bhi badlaav <strong>jeecup.admissions.nic.in</strong> par hi check karein।",
+          "Neeche ke saare screenshots JEECUP 2027 ke portal ke hain (December 2026 mein liye gaye), aur form bharne wale student ki personal details chhupa di gayi hain। Agar koi screen aapko alag dikhe, to <strong>jeecup.admissions.nic.in</strong> par jo dikhe wahi sahi maanein।",
       },
       {
         type: "p",
@@ -1341,11 +1345,11 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "ul",
         items: [
-          "<strong>Class 10 marksheet</strong> · PDF format, under 2 MB, clear scan। Sabhi pages legible hone chahiye।",
+          "<strong>Class 10 marksheet</strong> · roll number, board, passing year aur marks isi se bharne hain। 2027 ke form mein marksheet upload nahi hoti — sirf details type karni hain।",
           "<strong>Aadhaar number</strong> · 12 digits, yaad rakho ya likh ke रखो। Aadhaar PDF abhi nahi chahiye, sirf number।",
-          "<strong>Passport-size photograph</strong> · JPG format, 15-200 KB, white background, last 6 months ka clicked। Selfie nahi chalega — proper studio photo।",
-          "<strong>Signature</strong> · White paper par black ya blue ink se sign karein, scan karein, JPG (15-200 KB)।",
-          "<strong>Caste certificate scan</strong> (अगर SC/ST/OBC reservation claim करना hai)।",
+          "<strong>Passport-size photograph</strong> · JPG/JPEG, 15-200 KB, size 3.5 cm × 4.5 cm, white background, last 6 months ka clicked। Selfie nahi chalega — proper studio photo।",
+          "<strong>Signature</strong> · White paper par black ya blue ink se sign karein, scan karein, JPG/JPEG (15-200 KB, size 3.5 cm × 1.5 cm)।",
+          "<strong>Caste certificate</strong> (अगर SC/ST/OBC reservation claim करना hai) · form mein upload nahi hota, lekin counselling ke time original dikhana padta hai।",
           "<strong>Income certificate</strong> (अगर EWS ya scholarship claim करना hai)।",
           "<strong>Active mobile number</strong> · jisme OTP receive ho sakte hain।",
           "<strong>Email address</strong> · permanent wala, kyunki future notifications yahaan aayenge।",
@@ -1363,12 +1367,41 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "Visit <strong>jeecup.admissions.nic.in</strong>। Homepage par \"New Registration\" link click karein।",
+          "<strong>jeecup.admissions.nic.in</strong> par \"Online Application Form for UPJEE (Polytechnic) 2027\" link kholein। Sign-in page khulega — pehli baar form bhar rahe hain to neeche blue <strong>New Candidate Registration</strong> button dabayein। Phir instructions padhkar \"I Agree\" → \"Proceed to Application\", aur consent form par saari rows tick karke \"Agree\"।",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/01-sign-in.jpg",
+        alt: "JEECUP 2027 sign-in page — neeche New Candidate Registration button",
+        caption: "Pehli baar: New Candidate Registration। Baad mein isi page par Application Number aur password se login karna hai।",
       },
       {
         type: "p",
         html:
-          "Naye registration form mein aapko bharna hai: name (Class 10 marksheet se EXACT same spelling), date of birth, father's name, mobile number, email, password create karna। Submit karne par system aapko ek <strong>8-digit application number</strong> generate karega। Yeh number pure cycle ke liye aapki पहचान hai — likh ke rakho, screenshot lo, email mein bhi receive होगा। Bina application number ke aap form ka next step nahi kar सकते।",
+          "Registration form mein bharna hai: name, father's name, mother's name, date of birth (Class 10 marksheet se EXACT same spelling — brochure yahi kehta hai), gender, Aadhaar wala option, mobile number, email aur password। Submit ke baad review page aata hai — kuch galat ho to EDIT karke abhi theek karein।",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/04-registration-form.jpg",
+        alt: "JEECUP 2027 registration form — personal details, Aadhaar option, mobile, email, password",
+        caption: "Is aur aage ke saare screenshots mein student ki personal details chhupa di gayi hain।",
+      },
+      {
+        type: "p",
+        html:
+          "Iske baad OTP aata hai — mobile aur email dono par। Dono mein se <strong>koi ek</strong> OTP daal kar \"Verify &amp; Final Submit\" karein। Verify hote hi portal aapka <strong>Application Number</strong> dikhata hai (2027 portal par 12 digit ka)। Yeh number pure cycle ke liye aapki पहचान hai — likh ke rakho, screenshot lo, kisi ke saath share mat karo। Bina application number ke aap form ka next step nahi kar सकते।",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/06-otp-verification.jpg",
+        alt: "JEECUP 2027 OTP verification — mobile OTP ya email OTP, aur security pin",
+        caption: "Mobile OTP YA email OTP — dono zaroori nahi, ek kaafi hai।",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/07-application-number.jpg",
+        alt: "JEECUP 2027 — account ban gaya, Application Number chhupaya hua",
+        caption: "\"Click Here to Login\" dabakar Application Number, password aur security pin se login karein।",
       },
       {
         type: "callout",
@@ -1381,12 +1414,29 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "Login karke aap personal information section khol रहे hain। Bharna hai: father's name + mother's name, address (with PIN code), category (General / SC / ST / OBC / EWS), nationality, domicile state (UP residents UP pickem, Bihar / other state residents apne state)।",
+          "Pehle login par consent form dobara aata hai (11 nayi rows ke saath) — \"Check All\" karke \"Agree\"। Phir dashboard khulta hai jismein yeh sections hain: Application Form, Apply for Section, Qualification Details, Contact Detail, Exam Center Details, Upload Documents/Images, Final Submit aur Pay Registration Fee। Ek-ek karke bharte jaayein — har section ke baad \"Save &amp; Next\"।",
       },
       {
         type: "p",
         html:
-          "Phir Class 10 section · school name, board (UP Board / CBSE / ICSE / state board), passing year, total marks, percentage। Yeh sab marksheet se directly copy karein — koi calculation mat karo, marksheet jo bolता hai vahi likhain।",
+          "<strong>Application Form</strong> mein bharna hai: nationality, State of Eligibility (UP ke residents \"Domicile of U.P.\" chunenge; Bihar ya doosre state ke students UP domicile nahi chunenge — unke liye open / general category ke rules lagte hain), religion, category (General / OBC / SC / ST / EWS), sub-category, aur kuch haan / na sawaal — colour blind, rural / urban, minority, APAAR ID।",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/10-application-form.jpg",
+        alt: "JEECUP 2027 Application Form — nationality, state of eligibility, religion, category, sub category, other information",
+        caption: "Category wahi chunein jo aapke certificate par hai — counselling par original certificate dikhana padta hai।",
+      },
+      {
+        type: "p",
+        html:
+          "<strong>Qualification Details</strong> mein Class 10 · passing status (pass, ya 2027 mein appear), passing year, roll number, board, result mode, maximum marks aur obtained marks। Percentage portal khud nikalta hai। Yeh sab marksheet se directly copy karein — koi calculation mat karo, marksheet jo bolता hai vahi likhain। Address aur PIN code <strong>Contact Detail</strong> section mein jaata hai।",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/12-qualification-details.jpg",
+        alt: "JEECUP 2027 Qualification Details — passing status, passing year, roll number, board, marks",
+        caption: "Is applicant ne lateral entry group chuna tha, isliye Intermediate/ITI dikh raha hai। Group A wale students yahi section Class 10 ke details se bharte hain।",
       },
 
       { type: "h2", text: "Step 3 · Group A choose karein (BIPE ke liye)" },
@@ -1398,32 +1448,49 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "Doosre groups (B, C, D, E, F, G, H, I, K, L) different programmes ke liye hain — Pharmacy, Lateral Entry (post-ITI), PG Diploma, etc.। <strong>Galat group select karne pa, aapko poorा form re-fill karna padega</strong> aur extra fee bhi deni padेगी। Group selection se पहले double-check karein।",
+          "Doosre groups (B, C, D, E, F, G, H, I, K, L) different programmes ke liye hain — Pharmacy, Lateral Entry (post-ITI), PG Diploma, etc.। <strong>Fee bharne ke baad group badla nahi ja sakta</strong> — JEECUP ke 2027 instructions ke mutabiq payment ke baad details edit nahi hoti। Group selection se पहले double-check karein।",
+      },
+      {
+        type: "p",
+        html:
+          "Form mein yeh <strong>Apply for Section</strong> page par hota hai — teen lines: Group A, Group B to K, aur Group E1/E2। BIPE ke liye pehli line mein Group A chunein। Ek candidate zyada se zyada 3 groups mein apply kar sakta hai, aur fee har group ki alag lagti hai (₹300, SC/ST ₹200)।",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/11-apply-for-section.jpg",
+        alt: "JEECUP 2027 Apply for Section — Group A, Group B to K, Group E1/E2 aur fee",
+        caption: "Is example mein applicant ne Group K4 (lateral entry) chuna tha। BIPE ke 3-year diploma ke liye pehli line mein Group A chunein।",
       },
 
-      { type: "h2", text: "Step 4 · Exam Centre Preference (3 centres)" },
+      { type: "h2", text: "Step 4 · Exam City Preference (4 cities)" },
       {
         type: "p",
         html:
-          "JEECUP aapko 3 exam centre preferences pickने देता है। System aapko inhi mein se ek allocate करta hai (pehli preference अधिकतर milती hai)। Realistic choice karें — apne home district ya nearest major district pickein।",
+          "JEECUP 2027 mein aapko <strong>4 exam cities</strong> (janpad) preference order mein chunni hoti hain, aur portal kehta hai ki chaaron alag honi chahiye। Brochure ke mutabiq centre aam taur par bade shehron mein hote hain, Parishad pradesh ke kisi bhi janpad mein centre de sakti hai, aur allot hone ke baad centre badla nahi jaata। Realistic choice karें — apna home district ya sabse paas ke districts।",
       },
       {
         type: "p",
         html:
-          "Eastern UP students ke liye common centres: Varanasi, Jaunpur, Mau, Ghazipur, Azamgarh, Mirzapur, Sonbhadra। Bihar applicants Patna, Gaya, Bhagalpur, Muzaffarpur pick kar sakte hain (kisi bhi state se allowed)।",
+          "Varanasi ke aas-paas ke students ke liye — jaise is screenshot mein: Varanasi, Chandauli, Azamgarh, Jaunpur। Bihar ke applicants ke liye bhi exam centre UP ke janpadon mein hi hote hain, isliye Bihar border ke paas wale UP districts chunein — jaise Chandauli ya Varanasi।",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/14-exam-centres.jpg",
+        alt: "JEECUP 2027 Exam Center Details — chaar examination city choices",
+        caption: "Chaaron cities alag honi chahiye — yeh portal ka apna instruction hai।",
       },
       {
         type: "callout",
         title: "Tip",
         html:
-          "Apne home district ka centre <strong>pehli preference</strong> rakhें। Doosri preference apne school ke paas wala major district। Teesri preference ek bigger city (like Lucknow ya Allahabad) as a safety। Sab teen kaheen 200 km ke andar hone chahiye — overnight travel kissi ke liye nahi karna padega।",
+          "Apne home district ko <strong>pehli preference</strong> rakhें, phir uske sabse paas ke teen districts। Agar aap ek se zyada group mein apply kar rahe hain, to brochure kehta hai ki sab groups ke liye same ya paas ke districts chunein — alag-alag centre milne par wahan pahunchne ki zimmedari aapki hogi।",
       },
 
-      { type: "h2", text: "Step 5 · Photo + Signature + Marksheet Upload" },
+      { type: "h2", text: "Step 5 · Photo + Signature Upload" },
       {
         type: "p",
         html:
-          "Yahi step pe sabse zyada applications fail hoti hain। File size aur format strictly enforce hain। Reject hone ke common reasons:",
+          "2027 ke form mein teen upload slot hain: <strong>Photograph</strong> (zaroori), <strong>Signature</strong> (zaroori) aur <strong>Live Photograph</strong> (optional)। Marksheet upload nahi hoti — marks aap Step 2 mein type kar chuke hain। Yahi step pe sabse zyada applications fail hoti hain। File size aur format strictly enforce hain। Reject hone ke common reasons:",
       },
       {
         type: "ul",
@@ -1432,37 +1499,59 @@ export const BLOG_POSTS: BlogPost[] = [
           "<strong>Photo</strong> mein white background nahi hai (gali ya car mein liya photo reject)।",
           "<strong>Photo</strong> mein face clearly visible nahi (cap, sunglasses, side-pose — sab reject)।",
           "<strong>Signature</strong> file > 200 KB · ya < 15 KB · ya pen color लाल / hara (sirf black / blue accept)।",
-          "<strong>Class 10 marksheet</strong> file > 2 MB · ya kuch pages cut hain (sabhi pages should be visible)।",
         ],
       },
       {
         type: "p",
         html:
-          "Upload karne se पहले: photo aur signature ko mobile app (like \"Photo Resizer\") se compress karein 15-200 KB ki range mein। Marksheet PDF ko \"Smallpdf\" jaise tools se compress karein 1.5 MB ke under। Aaram se accept hoga।",
+          "Upload karne se पहले: photo aur signature ko mobile app (like \"Photo Resizer\") se compress karein 15-200 KB ki range mein। Upload ke baad \"Click Here For View\" se check karein, galat ho to \"Remove &amp; Re-Upload\"। Sab ho jaaye to \"Upload Finally &amp; Next\"।",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/15-upload-documents.jpg",
+        alt: "JEECUP 2027 Upload Documents/Images — photograph, signature, live photograph (phone par)",
+        caption: "Yeh step phone par kiya gaya tha — form mobile par bhi chalta hai।",
       },
 
-      { type: "h2", text: "Step 6 · Fee Payment" },
+      { type: "h2", text: "Step 6 · Preview + Final Submit" },
       {
         type: "p",
         html:
-          "JEECUP 2027 application fee · ₹300 (General / OBC) ya ₹200 (SC / ST), har form ke liye। Online payment hota hai — UPI, debit card, credit card, ya net banking se।",
+          "Sab sections bharne ke baad \"Preview &amp; Final Submit\" — har detail double-check karें। Naam, DOB, category, group, exam cities, photo aur signature। Kuch galat hai? Abhi theek ho sakta hai। Agar सब sahi hai — \"Final Submit\"।",
       },
       {
         type: "p",
         html:
-          "Payment ke baad aapko ek confirmation receipt milti hai। Yeh save karein! Agar 24 hours mein aapka fee status \"Pending\" rahta hai — JEECUP helpline pe ticket raise karein। Doosri baar payment <strong>MAT karein</strong> — system both payments record karega aur refund ka process weeks le sakता hai।",
+          "<strong>Fee bharne ke baad details edit nahi ho sakti</strong> — JEECUP ke 2027 instructions saaf kehte hain ki badlaav sirf fee payment se pehle tak ho sakta hai। Isliye preview dhyaan se padhein, phir hi pay karein।",
       },
 
-      { type: "h2", text: "Step 7 · Final Submit + Download" },
+      { type: "h2", text: "Step 7 · Fee Payment + Confirmation Page" },
       {
         type: "p",
         html:
-          "Sab steps complete hone ke baad \"Preview Application\" — har detail double-check karें। Naam, DOB, category, group, centres, document uploads। Kuch galat hai? Edit option अभी available hai। Agar सब sahi hai — \"Final Submit\"।",
+          "JEECUP 2027 application fee · ₹300 (General / OBC) ya ₹200 (SC / ST), har group ke liye, plus bank charges। Payment page par paanch bank gateway milte hain — SBIePay, ICICI, Bank of Baroda, Union Bank aur Indian Bank (UPI ke liye last teen mein se koi chunein)। Payment request <strong>10 minute</strong> mein expire ho jaati hai, isliye card ya UPI app pehle se ready rakhein।",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/16-fee-payment.jpg",
+        alt: "JEECUP 2027 Registration Fee page — paanch bank payment gateways",
+        caption: "Gateway chunkar \"Proceed for payment\" dabayein।",
       },
       {
         type: "p",
         html:
-          "<strong>Final Submit ke baad form edit nahi ho sakta</strong> (correction window baad mein khulta hai but sirf limited fields ke liye)। Application PDF download karें, 2 copies print karें — ek family ke liye, ek counselling ke time के liye।",
+          "Payment ho jaane par \"Your transaction has been completed successfully\" aata hai — transaction number note kar lein। Agar paisa kat gaya lekin confirmation nahi aaya, to JEECUP ke instructions ke mutabiq woh transaction cancel hokar paisa aapke account mein wapas aata hai aur aapko dobara pay karna hota hai। Lekin dobara pay karne se pehle dashboard dekhein — agar \"Pay Registration Fee\" par <strong>Completed</strong> likha hai, to doosri baar payment <strong>MAT karein</strong>।",
+      },
+      {
+        type: "p",
+        html:
+          "Aakhir mein dashboard par saare sections \"Completed\" dikhenge। <strong>Download Confirmation Page</strong> dabakar confirmation page save karें, 2 copies print karें — ek family ke liye, ek counselling ke time के liye।",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/18-confirmation-page.jpg",
+        alt: "JEECUP 2027 dashboard — saare sections Completed, Download Confirmation Page button",
+        caption: "Poora bhara hua JEECUP 2027 form aisa dikhta hai।",
       },
 
       { type: "h2", text: "Common errors · Top 5 reasons applications fail" },
@@ -1471,7 +1560,7 @@ export const BLOG_POSTS: BlogPost[] = [
         items: [
           "<strong>Name mismatch</strong> · form mein \"Anil Kumar\", marksheet mein \"Anil Kumar Singh\" — counselling pe reject hota hai। Marksheet ke exact name use karें।",
           "<strong>Wrong group selected</strong> · BIPE Class 10-pass diploma ke liye <strong>Group A</strong> hai, doosre groups nahi। Galat group = whole form waste।",
-          "<strong>Document upload format / size</strong> · sabse common reason। JPG aur PDF strictly enforce, sizes strictly enforce।",
+          "<strong>Photo / signature format ya size</strong> · sabse common reason। Sirf JPG/JPEG, 15-200 KB — strictly enforce hota hai।",
           "<strong>Category certificate older than 3 years</strong> · agar SC/ST/OBC claim kar रहे hain aur certificate 3 saal se purana hai — naya banवaayein।",
           "<strong>Email / mobile number inactive</strong> · OTPs yahaan aate hain। Agar inactive — aapne form fill कर liya lekin login nahi kar sakte।",
         ],
@@ -1806,12 +1895,14 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Admission · JEECUP",
     date: "19 May 2026",
     publishedISO: "2026-05-19",
-    readTime: "11 min read",
+    readTime: "14 min read",
     excerpt:
-      "A step-by-step walkthrough of the JEECUP 2027 application form, open until 20 April 2027 — sign-in, instructions, DPDP consent, personal details, qualification, document uploads, preview and fee payment, with screenshots from the 2026 edition of the bilingual EN/Hindi portal. Written for first-generation engineering families in Eastern UP.",
+      "A step-by-step walkthrough of the JEECUP 2027 application form, open until 20 April 2027 — registration, DPDP consent, OTP verification, the application sections, photo and signature upload, fee payment and the confirmation page, with screenshots from the live 2027 portal. Written for first-generation engineering families in Eastern UP.",
     // 2 Dec 2026 · shortened to ≤60/≤160
-    // 3 Dec 2026 · rolled to JEECUP 2027 (dates as in lib/admissionSeason.ts);
-    // the screenshots are still the 2026 portal's, and the post says so
+    // 3 Dec 2026 · rolled to JEECUP 2027 (dates as in lib/admissionSeason.ts)
+    // 4 Dec 2026 · screenshots replaced with the 2027 portal's (an application
+    // the BIPE office completed on 4 Dec; personal details covered, see
+    // public/jeecup-2027/) and the steps rewritten to the 2027 flow
     metaTitle:
       "JEECUP 2027 application form — step-by-step guide | BIPE",
     metaDescription:
@@ -1820,226 +1911,276 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "callout",
         title: "The JEECUP 2027 form is open",
-        html: "The JEECUP 2027 application form is open on <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> from 1 December 2026 to 20 April 2027. The exam for all groups will be held between 7 and 15 May 2027, with shifts announced later on the portal. The application fee is ₹300 (SC/ST ₹200). Result and counselling dates have not been announced yet. <strong>About the screenshots:</strong> the screen-by-screen steps below were recorded on the 2026 portal, and 2027 screenshots will be added — expect the same flow on the 2027 portal unless the official notice says otherwise.",
+        html: "The JEECUP 2027 application form is open on <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> from 1 December 2026 to 20 April 2027. The exam for all groups will be held between 7 and 15 May 2027, with shifts announced later on the portal. The application fee is ₹300 per group (SC/ST ₹200). Result and counselling dates have not been announced yet. The screenshots below are from the 2027 portal, taken in December 2026, with the applicant's personal details hidden.",
       },
       {
         type: "p",
-        html: "The JEECUP 2027 application form (the UPJEE Polytechnic exam, conducted by the Joint Entrance Examination Council (Polytechnic), Uttar Pradesh) is the single gateway into BIPE — and into every BTEUP-affiliated polytechnic across UP. The portal is bilingual (English / Hindi), reasonably structured, and free to use — but the volume of consent forms, eligibility checks, document specs and verification steps catches families off guard every year. This post walks through the application from sign-in to fee payment with screenshots from the 2026 cycle, so you know exactly what each screen expects before you start.",
+        html: "The JEECUP 2027 application form (the UPJEE Polytechnic exam, conducted by the Joint Entrance Examination Council (Polytechnic), Uttar Pradesh) is the single gateway into BIPE — and into every BTEUP-affiliated polytechnic across UP. The portal is bilingual (English / Hindi), reasonably structured, and free to use — but the volume of consent forms, eligibility checks, document specs and verification steps catches families off guard every year. This post walks through the application from registration to the confirmation page with screenshots from the 2027 portal, so you know exactly what each screen expects before you start.",
       },
       {
         type: "callout",
         title: "Scope of this guide",
-        html: "This guide covers the <strong>application form</strong> stage of JEECUP 2027, for session 2027-28 — sign-in through fee payment. It does NOT cover choice-filling (where you add BIPE's institute code <strong>4455</strong>), seat allotment, or reporting at the institute — those happen in a separate counselling cycle <em>after</em> the JEECUP exam results are declared. For that flow, see <a href=\"/jeecup\">/jeecup</a>. Screenshots below are from the JEECUP 2026 portal; the exact button labels and field order may change year to year — always cross-check against <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> for the current cycle.",
+        html: "This guide covers the <strong>application form</strong> stage of JEECUP 2027, for session 2027-28 — sign-in through fee payment. It does NOT cover choice-filling (where you add BIPE's institute code <strong>4455</strong>), seat allotment, or reporting at the institute — those happen in a separate counselling cycle <em>after</em> the JEECUP exam results are declared. For that flow, see <a href=\"/jeecup\">/jeecup</a>. Screenshots below are from the JEECUP 2027 portal, taken in December 2026. The portal can still change a label during the cycle, so if a screen looks different, go by what <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> shows.",
       },
       { type: "h2", text: "What you need before you start" },
       {
         type: "ul",
         items: [
-          "<strong>Active mobile number and email</strong> — both will be OTP-verified, so the candidate or a parent must have them open during application.",
-          "<strong>Aadhaar card</strong> — number ready (you'll have an option to consent to its use or decline; declining adds a manual identity-verification step).",
-          "<strong>Class 10 marksheet</strong> — passing status, year, board, roll number, maximum and obtained marks, percentage.",
+          "<strong>Active mobile number and email</strong> — an OTP goes to both during registration, and you must verify at least one. Use the student's or a parent's own number and email: JEECUP sends its notices there until counselling ends.",
+          "<strong>Aadhaar card</strong> — number ready. The form lets you share it, say your Aadhaar details differ from the form, or decline.",
+          "<strong>Class 10 marksheet</strong> — passing status, year, board, roll number, maximum and obtained marks. You type these in; the 2027 form doesn't ask you to upload the marksheet.",
           "<strong>Identity document</strong> — Aadhaar / PAN / Voter ID / Ration Card (one of).",
-          "<strong>Recent passport photograph and signature</strong> — JPG format, 15–200 KB each, plus a fresh live photograph (10–500 KB) taken at the time of application.",
-          "<strong>Examination fee</strong> — Rs. 300 for General/OBC, Rs. 200 for SC/ST (per form), plus bank charges. Online payment only.",
-          "<strong>Category certificate</strong> — only if applying under SC/ST/OBC/EWS. Original at the tehsildar / SDM office.",
+          "<strong>Recent passport photograph and signature</strong> — JPG/JPEG, more than 15 KB and less than 200 KB each; the photo 3.5 × 4.5 cm and the signature 3.5 × 1.5 cm. A live photograph is optional.",
+          "<strong>Examination fee</strong> — Rs. 300 for General/OBC, Rs. 200 for SC/ST, per group, plus bank charges. Online only: net banking, UPI, debit or credit card.",
+          "<strong>Category certificate</strong> — only if applying under SC/ST/OBC/EWS. You don't upload it in the form, but you must show the original at counselling.",
         ],
       },
-      { type: "h2", text: "Step 1 — Open the portal and choose Fresh Candidate Registration" },
+      { type: "h2", text: "Step 1 — Open the 2027 form and choose New Candidate Registration" },
       {
         type: "p",
-        html: "The portal at <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> opens to a sign-in page for already-registered candidates. First-time applicants scroll to the bottom and click the orange <strong>Fresh Candidate Registration</strong> button.",
+        html: "On <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a>, open the link <strong>Online Application Form for UPJEE (Polytechnic) 2027</strong>. It leads to the <strong>Registered Candidates Sign-In</strong> page. First-time applicants skip the sign-in boxes and click the blue <strong>New Candidate Registration</strong> button at the bottom.",
       },
       {
         type: "image",
-        src: "/jeecup-2026/01-sign-in.png",
-        alt: "JEECUP 2026 sign-in page with the Fresh Candidate Registration option at the bottom",
-        caption: "The right rail lists important security instructions — password confidentiality, OTP rules, session timeouts. Read them before you start.",
+        src: "/jeecup-2027/01-sign-in.jpg",
+        alt: "JEECUP 2027 Registered Candidates Sign-In page with the New Candidate Registration button at the bottom",
+        caption: "You'll come back to this page later to sign in with your Application Number and password. The first time, use New Candidate Registration.",
       },
-      { type: "h2", text: "Step 2 — Read the Instructions and the fee schedule" },
+      { type: "h2", text: "Step 2 — Read the instructions and the fee table" },
       {
         type: "p",
-        html: "The first page after clicking <em>Fresh Candidate Registration</em> is the <strong>Instructions and Procedure</strong> page. It's bilingual (EN/Hindi), and worth reading line by line. On the 2026 portal it confirmed the minimum age (14 on or before 01/07/2026 — check the 2027 page for this cycle's cut-off date), the rule about applying to maximum three groups (one in Group-A, one in E1/E2, one in others), and the examination fees:",
+        html: "The next page is <strong>Instructions and Procedure for Online Submission of Application Form</strong>, in English and Hindi. For 2027 it confirms that a candidate must be <strong>above 14 years of age on or before 01/07/2027</strong>, that you can apply in at most <strong>three groups</strong> (one in Group A, one in Group E1/E2 and one from the other groups), and the fee: <strong>Rs. 300 for General/OBC and Rs. 200 for SC/ST, per group</strong>, plus bank charges. It also gives the photo and signature sizes used in Step 15. At the bottom, choose <em>I Agree</em> and click <em>Proceed to Application</em>.",
       },
       {
         type: "image",
-        src: "/jeecup-2026/02-instructions-and-fees.png",
-        alt: "JEECUP 2026 Instructions and Procedure page showing eligibility rules and examination fees",
-        caption: "Rs. 300 per form for General/OBC, Rs. 200 for SC/ST. Bank charges are extra.",
+        src: "/jeecup-2027/02-instructions-and-fees.jpg",
+        alt: "JEECUP 2027 Instructions and Procedure page showing the age rule, the three-group limit and the examination fee table",
+        caption: "The fee shown is for one group. Apply in two groups and you pay for two.",
       },
       { type: "h2", text: "Step 3 — Consent to data collection (DPDP)" },
       {
         type: "p",
-        html: "Per the Digital Personal Data Protection Act 2023, every Indian government portal now collects explicit consent before recording personal data. JEECUP's consent form lists each field (Candidate Name, Father, Mother, DOB, Gender, Identity Number, etc.) with the specific purpose it's collected for. You must tick <strong>\"I read &amp; confirm\"</strong> on each row, or use the <em>Check All</em> shortcut at the top.",
+        html: "Under the Digital Personal Data Protection Act 2023, the portal asks for your consent before it records personal data. The <strong>Consent Form For Examination Purpose</strong> lists each detail it collects (name, father's and mother's names, date of birth, gender, identity number, mobile number, email, and sharing with authorised service providers for SMS, email and payments) with the reason it is collected. Tick <strong>I read &amp; confirm</strong> on every row (the <em>Check All</em> button does it in one click), then click <em>Agree</em>.",
       },
       {
         type: "image",
-        src: "/jeecup-2026/03-consent-form.png",
-        alt: "JEECUP 2026 Consent Form For Examination Purpose — DPDP-compliant data-collection consent",
-        caption: "Every row maps to a specific data field and the regulatory purpose it's collected for. Don't skip this — incomplete consent blocks the rest of the form.",
+        src: "/jeecup-2027/03-consent-form.jpg",
+        alt: "JEECUP 2027 Consent Form For Examination Purpose with all nine rows ticked",
+        caption: "Tick all nine rows, then click Agree.",
       },
       { type: "h2", text: "Step 4 — Fill the Registration Form" },
       {
         type: "p",
-        html: "The Registration Form captures basic identity: Name, Father's Name, Mother's Name, Date of Birth (three dropdowns), Gender. Below that is the <strong>Aadhaar consent</strong> block — three radio options:",
+        html: "The <strong>Registration Form</strong> asks for your Name, Father's Name, Mother's Name, Date of Birth (three dropdowns) and Gender. The JEECUP 2027 brochure says the names and the date of birth must match your High School (Class 10) records. Below them is the <strong>Aadhaar choice</strong>, with three options:",
       },
       {
         type: "ul",
         items: [
-          "<strong>Voluntarily share Aadhaar</strong> — used for identity matching against UIDAI records (recommended for fastest verification)",
-          "<strong>Aadhaar info doesn't match the form</strong> — for cases where your Aadhaar name/details differ from your school records",
-          "<strong>Not willing to share Aadhaar</strong> — adds a manual identity verification step later",
+          "<strong>Voluntarily share your Aadhaar number</strong>: your details are matched against UIDAI records to establish your identity",
+          "<strong>Your Aadhaar information doesn't match the form</strong>: for students whose Aadhaar details differ from their school records",
+          "<strong>Not willing to share your Aadhaar number</strong>",
         ],
       },
       {
-        type: "image",
-        src: "/jeecup-2026/04-registration-form.png",
-        alt: "JEECUP 2026 Registration Form — personal details and Aadhaar consent",
-        caption: "Choose the Aadhaar option carefully. Voluntarily sharing is fastest; declining adds manual verification.",
-      },
-      { type: "h2", text: "Step 5 — Review and confirm the Registration entries" },
-      {
         type: "p",
-        html: "After filling the registration form, JEECUP shows a <strong>Review Page</strong> with every field you entered. If anything is wrong — name spelling, date of birth, gender, school ID — click <em>EDIT</em> and fix it before clicking <em>Submit &amp; Next</em>. Errors here cascade through the rest of the form and are painful to correct later.",
+        html: "Then choose the <strong>Identity Type</strong> and enter its number, add your <strong>mobile number and email</strong>, choose a <strong>password</strong> (typed twice), type the <strong>Security Pin</strong> shown in the picture (it is case sensitive), and click <em>Submit</em>.",
       },
       {
         type: "image",
-        src: "/jeecup-2026/05-registration-review.png",
-        alt: "JEECUP 2026 Registration Form review page — verify all personal details before submitting",
-        caption: "This is your last chance to fix typos in names and DOB before they propagate into the application.",
+        src: "/jeecup-2027/04-registration-form.jpg",
+        alt: "JEECUP 2027 Registration Form with personal details, the Aadhaar choice, contact details, password and security pin",
+        caption: "The applicant's personal details are hidden in this and all the following screenshots.",
       },
-      { type: "h2", text: "Step 6 — Sign in as a Registered Candidate" },
+      { type: "h2", text: "Step 5 — Review the registration details" },
       {
         type: "p",
-        html: "After registration, the portal issues you an Application Number and you set a Password and Security PIN. Return to the home sign-in page (Step 1) and enter your <strong>Application Number</strong>, password, and the displayed Security Pin (the wobbly captcha). The portal also reads the pin aloud for accessibility.",
+        html: "JEECUP then shows a <strong>Review Page</strong> with everything you typed. If a name, the date of birth or a contact detail is wrong, the page's own note says to use <em>EDIT</em> and fix it now, because these details carry into the rest of the application. The password is not shown, for security. The red line at the bottom explains the next step: verifying your mobile number <em>or</em> your email is required to finish registering.",
       },
       {
         type: "image",
-        src: "/jeecup-2026/06-sign-in-credentials.png",
-        alt: "JEECUP 2026 sign-in screen with credentials entered",
-        caption: "Application Number is what you'll use for every JEECUP communication this cycle. Save it somewhere safe.",
+        src: "/jeecup-2027/05-registration-review.jpg",
+        alt: "JEECUP 2027 Review Page for the Registration Form, before mobile or email verification",
+        caption: "Your last easy chance to fix a spelling. The green button at the bottom moves you on to verification.",
       },
-      { type: "h2", text: "Step 7 — Verify via OTP" },
+      { type: "h2", text: "Step 6 — Verify your mobile number or email with an OTP" },
       {
         type: "p",
-        html: "Successful sign-in triggers a One-Time Password sent to your registered mobile. Enter the 6-digit OTP and click <em>Login</em>. The OTP is time-limited (typically 30 seconds shown in the resend timer); if it expires, click <em>Resend OTP</em>.",
+        html: "A box opens: JEECUP has sent a One Time Password (OTP) to <strong>both</strong> your mobile and your email. You need only one of them. Enter the mobile OTP <em>or</em> the email OTP, type the Security Pin, and click <em>Verify &amp; Final Submit</em>. If an OTP doesn't arrive, use the <em>RESEND OTP</em> link next to it.",
       },
       {
         type: "image",
-        src: "/jeecup-2026/07-otp-verification.png",
-        alt: "JEECUP 2026 OTP verification screen during sign-in",
-        caption: "Never share this OTP with anyone — the security panel on the right warns about phishing for a reason.",
+        src: "/jeecup-2027/06-otp-verification.jpg",
+        alt: "JEECUP 2027 OTP verification box with mobile OTP, email OTP and security pin fields",
+        caption: "Never share these OTPs with anyone who calls or messages you.",
       },
-      { type: "h2", text: "Step 8 — Reconfirm consent inside the application" },
+      { type: "h2", text: "Step 7 — Save your Application Number, then sign in" },
       {
         type: "p",
-        html: "On first sign-in to the application proper, the portal shows the consent form again — this time with your data filled in. Confirm each row (the checkmarks now show as black ticks) and proceed.",
+        html: "The portal confirms that your account has been created and shows your <strong>Application Number</strong> (12 digits on the 2027 portal). Write it down, take a screenshot and keep it private: you'll need it for every JEECUP step this cycle. Click <em>Click Here to Login</em> and sign in with the Application Number, your password and the Security Pin.",
       },
       {
         type: "image",
-        src: "/jeecup-2026/08-consent-confirmed.png",
-        alt: "JEECUP 2026 consent form with all rows confirmed and ticked",
-        caption: "Same consent form, now showing your actual data. Verify it looks right, then proceed.",
+        src: "/jeecup-2027/07-application-number.jpg",
+        alt: "JEECUP 2027 confirmation that the account was created, with the Application Number hidden",
+        caption: "The portal's own warning: do not share your Application Number with anyone.",
       },
-      { type: "h2", text: "Step 9 — Complete the Application Form (Personal Details)" },
+      { type: "h2", text: "Step 8 — Confirm the second consent form" },
       {
         type: "p",
-        html: "The main <strong>Application Form</strong> extends Personal Details with State of Eligibility, Religion and Category. The left sidebar lists every section you'll need to complete:",
+        html: "When you sign in for the first time, the consent form opens again with <strong>11 more rows</strong>: category and sub-category, nationality and domicile, religion, correspondence and permanent address, additional particulars (colour blindness, place of residence, minority status, APAAR ID), qualification details, document uploads, the groups you apply for, exam centres and the registration fee. Click <em>Check All</em>, then <em>Agree</em>.",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/08-consent-after-login.jpg",
+        alt: "JEECUP 2027 consent form after sign-in, rows 10 to 20 covering category, addresses, qualification, uploads, groups, exam centres and fee",
+        caption: "Rows 1 to 9 are already confirmed from registration. These are the new ones.",
+      },
+      { type: "h2", text: "Step 9 — The application dashboard" },
+      {
+        type: "p",
+        html: "You now land on the <strong>Application Progress Status</strong> dashboard. Each section shows <em>Incomplete</em> until you finish it, and the same list appears in the menu on the left:",
       },
       {
         type: "ul",
         items: [
-          "<strong>Application Form</strong> — extended personal, parents, nationality, state of eligibility, religion, category",
-          "<strong>Apply for Section</strong> — which JEECUP group(s) you're applying to (Group A = the polytechnic engineering paper for diploma branches at BIPE)",
-          "<strong>Qualification Details</strong> — Class 10 board marks (covered next)",
-          "<strong>Contact Detail</strong> — address, mobile, email",
-          "<strong>Exam Center Details</strong> — preferred exam city",
-          "<strong>Upload Documents/Images</strong> — photo, signature, live photo",
-          "<strong>Preview &amp; Final Submit</strong> — review everything",
-          "<strong>Pay Registration Fee</strong> — final step",
+          "<strong>View Consent Details</strong>: already completed",
+          "<strong>Application Form</strong>: nationality, state of eligibility, religion, category, sub-category and a few yes/no questions",
+          "<strong>Apply for Section</strong>: the JEECUP group or groups you apply for (Group A for BIPE's diploma branches)",
+          "<strong>Qualification Details</strong>: your Class 10 record",
+          "<strong>Contact Detail</strong>: your address",
+          "<strong>Exam Center Details</strong>: four exam cities",
+          "<strong>Upload Documents/Images</strong>: photograph, signature and an optional live photograph",
+          "<strong>Final Submit</strong>: preview everything and submit",
+          "<strong>Pay Registration Fee</strong>: the last step",
         ],
       },
       {
         type: "image",
-        src: "/jeecup-2026/09-application-form.png",
-        alt: "JEECUP 2026 main Application Form with Personal Details section open",
-        caption: "Sub Category Details (PWD, military quota, freedom fighter, etc.) and Other Information sit below this section.",
+        src: "/jeecup-2027/09-dashboard.jpg",
+        alt: "JEECUP 2027 Application Progress Status dashboard with nine sections and the Application Form button",
+        caption: "Click the red Application Form button to begin. The dashboard always shows which sections are still left.",
       },
-      { type: "h2", text: "Step 10 — Qualification Details (Class 10 board marks)" },
+      { type: "h2", text: "Step 10 — Application Form: personal details" },
       {
         type: "p",
-        html: "The Qualification Details section captures your <strong>Class 10 or Equivalent</strong> board record: Passing Status (Passed / Appearing), Passing Year, Roll/Registration Number, Board, Stream/Course (typically \"10th\"), Result Mode (Percentage / CGPA), Maximum Marks and Obtained Marks. The portal computes Percentage automatically.",
+        html: "The <strong>Application Form</strong> carries over your parents' names and adds Nationality, <strong>State of Eligibility</strong> (UP domicile or not), Religion and <strong>Category</strong>. Below are <strong>Sub Category Details</strong> (choose one, or Not Applicable) and <strong>Other Information</strong>: colour blindness, place of residence (rural or urban), minority status and whether you have an APAAR ID. Click <em>Save &amp; Next</em>.",
       },
       {
         type: "image",
-        src: "/jeecup-2026/10-qualification-details.png",
-        alt: "JEECUP 2026 Qualification Details — Class 10 or equivalent fields",
-        caption: "Have your Class 10 marksheet open in another tab. Roll number and exact marks are the most common typo points.",
+        src: "/jeecup-2027/10-application-form.jpg",
+        alt: "JEECUP 2027 Application Form with personal details, sub category details and other information",
+        caption: "Pick the category your certificate shows. JEECUP doesn't check it now, but you must show the original certificate at counselling.",
       },
-      { type: "h2", text: "Step 11 — Contact details and exam centre preference" },
+      { type: "h2", text: "Step 11 — Apply for Section: choose Group A" },
       {
         type: "p",
-        html: "After Qualification, the form moves to <strong>Contact Detail</strong> (address, mobile, email — already partly filled from registration) and <strong>Exam Center Details</strong> (a list of preferred exam cities; pick the one nearest to where you'll be during the exam window — 7–15 May 2027 for JEECUP 2027; it was 02–09 June in the 2026 cycle).",
+        html: "<strong>Apply for Section</strong> has three rows: <strong>Group A</strong>, <strong>Group B to K</strong> and <strong>Group E1/E2</strong>. BIPE's three-year diploma branches come under <strong>Group A</strong>, the paper for Class 10 pass students, so choose it in the first row. Leave a row at <em>--Select--</em> if you don't want that group. The fee at the bottom updates for each group you add.",
       },
       {
         type: "image",
-        src: "/jeecup-2026/11-contact-and-exam-centre.png",
-        alt: "JEECUP 2026 portal screen at the contact details and exam centre step",
-        caption: "Exam centre allotment is rank-of-form based, not first-preference based — but the system tries to honour preferences when capacity allows.",
+        src: "/jeecup-2027/11-apply-for-section.jpg",
+        alt: "JEECUP 2027 Apply for Section screen with rows for Group A, Group B to K and Group E1/E2 and the fee due",
+        caption: "This applicant chose Group K4, a lateral-entry group for ITI or Class 12 pass students. For BIPE's diploma after Class 10, choose Group A in the first row.",
       },
-      { type: "h2", text: "Step 12 — Upload photograph, signature and live photograph" },
+      { type: "h2", text: "Step 12 — Qualification Details" },
       {
         type: "p",
-        html: "Three upload slots — photograph and signature are required, the live photograph is optional:",
+        html: "<strong>Qualification Details</strong> records the exam that makes you eligible. For Group A that is <strong>Class 10 (High School) or equivalent</strong>: Passing Status (passed, or appearing in 2027), Passing Year, Roll/Registration Number, Board, Result Mode, Maximum Marks and Obtained Marks. The portal works out the percentage itself. Keep your marksheet open beside you: roll numbers and marks are the most common typing mistakes.",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/12-qualification-details.jpg",
+        alt: "JEECUP 2027 Qualification Details screen with passing status, passing year, roll number, board, result mode and marks",
+        caption: "Because this applicant chose a lateral-entry group, the portal asked for Intermediate/ITI. A Group A applicant fills the same section with Class 10 details.",
+      },
+      { type: "h2", text: "Step 13 — Contact Detail" },
+      {
+        type: "p",
+        html: "<strong>Contact Detail</strong> asks for your correspondence address: house number or village, locality or post office, state, district and PIN code. If your permanent address is the same, tick <em>Same As Correspondence Address</em>.",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/13-contact-detail.jpg",
+        alt: "JEECUP 2027 Contact Detail screen with correspondence address fields and the Same As Correspondence Address option",
+      },
+      { type: "h2", text: "Step 14 — Exam Center Details: four cities" },
+      {
+        type: "p",
+        html: "<strong>Exam Center Details</strong> asks for <strong>four examination cities</strong> in order of preference, and the portal tells you to choose four different cities. The JEECUP 2027 brochure adds that centres are generally in big cities, that the Council can allot any district in the state, and that an allotted centre is not changed. If you apply in more than one group, choose the same or nearby districts for all of them. The exam itself runs from 7 to 15 May 2027.",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/14-exam-centres.jpg",
+        alt: "JEECUP 2027 Exam Center Details screen with four examination city choices",
+        caption: "This applicant chose Varanasi, Chandauli, Azamgarh and Jaunpur. The exam districts are in Uttar Pradesh, so applicants from Bihar choose UP districts too.",
+      },
+      { type: "h2", text: "Step 15 — Upload the photograph and signature" },
+      {
+        type: "p",
+        html: "<strong>Upload Documents/Images</strong> has three slots. Two are required:",
       },
       {
         type: "ul",
         items: [
-          "<strong>Photograph</strong> — JPG, 15–200 KB. Recent, formal, light background. Same photo for all 8 hard copies you'll carry later.",
-          "<strong>Signature</strong> — JPG, 15–200 KB. Written on plain white paper with a black pen, then scanned/photographed.",
-          "<strong>Live Photograph</strong> — JPG, 10–500 KB. Taken <em>at the time of application</em> via the device camera. The portal opens the camera; can't be a stored file.",
+          "<strong>Photograph</strong> (required): JPG/JPEG, more than 15 KB and less than 200 KB, 3.5 cm wide and 4.5 cm high. Recent, with a light background.",
+          "<strong>Signature</strong> (required): JPG/JPEG, more than 15 KB and less than 200 KB, 3.5 cm wide and 1.5 cm high. Sign on plain white paper, then scan or photograph it.",
+          "<strong>Live Photograph</strong>: marked optional on the 2027 portal.",
         ],
       },
       {
-        type: "image",
-        src: "/jeecup-2026/12-upload-documents.png",
-        alt: "JEECUP 2026 Upload Documents/Images screen with three slots — photograph, signature, live photograph",
-        caption: "The Live Photograph is the new anti-impersonation step. Photo + signature can be retried if rejected; live photograph must be done in-session.",
+        type: "p",
+        html: "There is no marksheet upload: you type your marks in Step 12. After an upload, <em>Click Here For View</em> shows the file and <em>Remove &amp; Re-Upload</em> replaces it. Click <em>Upload Finally &amp; Next</em> when you're done.",
       },
-      { type: "h2", text: "Step 13 — Final Preview before fee payment" },
+      {
+        type: "image",
+        src: "/jeecup-2027/15-upload-documents.jpg",
+        alt: "JEECUP 2027 Upload Documents/Images screen on a phone, with photograph, signature and live photograph slots",
+        caption: "This step was done on a phone. The form works on mobile as well as on a computer.",
+      },
+      { type: "h2", text: "Step 16 — Preview and Final Submit" },
       {
         type: "p",
-        html: "Preview &amp; Final Submit shows your <em>entire</em> application — application number, name, father, mother, photo + signature thumbnails in the upper-right, sub-category details, other information, qualification details, applied sections. Scroll all the way to the bottom and read everything. Once you submit, only specific fields can be corrected later via the portal's edit window (typically a 3–5 day window after the application close).",
+        html: "<strong>Preview &amp; Final Submit</strong> shows the whole application in one place. Read every line before you submit, because the fee comes next, and JEECUP's 2027 instructions say you can correct your details only until you pay. Once the fee is paid, your details can no longer be edited.",
       },
-      {
-        type: "image",
-        src: "/jeecup-2026/13-final-preview.png",
-        alt: "JEECUP 2026 Preview & Final Submit page showing the full application summary",
-        caption: "The thumbnails of your uploaded photo and signature appear in the top-right — verify they're the right ones.",
-      },
-      {
-        type: "image",
-        src: "/jeecup-2026/14-preview-other-info.png",
-        alt: "Lower half of the JEECUP 2026 Preview page — Other Information and Qualification Details",
-        caption: "Scroll down for category, residence, and full qualification record. Everything should match your marksheet.",
-      },
-      { type: "h2", text: "Step 14 — Pay the Registration Fee" },
+      { type: "h2", text: "Step 17 — Pay the registration fee" },
       {
         type: "p",
-        html: "The final step is fee payment. The portal shows the amount (Rs. 300 for General/OBC, Rs. 200 for SC/ST) and presents the <strong>Online Payment</strong> option. Click the radio, then <em>Pay Fee</em>, and you're routed to the payment gateway (NetBanking / UPI / Card). After successful payment, download and save the application confirmation slip — you'll need it through the entire cycle.",
+        html: "<strong>Pay Registration Fee</strong> opens a payment page with your name, Application Number, date of birth and the amount: <strong>Rs. 300 for General/OBC or Rs. 200 for SC/ST, per group</strong>. Choose one of five bank gateways (SBIePay, ICICI Bank, Bank of Baroda, Union Bank or Indian Bank) and click <em>Proceed for payment</em>. The payment request expires after <strong>10 minutes</strong>, so keep your card, net banking or UPI app ready before you start.",
       },
       {
         type: "image",
-        src: "/jeecup-2026/15-fee-payment.png",
-        alt: "JEECUP 2026 Fee Payment screen — Rs. 300 Registration Fee with online payment option",
-        caption: "Application Number and Name are blurred here for privacy; on your screen they'll show your own.",
+        src: "/jeecup-2027/16-fee-payment.jpg",
+        alt: "JEECUP 2027 Registration Fee page with five bank payment gateways and the Proceed for payment button",
+        caption: "For UPI, choose the Bank of Baroda, Union Bank or Indian Bank gateway.",
+      },
+      {
+        type: "p",
+        html: "When the payment goes through, you see <em>Your transaction has been completed successfully</em>, with the amount, the date and a transaction number. Click <em>Go Back</em>. If you pay but no confirmation appears, JEECUP's instructions say that transaction is cancelled, the money is refunded to your account, and you have to pay again. Check your dashboard first, though: if <strong>Pay Registration Fee</strong> already shows <em>Completed</em>, don't pay a second time.",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/17-payment-success.jpg",
+        alt: "JEECUP 2027 transaction details page showing a successful Rs. 300 payment",
+        caption: "Note down the transaction number in case you ever need to raise a payment query.",
+      },
+      { type: "h2", text: "Step 18 — Download the Confirmation Page" },
+      {
+        type: "p",
+        html: "Back on the dashboard, every section now shows <em>Completed</em>. Click <strong>Download Confirmation Page</strong> and save the file; the menu on the left also has <em>Email Confirmation Page</em>. Print two copies: one for your records and one for counselling.",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/18-confirmation-page.jpg",
+        alt: "JEECUP 2027 dashboard with every section completed and the Download Confirmation Page button",
+        caption: "This is what a finished JEECUP 2027 application looks like.",
       },
       { type: "h2", text: "What happens after payment" },
       {
         type: "ol",
         items: [
-          "<strong>Confirmation slip</strong> — download immediately after payment. Carries your Application Number, transaction ID, and the option to print.",
-          "<strong>Admit card</strong> — released 7–10 days before the exam date. Download separately when announced.",
-          "<strong>Exam</strong> — held at the exam centre you preferred (subject to capacity). 150-minute CBT, Class-10 syllabus in maths/physics/chemistry, no negative marking.",
+          "<strong>Confirmation Page</strong> — download it from the dashboard as soon as the fee is paid, and keep it with your Application Number.",
+          "<strong>Admit card</strong> — released in your JEECUP login on the dates JEECUP announces. Take it to the exam with your Aadhaar card or another prescribed photo ID.",
+          "<strong>Exam</strong> — between 7 and 15 May 2027, at the centre JEECUP allots. A 150-minute computer-based test of 100 multiple-choice questions shown in both Hindi and English; for Group A, Class-10 maths, physics and chemistry. No negative marking.",
           "<strong>Results</strong> — declared roughly 2–3 weeks after the exam; the JEECUP 2027 result date will be announced on jeecup.admissions.nic.in. Your rank determines counselling order.",
           "<strong>Counselling</strong> — separate cycle, starts roughly a month after results. This is where you fill institute choices including <strong>BIPE 4455</strong>. See <a href=\"/jeecup\">/jeecup</a> for the full counselling walkthrough.",
         ],
@@ -2048,17 +2189,17 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "ul",
         items: [
-          "<strong>Photo/signature too small or too large</strong> — the portal enforces 15–200 KB ranges strictly. Compress or recompress in any image editor before uploading.",
-          "<strong>Mismatched name across documents</strong> — Aadhaar name and Class 10 marksheet name must match (or you must choose the \"info doesn't match\" Aadhaar option). Marriage-name changes or transliteration variants trip a lot of applicants.",
-          "<strong>Wrong category selection</strong> — General candidates accidentally selecting OBC/SC/ST get blocked at document verification. Pick the category your certificate actually shows.",
-          "<strong>Live Photograph not taken at time of application</strong> — uploading an old photo here gets rejected by image-similarity checks. Just open the camera and take a fresh photo.",
-          "<strong>Forgetting to pay</strong> — the form is not submitted until the fee is paid. Many applicants reach Preview, close the tab, and never come back.",
+          "<strong>Photo/signature too small or too large</strong> — the portal accepts JPG/JPEG files of more than 15 KB and less than 200 KB only. Compress or resize in any image editor before uploading.",
+          "<strong>Mismatched name across documents</strong> — the brochure says your name, father's name, mother's name and date of birth must match your High School records. If your Aadhaar differs, choose the \"information doesn't match\" Aadhaar option. Transliteration variants trip a lot of applicants.",
+          "<strong>Wrong category selection</strong> — JEECUP doesn't check your category when you apply, but at counselling you must show the original certificate, and the brochure says the allotment is cancelled if you can't. Pick the category your certificate actually shows.",
+          "<strong>Paying before checking</strong> — once the fee is paid, your details can't be edited. Read the preview first.",
+          "<strong>Forgetting to pay</strong> — the brochure treats an application without the fee as incomplete. Many applicants reach the preview, close the tab, and never come back.",
         ],
       },
       { type: "h2", text: "Where to get help if you're stuck" },
       {
         type: "p",
-        html: "JEECUP's own helpdesk is reachable through the Help / Contact form on <a href=\"https://jeecup.admissions.nic.in\" rel=\"nofollow\">jeecup.admissions.nic.in</a> and on 0522-2630106 (Lucknow). For families in Eastern UP specifically, <a href=\"/admission\">BIPE's admissions team</a> takes JEECUP application questions on WhatsApp in EN / हिंदी every day — no fee for the conversation, no obligation to apply to BIPE. We walk dozens of families through the form each cycle.",
+        html: "JEECUP's helpline, as listed on the 2027 portal: <strong>0522-2630106, 2630667, 2630695 and 2636589</strong> (10 am to 5 pm on working days) and jeecuphelp@gmail.com. Once you've registered, <em>Submit Your Query</em> in the Query Redressal System inside your login is the written route. Official notices are on <a href=\"https://jeecup.admissions.nic.in\" rel=\"nofollow\">jeecup.admissions.nic.in</a>. For families in Eastern UP specifically, <a href=\"/admission\">BIPE's admissions team</a> takes JEECUP application questions on WhatsApp in EN / हिंदी every day — no fee for the conversation, no obligation to apply to BIPE. We walk dozens of families through the form each cycle.",
       },
       {
         type: "p",
