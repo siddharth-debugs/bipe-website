@@ -14,9 +14,9 @@ import type { MetadataRoute } from "next";
  *   and in some institutional-trust signals (browsers and OS-level
  *   integrations treat manifested sites as more credible).
  *
- * Icons referenced below are generated dynamically by:
- *   app/icon.tsx          — 32x32 favicon
- *   app/apple-icon.tsx    — 180x180 apple touch icon
+ * Icons: square PNGs of the shield logo in public/, made by
+ * scripts/make-icons.mjs (Dec 2026; they replaced the generated navy
+ * "B" lettermark of app/icon.tsx and app/apple-icon.tsx).
  *
  * Next.js's MetadataRoute.Manifest type-checks the shape against
  * the W3C Manifest spec. theme_color matches the existing viewport
@@ -38,13 +38,14 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["education", "institute"],
     icons: [
       {
-        src: "/icon",
-        sizes: "32x32",
+        src: "/icon-192.png",
+        sizes: "192x192",
         type: "image/png",
+        purpose: "any",
       },
       {
-        src: "/apple-icon",
-        sizes: "180x180",
+        src: "/icon-512.png",
+        sizes: "512x512",
         type: "image/png",
         purpose: "any",
       },

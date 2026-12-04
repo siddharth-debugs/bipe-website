@@ -75,14 +75,15 @@ function buildOrgJsonLd(branches: Branch[], contact: PublicContact): Record<stri
       url: SITE_URL,
       // ImageObject (not bare URL) for logo — Google's Knowledge Panel
       // documentation specifies the ImageObject form when you want the
-      // panel to display the logo at a known size. The dimensions
-      // 600x600 cover the SVG's natural 1:1 viewport; the actual
-      // rendering scales down for the Knowledge Panel chip.
+      // panel to display the logo at a known size. A real square PNG
+      // (scripts/make-icons.mjs), so the declared 512×512 is true; the
+      // shield SVG is 2162×2497. Keep in step with the blog Article
+      // publisher logo (same #org entity).
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/bipe-logo.svg`,
-        width: 600,
-        height: 600,
+        url: `${SITE_URL}/icon-512.png`,
+        width: 512,
+        height: 512,
       },
       // image (vs logo) — Knowledge Panel chooses these for the
       // "see outside" / building photo on entity cards (the same slot
@@ -440,10 +441,18 @@ export const metadata: Metadata = {
     description: ROUTES.home.description,
     images: [OG_IMAGE.url],
   },
+  // Square icons cut from the shield logo by scripts/make-icons.mjs (Dec
+  // 2026). Google shows a favicon beside search results only if it is
+  // square; these pointed at bipe-logo.svg (2162×2497) and results showed
+  // a generic globe. The visible header/footer logo still uses the SVG.
   icons: {
-    icon: [{ url: "/bipe-logo.svg", type: "image/svg+xml" }],
-    shortcut: "/bipe-logo.svg",
-    apple: "/bipe-logo.svg",
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
 };
 
