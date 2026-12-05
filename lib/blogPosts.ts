@@ -1313,6 +1313,9 @@ export const BLOG_POSTS: BlogPost[] = [
     // post) and the steps corrected to the 2027 form: OTP on mobile OR email,
     // 12-digit application number, 4 exam cities in UP, no marksheet upload,
     // final submit before the fee, edits only until the fee is paid
+    // 5 Dec 2026 · Step 6 picture added (View Filled Form printout the office
+    // sent); the edit links disappear at Final Submit, so the copy now says to
+    // check everything before Final Submit
     metaTitle:
       "JEECUP form kaise bharein 2027 · Step-by-step Guide | BIPE",
     metaDescription:
@@ -1448,7 +1451,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "Doosre groups (B, C, D, E, F, G, H, I, K, L) different programmes ke liye hain — Pharmacy, Lateral Entry (post-ITI), PG Diploma, etc.। <strong>Fee bharne ke baad group badla nahi ja sakta</strong> — JEECUP ke 2027 instructions ke mutabiq payment ke baad details edit nahi hoti। Group selection se पहले double-check karein।",
+          "Doosre groups (B, C, D, E, F, G, H, I, K, L) different programmes ke liye hain — Pharmacy, Lateral Entry (post-ITI), PG Diploma, etc.। <strong>Final Submit ke baad group badalne ka option nahi rehta</strong>, aur fee bharne ke baad JEECUP ke 2027 instructions ke mutabiq details edit nahi hoti। Group selection se पहले double-check karein।",
       },
       {
         type: "p",
@@ -1522,7 +1525,13 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "<strong>Fee bharne ke baad details edit nahi ho sakti</strong> — JEECUP ke 2027 instructions saaf kehte hain ki badlaav sirf fee payment se pehle tak ho sakta hai। Isliye preview dhyaan se padhein, phir hi pay karein।",
+          "<strong>Final Submit ke baad edit ke links hat jaate hain</strong> — menu mein sirf \"View Filled Form\" aur \"Pay Registration Fee\" bachte hain। Aur fee bharne ke baad JEECUP ke 2027 instructions ke mutabiq details bilkul edit nahi hoti। Isliye Final Submit se pehle preview dhyaan se padhein।",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/15b-view-filled-form.jpg",
+        alt: "JEECUP 2027 View Filled Form — Application Form aur Sub Category List, personal details aur photo chhupaye hue",
+        caption: "Submit ke baad \"View Filled Form\" mein poora form aisa dikhta hai — neeche qualification, group, exam cities, address, photo-signature aur declaration bhi hote hain।",
       },
 
       { type: "h2", text: "Step 7 · Fee Payment + Confirmation Page" },
@@ -1903,6 +1912,8 @@ export const BLOG_POSTS: BlogPost[] = [
     // 4 Dec 2026 · screenshots replaced with the 2027 portal's (an application
     // the BIPE office completed on 4 Dec; personal details covered, see
     // public/jeecup-2027/) and the steps rewritten to the 2027 flow
+    // 5 Dec 2026 · Step 16 picture added (View Filled Form printout); the copy
+    // now says to check everything before Final Submit, when the edit links go
     metaTitle:
       "JEECUP 2027 application form — step-by-step guide | BIPE",
     metaDescription:
@@ -2063,7 +2074,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: "h2", text: "Step 10 — Application Form: personal details" },
       {
         type: "p",
-        html: "The <strong>Application Form</strong> carries over your parents' names and adds Nationality, <strong>State of Eligibility</strong> (UP domicile or not), Religion and <strong>Category</strong>. Below are <strong>Sub Category Details</strong> (choose one, or Not Applicable) and <strong>Other Information</strong>: colour blindness, place of residence (rural or urban), minority status and whether you have an APAAR ID. Click <em>Save &amp; Next</em>.",
+        html: "The <strong>Application Form</strong> carries over your parents' names and adds Nationality, <strong>State of Eligibility</strong> (UP domicile or not), Religion and <strong>Category</strong>. Below are <strong>Sub Category Details</strong> (physically handicapped, military personnel or freedom fighter, or Not Applicable) and <strong>Other Information</strong>: colour blindness, place of residence (rural or urban), minority status and whether you have an APAAR ID. Click <em>Save &amp; Next</em>.",
       },
       {
         type: "image",
@@ -2140,7 +2151,13 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: "h2", text: "Step 16 — Preview and Final Submit" },
       {
         type: "p",
-        html: "<strong>Preview &amp; Final Submit</strong> shows the whole application in one place. Read every line before you submit, because the fee comes next, and JEECUP's 2027 instructions say you can correct your details only until you pay. Once the fee is paid, your details can no longer be edited.",
+        html: "<strong>Preview &amp; Final Submit</strong> shows the whole application in one place. Read every line before you click <em>Final Submit</em>: after that, the edit links disappear and the menu offers only <strong>View Filled Form</strong> and <strong>Pay Registration Fee</strong>. Once the fee is paid, JEECUP's 2027 instructions say your details can't be edited at all.",
+      },
+      {
+        type: "image",
+        src: "/jeecup-2027/15b-view-filled-form.jpg",
+        alt: "JEECUP 2027 View Filled Form page with the Application Form and Sub Category List sections, personal details and photo hidden",
+        caption: "The submitted application under View Filled Form. Below these sections it lists qualification, groups, the four exam cities, address, the uploaded photo and signature, and a declaration. Check all of it in the preview before you submit.",
       },
       { type: "h2", text: "Step 17 — Pay the registration fee" },
       {
@@ -2192,7 +2209,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "<strong>Photo/signature too small or too large</strong> — the portal accepts JPG/JPEG files of more than 15 KB and less than 200 KB only. Compress or resize in any image editor before uploading.",
           "<strong>Mismatched name across documents</strong> — the brochure says your name, father's name, mother's name and date of birth must match your High School records. If your Aadhaar differs, choose the \"information doesn't match\" Aadhaar option. Transliteration variants trip a lot of applicants.",
           "<strong>Wrong category selection</strong> — JEECUP doesn't check your category when you apply, but at counselling you must show the original certificate, and the brochure says the allotment is cancelled if you can't. Pick the category your certificate actually shows.",
-          "<strong>Paying before checking</strong> — once the fee is paid, your details can't be edited. Read the preview first.",
+          "<strong>Submitting before checking</strong> — the edit links disappear after Final Submit, and once the fee is paid your details can't be edited. Read the preview first.",
           "<strong>Forgetting to pay</strong> — the brochure treats an application without the fee as incomplete. Many applicants reach the preview, close the tab, and never come back.",
         ],
       },
