@@ -182,7 +182,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       {
         n: "06",
         title: "Preview, then final submit",
-        body: "Open Preview & Final Submit and check every detail one final time — names, date of birth, category, exam group, exam cities, photo and signature. JEECUP's 2027 instructions say you can correct your details until you pay the fee; once the fee is paid, they cannot be edited.",
+        body: "Open Preview & Final Submit and check every detail one final time — names, date of birth, category, exam group, exam cities, photo and signature. After Final Submit the edit links are gone (the menu offers only View Filled Form and Pay Registration Fee), and JEECUP's 2027 instructions say details cannot be edited once the fee is paid.",
       },
       {
         n: "07",
@@ -213,7 +213,7 @@ export const JEECUP_RESOURCES: JeecupResource[] = [
       },
       {
         q: "I made an error in my form. Can I correct it?",
-        a: "Before you pay the fee, yes — sign in and edit the section from your dashboard. JEECUP's 2027 instructions say your details can be changed only until the fee is paid; after payment they cannot be edited. So read the Preview page carefully before paying. If JEECUP announces any later correction facility, it will be on the jeecup.admissions.nic.in homepage.",
+        a: "Before you click Final Submit, yes — sign in and edit the section from your dashboard. After Final Submit the menu offers only View Filled Form and Pay Registration Fee, and JEECUP's 2027 instructions say details cannot be edited once the fee is paid. So read the Preview page carefully before you submit. If you spot a mistake after submitting, raise it through 'Submit Your Query' in your login or call the helpline. If JEECUP announces any later correction facility, it will be on the jeecup.admissions.nic.in homepage.",
       },
       {
         q: "Can I apply for BIPE without sitting JEECUP?",
