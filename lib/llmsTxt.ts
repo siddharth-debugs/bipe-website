@@ -185,6 +185,7 @@ const FLAGSHIP_GUIDES: { slug: string; label: string; desc: string }[] = [
   { slug: "government-jobs-after-polytechnic-diploma-2026", label: "Government Jobs After Diploma", desc: "JE, RRB, SSC and UPPCL routes" },
   { slug: "polytechnic-salary-in-india-2026", label: "Polytechnic Salary in India 2027", desc: "Branch-wise first salaries (2026 figures)" },
   { slug: "polytechnic-kya-hai-aur-kaise-kare", label: "पॉलिटेक्निक क्या है?", desc: "Hindi explainer for first-generation families" },
+  { slug: "government-polytechnic-me-admission-kaise-le", label: "सरकारी पॉलिटेक्निक में admission कैसे लें?", desc: "Hindi guide: getting a UP government polytechnic seat through JEECUP 2027 — ranks, reservation, fees, documents" },
   { slug: "polytechnic-me-admission-kaise-le", label: "Polytechnic में admission कैसे लें?", desc: "Hindi 6-step guide: eligibility, JEECUP 2027 form, exam, counselling, documents and fees" },
   { slug: "diploma-kya-hota-hai", label: "डिप्लोमा क्या होता है?", desc: "Hindi guide: diploma vs degree vs ITI, duration, fees, JEECUP 2027 admission" },
   { slug: "10th-ke-baad-kya-kare-polytechnic-2026", label: "10वीं के बाद क्या करें?", desc: "Hindi guide: Class 11-12 vs ITI vs polytechnic after Class 10" },
