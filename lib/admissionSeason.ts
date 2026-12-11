@@ -67,6 +67,22 @@ export const JEECUP_EXAM_WINDOW = "7–15 May 2027";
 export const JEECUP_FEE = "₹300 (SC/ST ₹200)";
 
 /**
+ * The official JEECUP 2027 applicant portal (admissions.nic.in). The header's
+ * "Apply for JEECUP 2027" popup saves the student's name + mobile to the
+ * backend first, then sends them here. Owner-supplied link, Dec 2026 — when
+ * the portal moves for the next cycle, change it here and nowhere else.
+ */
+export const JEECUP_APPLY_URL =
+  "https://admissions.nic.in/JEECUP/Applicant/root/home.aspx?enc=k5U5Gp8NR6abhZ8Lld4oWhG8zHLvKrrpD40ei4JpQDPbFKvjTuTNZgy9u3Odc1wqJLDZLRjWq7NPpNhpeK+nqw==";
+
+/**
+ * The `source` a JEECUP-apply lead is stored under. It rides the backend's
+ * `enquiry` ingest (same route as Early Registration) so no Django migration
+ * is needed; the admin Inbox gives these their own "JEECUP Apply" chip.
+ */
+export const SOURCE_JEECUP_APPLY = "jeecup-2027-apply";
+
+/**
  * True while BIPE cannot admit anyone this minute — i.e. outside JEECUP
  * counselling. Kept for older call sites; prefer PHASE in new code.
  */

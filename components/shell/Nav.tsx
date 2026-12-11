@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 // next/link with its viewport prefetch held until the page has loaded —
 // see PrefetchAfterLoadLink.tsx (Dec 2026, homepage LCP).
 import { PrefetchAfterLoadLink as Link } from "./PrefetchAfterLoadLink";
@@ -11,6 +12,39 @@ import { hindiHrefFor, normalisePath, twinOf } from "@/lib/langTwins";
 import { ArrowIcon, WhatsAppIcon } from "./Icons";
 import { BrandMark } from "./BrandMark";
 import { NavSearchButton } from "./NavSearchButton";
+
+// The JEECUP apply popup's chunk is fetched only when someone taps the
+// button, so the header stays as light as it was (see InquiryPopup.tsx).
+const JeecupApplyModal = dynamic(
+  () => import("./JeecupApplyModal").then((m) => m.JeecupApplyModal),
+  { ssr: false },
+);
+
+/** Header "Apply for JEECUP 2027" — opens the name + mobile popup. */
+const JeecupApplyButton = ({ lang, onOpen, className = "", block = false }: {
+  lang: Lang;
+  onOpen: () => void;
+  className?: string;
+  block?: boolean;
+}) => (
+  <button
+    type="button"
+    className={"btn btn-sm btn-jeecup " + className}
+    onClick={onOpen}
+    aria-haspopup="dialog"
+    style={block ? { justifyContent: "center" } : undefined}
+  >
+    {block ? (
+      <span>{lang === "hi" ? "JEECUP 2027 के लिए आवेदन करें" : "Apply for JEECUP 2027"}</span>
+    ) : (
+      <>
+        <span className="jeecup-cta-long">{lang === "hi" ? "JEECUP 2027 आवेदन" : "Apply for JEECUP 2027"}</span>
+        <span className="jeecup-cta-short">{lang === "hi" ? "JEECUP आवेदन" : "Apply JEECUP"}</span>
+      </>
+    )}
+    <ArrowIcon size={14} />
+  </button>
+);
 
 const routeForPath = (pathname: string): string => {
   // normalisePath: "/index" (Vercel's background regeneration of "/") is
@@ -162,6 +196,8 @@ export function Nav() {
   const twin = twinOf(pathname);
   const C = DATA.contact;
   const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const [jeecupOpen, setJeecupOpen] = React.useState(false);
+  const closeJeecup = React.useCallback(() => setJeecupOpen(false), []);
 
   // Close the drawer on navigation. Adjusted during render rather than in
   // an effect so the drawer is never painted open over the new route.
@@ -314,7 +350,8 @@ export function Nav() {
 
         <div className="row" style={{ alignItems: "center", gap: 10 }}>
           <NavSearchButton />
-          <Link href={hrefIn(lang, "/apply")} className="btn btn-primary btn-sm" style={{ paddingLeft: 14, paddingRight: 14, whiteSpace: "nowrap" }}>
+          <JeecupApplyButton lang={lang} onOpen={() => setJeecupOpen(true)} />
+          <Link href={hrefIn(lang, "/apply")} className="btn btn-primary btn-sm nav-enquire-btn" style={{ paddingLeft: 14, paddingRight: 14, whiteSpace: "nowrap" }}>
             <span className="hide-md">Enquire for 2027-28</span>
             <span style={{ display: "none" }} className="show-md">Enquire</span>
             <ArrowIcon size={14} />
@@ -370,7 +407,15 @@ export function Nav() {
         <div className="nav-drawer-cta">
           {/* 30 Nov 2026: one enquiry button, not two stacked ones going to
               two different forms ("Enquire for 2027-28" and "Admissions
-              enquiry") — the drawer opened with a choice nobody needed. */}
+              enquiry") — the drawer opened with a choice nobody needed.
+              Dec 2026: the JEECUP apply button sits above it — it is a
+              different action (the official JEECUP form), not a second
+              enquiry form. */}
+          <JeecupApplyButton
+            lang={lang}
+            block
+            onOpen={() => { setDrawerOpen(false); setJeecupOpen(true); }}
+          />
           <Link href={hrefIn(lang, "/apply")} className="btn btn-primary" style={{ justifyContent: "center" }} onClick={() => setDrawerOpen(false)}>
             {lang === "hi" ? "सत्र 2027-28 के लिए पूछताछ" : "Enquire for 2027-28"} <ArrowIcon size={14} />
           </Link>
@@ -425,6 +470,8 @@ export function Nav() {
           </a>
         </div>
       </aside>
+
+      {jeecupOpen ? <JeecupApplyModal onClose={closeJeecup} /> : null}
     </>
   );
 }

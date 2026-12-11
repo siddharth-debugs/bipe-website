@@ -64,7 +64,9 @@ const nameField = z
   .trim()
   .min(2, "Name must be at least 2 characters")
   .max(100, "Name must be under 100 characters")
-  .regex(/^[\p{L}\s.'-]+$/u, "Use letters, spaces, dots, hyphens or apostrophes");
+  // \p{M} (Dec 2026): Devanagari vowel signs, e.g. the ा in यादव, are
+  // combining marks, not letters — without it most Hindi names were refused.
+  .regex(/^[\p{L}\p{M}\s.'-]+$/u, "Use letters, spaces, dots, hyphens or apostrophes");
 
 const phoneField = z
   .string()
