@@ -27,6 +27,7 @@ import {
   MessageCircle,
   RefreshCcw,
   Sparkles,
+  Ticket,
   Users,
 } from "lucide-react";
 
@@ -42,6 +43,7 @@ import {
 } from "@/lib/admin/leads";
 import { formatDate } from "@/lib/admin/utils";
 import { SOURCE_ALUMNI_INTRO } from "@/lib/formOptions";
+import { SOURCE_JEECUP_APPLY } from "@/lib/admissionSeason";
 
 import { PageHeader } from "@/components/admin/ui/PageHeader";
 import { SearchInput } from "@/components/admin/ui/SearchInput";
@@ -64,6 +66,13 @@ const KIND_META: Record<
 // the general enquiry stream.
 const isEarlyReg = (g: LeadGroup): boolean =>
   g.rows.some((r) => r.kind === "enquiry" && r.source === "early-registration");
+
+// A student who used the header's "Apply for JEECUP 2027" popup (name +
+// mobile, then sent on to the official JEECUP portal). Stored on the
+// "enquiry" kind with this source, like Early Reg — admissions leads, so
+// they stay in "All" and get their own chip + row badge.
+const isJeecupApply = (g: LeadGroup): boolean =>
+  g.rows.some((r) => r.kind === "enquiry" && r.source === SOURCE_JEECUP_APPLY);
 
 // An /alumni introduction request. Stored from 4 Sep 2026 on the "enquiry"
 // kind with this source rather than a backend kind of its own. Unlike Early
@@ -104,7 +113,7 @@ export default function InboxPage() {
   const initialKind = (() => {
     const k = searchParams.get("kind");
     return k === "apply" || k === "contact" || k === "enquiry" || k === "visit" ||
-      k === "early" || k === "alumni"
+      k === "early" || k === "jeecup" || k === "alumni"
       ? k
       : "all";
   })();
@@ -118,7 +127,7 @@ export default function InboxPage() {
       ? (b as StatusBucket)
       : "all";
   })();
-  const [kindFilter, setKindFilter] = useState<"all" | Kind | "early" | "alumni">(initialKind);
+  const [kindFilter, setKindFilter] = useState<"all" | Kind | "early" | "jeecup" | "alumni">(initialKind);
   const [bucket, setBucket] = useState<StatusBucket>(initialBucket);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -203,6 +212,7 @@ export default function InboxPage() {
   }, [groups]);
 
   const earlyCount = useMemo(() => groups.filter(isEarlyReg).length, [groups]);
+  const jeecupCount = useMemo(() => groups.filter(isJeecupApply).length, [groups]);
   const alumniCount = useMemo(() => groups.filter(isAlumniIntro).length, [groups]);
   const q = search.trim().toLowerCase();
 
@@ -245,6 +255,8 @@ export default function InboxPage() {
         if (!q) return false;
       } else if (kindFilter === "early") {
         if (!isEarlyReg(g)) return false;
+      } else if (kindFilter === "jeecup") {
+        if (!isJeecupApply(g)) return false;
       } else if (kindFilter !== "all" && g.kindCounts[kindFilter] === 0) return false;
       if (bucket !== "all" && statusBucket(g) !== bucket) return false;
       if (q) {
@@ -417,6 +429,13 @@ export default function InboxPage() {
             Icon={Sparkles}
             active={kindFilter === "early"}
             onClick={() => setKindFilter("early")}
+          />
+          <KindChip
+            label="JEECUP Apply"
+            count={jeecupCount}
+            Icon={Ticket}
+            active={kindFilter === "jeecup"}
+            onClick={() => setKindFilter("jeecup")}
           />
           <KindChip
             label="Alumni Intro"
@@ -674,6 +693,16 @@ function LeadRow({ group, onClick }: { group: LeadGroup; onClick: () => void }) 
             color: "var(--ink)", border: "1px solid color-mix(in oklab, var(--accent) 45%, transparent)",
           }}>
             <Sparkles size={11} /> Early Registration
+          </span>
+        )}
+        {isJeecupApply(group) && (
+          <span style={{
+            display: "inline-flex", alignItems: "center", gap: 4, marginTop: 6,
+            padding: "2px 9px", borderRadius: 999, fontSize: 10.5, fontWeight: 700,
+            background: "color-mix(in oklab, var(--brand) 14%, transparent)",
+            color: "var(--ink)", border: "1px solid color-mix(in oklab, var(--brand) 35%, transparent)",
+          }}>
+            <Ticket size={11} /> JEECUP Apply
           </span>
         )}
         {group.followUpCount > 0 && (

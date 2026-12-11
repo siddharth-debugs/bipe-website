@@ -2771,6 +2771,98 @@ body.no-motion .skeleton { animation: none; }
   .nav-hamburger { display: inline-flex; }
 }
 
+/* ====== Header "Apply for JEECUP 2027" (Nav.tsx → JeecupApplyModal) ======
+   The season-bar orange, so it reads as the JEECUP action and not as a second
+   copy of the blue "Enquire" button beside it. Ink on --accent is ~8:1. */
+.btn-jeecup {
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+.btn-jeecup:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 8px 22px -10px var(--accent-deep); }
+.btn-jeecup:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.btn-jeecup .jeecup-cta-short { display: none; }
+/* Wide desktop (inline nav links showing): brand + 8 links + search +
+   JEECUP + Enquire overran the 1480 px row by ~160 px and pushed the
+   institute name into "About". The search button goes icon-only (it keeps
+   its aria-label and Ctrl/⌘K) and the header Enquire uses its short label,
+   as it already does below 1440 px; the season bar above still spells out
+   "Enquire for 2027-28". */
+@media (min-width: 1441px) {
+  .nav-inner .nav-search-btn { padding: 8px 10px; }
+  .nav-inner .nav-search-btn-label,
+  .nav-inner .nav-search-btn-kbd { display: none; }
+  .nav-inner .nav-enquire-btn .hide-md { display: none; }
+  .nav-inner .nav-enquire-btn .show-md { display: inline !important; }
+}
+/* Phones: the header row is logo + search + JEECUP + Enquire + menu. The
+   JEECUP label shortens, and below 480 px the header "Enquire" button gives
+   way to it: on phones the bottom admissions bar (StickyCTA) already carries
+   "Enquire" on every page, and the drawer keeps it too. */
+@media (max-width: 560px) {
+  .btn-jeecup .jeecup-cta-long { display: none; }
+  .btn-jeecup .jeecup-cta-short { display: inline; }
+}
+@media (max-width: 480px) {
+  .nav-inner .nav-enquire-btn { display: none; }
+  .btn-jeecup .jeecup-cta-long { display: inline; }
+  .btn-jeecup .jeecup-cta-short { display: none; }
+}
+@media (max-width: 374px) {
+  .btn-jeecup .jeecup-cta-long { display: none; }
+  .btn-jeecup .jeecup-cta-short { display: inline; }
+}
+/* Popup bits not covered by the shared .inq-* modal styles */
+.jeecup-apply-phone {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid rgba(10, 26, 63, 0.15);
+  border-radius: 10px;
+  background: #f7f9ff;
+  overflow: hidden;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.jeecup-apply-phone:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 18%, transparent);
+  background: #fff;
+}
+/* Clear the 44 px close button that sits over the card's top-right corner */
+.jeecup-apply-head { padding-left: 52px; padding-right: 52px; }
+.jeecup-apply-phone b {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2, #41507a);
+  border-right: 1px solid rgba(10, 26, 63, 0.12);
+}
+.inq-field .jeecup-apply-phone input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  letter-spacing: 0.04em;
+}
+.inq-field input[aria-invalid="true"],
+.jeecup-apply-phone:has(input[aria-invalid="true"]) { border-color: #b3261e; }
+.jeecup-apply-field-err {
+  font-style: normal;
+  font-size: 12px;
+  color: #b3261e;
+}
+.jeecup-apply-continue { color: var(--brand); font-weight: 700; text-decoration: underline; }
+
 /* ====== Mobile nav drawer ====== */
 .nav-drawer-backdrop {
   position: fixed;
