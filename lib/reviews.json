@@ -1,13 +1,13 @@
 {
   "_meta": {
     "source": "google-places-api",
-    "lastUpdated": "2026-12-14T21:20:03.124Z",
+    "lastUpdated": "2026-12-16T00:35:34.526Z",
     "placeId": "ChIJ6WNsfIgrkDkRVHeOtkkpVtI",
     "displayName": "Banaras Institute of Polytechnic & Engineering",
     "apiRevision": "places/v1"
   },
   "rating": 4.5,
-  "reviewCount": 487,
+  "reviewCount": 486,
   "bestRating": 5,
   "worstRating": 1,
   "reviews": [
