@@ -1,7 +1,7 @@
 {
   "_meta": {
     "source": "google-places-api",
-    "lastUpdated": "2026-12-16T15:31:05.632Z",
+    "lastUpdated": "2026-12-17T11:08:02.459Z",
     "placeId": "ChIJ6WNsfIgrkDkRVHeOtkkpVtI",
     "displayName": "Banaras Institute of Polytechnic & Engineering",
     "apiRevision": "places/v1"
@@ -12,6 +12,17 @@
   "worstRating": 1,
   "reviews": [
     {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2poNlIyRXpTQzFzYlVoTE1uRXpUekJ2TTIxQlIyYxAB",
+      "rating": 5,
+      "text": "⭐⭐⭐⭐⭐\n\nOne of the best colleges for quality education and overall development. The teachers are knowledgeable, supportive and experienced. The college provides a great learning environment, good facilities and opportunities for students to grow. Proud to be a part of this institution..!!!",
+      "publishTime": "2026-12-10T04:52:33.346027143Z",
+      "relativeTime": "a week ago",
+      "author": {
+        "name": "hemant Gond",
+        "profilePhotoUrl": "https://lh3.googleusercontent.com/a-/ALV-UjXt2N6GujUQifATaqnQdTRcrO7O7TKgtejkLmuTDeFF-6knIc5l=s128-c0x00000000-cc-rp-mo"
+      }
+    },
+    {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT25waVUxZ3RNMUIyVUhFMU5reGZOMjF2TFhwNmQzYxAB",
       "rating": 5,
       "text": "My experience at this engineering college has been good. The faculty members are supportive and helpful. The college provides a good learning environment, proper facilities, and opportunities to improve technical skills. Overall, I am satisfied with the teaching and educational environment of the college.",
@@ -20,17 +31,6 @@
       "author": {
         "name": "Tanu Patel",
         "profilePhotoUrl": "https://lh3.googleusercontent.com/a-/ALV-UjXvIZBo6HlbdlG4rob5cTNoWShUgdgtvYBeqYo2du4xBhIkidU=s128-c0x00000000-cc-rp-mo"
-      }
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT2pWSVZVcEZkbGd5TWs4NE4wMDRXRlppWkV3eU1WRRAB",
-      "rating": 5,
-      "text": "⭐ College Review\n\nBanaras Institute of Polytechnic & Engineering is a good college for students who want to build a bright future in the technical field. The college provides a learning environment, practical knowledge, and opportunities to improve technical skills. The teachers are supportive, and students can learn many useful things for their careers.",
-      "publishTime": "2026-10-26T12:28:00.718411361Z",
-      "relativeTime": "a month ago",
-      "author": {
-        "name": "Uday Singh",
-        "profilePhotoUrl": "https://lh3.googleusercontent.com/a/ACg8ocJ1yULIrrU5vWccrSgNui6RvA3AzpPk7Qijl4yjRByHrIN2dg=s128-c0x00000000-cc-rp-mo"
       }
     },
     {
