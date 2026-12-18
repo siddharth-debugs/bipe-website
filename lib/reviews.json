@@ -1,7 +1,7 @@
 {
   "_meta": {
     "source": "google-places-api",
-    "lastUpdated": "2026-12-17T11:08:02.459Z",
+    "lastUpdated": "2026-12-18T10:41:41.502Z",
     "placeId": "ChIJ6WNsfIgrkDkRVHeOtkkpVtI",
     "displayName": "Banaras Institute of Polytechnic & Engineering",
     "apiRevision": "places/v1"
@@ -12,6 +12,17 @@
   "worstRating": 1,
   "reviews": [
     {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT205QmJVTlBURTE2VEZOaWNVRllVVTVFZVdOTWJXYxAB",
+      "rating": 5,
+      "text": "My experience at Banaras institute of polytechnic & engineering has been truly enriching and transformative. The college provides a great balance between rigorous academics and vibrant campus life, helping students grow both professionally and personally.",
+      "publishTime": "2026-12-10T06:17:15.074359995Z",
+      "relativeTime": "a week ago",
+      "author": {
+        "name": "AKASH KUMAR",
+        "profilePhotoUrl": "https://lh3.googleusercontent.com/a-/ALV-UjXiOFK_kdNhEIifeCterw1jcU_jdlgCHoK43EE9wW6QKh8qxWm2=s128-c0x00000000-cc-rp-mo"
+      }
+    },
+    {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2poNlIyRXpTQzFzYlVoTE1uRXpUekJ2TTIxQlIyYxAB",
       "rating": 5,
       "text": "⭐⭐⭐⭐⭐\n\nOne of the best colleges for quality education and overall development. The teachers are knowledgeable, supportive and experienced. The college provides a great learning environment, good facilities and opportunities for students to grow. Proud to be a part of this institution..!!!",
@@ -20,17 +31,6 @@
       "author": {
         "name": "hemant Gond",
         "profilePhotoUrl": "https://lh3.googleusercontent.com/a-/ALV-UjXt2N6GujUQifATaqnQdTRcrO7O7TKgtejkLmuTDeFF-6knIc5l=s128-c0x00000000-cc-rp-mo"
-      }
-    },
-    {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT25waVUxZ3RNMUIyVUhFMU5reGZOMjF2TFhwNmQzYxAB",
-      "rating": 5,
-      "text": "My experience at this engineering college has been good. The faculty members are supportive and helpful. The college provides a good learning environment, proper facilities, and opportunities to improve technical skills. Overall, I am satisfied with the teaching and educational environment of the college.",
-      "publishTime": "2026-10-31T10:24:47.684600820Z",
-      "relativeTime": "a month ago",
-      "author": {
-        "name": "Tanu Patel",
-        "profilePhotoUrl": "https://lh3.googleusercontent.com/a-/ALV-UjXvIZBo6HlbdlG4rob5cTNoWShUgdgtvYBeqYo2du4xBhIkidU=s128-c0x00000000-cc-rp-mo"
       }
     },
     {
