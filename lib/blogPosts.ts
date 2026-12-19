@@ -194,6 +194,189 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   // ─────────────────────────────────────────────────────────────────
+  // 8 Dec 2026 · Hindi · weekly article
+  // Target: "government polytechnic me admission kaise le" (Google India
+  // autocomplete, 8 Dec 2026, with "sarkari polytechnic me admission kaise
+  // le", "... ke liye documents", "... direct admission" and "government
+  // college ke liye kitni rank chahiye"). Parent term "government
+  // polytechnic" = 33,100 searches/month in India (Semrush, 29 Nov 2026),
+  // BIPE not ranking. Every BIPE government-polytechnic page is English;
+  // this is the Hindi how-to and links to them without copying their tables.
+  // Institute counts, reservation, fee-setting and counselling rules from the
+  // official JEECUP Information Brochure 2027 (Kruti Dev PDF, decoded and
+  // read 8 Dec 2026). Rank bands quoted only as published on
+  // /jeecup-cutoff-2026-bipe-vs-government (JEECUP 2025 data).
+  // Dates also live in lib/admissionSeason.ts — if they change, change both.
+  {
+    slug: "government-polytechnic-me-admission-kaise-le",
+    lang: "hi-IN",
+    title: "Government Polytechnic Me Admission Kaise Le? — सरकारी पॉलिटेक्निक में admission, rank, reservation और fees (JEECUP 2027)",
+    category: "Admission · Hindi",
+    date: "8 December 2026",
+    publishedISO: "2026-12-08",
+    readTime: "8 min read",
+    excerpt:
+      "सरकारी पॉलिटेक्निक में admission कैसे मिलता है, कितनी rank चाहिए, reservation किसे मिलता है और rank कम आए तो क्या करें — JEECUP 2027 की official brochure से जाँची हुई जानकारी, 10वीं पास students और parents के लिए।",
+    metaTitle: "Government Polytechnic Me Admission Kaise Le? रैंक, फ़ीस",
+    metaDescription:
+      "सरकारी पॉलिटेक्निक में admission कैसे मिलता है? JEECUP 2027 form, कितनी rank चाहिए, reservation, fees, documents और rank कम आए तो क्या करें — आसान हिंदी में।",
+    sections: [
+      {
+        type: "callout",
+        title: "छोटा जवाब",
+        html:
+          "<p style=\"margin: 0;\">Uttar Pradesh के <strong>149 सरकारी polytechnics</strong> में admission सिर्फ़ <strong>JEECUP counselling</strong> से होता है — direct admission का कोई रास्ता नहीं है। 10वीं (कम से कम 35% अंक) के बाद JEECUP 2027 का form <strong>20 अप्रैल 2027</strong> तक jeecup.admissions.nic.in पर भरें (fee ₹300, SC/ST ₹200), <strong>7–15 मई 2027</strong> के बीच exam दें, और counselling में अपनी rank से सरकारी college चुनें। सरकारी सीट rank पर मिलती है, इसलिए अच्छी तैयारी करें और choice filling में private colleges भी भरें।</p>",
+      },
+      {
+        type: "p",
+        html:
+          "हर साल हज़ारों families पूछती हैं — <strong>government polytechnic me admission kaise le</strong>, कितनी rank चाहिए और क्या कोई जान-पहचान से सीट दिला सकता है। सरकारी polytechnic की fee कम होती है, इसलिए वहाँ competition भी ज़्यादा होता है। इस गाइड में पूरा रास्ता है: form, exam, rank, reservation, counselling, documents, और rank कम आए तो क्या करें। हर नियम JEECUP की official <em>Information Brochure 2027</em> से लिया गया है, जिसे हमने 8 दिसंबर 2026 को पढ़ा। Polytechnic admission की आम प्रक्रिया पहले पढ़नी हो तो: <a href=\"/blog/polytechnic-me-admission-kaise-le\">polytechnic में admission कैसे लें</a>।",
+      },
+      { type: "h2", text: "Government polytechnic में admission कैसे लें — 5 steps" },
+      {
+        type: "ol",
+        items: [
+          "<strong>Eligibility जाँचें:</strong> Engineering diploma (JEECUP Group A) के लिए 10वीं में कम से कम 35% अंक, और 1 जुलाई 2027 को उम्र कम से कम 14 साल। जो students 2027 में 10वीं का exam दे रहे हैं, वे भी अभी form भर सकते हैं।",
+          "<strong>JEECUP 2027 का form भरें:</strong> 1 दिसंबर 2026 से 20 अप्रैल 2027 तक, सिर्फ़ jeecup.admissions.nic.in पर। Fee ₹300 (SC/ST ₹200), जो वापस नहीं होती। Category बहुत ध्यान से भरें — बाद में बदली नहीं जाती। Screen-by-screen तरीका: <a href=\"/jeecup-registration\">JEECUP registration गाइड</a>।",
+          "<strong>Exam दें:</strong> 7 से 15 मई 2027 के बीच। Exam center JEECUP तय करता है, आप सिर्फ़ चार ज़िले चुनते हैं।",
+          "<strong>Rank लें:</strong> अंकों का normalisation करके merit list बनती है। Rank पाने के लिए JEECUP के तय न्यूनतम qualifying अंक लाना ज़रूरी है।",
+          "<strong>Counselling में सरकारी college चुनें:</strong> Online choice filling में सरकारी, aided और private colleges अपनी पसंद के क्रम में भरें। Computer आपकी rank और category देखकर पहली choice से सीट देखता है; न मिले तो अगली choice।",
+        ],
+      },
+      { type: "h2", text: "UP में कितने सरकारी polytechnic हैं?" },
+      {
+        type: "p",
+        html:
+          "JEECUP 2027 की brochure के मुताबिक UP में BTEUP से जुड़े polytechnic संस्थान इस तरह हैं। सबमें admission एक ही JEECUP counselling से होता है — फ़र्क़ fee और सीटों की संख्या में है।",
+      },
+      {
+        type: "table",
+        headers: ["संस्थान का प्रकार", "संख्या", "Fee कौन तय करता है"],
+        rows: [
+          ["सरकारी (राजकीय)", "149", "UP सरकार (शासनादेश से)"],
+          ["सहायता-प्राप्त (aided)", "18", "प्रवेश एवं फ़ीस नियमन समिति (AFRC)"],
+          ["PPP", "29", "AFRC"],
+          ["Private (निजी)", "1,986", "AFRC"],
+          ["दूसरे विभागों के संस्थान", "7", "—"],
+        ],
+        caption: "स्रोत: JEECUP Information Brochure 2027 (8 दिसंबर 2026 को पढ़ी)। हर संस्थान की branches और सीटें jeecup.admissions.nic.in पर हैं; 2027-28 के लिए संख्या बदल सकती है।",
+      },
+      {
+        type: "p",
+        html:
+          "यानी सरकारी polytechnic गिनती में कम हैं और हर branch में सीटें तय हैं। पूर्वी UP के सरकारी polytechnics की English सूची: <a href=\"/government-polytechnic-in-eastern-up\">Government polytechnic in Eastern UP</a>।",
+      },
+      { type: "h2", text: "सरकारी polytechnic के लिए कितनी rank चाहिए?" },
+      {
+        type: "p",
+        html:
+          "कोई एक तय rank नहीं होती। Closing rank हर college, branch, category और counselling round में अलग होती है, और हर साल बदलती है। मोटे तौर पर (JEECUP 2025 के आँकड़ों पर, general category, जैसा हमारे cutoff page पर दिया है):",
+      },
+      {
+        type: "ul",
+        items: [
+          "<strong>बड़े शहरों के नामी सरकारी polytechnics</strong> की popular branches के लिए लगभग 5,000 से बेहतर rank चाहिए होती है।",
+          "<strong>पूर्वी UP के सरकारी polytechnics</strong> में popular branches की Round 1 closing rank आम तौर पर लगभग 14,000–20,000 के बीच रहती है।",
+          "<strong>SC, ST, OBC और EWS</strong> की closing rank अलग होती है — अक्सर general से ढीली।",
+        ],
+      },
+      {
+        type: "p",
+        html:
+          "Branch-wise अनुमान: <a href=\"/jeecup-cutoff-2026-bipe-vs-government\">JEECUP cutoff — government vs BIPE</a>। पक्की closing ranks हर round के बाद JEECUP portal पर आती हैं; choice भरने से पहले वहीं देखें।",
+      },
+      { type: "h2", text: "Reservation: सरकारी सीट में किसे फ़ायदा मिलता है?" },
+      {
+        type: "p",
+        html:
+          "Brochure के मुताबिक हर course की सीटों में UP के candidates के लिए यह reservation है — और यह सरकारी के साथ aided, PPP और private polytechnics में भी लागू है:",
+      },
+      {
+        type: "table",
+        headers: ["वर्ग", "Reservation"],
+        rows: [
+          ["अनुसूचित जाति (SC)", "21%"],
+          ["अनुसूचित जनजाति (ST)", "2%"],
+          ["अन्य पिछड़ा वर्ग (OBC)", "27%"],
+          ["आर्थिक रूप से कमज़ोर वर्ग (EWS)", "10%"],
+        ],
+        caption: "स्रोत: JEECUP Information Brochure 2027, reservation section। सीटें और reservation counselling शुरू होने तक शासनादेश से बदल सकते हैं।",
+      },
+      {
+        type: "ul",
+        items: [
+          "<strong>Horizontal reservation:</strong> महिला candidates के लिए अधिकतम 20%, दिव्यांग (40% या ज़्यादा) के लिए 5%, UP के रक्षा कर्मियों (सेवानिवृत्त, दिव्यांग, युद्ध में शहीद या UP में तैनात) के बच्चों के लिए 5% और स्वतंत्रता संग्राम सेनानियों के आश्रितों के लिए 2% तक। एक candidate इनमें से सिर्फ़ एक ले सकता है।",
+          "<strong>Certificate ज़रूरी:</strong> Category का certificate UP सरकार के तय format में, सक्षम अधिकारी के हस्ताक्षर के साथ, counselling के समय original में दिखाना होगा। न दिखा पाए तो reservation का फ़ायदा नहीं मिलेगा और सीट भी रद्द हो सकती है। तहसील से certificate बनने में समय लगता है — अभी apply करें।",
+          "<strong>Bihar या दूसरे राज्य के students:</strong> UP का domicile ज़रूरी नहीं, लेकिन वे JEECUP की open/general category में आते हैं — UP वाला reservation उन्हें नहीं मिलता। पूरी जानकारी: <a href=\"/jeecup-from-bihar\">Bihar से JEECUP</a>।",
+        ],
+      },
+      { type: "h2", text: "क्या सरकारी polytechnic में direct admission मिलता है?" },
+      {
+        type: "p",
+        html:
+          "नहीं। Brochure साफ़ कहती है कि minority संस्थानों में भी admission सिर्फ़ counselling से होगा और admission का कोई दूसरा तरीका मान्य नहीं है। Counselling के सारे चरण online होते हैं। इसलिए कोई \"direct admission\", \"management seat\" या \"जान-पहचान से सरकारी सीट\" का वादा करे और पैसे माँगे, तो सावधान रहें — सरकारी सीट सिर्फ़ आपकी JEECUP rank से मिलती है।",
+      },
+      { type: "h2", text: "सरकारी और private polytechnic की fees" },
+      {
+        type: "p",
+        html:
+          "सरकारी polytechnic की fee UP सरकार तय करती है; aided, PPP और private की fee AFRC तय करती है। मोटे तौर पर सरकारी polytechnic में लगभग ₹12,000–22,000 और AFRC-approved private polytechnic में लगभग ₹25,000–60,000 प्रति साल लगते हैं। BIPE की tuition fee <strong>₹30,150 प्रति साल (2026-27)</strong> है, सभी branches में एक जैसी; 2027-28 की fee AFRC counselling से पहले notify करेगी — <a href=\"/fees\">fees का पूरा breakdown</a>। पात्र SC/ST/OBC/EWS/minority students को UP सरकार की <a href=\"/scholarships\">post-matric scholarship</a> सरकारी और private दोनों में मिल सकती है। दोनों की पूरी तुलना: <a href=\"/private-vs-government-polytechnic\">private vs government polytechnic</a>।",
+      },
+      { type: "h2", text: "Rank कम आए तो क्या करें?" },
+      {
+        type: "ul",
+        items: [
+          "<strong>ज़्यादा choices भरें:</strong> Brochure के मुताबिक counselling में ज़्यादा से ज़्यादा choices भरी जा सकती हैं। सिर्फ़ 2–3 बड़े सरकारी colleges भरकर रुक जाना सबसे आम गलती है — पहले सरकारी, फिर aided और private colleges भी क्रम से भरें।",
+          "<strong>Branch या college में से एक पर लचीले रहें:</strong> पास के सरकारी college में दूसरी branch, या पसंद की branch किसी private college में — पहले तय करें कि आपके लिए क्या ज़्यादा ज़रूरी है।",
+          "<strong>सारे rounds में बने रहें:</strong> पिछले साल (2026) counselling June–July में पाँच rounds में हुई थी। Freeze और float का फ़र्क़ समझकर चुनें — <a href=\"/jeecup-counselling\">counselling गाइड</a>।",
+          "<strong>Private college को भी ठीक से जाँचें:</strong> AICTE approval, BTEUP affiliation, labs, hostel और fee — campus जाकर देखें।",
+        ],
+      },
+      {
+        type: "p",
+        html:
+          "Banaras Institute of Polytechnic &amp; Engineering (BIPE), Phoolpur, Varanasi — AICTE-approved और BTEUP-affiliated private polytechnic — में भी admission JEECUP counselling से ही होता है; choice filling में institute code <strong>4455</strong> भरें। चार branches में कुल <strong>420 सीटें</strong> हैं: <a href=\"/courses/civil-engineering\">Civil</a> (120), <a href=\"/courses/electrical-engineering\">Electrical</a> (120), <a href=\"/courses/mechanical-engineering-production\">Mechanical Engineering (Production)</a> (120) और <a href=\"/courses/computer-science-engineering\">Computer Science &amp; Engineering</a> (60)। 2026-27 session की सीटें भर चुकी हैं; अभी की सारी enquiries 2027-28 session के लिए हैं। Google पर BIPE की rating 4.5 stars है (447 reviews) — 30 से ज़्यादा reviews वाले Varanasi polytechnics में सबसे ऊँची (3 दिसंबर 2026 को देखा गया)। सभी Varanasi polytechnics की तुलना: <a href=\"/polytechnic-colleges-in-varanasi\">Varanasi के polytechnic colleges</a>।",
+      },
+      { type: "h2", text: "अक्सर पूछे जाने वाले सवाल (FAQ)" },
+      { type: "h3", text: "Government polytechnic me admission kaise le?" },
+      {
+        type: "p",
+        html:
+          "UP के सरकारी polytechnic में admission सिर्फ़ JEECUP से होता है। 10वीं (कम से कम 35% अंक) के बाद JEECUP 2027 का online form 20 अप्रैल 2027 तक jeecup.admissions.nic.in पर भरें, 7–15 मई 2027 के बीच exam दें, फिर result की rank से online counselling में सरकारी college और branch चुनें। सीट मिलने पर documents verify कराकर fee जमा करें।",
+      },
+      { type: "h3", text: "सरकारी polytechnic के लिए कितनी rank चाहिए?" },
+      {
+        type: "p",
+        html:
+          "कोई एक तय rank नहीं है; यह college, branch, category और round पर निर्भर करती है। JEECUP 2025 के आँकड़ों के हिसाब से पूर्वी UP के सरकारी polytechnics में popular branches की Round 1 closing rank (general) लगभग 14,000–20,000 रही, और बड़े शहरों के नामी colleges में लगभग 5,000 से बेहतर। SC, ST, OBC और EWS की closing rank अलग होती है।",
+      },
+      { type: "h3", text: "क्या सरकारी polytechnic में direct admission मिलता है?" },
+      {
+        type: "p",
+        html:
+          "नहीं। JEECUP 2027 की brochure के मुताबिक UP के polytechnic संस्थानों में — minority संस्थान भी — admission सिर्फ़ JEECUP counselling से होगा, और कोई दूसरा तरीका मान्य नहीं है। जो व्यक्ति पैसे लेकर direct admission या सरकारी सीट का वादा करे, उससे सावधान रहें; सीट सिर्फ़ आपकी rank से मिलती है।",
+      },
+      { type: "h3", text: "Government polytechnic admission के लिए कौन से documents चाहिए?" },
+      {
+        type: "p",
+        html:
+          "10वीं की marksheet और certificate, Aadhaar card, JEECUP rank card और allotment letter, UP सरकार के format में category certificate (SC/ST/OBC), EWS के लिए income certificate, UP-quota के लिए domicile, डॉक्टर का fitness certificate, transfer और character certificate, और passport size photos। Originals के साथ self-attested photocopies रखें।",
+      },
+      { type: "h3", text: "क्या Bihar के students को सरकारी polytechnic में सीट मिल सकती है?" },
+      {
+        type: "p",
+        html:
+          "हाँ। Bihar और दूसरे राज्यों के students JEECUP दे सकते हैं, और UP का domicile ज़रूरी नहीं है। वे JEECUP की open/general category में आते हैं, इसलिए UP वाला SC, ST, OBC या EWS reservation उन्हें नहीं मिलता। सरकारी सीट general category की closing rank के भीतर rank आने पर मिलती है।",
+      },
+      { type: "h2", text: "अगला कदम" },
+      {
+        type: "p",
+        html:
+          "JEECUP 2027 का form अभी खुला है — आज ही भरें और counselling के लिए category certificate अभी से बनवा लें। BIPE (code 4455) में 2027-28 admission के बारे में कोई भी सवाल हो तो <a href=\"/apply\">enquiry form भरें</a>, या WhatsApp करें <strong>+91-7310077788</strong> पर, या call करें <strong>+91-9415202879</strong> पर। हमारी admission team हिंदी में बात करती है।",
+      },
+    ],
+  },
+  // ─────────────────────────────────────────────────────────────────
   // 3 Dec 2026 · Hindi · weekly article
   // Target: "polytechnic me admission kaise le" (87 impressions, position ~7,
   // 0 clicks) + "diploma ka admission kab hota hai" (65 impressions, 0 clicks)
@@ -294,7 +477,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "ul",
         items: [
-          "<strong>ज़्यादा choices भरें:</strong> सिर्फ़ 2–3 बड़े सरकारी colleges भरकर रुक जाना सबसे आम गलती है। अपनी rank के हिसाब से सरकारी और private दोनों तरह के colleges भरें।",
+          "<strong>ज़्यादा choices भरें:</strong> सिर्फ़ 2–3 बड़े सरकारी colleges भरकर रुक जाना सबसे आम गलती है। अपनी rank के हिसाब से सरकारी और private दोनों तरह के colleges भरें। सरकारी सीट के लिए कितनी rank चाहिए: <a href=\"/blog/government-polytechnic-me-admission-kaise-le\">सरकारी पॉलिटेक्निक में admission</a>।",
           "<strong>Freeze या Float:</strong> सीट मिलने पर freeze करें तो वही सीट पक्की; float करें तो अगले round में बेहतर choice का मौका रहता है। समझकर चुनें — <a href=\"/jeecup-counselling\">counselling गाइड</a>।",
           "<strong>Direct admission नहीं:</strong> Brochure के मुताबिक minority संस्थानों में भी admission सिर्फ़ counselling से होगा; admission का कोई दूसरा तरीका मान्य नहीं। कोई \"direct admission\" या \"management seat\" का वादा करे तो सावधान रहें।",
         ],
