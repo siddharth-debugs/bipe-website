@@ -1,7 +1,7 @@
 {
   "_meta": {
     "source": "google-places-api",
-    "lastUpdated": "2026-12-20T10:17:08.583Z",
+    "lastUpdated": "2026-12-21T12:07:33.447Z",
     "placeId": "ChIJ6WNsfIgrkDkRVHeOtkkpVtI",
     "displayName": "Banaras Institute of Polytechnic & Engineering",
     "apiRevision": "places/v1"
@@ -23,6 +23,17 @@
       }
     },
     {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT2psb2RuZFdVVEpqYTJGdVNVZFBhbVZRVVhWNWRGRRAB",
+      "rating": 5,
+      "text": "My experience at this college has been very good. The teachers are supportive, knowledgeable, and helpful. The learning environment is good, and the college provides opportunities for both theoretical and practical learning. The staff is cooperative, and students get proper guidance for their future.\nOverall, it is a good college for learning and building a bright future. Highly recommended!",
+      "publishTime": "2026-12-10T04:57:50.477617806Z",
+      "relativeTime": "a week ago",
+      "author": {
+        "name": "Hariom Yadav",
+        "profilePhotoUrl": "https://lh3.googleusercontent.com/a/ACg8ocJEFcrHQxXQKFRV7njYEDrlYsMX-zNMs5R3BjJDguZ6QKEBEg=s128-c0x00000000-cc-rp-mo"
+      }
+    },
+    {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2poNlIyRXpTQzFzYlVoTE1uRXpUekJ2TTIxQlIyYxAB",
       "rating": 5,
       "text": "⭐⭐⭐⭐⭐\n\nOne of the best colleges for quality education and overall development. The teachers are knowledgeable, supportive and experienced. The college provides a great learning environment, good facilities and opportunities for students to grow. Proud to be a part of this institution..!!!",
@@ -34,22 +45,11 @@
       }
     },
     {
-      "id": "Ci9DQUlRQUNvZENodHljRjlvT21wRVRETnBaemRpWnpKQlVVUTNXVkZHWDFscFdIYxAB",
-      "rating": 5,
-      "text": "I am very happy with my experience at this college . Because in my college teachers are very supportive and knowlegable.\nThey don't only teach us they also support us in doing our best",
-      "publishTime": "2026-10-08T09:40:45.180641933Z",
-      "relativeTime": "2 months ago",
-      "author": {
-        "name": "Sanju Singh",
-        "profilePhotoUrl": "https://lh3.googleusercontent.com/a/ACg8ocK-R8c8J9jT__QhkHiBpiU2n94OTxsqrXgg9kpVSQExcS1zlg=s128-c0x00000000-cc-rp-mo"
-      }
-    },
-    {
       "id": "Ci9DQUlRQUNvZENodHljRjlvT2xkQlJVMUJSekpGUmtNd1YySTVZM2xWY2t4QmJWRRAB",
       "rating": 5,
       "text": "I am a 2022 Mechanical Engineering from Banaras Institute of Polytechnic & Engineering, Varanasi. My experience at this college was very positive. The faculty members were supportive, knowledgeable, and always encouraged us to improve both our technical knowledge and practical skills.\nNumber 1 college in varanasi",
       "publishTime": "2026-07-23T14:16:16.398534553Z",
-      "relativeTime": "4 months ago",
+      "relativeTime": "5 months ago",
       "author": {
         "name": "Avanish Verma",
         "profilePhotoUrl": "https://lh3.googleusercontent.com/a-/ALV-UjUOj7L0Bwj1UjIB-4KzFfKbF1XhLjEvmUe6smilPji2Irgerw0=s128-c0x00000000-cc-rp-mo"
