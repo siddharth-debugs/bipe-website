@@ -254,6 +254,7 @@ export default function Page() {
             data on each institute&rsquo;s BTE UP listing before applying. For every polytechnic
             inside Varanasi district — government and private, with JEECUP codes and branches — see{" "}
             <Link href="/polytechnic-colleges-in-varanasi">polytechnic colleges in Varanasi</Link>.
+            In Hindi: <Link href="/blog/government-polytechnic-me-admission-kaise-le">सरकारी पॉलिटेक्निक में admission कैसे लें</Link>.
           </p>
           <div style={{ marginTop: 36, display: "grid", gap: 18 }}>
             {POLYTECHNICS.map((p, i) => (
