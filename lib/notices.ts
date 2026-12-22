@@ -132,6 +132,123 @@ export const NOTICES: Notice[] = [
       labelHi: "प्रवेश की पूरी जानकारी",
     },
   },
+  // Added 22 Dec 2026 by the notices watch. Sources verified that day: JEECUP
+  // Help Center List 2027 (scanned PDF, read page by page), AICTE Yashasvi
+  // notification + guidelines, AICTE 19 Jun / 2 Nov 2026 notices + NSP scheme
+  // list, UP Scholarship GO of 20 Jul 2026 (scanned, read page by page).
+  {
+    id: "2026-12-01-jeecup-2027-help-centre-list",
+    category: "admission",
+    source: "JEECUP",
+    issuedISO: "2026-12-01",
+    publishedISO: "2026-12-22",
+    expiresISO: "2027-09-30",
+    title: "JEECUP 2027 help-centre list published: 2 centres in Varanasi",
+    titleHi: "JEECUP 2027 की हेल्प सेंटर सूची जारी: वाराणसी में 2 केंद्र",
+    body: [
+      "On 1 December 2026 the Joint Entrance Examination Council (Polytechnic), Uttar Pradesh published its list of 157 help centres (reporting centres) for UPJEE (Polytechnic) 2027. They are government and aided polytechnics across Uttar Pradesh.",
+      "Varanasi district has two: Government Girls Polytechnic, Varanasi (DLW–BHU Road, Sunderpur) and Government Polytechnic, Kuru Pindra (Pindra, Kodai).",
+      "BIPE's admission office also helps candidates with the JEECUP form and counselling steps; BIPE's institute code is 4455.",
+    ],
+    bodyHi: [
+      "1 दिसंबर 2026 को संयुक्त प्रवेश परीक्षा परिषद (पॉलिटेक्निक), उत्तर प्रदेश ने UPJEE (पॉलिटेक्निक) 2027 के लिए 157 हेल्प सेंटर (रिपोर्टिंग सेंटर) की सूची जारी की। ये पूरे उत्तर प्रदेश के राजकीय और अनुदानित पॉलिटेक्निक हैं।",
+      "वाराणसी ज़िले में दो केंद्र हैं: राजकीय महिला पॉलिटेक्निक, वाराणसी (DLW–BHU रोड, सुंदरपुर) और राजकीय पॉलिटेक्निक, कुरु पिंडरा (पिंडरा, कोडई)।",
+      "BIPE का प्रवेश कार्यालय भी JEECUP फ़ॉर्म और काउंसलिंग के चरणों में मदद करता है; BIPE का संस्थान कोड 4455 है।",
+    ],
+    officialUrl: "https://jeecup.admissions.nic.in/document/help-center-list-2027/",
+    officialLabel: "Help Center List – 2027 (PDF)",
+    officialLabelHi: "हेल्प सेंटर सूची 2027 (PDF)",
+    guide: {
+      path: "/jeecup-counselling",
+      label: "JEECUP counselling, step by step",
+      pathHi: "/hi/admission",
+      labelHi: "प्रवेश की पूरी जानकारी",
+    },
+  },
+  {
+    id: "2026-10-23-aicte-yashasvi-scholarship-2026-27",
+    category: "scholarship",
+    source: "AICTE",
+    issuedISO: "2026-10-23",
+    publishedISO: "2026-12-22",
+    expiresISO: "2027-02-28",
+    title: "AICTE Yashasvi scholarship 2026-27: ₹30,000 a year for first-year Civil, Electrical and Mechanical students; institute verification closes 31 January 2027",
+    titleHi: "AICTE Yashasvi छात्रवृत्ति 2026-27: प्रथम वर्ष के Civil, Electrical और Mechanical छात्रों को ₹30,000 प्रति वर्ष; संस्थान सत्यापन 31 जनवरी 2027 तक",
+    body: [
+      "AICTE's notification for the Yashasvi Scholarship Scheme 2026-27 (published 23 October 2026) opened the portal on 15 October 2026 for fresh students admitted in 2026-27 and for renewals. Diploma students get ₹30,000 a year for up to 3 years. Family income must be ₹8 lakh a year or less, with a valid income certificate.",
+      "The scheme covers only the core branches AICTE lists: at BIPE that is Civil, Electrical and Mechanical (Production). Computer Science & Engineering is not on AICTE's list. Selection is on Class 10 marks; Uttar Pradesh has 438 diploma scholarships.",
+      "Apply on yashasvi.aicte.gov.in. The institute must verify applications by 31 January 2027 and the portal closes on 28 February 2027, so apply well before 31 January 2027.",
+    ],
+    bodyHi: [
+      "AICTE की Yashasvi छात्रवृत्ति योजना 2026-27 की अधिसूचना (23 अक्टूबर 2026 को प्रकाशित) के अनुसार पोर्टल 15 अक्टूबर 2026 से 2026-27 में प्रवेश लेने वाले नए छात्रों और नवीनीकरण के लिए खुला है। डिप्लोमा छात्रों को अधिकतम 3 वर्ष तक ₹30,000 प्रति वर्ष मिलते हैं। परिवार की वार्षिक आय ₹8 लाख या उससे कम होनी चाहिए, वैध आय प्रमाणपत्र के साथ।",
+      "योजना सिर्फ़ AICTE की सूची वाली कोर शाखाओं के लिए है: BIPE में यानी Civil, Electrical और Mechanical (Production)। Computer Science & Engineering इस सूची में नहीं है। चयन कक्षा 10 के अंकों पर होता है; उत्तर प्रदेश के लिए 438 डिप्लोमा छात्रवृत्तियाँ हैं।",
+      "आवेदन yashasvi.aicte.gov.in पर करें। संस्थान को 31 जनवरी 2027 तक आवेदनों का सत्यापन करना है और पोर्टल 28 फ़रवरी 2027 को बंद होगा, इसलिए 31 जनवरी 2027 से काफ़ी पहले आवेदन करें।",
+    ],
+    officialUrl: "https://www.aicte.gov.in/sites/default/files/Yashasvi%20Notification%202026-27.pdf",
+    officialLabel: "AICTE Yashasvi notification 2026-27 (PDF)",
+    officialLabelHi: "AICTE Yashasvi अधिसूचना 2026-27 (PDF)",
+    guide: {
+      path: "/scholarships",
+      label: "Scholarships at BIPE",
+      labelHi: "BIPE में छात्रवृत्तियाँ",
+    },
+  },
+  {
+    id: "2026-11-02-aicte-pragati-saksham-swanath-nsp-31-dec",
+    category: "scholarship",
+    source: "AICTE",
+    issuedISO: "2026-11-02",
+    publishedISO: "2026-12-22",
+    expiresISO: "2026-12-31",
+    title: "AICTE Pragati, Saksham and Swanath scholarships 2026-27: apply on the National Scholarship Portal by 31 December 2026",
+    titleHi: "AICTE Pragati, Saksham और Swanath छात्रवृत्ति 2026-27: National Scholarship Portal पर 31 दिसंबर 2026 तक आवेदन करें",
+    body: [
+      "AICTE's notification of 19 June 2026 opened the 2026-27 round of the Pragati scholarship (girl students), the Saksham scholarship (specially-abled students) and the Swanath scholarship on the National Scholarship Portal, scholarships.gov.in, for fresh 2026-27 admissions and for renewals. AICTE's notice of 2 November 2026 extended the last date to 30 November 2026, and the portal now shows student applications open until 31 December 2026.",
+      "Pragati and Saksham give ₹50,000 a year to diploma students in AICTE-approved institutions. The institute must verify applications on the portal by 15 January 2027.",
+      "Apply only on scholarships.gov.in and then tell the BIPE office so the application can be verified in time.",
+    ],
+    bodyHi: [
+      "AICTE की 19 जून 2026 की अधिसूचना से Pragati छात्रवृत्ति (छात्राओं के लिए), Saksham छात्रवृत्ति (दिव्यांग छात्रों के लिए) और Swanath छात्रवृत्ति का 2026-27 का दौर National Scholarship Portal, scholarships.gov.in पर 2026-27 के नए प्रवेश और नवीनीकरण के लिए खुला। AICTE के 2 नवंबर 2026 के नोटिस से अंतिम तिथि 30 नवंबर 2026 तक बढ़ी, और पोर्टल पर अब छात्रों का आवेदन 31 दिसंबर 2026 तक खुला दिख रहा है।",
+      "Pragati और Saksham में AICTE से मान्यता प्राप्त संस्थानों के डिप्लोमा छात्रों को ₹50,000 प्रति वर्ष मिलते हैं। संस्थान को 15 जनवरी 2027 तक पोर्टल पर आवेदनों का सत्यापन करना है।",
+      "आवेदन सिर्फ़ scholarships.gov.in पर करें और फिर BIPE कार्यालय को बताएँ ताकि समय पर सत्यापन हो सके।",
+    ],
+    officialUrl: "https://scholarships.gov.in/All-Scholarships",
+    officialLabel: "Scheme dates on the National Scholarship Portal",
+    officialLabelHi: "National Scholarship Portal पर योजना की तिथियाँ",
+    guide: {
+      path: "/scholarships",
+      label: "Scholarships at BIPE",
+      labelHi: "BIPE में छात्रवृत्तियाँ",
+    },
+  },
+  {
+    id: "2026-07-20-up-post-matric-scholarship-2026-27-timetable",
+    category: "scholarship",
+    source: "UP Scholarship",
+    issuedISO: "2026-07-20",
+    publishedISO: "2026-12-22",
+    expiresISO: "2027-01-31",
+    title: "UP post-matric scholarship 2026-27: payment to fresh applicants scheduled 21 to 31 December 2026, next round by 31 January 2027",
+    titleHi: "UP दशमोत्तर छात्रवृत्ति 2026-27: नए आवेदकों को भुगतान 21 से 31 दिसंबर 2026 के बीच, अगला दौर 31 जनवरी 2027 तक",
+    body: [
+      "The Uttar Pradesh government's order of 20 July 2026 sets the timetable for the 2026-27 post-matric scholarship and fee reimbursement for diploma students (classes above 12). Fresh applications closed on 31 October 2026 and renewals on 15 October 2026.",
+      "Under this timetable, money for verified fresh applicants is transferred to Aadhaar-seeded bank accounts between 21 and 31 December 2026, and for renewal students between 1 and 10 December 2026. Applications held back as doubtful or defective are corrected until 31 December 2026 and paid in the next round: by 25 January 2027 for renewals and by 31 January 2027 for fresh applicants.",
+      "Check your application status on scholarship.up.gov.in. If your application was marked defective, contact the BIPE office at once.",
+    ],
+    bodyHi: [
+      "उत्तर प्रदेश शासन के 20 जुलाई 2026 के आदेश में डिप्लोमा छात्रों (कक्षा 12 से ऊपर) की 2026-27 की दशमोत्तर छात्रवृत्ति और शुल्क प्रतिपूर्ति की समय-सारिणी तय है। नए आवेदन 31 अक्टूबर 2026 को और नवीनीकरण 15 अक्टूबर 2026 को बंद हो चुके हैं।",
+      "इस समय-सारिणी के अनुसार सत्यापित नए आवेदकों की राशि 21 से 31 दिसंबर 2026 के बीच और नवीनीकरण वाले छात्रों की 1 से 10 दिसंबर 2026 के बीच आधार से जुड़े बैंक खातों में भेजी जाती है। संदेहास्पद या त्रुटिपूर्ण आवेदन 31 दिसंबर 2026 तक सुधारे जाते हैं और अगले दौर में भुगतान होता है: नवीनीकरण के लिए 25 जनवरी 2027 तक और नए आवेदकों के लिए 31 जनवरी 2027 तक।",
+      "अपने आवेदन की स्थिति scholarship.up.gov.in पर देखें। अगर आवेदन त्रुटिपूर्ण दिखे, तो तुरंत BIPE कार्यालय से संपर्क करें।",
+    ],
+    officialUrl: "https://scholarship.up.gov.in/pdfs/91-2026-1941-26-3-2026-1741061%20Mail.pdf",
+    officialLabel: "Government order of 20 July 2026 (PDF, Hindi)",
+    officialLabelHi: "20 जुलाई 2026 का शासनादेश (PDF)",
+    guide: {
+      path: "/scholarships",
+      label: "Scholarships at BIPE",
+      labelHi: "BIPE में छात्रवृत्तियाँ",
+    },
+  },
 ];
 
 /** Today's date in India (YYYY-MM-DD). */
