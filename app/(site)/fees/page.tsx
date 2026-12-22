@@ -180,7 +180,7 @@ export default function Page() {
               <div className="bipe-stats" style={{ marginTop: 36, paddingTop: 22, borderTop: "1px solid var(--line)", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18 }}>
                 {[
                   { num: "₹30,150", l: "annual tuition" },
-                  { num: "4", l: "branches · same fee" },
+                  { num: "₹90,450", l: "3-year tuition total" },
                   { num: "0", l: "capitation · donation" },
                 ].map((s) => (
                   <div key={s.l}>
