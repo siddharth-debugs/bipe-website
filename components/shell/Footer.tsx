@@ -63,6 +63,7 @@ const COLUMNS: { heading: [en: string, hi: string]; items: LinkRow[] }[] = [
       ["Fees", "फ़ीस", "/fees"],
       ["Scholarships", "छात्रवृत्ति", "/scholarships"],
       ["Documents", "दस्तावेज़", "/documents"],
+      ["Notices & Circulars", "सूचनाएँ और परिपत्र", "/notices"],
       ["JEECUP Guidance", "JEECUP मार्गदर्शन", "/jeecup"],
       ["JEECUP Counselling", "JEECUP काउंसलिंग", "/jeecup-counselling"],
       ["JEECUP from Bihar", "बिहार से JEECUP", "/jeecup-from-bihar"],

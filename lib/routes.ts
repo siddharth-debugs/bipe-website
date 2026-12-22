@@ -22,7 +22,7 @@ export type RouteKey =
   | "contact" | "placements" | "alumni" | "campus" | "fees" | "scholarships"
   | "documents" | "jeecup" | "hostel" | "faculty" | "events"
   | "chairman" | "director" | "principal" | "teaching" | "approvals" | "faq" | "blog" | "grievance"
-  | "mandatoryDisclosure" | "aiPolicy"
+  | "mandatoryDisclosure" | "aiPolicy" | "notices"
   | "privacy" | "terms" | "antiRagging"
   | "jeecupFromBihar" | "jeecupVsBcece" | "admissionFromBihar"
   | "jeecupCounselling" | "whyBipe" | "aboutAffiliations" | "earlyRegistration"
@@ -42,7 +42,7 @@ export type RouteKey =
   | "bteupColleges" | "bteupMigration" | "bteupDuplicateMarksheet"
   | "bteupStudentLogin" | "polytechnicCollegesInVaranasi" | "upPolytechnic"
   // Hindi pages, Dec 2026 (app/(hi)/hi/*) — each the `twin` of an English route.
-  | "hiHome" | "hiAdmission" | "hiFees" | "hiCourses" | "hiContact" | "hiApply";
+  | "hiHome" | "hiAdmission" | "hiFees" | "hiCourses" | "hiContact" | "hiApply" | "hiNotices";
 
 // 2026-06-01 — flipped from "https://www.bipevns.org" to apex.
 // 2026-09-06 — canonical moved to the .ac.in domain. bipevns.org now
@@ -1224,6 +1224,14 @@ export const ROUTES: Record<RouteKey, {
       "यूपी पॉलिटेक्निक",
     ],
   },
+  // 22 Dec 2026 · adopted from BITE: official notices for applicants and
+  // students (lib/notices.ts), kept current by the daily notices watch.
+  notices: {
+    path: "/notices",
+    twin: "hiNotices",
+    title: "Notices & Circulars — JEECUP, BTEUP, Scholarships | BIPE",
+    description: `Official notices for BIPE Varanasi applicants and students: ${ENTRANCE_EXAM} admissions, BTEUP exams and results, scholarships, each linked to its source.`,
+  },
   // ── Hindi pages · Dec 2026 ─────────────────────────────────────────
   // Real Hindi pages at their own URLs (app/(hi)/hi/*), each the twin of
   // an English route. Owner asked 3 Dec 2026 for the EN/हिं switch to
@@ -1284,6 +1292,13 @@ export const ROUTES: Record<RouteKey, {
     twin: "contact",
     title: `BIPE वाराणसी संपर्क · ${DATA.contact.phone} · हिंदी में बात करें`,
     description: `BIPE से संपर्क: फ़ोन ${DATA.contact.phone}, WhatsApp ${DATA.contact.whatsappPhone}, ईमेल ${DATA.contact.email}। पता: ${ADDRESS_HI_SHORT}। ${OFFICE_HOURS_HI}।`,
+  },
+  hiNotices: {
+    path: "/hi/notices",
+    lang: "hi-IN",
+    twin: "notices",
+    title: "सूचनाएँ और परिपत्र · JEECUP, BTEUP, छात्रवृत्ति | BIPE",
+    description: `BIPE वाराणसी के आवेदकों और छात्रों के लिए आधिकारिक सूचनाएँ: ${ENTRANCE_EXAM} एडमिशन, BTEUP परीक्षा व रिज़ल्ट और छात्रवृत्ति, हर सूचना मूल स्रोत के लिंक के साथ।`,
   },
 };
 
