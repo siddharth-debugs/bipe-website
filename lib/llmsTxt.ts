@@ -198,6 +198,7 @@ const FLAGSHIP_GUIDES: { slug: string; label: string; desc: string }[] = [
   { slug: "junior-engineer-eligibility-after-diploma", label: "Junior Engineer eligibility after diploma", desc: "Which JE posts a diploma qualifies you for" },
   { slug: "polytechnic-ke-baad-kya-karein-career-options-2026", label: "पॉलिटेक्निक के बाद क्या करें", desc: "Career paths after the diploma (Hindi/Hinglish)" },
   { slug: "diploma-ke-baad-btech-aktu-lateral-entry-2026", label: "Diploma ke baad B.Tech (Hinglish)", desc: "AKTU lateral entry through UPTAC counselling" },
+  { slug: "polytechnic-ki-fees", label: "Polytechnic की fees कितनी है?", desc: "Hindi guide: UP government vs private polytechnic fees, who sets them, JEECUP form and counselling fees, hostel, scholarships, 3-year cost" },
 ];
 
 // Only the rare branch carries an annotation; keyed by slug so a

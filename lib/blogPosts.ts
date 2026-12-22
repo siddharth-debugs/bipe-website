@@ -194,6 +194,222 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   // ─────────────────────────────────────────────────────────────────
+  // 15 Dec 2026 · Hindi · weekly article
+  // Target: "polytechnic ki fees kitni hai" (+ "polytechnic ki first year ki
+  // fee kitni", "polytechnic per semester fees kitna hai", "polytechnic
+  // government seat ki fees") — the Hinglish phrasings Google India returns
+  // as Q&A titles and People-also-ask (checked 15 Dec 2026). Semrush had no
+  // API units that day, so no volume figure. Backlog item "polytechnic fees
+  // in UP". Fee-setting rule (state order for government institutes, AFRC
+  // for aided/PPP/private), the ₹300/₹200 form fee, the 3-application cap
+  // and the pay-again advice come from the JEECUP Information Brochure 2027
+  // (read 15 Dec 2026). Fee bands as already published on
+  // /private-vs-government-polytechnic and the Hindi posts; the 2026
+  // counselling fee (₹3,000 seat acceptance + ₹250) from the official 2026
+  // counselling schedule, hedged for 2027. BIPE figures from live /fees,
+  // /hostel and /scholarships. ₹30,150 is always labelled 2026-27.
+  // Slug is "polytechnic-ki-fees", not "...-kitni-hai": a slug ending in
+  // kitni-hai made lib/blogSlugMatch send the garbled AI address
+  // "polytechnic-kitne-sal-ka-hota-hai" here (lib/blogSlugMatch.test.ts).
+  {
+    slug: "polytechnic-ki-fees",
+    lang: "hi-IN",
+    title: "Polytechnic Ki Fees Kitni Hai? — UP में सरकारी vs private polytechnic की पूरी फ़ीस, hostel, counselling और scholarship (2027)",
+    category: "Admission · Hindi",
+    date: "15 December 2026",
+    publishedISO: "2026-12-15",
+    readTime: "9 min read",
+    excerpt:
+      "Polytechnic ki fees kitni hai? UP के सरकारी और private polytechnic की सालाना fees, fee कौन तय करता है, JEECUP form और counselling का खर्च, hostel-mess, scholarship से कितनी बचत और 3 साल का कुल हिसाब — आसान हिंदी में।",
+    metaTitle: "Polytechnic Ki Fees Kitni Hai? UP में पूरी फ़ीस 2027",
+    metaDescription:
+      "Polytechnic ki fees kitni hai? UP में सरकारी polytechnic ₹12,000–22,000 और private ₹25,000–60,000 प्रति साल (लगभग) — hostel, scholarship और 3 साल का कुल खर्च।",
+    sections: [
+      {
+        type: "callout",
+        title: "छोटा जवाब",
+        html:
+          "<p style=\"margin: 0;\">Uttar Pradesh में <strong>polytechnic की fees</strong> इस पर निर्भर करती है कि college सरकारी है या private। <strong>सरकारी polytechnic</strong> में tuition लगभग <strong>₹12,000–22,000 प्रति साल</strong> और <strong>AFRC-approved private polytechnic</strong> में लगभग <strong>₹25,000–60,000 प्रति साल</strong> लगती है। Hostel, mess और exam fee इसके अलावा होती है। BIPE Varanasi (JEECUP code 4455) की tuition fee <strong>₹30,150 प्रति साल (2026-27)</strong> है, चारों branches में एक जैसी, और पात्र SC/ST/OBC/EWS/minority students को UP सरकार की scholarship से यह fee काफ़ी कम पड़ती है।</p>",
+      },
+      {
+        type: "p",
+        html:
+          "10वीं के बाद polytechnic चुनते समय हर परिवार का पहला सवाल यही होता है — <strong>polytechnic ki fees kitni hai</strong>, सरकारी और private में कितना फ़र्क़ है, hostel का खर्च कितना है और scholarship से कितनी बचत होगी। इस गाइड में Uttar Pradesh के polytechnic colleges की fees का पूरा हिसाब आसान हिंदी में है: fee कौन तय करता है, उसमें क्या-क्या शामिल है, JEECUP form और counselling के समय कितने पैसे लगते हैं, और 3 साल का कुल खर्च कितना बैठता है। नियम JEECUP की official <em>Information Brochure 2027</em> से लिए गए हैं, जिसे हमने 15 दिसंबर 2026 को पढ़ा; BIPE के आँकड़े हमारे <a href=\"/fees\">fees page</a> से हैं।",
+      },
+      { type: "h2", text: "Polytechnic ki fees kitni hai? — एक नज़र में" },
+      {
+        type: "table",
+        headers: ["College का प्रकार", "Tuition fee (लगभग, प्रति साल)", "Fee कौन तय करता है"],
+        rows: [
+          ["सरकारी (राजकीय) polytechnic", "₹12,000–22,000", "UP शासन, शासनादेश से"],
+          ["Private polytechnic (AFRC-approved)", "₹25,000–60,000", "प्रवेश एवं फीस नियमन समिति (AFRC), उ.प्र."],
+          ["BIPE, Varanasi (private, code 4455)", "₹30,150 (2026-27)", "AFRC-approved; चारों branches में एक जैसी"],
+        ],
+        caption: "Hostel, mess, exam fee और एक बार लगने वाले शुल्क इसके अलावा हैं। हर college की सही fee उसकी notice और JEECUP counselling के allotment letter में देखें।",
+      },
+      {
+        type: "p",
+        html:
+          "JEECUP 2027 की brochure साफ़ कहती है: <strong>सरकारी संस्थाओं</strong> की tuition और hostel fee UP शासन के शासनादेश से तय होती है, जबकि <strong>aided, PPP और private संस्थाओं</strong> की fee <strong>प्रवेश एवं फीस नियमन समिति (AFRC), उत्तर प्रदेश</strong> तय करती है। यानी कोई भी मान्यता-प्राप्त private polytechnic AFRC की approved fee से ज़्यादा नहीं ले सकता। सरकारी और private की पूरी तुलना: <a href=\"/private-vs-government-polytechnic\">private vs government polytechnic</a>।",
+      },
+      { type: "h2", text: "Fees में क्या-क्या शामिल होता है?" },
+      {
+        type: "p",
+        html: "Polytechnic की fee सिर्फ़ tuition नहीं होती। एक साल के खर्च में आम तौर पर ये हिस्से होते हैं:",
+      },
+      {
+        type: "ul",
+        items: [
+          "<strong>Tuition fee</strong> — पढ़ाई की सालाना fee; सरकारी में शासन और private में AFRC तय करती है। यही सबसे बड़ा हिस्सा है।",
+          "<strong>Admission fee</strong> — सिर्फ़ पहले साल, reporting के समय।",
+          "<strong>Examination fee</strong> — BTEUP के नियमों के अनुसार हर semester; college इसे board को आगे भेजता है।",
+          "<strong>Library fee और ID card</strong> — छोटे, सालाना या एक बार के शुल्क।",
+          "<strong>Caution money</strong> — security राशि, जो diploma पूरा होने पर वापस मिलती है।",
+          "<strong>Hostel और mess</strong> — सिर्फ़ campus में रहने वालों के लिए; tuition से अलग billed होती है।",
+        ],
+      },
+      {
+        type: "p",
+        html:
+          "Admission से पहले college से <strong>लिखित fee breakdown</strong> ज़रूर माँगें और हर payment की receipt रखें — scholarship claim के लिए receipt ज़रूरी होती है।",
+      },
+      { type: "h2", text: "JEECUP form और counselling में कितने पैसे लगते हैं?" },
+      {
+        type: "p",
+        html: "College की fee से पहले दो जगह छोटे खर्च होते हैं:",
+      },
+      {
+        type: "ul",
+        items: [
+          "<strong>JEECUP 2027 application fee:</strong> ₹300 (General/OBC) और ₹200 (SC/ST) प्रति आवेदन, online; bank का service charge अलग। एक student अधिकतम 3 आवेदन कर सकता है। Form 20 अप्रैल 2027 तक भरे जा रहे हैं — तरीका: <a href=\"/jeecup-registration\">JEECUP registration गाइड</a>।",
+          "<strong>Counselling fee और seat acceptance:</strong> JEECUP 2026 की counselling में seat मिलने पर ₹3,000 seat acceptance fee (जो college की tuition में adjust हो जाती है) और ₹250 counselling fee online जमा करनी थी। JEECUP 2027 की राशि counselling schedule के साथ portal पर आएगी; पिछले साल जितनी ही रहने की उम्मीद है। पूरी प्रक्रिया: <a href=\"/jeecup-counselling\">JEECUP counselling गाइड</a>।",
+        ],
+      },
+      {
+        type: "p",
+        html:
+          "Form की fee जमा करते समय अगर पैसे कट जाएँ लेकिन form पर payment न दिखे, तो brochure की सलाह है: दो-तीन कार्य-दिवस इंतज़ार करें और रोज़ portal पर login करके जाँचें; फिर भी न दिखे तो दोबारा भुगतान किया जा सकता है, और असफल transaction का ब्योरा (transaction number, तारीख़) bank की helpline को दें।",
+      },
+      { type: "h2", text: "सरकारी और private polytechnic की fees में फ़र्क़ क्यों है?" },
+      {
+        type: "p",
+        html:
+          "सरकारी polytechnic को राज्य सरकार चलाती है, इसलिए वहाँ tuition कम होती है — लेकिन सीटें सीमित हैं और वे JEECUP की rank पर ही मिलती हैं। Private polytechnic का पूरा खर्च fee से चलता है, इसलिए fee ज़्यादा होती है, पर AFRC की approved सीमा के अंदर। दोनों जगह diploma <strong>BTEUP</strong> का ही मिलता है और admission <strong>एक ही JEECUP counselling</strong> से होता है — certificate में कोई फ़र्क़ नहीं।",
+      },
+      {
+        type: "p",
+        html:
+          "Fee के साथ ये भी देखें: labs और workshop, hostel, faculty, placement record, और campus घर से कितनी दूर है — रोज़ का आना-जाना या बाहर रहना भी खर्च है। सरकारी seat का रास्ता: <a href=\"/government-polytechnic-in-eastern-up\">eastern UP के government polytechnic</a>।",
+      },
+      { type: "h2", text: "BIPE की fees कितनी है? (2026-27)" },
+      {
+        type: "p",
+        html:
+          "Banaras Institute of Polytechnic &amp; Engineering (BIPE), Phoolpur, Varanasi — AICTE-approved, BTEUP-affiliated, JEECUP code <strong>4455</strong> — की tuition fee <strong>₹30,150 प्रति साल</strong> है। यह 2026-27 की AFRC-approved fee है और चारों branches में एक जैसी है: <a href=\"/courses/civil-engineering\">Civil</a>, <a href=\"/courses/electrical-engineering\">Electrical</a>, <a href=\"/courses/mechanical-engineering-production\">Mechanical (Production)</a> और <a href=\"/courses/computer-science-engineering\">Computer Science &amp; Engineering</a> — कुल 420 सीटें। 2027-28 की fee AFRC counselling से पहले notify करेगी।",
+      },
+      {
+        type: "ul",
+        items: [
+          "कोई capitation fee, donation या off-the-record payment नहीं — हर रुपये की receipt मिलती है।",
+          "Admission fee, exam fee, library, caution money और ID card जैसे छोटे components का breakdown <a href=\"/fees\">fees page</a> पर है; कुछ राशियाँ AFRC की 2026-27 notification के बाद अपडेट होंगी।",
+          "Fee admission के समय पहली किस्त, फिर हर साल July तक उस साल की tuition — cash, cheque और online तीनों से।",
+        ],
+      },
+      { type: "h2", text: "Hostel और mess का खर्च" },
+      {
+        type: "p",
+        html:
+          "Hostel की fee हर college में tuition से अलग होती है, इसलिए दूर के students इसे ज़रूर जोड़ें। BIPE के campus में लड़कों का hostel है: रहने का खर्च <strong>₹12,000 प्रति साल</strong> (एक बार, वापस नहीं होता) और शुद्ध शाकाहारी mess <strong>₹4,000 प्रति माह</strong>, advance में — यानी hostel में रहने वाले student का साल भर का रहना-खाना लगभग ₹60,000। पूरा ब्योरा: <a href=\"/hostel\">hostel page</a>। Varanasi और आसपास (Jaunpur, Chandauli, Bhadohi, Ghazipur) के students रोज़ आना-जाना भी कर सकते हैं — campus Varanasi Cantt से auto या app-cab से लगभग 35 मिनट है।",
+      },
+      { type: "h2", text: "Scholarship से fees कितनी कम हो जाती है?" },
+      {
+        type: "p",
+        html:
+          "UP सरकार की <strong>post-matric scholarship</strong> सरकारी और private दोनों polytechnic में मिलती है। SC और ST students को आय-सीमा के अंदर पूरी tuition fee वापस (reimburse) मिलती है; OBC, EWS और minority students को आंशिक राशि, राज्य की आय-सीमा के अनुसार। आवेदन scholarship.up.gov.in पर admission के बाद होता है, और fee की receipt ज़रूरी होती है। Scholarship tuition पर लागू होती है; hostel और mess अलग से देने होते हैं।",
+      },
+      {
+        type: "p",
+        html:
+          "BIPE की तरफ़ से दो Trust scholarships भी हैं: JEECUP 2027 में top 2,000 All-India rank वालों को tuition पर <strong>50% waiver</strong> (2026-27 की ₹30,150 fee पर ₹15,075 प्रति साल), और 10वीं में 90% या ज़्यादा अंक वालों को 10% waiver — एक student को एक समय में एक। सरकारी scholarship और BIPE merit दोनों साथ मिल सकती हैं। पूरी जानकारी: <a href=\"/scholarships\">scholarships page</a>।",
+      },
+      { type: "h2", text: "3 साल के diploma का कुल खर्च कितना होगा?" },
+      {
+        type: "table",
+        headers: ["खर्च", "सरकारी polytechnic (लगभग)", "Private polytechnic, AFRC-approved (लगभग)", "BIPE (2026-27 की दर पर)"],
+        rows: [
+          ["Tuition × 3 साल", "₹36,000–66,000", "₹75,000–1,80,000", "₹90,450 (₹30,150 × 3)"],
+          ["Hostel + mess (अगर campus में रहें)", "college के हिसाब से अलग", "college के हिसाब से अलग", "लगभग ₹60,000 प्रति साल"],
+          ["Scholarship के बाद", "SC/ST: tuition reimburse; OBC/EWS/minority: आंशिक", "SC/ST: tuition reimburse; OBC/EWS/minority: आंशिक", "ऊपर के अलावा top-2,000 rank पर 50% waiver"],
+        ],
+        caption: "सरकारी और private के आँकड़े ऊपर की सालाना fee-band को 3 से गुणा करके निकाले गए हैं; BIPE का आँकड़ा 2026-27 की tuition पर है — 2027-28 की fee AFRC notify करेगी। Exam fee और एक बार के शुल्क अलग।",
+      },
+      {
+        type: "p",
+        html:
+          "यानी private polytechnic में भी, scholarship के बाद, बहुत से परिवार published fee से काफ़ी कम देते हैं। अपने लिए सही हिसाब admission के समय college की admissions team से लिखित में लें।",
+      },
+      { type: "h2", text: "Fees देते समय इन 5 बातों का ध्यान रखें" },
+      {
+        type: "ol",
+        items: [
+          "<strong>AFRC approval और AICTE/BTEUP मान्यता जाँचें</strong> — private college की fee AFRC की approved fee से ज़्यादा नहीं हो सकती। जाँचने का तरीका: <a href=\"/bteup-affiliated-colleges-up\">BTEUP affiliated colleges गाइड</a>।",
+          "<strong>Direct admission के नाम पर पैसे न दें</strong> — UP के polytechnic में admission सिर्फ़ JEECUP counselling से होता है।",
+          "<strong>हर payment की receipt लें</strong> — scholarship और refund दोनों के लिए ज़रूरी।",
+          "<strong>Hostel, mess और exam fee को कुल खर्च में जोड़ें</strong> — सिर्फ़ tuition देखकर तुलना न करें।",
+          "<strong>Scholarship का form समय पर भरें</strong> — portal हर साल कुछ हफ़्तों के लिए खुलता है; college की scholarship team से तारीख़ पूछें।",
+        ],
+      },
+      {
+        type: "p",
+        html:
+          "Admission की पूरी प्रक्रिया step-by-step: <a href=\"/blog/polytechnic-me-admission-kaise-le\">polytechnic में admission कैसे लें</a>। Diploma क्या है और किसके लिए सही है: <a href=\"/blog/diploma-kya-hota-hai\">diploma क्या होता है</a>।",
+      },
+      { type: "h2", text: "अक्सर पूछे जाने वाले सवाल (FAQ)" },
+      { type: "h3", text: "Polytechnic ki fees kitni hai?" },
+      {
+        type: "p",
+        html:
+          "UP में सरकारी polytechnic की tuition लगभग ₹12,000–22,000 और AFRC-approved private polytechnic की लगभग ₹25,000–60,000 प्रति साल होती है। BIPE Varanasi की tuition ₹30,150 प्रति साल (2026-27) है। Hostel, mess और exam fee अलग होती है, और SC/ST/OBC/EWS/minority students को UP सरकार की scholarship मिल सकती है।",
+      },
+      { type: "h3", text: "सरकारी polytechnic की fees कितनी होती है?" },
+      {
+        type: "p",
+        html:
+          "UP के सरकारी polytechnic की tuition fee शासन तय करता है और आम तौर पर ₹12,000–22,000 प्रति साल के बीच होती है — college, branch और category के हिसाब से। सही राशि college की notice और JEECUP counselling के allotment letter में होती है। सीट JEECUP की rank से मिलती है।",
+      },
+      { type: "h3", text: "Private polytechnic की fees कौन तय करता है?" },
+      {
+        type: "p",
+        html:
+          "Uttar Pradesh में aided, PPP और private polytechnic की fee प्रवेश एवं फीस नियमन समिति (AFRC), उ.प्र. तय करती है — यह JEECUP 2027 की Information Brochure में लिखा है। College इससे ज़्यादा नहीं ले सकता। BIPE की AFRC-approved tuition ₹30,150 प्रति साल (2026-27) है।",
+      },
+      { type: "h3", text: "Polytechnic की fees साल में लगती है या semester में?" },
+      {
+        type: "p",
+        html:
+          "Tuition fee आम तौर पर सालाना होती है — BIPE में admission के समय पहली किस्त और फिर हर साल July तक। Examination fee BTEUP के नियमों के अनुसार हर semester लगती है। Hostel का खर्च सालाना और mess हर महीने advance में देना होता है।",
+      },
+      { type: "h3", text: "क्या scholarship से polytechnic की पूरी fees माफ़ हो सकती है?" },
+      {
+        type: "p",
+        html:
+          "SC और ST students को आय-सीमा के अंदर UP सरकार की post-matric scholarship से पूरी tuition fee reimburse हो जाती है; OBC, EWS और minority students को आंशिक राशि मिलती है। BIPE में top 2,000 JEECUP rank पर 50% waiver भी है, जो सरकारी scholarship के साथ मिल सकता है। Hostel और mess का खर्च tuition से अलग होता है और अलग से देना होता है।",
+      },
+      { type: "h3", text: "JEECUP counselling में कितनी fee लगती है?" },
+      {
+        type: "p",
+        html:
+          "JEECUP 2026 की counselling में seat मिलने पर ₹3,000 seat acceptance fee (college की tuition में adjust) और ₹250 counselling fee online जमा करनी थी। JEECUP 2027 की राशि counselling schedule के साथ jeecup.admissions.nic.in पर आएगी। Form की fee अलग है — ₹300 (SC/ST ₹200) प्रति आवेदन।",
+      },
+      { type: "h2", text: "अगला कदम" },
+      {
+        type: "p",
+        html:
+          "JEECUP 2027 का form 20 अप्रैल 2027 तक खुला है — आज ही भरें। BIPE (code 4455) की fees, scholarship या 2027-28 admission के बारे में कोई भी सवाल हो तो <a href=\"/apply\">enquiry form भरें</a>, या WhatsApp करें <strong>+91-7310077788</strong> पर, या call करें <strong>+91-9415202879</strong> पर। हमारी admission team हिंदी में बात करती है और आपके लिए fee का सही हिसाब बताती है।",
+      },
+    ],
+  },
+  // ─────────────────────────────────────────────────────────────────
   // 8 Dec 2026 · Hindi · weekly article
   // Target: "government polytechnic me admission kaise le" (Google India
   // autocomplete, 8 Dec 2026, with "sarkari polytechnic me admission kaise
@@ -690,7 +906,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "SC, ST, OBC, EWS और minority students UP सरकार की <a href=\"/scholarships\">post-matric scholarship</a> के लिए apply कर सकते हैं, जिससे net fee और कम हो जाती है। सरकारी और private की पूरी तुलना: <a href=\"/private-vs-government-polytechnic\">सरकारी vs private polytechnic</a>।",
+          "SC, ST, OBC, EWS और minority students UP सरकार की <a href=\"/scholarships\">post-matric scholarship</a> के लिए apply कर सकते हैं, जिससे net fee और कम हो जाती है। सरकारी और private की पूरी तुलना: <a href=\"/private-vs-government-polytechnic\">सरकारी vs private polytechnic</a>। पूरा fee गाइड: <a href=\"/blog/polytechnic-ki-fees\">polytechnic की fees कितनी होती है</a>।",
       },
       { type: "h2", text: "डिप्लोमा के बाद क्या करें? — नौकरी और आगे की पढ़ाई" },
       { type: "h3", text: "1. सरकारी नौकरी (Junior Engineer)" },
@@ -3200,7 +3416,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "ul",
         items: [
-          "<strong>सरकारी पॉलिटेक्निक:</strong> ₹12,000–22,000/साल। कम फीस लेकिन सीमित सीटें और अक्सर ज़्यादा competition।",
+          "<strong>सरकारी पॉलिटेक्निक:</strong> ₹12,000–22,000/साल। कम फीस लेकिन सीमित सीटें और अक्सर ज़्यादा competition। पूरा हिसाब: <a href=\"/blog/polytechnic-ki-fees\">polytechnic की fees कितनी होती है</a>।",
           "<strong>निजी पॉलिटेक्निक (AFRC-approved):</strong> ₹25,000–60,000/साल। बीआईपीई <strong>₹30,150/साल</strong> है (2026-27 सत्र की AFRC-अनुमोदित फीस, छुपी हुई फीस नहीं)।",
           "<strong>हॉस्टल + मेस:</strong> अलग शुल्क। बीआईपीई में <strong>₹12,000/साल</strong> आवास + <strong>₹4,000/माह</strong> शुद्ध शाकाहारी मेस (कुल ≈₹60,000/साल)।",
           "<strong>छात्रवृत्ति (Scholarship):</strong> UP सरकार की <a href=\"/scholarships\">Post-Matric Scholarship</a> — SC/ST छात्रों को पूरी ट्यूशन फीस वापस मिलती है, और OBC/Minority/EWS छात्रों को आंशिक (partial) राशि।",
