@@ -3234,7 +3234,7 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedISO: "2026-05-20",
     readTime: "12 min read",
     excerpt:
-      "पॉलिटेक्निक क्या है, कौन कर सकता है, कितने साल का होता है, कैसे आवेदन करें, फीस कितनी है, और 10वीं के बाद इंजीनियर बनने का सबसे सीधा रास्ता क्या है — एक हिन्दी गाइड Eastern UP और बिहार के परिवारों के लिए।",
+      "पॉलिटेक्निक कितने साल का होता है (10वीं के बाद 3 साल, 12वीं या ITI के बाद 2 साल), कौन कर सकता है, कौन सी branch चुनें, फीस, सैलरी और JEECUP 2027 से admission — Eastern UP और बिहार के परिवारों के लिए आसान हिंदी गाइड।",
     // CTR rewrite v2 · 28 May 2026 — first rewrite (May 20) moved
     // CTR from 0.25% to 0.19% over 90 days at 21,406 impressions.
     // That's WAY below the position-CTR baseline (~3-5% expected at
@@ -3249,22 +3249,33 @@ export const BLOG_POSTS: BlogPost[] = [
     // with 4 concrete numbers (3 साल · ₹30,150 · 4 branches · JEECUP)
     // that survive SERP truncation.
     // 2 Dec 2026 · shortened to ≤60/≤160 (still brand-free, per v2 above)
+    // CTR rewrite v3 · 22 Dec 2026 — Search Console, 24 Nov–21 Dec 2026: this
+    // page took "polytechnic kya hota hai" (6,066 impressions, position 2.2,
+    // 0.6% CTR), "diploma kitne saal ka hota hai" (3,256, 2.9, 0.5%),
+    // "polytechnic kitne saal ka hota hai" (2,650, 1.9, 0.9%), "polytechnic in
+    // hindi" (1,349, 3.6, 0 clicks) and "12th ke baad polytechnic kitne saal"
+    // (489, 3.0). v2's title answered the question ("3 साल का Diploma"), so the
+    // snippet and Google's AI Overview satisfied the search without a click.
+    // v3 asks the duration question in the title and promises what the
+    // one-line answer can't (fees, salary), and opens the page with a
+    // quotable "छोटा जवाब" so AI answers can cite BIPE. Re-measure from
+    // about 20 Jan 2027.
     metaTitle:
-      "Polytechnic Kya Hota Hai? — 3 साल का Diploma · JEECUP 2027",
+      "Polytechnic Kya Hota Hai? कितने साल, फीस, सैलरी (2027)",
     metaDescription:
-      "पॉलिटेक्निक 10वीं के बाद 3 साल का AICTE-approved diploma है। 4 branches — Mechanical, Electrical, Civil, CSE। फीस ₹30,150/साल (2026-27, AFRC)। JEECUP entrance।",
+      "10वीं के बाद 3 साल या 12वीं/ITI के बाद 2 साल? कौन सी branch, सरकारी vs private फीस, नौकरी-सैलरी और JEECUP 2027 फॉर्म की तारीख — आसान हिंदी में पूरी गाइड।",
     sections: [
       {
         type: "callout",
-        title: "इस गाइड में क्या है",
+        title: "छोटा जवाब",
         html:
-          "<p style=\"margin: 0;\">यह एक हिन्दी गाइड है उन परिवारों के लिए जो पहली बार 10वीं या 12वीं के बाद इंजीनियरिंग के विकल्प तलाश रहे हैं। पॉलिटेक्निक क्या है, B.Tech से क्या अंतर है, कौन-कौन सी ब्रांच होती हैं, JEECUP 2027 के लिए कैसे आवेदन करें, और बीआईपीई वाराणसी (कोड 4455) में पढ़ने का अनुभव कैसा है — सब एक जगह, सीधी भाषा में।</p>",
+          "<p style=\"margin: 0;\"><strong>पॉलिटेक्निक 3 साल (6 सेमेस्टर) का इंजीनियरिंग डिप्लोमा कोर्स है, जो 10वीं पास करने के बाद किया जाता है।</strong> 12वीं (PCM) या ITI पास छात्र lateral entry (JEECUP Group K) से सीधे दूसरे साल में प्रवेश लेते हैं, इसलिए उनके लिए यह 2 साल का होता है। उत्तर प्रदेश में admission JEECUP परीक्षा से होता है — JEECUP 2027 का फ़ॉर्म 20 अप्रैल 2027 तक भरा जा सकता है।</p><p style=\"margin: 10px 0 0;\">इस गाइड में आगे: कौन कर सकता है, कौन सी branch चुनें, फीस कितनी है, डिप्लोमा के बाद नौकरी और सैलरी, और बीआईपीई वाराणसी (कोड 4455) में पढ़ाई — सीधी भाषा में।</p>",
       },
       { type: "h2", text: "पॉलिटेक्निक क्या है?" },
       {
         type: "p",
         html:
-          "<strong>पॉलिटेक्निक</strong> एक प्रकार का तकनीकी शिक्षा संस्थान है जहाँ <strong>3 साल का डिप्लोमा कोर्स</strong> कराया जाता है। यह कोर्स इंजीनियरिंग की व्यावहारिक (practical) पढ़ाई पर ज़ोर देता है — कक्षा से ज़्यादा workshop, lab और machine-shop में समय बीतता है। दूसरे शब्दों में, पॉलिटेक्निक का मतलब है — <em>10वीं या 12वीं के बाद इंजीनियर बनने का सबसे छोटा और सीधा रास्ता</em>।",
+          "<strong>पॉलिटेक्निक</strong> एक प्रकार का तकनीकी शिक्षा संस्थान है जहाँ <strong>3 साल का डिप्लोमा कोर्स</strong> कराया जाता है। यह कोर्स इंजीनियरिंग की व्यावहारिक (practical) पढ़ाई पर ज़ोर देता है — कक्षा से ज़्यादा workshop, lab और machine-shop में समय बीतता है। दूसरे शब्दों में, पॉलिटेक्निक का मतलब है — <em>10वीं या 12वीं के बाद इंजीनियर बनने का सबसे छोटा और सीधा रास्ता</em>। नाम भी यही बताता है: <em>poly</em> यानी कई और <em>technic</em> यानी तकनीक — कई तकनीकी विषयों की व्यावहारिक पढ़ाई।",
       },
       {
         type: "p",
