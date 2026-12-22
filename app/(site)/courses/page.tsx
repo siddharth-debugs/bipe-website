@@ -151,7 +151,7 @@ export default async function Page() {
                 BTEUP polytechnic branches in Varanasi. Three years to a career.
               </h1>
               <p className="lead" style={{ marginTop: 22, maxWidth: "56ch" }}>
-                AICTE-approved diploma courses, AFRC-published tuition (₹30,150 a year in 2026-27), {totalSeats} seats across our four branches. Every branch is BTEUP-affiliated, taught on the same Phoolpur campus, under the same mentor structure.
+                AICTE-approved diploma courses, AFRC-published tuition (₹30,150 a year in 2026-27), {totalSeats} seats across our four branches. Every branch is BTEUP-affiliated, taught on the same Phoolpur campus, under the same mentor structure. These four are the only branches open for JEECUP admission at BIPE — if a directory site lists another branch or a different seat count, go by this page and the JEECUP seat matrix.
               </p>
               <div className="row" style={{ marginTop: 28, gap: 12, flexWrap: "wrap" }}>
                 <Link href="/apply" className="btn btn-primary btn-lg">
