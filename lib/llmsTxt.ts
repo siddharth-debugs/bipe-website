@@ -112,6 +112,7 @@ const KEY_PAGES: Entry[] = [
   { path: "/ai-policy", label: "AI Policy", desc: "How BIPE uses AI in teaching — principles + parent FAQ" },
   { path: "/anti-ragging", label: "Anti-Ragging", desc: "Committee, helplines, UGC/AICTE compliance" },
   { path: "/grievance", label: "Grievance", desc: "Grievance redressal process and contacts" },
+  { path: "/notices", label: "Notices & Circulars", desc: "Official JEECUP, BTEUP, scholarship and lateral-entry notices for applicants and students, each linked to its source" },
 ];
 
 const JEECUP_GUIDES: Entry[] = [
@@ -167,13 +168,14 @@ const CAMPUS: Entry[] = [
   { path: "/events", label: "Events", desc: "Academic, sports, cultural and placement events" },
 ];
 
-// Dec 2026 · Hindi twins of five key pages (app/(hi)/hi/*, lib/hindiPages.ts).
+// Dec 2026 · Hindi twins of key pages (app/(hi)/hi/*; lib/hindiPages.ts, and lib/notices.ts for /hi/notices).
 const HINDI_PAGES: Entry[] = [
   { path: "/hi", label: "BIPE — हिंदी में", desc: "Hindi home page: branches, admission steps, scholarships, campus" },
   { path: "/hi/admission", label: "प्रवेश (Admission)", desc: "Hindi: JEECUP 2027 dates, six steps, eligibility, documents, seats" },
   { path: "/hi/fees", label: "फ़ीस (Fees)", desc: "Hindi: AFRC tuition, fee break-up, hostel, scholarships, refunds" },
   { path: "/hi/courses", label: "कोर्स (Courses)", desc: "Hindi: the four BTEUP branches, seats, careers after the diploma" },
   { path: "/hi/contact", label: "संपर्क (Contact)", desc: "Hindi: phone, WhatsApp, email, address, office hours, directions" },
+  { path: "/hi/notices", label: "सूचनाएँ (Notices)", desc: "Hindi: official JEECUP, BTEUP and scholarship notices, each linked to its source" },
 ];
 
 const FLAGSHIP_GUIDES: { slug: string; label: string; desc: string }[] = [
