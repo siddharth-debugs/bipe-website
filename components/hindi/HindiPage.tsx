@@ -112,7 +112,10 @@ function Block({ block, alt }: { block: HiBlock; alt: boolean }) {
 
         {block.kind === "table" ? (
           <div style={{ marginTop: 24, overflowX: "auto" }}>
-            <table style={{ width: "100%", maxWidth: 860, borderCollapse: "collapse", fontSize: 15.5, background: cardBg, borderRadius: 14, overflow: "hidden" }}>
+            {/* Wide tables (the Varanasi college list, 5 columns) keep a minimum
+                width and scroll sideways on phones instead of crushing Devanagari
+                into one-letter columns; the 2–3 column tables still shrink to fit. */}
+            <table style={{ width: "100%", maxWidth: 860, minWidth: block.head.length >= 4 ? 720 : undefined, borderCollapse: "collapse", fontSize: 15.5, background: cardBg, borderRadius: 14, overflow: "hidden" }}>
               <thead>
                 <tr>
                   {block.head.map((h) => (

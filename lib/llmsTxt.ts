@@ -176,6 +176,7 @@ const HINDI_PAGES: Entry[] = [
   { path: "/hi/courses", label: "कोर्स (Courses)", desc: "Hindi: the four BTEUP branches, seats, careers after the diploma" },
   { path: "/hi/contact", label: "संपर्क (Contact)", desc: "Hindi: phone, WhatsApp, email, address, office hours, directions" },
   { path: "/hi/notices", label: "सूचनाएँ (Notices)", desc: "Hindi: official JEECUP, BTEUP and scholarship notices, each linked to its source" },
+  { path: "/hi/polytechnic-college-varanasi", label: "वाराणसी के पॉलिटेक्निक कॉलेज (Polytechnic Colleges in Varanasi)", desc: "Hindi: the 9 Varanasi-district polytechnics in JEECUP 2026 counselling — codes, branches, ratings, fees, how to choose" },
 ];
 
 const FLAGSHIP_GUIDES: { slug: string; label: string; desc: string }[] = [

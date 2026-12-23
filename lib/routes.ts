@@ -42,7 +42,8 @@ export type RouteKey =
   | "bteupColleges" | "bteupMigration" | "bteupDuplicateMarksheet"
   | "bteupStudentLogin" | "polytechnicCollegesInVaranasi" | "upPolytechnic"
   // Hindi pages, Dec 2026 (app/(hi)/hi/*) — each the `twin` of an English route.
-  | "hiHome" | "hiAdmission" | "hiFees" | "hiCourses" | "hiContact" | "hiApply" | "hiNotices";
+  | "hiHome" | "hiAdmission" | "hiFees" | "hiCourses" | "hiContact" | "hiApply" | "hiNotices"
+  | "hiVaranasiColleges";
 
 // 2026-06-01 — flipped from "https://www.bipevns.org" to apex.
 // 2026-09-06 — canonical moved to the .ac.in domain. bipevns.org now
@@ -1197,6 +1198,7 @@ export const ROUTES: Record<RouteKey, {
   // JEECUP 2026 rank report (not BTEUP's out-of-date institute data)
   polytechnicCollegesInVaranasi: {
     path: "/polytechnic-colleges-in-varanasi",
+    twin: "hiVaranasiColleges",
     title: "Polytechnic Colleges in Varanasi 2027 · Full List | BIPE",
     description: "The 9 polytechnics in Varanasi district that admitted through JEECUP 2026 — 2 government, 7 private — with codes, branches, fees and how to choose.",
     keywords: [
@@ -1292,6 +1294,24 @@ export const ROUTES: Record<RouteKey, {
     twin: "contact",
     title: `BIPE वाराणसी संपर्क · ${DATA.contact.phone} · हिंदी में बात करें`,
     description: `BIPE से संपर्क: फ़ोन ${DATA.contact.phone}, WhatsApp ${DATA.contact.whatsappPhone}, ईमेल ${DATA.contact.email}। पता: ${ADDRESS_HI_SHORT}। ${OFFICE_HOURS_HI}।`,
+  },
+  // 23 Dec 2026 · Hindi twin of the Varanasi comparison. Dec 2026 GSC:
+  // "polytechnic college" alone drew 1,487 impressions and 0 clicks, and the
+  // Hindi pages had impressions but no clicks — a Hindi page aimed at
+  // Varanasi families, linked from the Hindi admission posts.
+  hiVaranasiColleges: {
+    path: "/hi/polytechnic-college-varanasi",
+    lang: "hi-IN",
+    twin: "polytechnicCollegesInVaranasi",
+    title: "वाराणसी के पॉलिटेक्निक कॉलेज 2027 · पूरी सूची | BIPE",
+    description: `वाराणसी ज़िले के 9 पॉलिटेक्निक जिनमें JEECUP 2026 से एडमिशन हुआ — 2 सरकारी, 7 निजी — कोड, ब्रांच, रेटिंग, फ़ीस और कॉलेज चुनने की 6 जाँच। BIPE कोड ${INSTITUTE_CODE}।`,
+    keywords: [
+      "पॉलिटेक्निक कॉलेज वाराणसी",
+      "वाराणसी पॉलिटेक्निक कॉलेज लिस्ट",
+      "सरकारी पॉलिटेक्निक वाराणसी",
+      "बनारस पॉलिटेक्निक कॉलेज",
+      "polytechnic college varanasi hindi",
+    ],
   },
   hiNotices: {
     path: "/hi/notices",

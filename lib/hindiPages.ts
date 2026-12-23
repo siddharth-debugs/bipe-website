@@ -3,8 +3,9 @@
  * components/hindi/HindiPage.tsx.
  *
  * Owner, 3 Dec 2026: the EN/हिं switch must change the page, not only the
- * menu. These five pages are the Hindi twins of /, /admission, /fees,
- * /courses and /contact (lib/routes.ts `twin`, lib/langTwins.ts).
+ * menu. These pages are the Hindi twins of /, /admission, /fees,
+ * /courses, /contact and (Dec 2026) /polytechnic-colleges-in-varanasi
+ * (lib/routes.ts `twin`, lib/langTwins.ts).
  *
  * Sourced, never restated: session labels and JEECUP dates
  * (lib/admissionSeason.ts), branches, seats, fee, contact details and the
@@ -38,6 +39,7 @@ import {
 import { PLACEMENT_STATS, formatPlacements } from "@/lib/placement-stats";
 import { getPostBySlug } from "@/lib/blogPosts";
 import { ADDRESS_HI, OFFICE_HOURS_HI, branchShortHi, joinHi, toHindiDate, toHindiFee } from "@/lib/hindi";
+import { CHECKED_ON_HI, COLLEGES, GOVT_COUNT, NOT_IN_2026_REPORT, PRIVATE_COUNT, RATINGS_CHECKED_ON_HI, bipeRating } from "@/lib/varanasiColleges";
 
 export type HiLink = { label: string; href: string };
 type BlockBase = { eyebrow?: string; title: string; accent?: string; intro?: string; links?: HiLink[] };
@@ -47,7 +49,7 @@ export type HiBlock =
   | (BlockBase & { kind: "cards"; cards: { title: string; body: string; meta?: string; link?: HiLink }[] })
   | (BlockBase & { kind: "table"; head: string[]; rows: string[][]; note?: string });
 
-export type HindiPageKey = "hiHome" | "hiAdmission" | "hiFees" | "hiCourses" | "hiContact";
+export type HindiPageKey = "hiHome" | "hiAdmission" | "hiFees" | "hiCourses" | "hiContact" | "hiVaranasiColleges";
 
 export type HindiPageData = {
   key: HindiPageKey;
@@ -402,6 +404,102 @@ const fees: HindiPageData = {
   ],
 };
 
+// ── Varanasi colleges (Dec 2026) — twin of /polytechnic-colleges-in-varanasi.
+// The list, ratings and dates come from lib/varanasiColleges.ts; the
+// "highest rating" line is true only while that data says so.
+const BIPE_RATING_HI = (() => {
+  const r = bipeRating();
+  if (!r) return null;
+  const base = `Google पर ${r.reviews} रिव्यू से ${r.stars} रेटिंग`;
+  return r.soleTop
+    ? `${base} — ऊपर की सूची में 30 से ज़्यादा रिव्यू वाले कॉलेजों में सबसे ऊँची (${RATINGS_CHECKED_ON_HI})।`
+    : `${base} (${RATINGS_CHECKED_ON_HI})।`;
+})();
+
+const varanasiColleges: HindiPageData = {
+  key: "hiVaranasiColleges",
+  crumb: "वाराणसी के पॉलिटेक्निक कॉलेज",
+  ...common,
+  eyebrow: `वाराणसी ज़िला · ${ENTRANCE_EXAM} · ${CHECKED_ON_HI} को जाँचा`,
+  h1: "वाराणसी के पॉलिटेक्निक कॉलेज —",
+  h1Accent: "पूरी सूची, आमने-सामने।",
+  lead: `वाराणसी ज़िले के ${COLLEGES.length} पॉलिटेक्निक में JEECUP 2026 की काउंसलिंग से इंजीनियरिंग डिप्लोमा में एडमिशन हुआ: ${GOVT_COUNT} सरकारी (राजकीय पॉलिटेक्निक कुरु पिंडरा और राजकीय महिला पॉलिटेक्निक) और ${PRIVATE_COUNT} निजी, जिनमें BIPE (कोड ${INSTITUTE_CODE}) शामिल है। नीचे हर कॉलेज का JEECUP कोड, उसकी असली ब्रांच, फ़ीस का हिसाब और कॉलेज चुनने का तरीका है। सत्र ${OPEN_SESSION} का एडमिशन ${ENTRANCE_EXAM} से होगा; फ़ॉर्म ${REG_CLOSES} तक खुला है।`,
+  facts: [
+    { label: "पॉलिटेक्निक", value: String(COLLEGES.length), sub: "JEECUP 2026 काउंसलिंग में" },
+    { label: "सरकारी", value: String(GOVT_COUNT), sub: "दोनों में सिर्फ़ दो-दो ब्रांच" },
+    { label: "निजी", value: String(PRIVATE_COUNT), sub: "हर एक की AFRC से तय फ़ीस" },
+    { label: "BIPE का कोड", value: INSTITUTE_CODE, sub: `${BRANCH_COUNT} ब्रांच · ${PUBLIC_SEATS} सीटें`, href: "/hi/admission" },
+  ],
+  blocks: [
+    {
+      kind: "table",
+      eyebrow: "सूची · JEECUP 2026 काउंसलिंग",
+      title: "कोड, प्रकार और",
+      accent: "ब्रांच।",
+      intro: `ब्रांच वही हैं जो हर कॉलेज ने JEECUP 2026 की काउंसलिंग में 10वीं के बाद वाले इंजीनियरिंग डिप्लोमा के लिए असल में दीं (JEECUP की ओपनिंग-क्लोज़िंग रैंक रिपोर्ट से)। BIPE की पंक्ति में उसकी ${OPEN_SESSION} की ब्रांच हैं। चॉइस फ़िलिंग में कॉलेज जल्दी खोजने के लिए कोड इस्तेमाल करें।`,
+      head: ["कोड", "कॉलेज", "प्रकार", "Google रेटिंग", "इंजीनियरिंग ब्रांच"],
+      rows: COLLEGES.map((c) => [
+        c.code,
+        `${c.nameHi} — ${c.areaHi}`,
+        c.typeHi,
+        c.rating ? `${c.rating.stars.toFixed(1)} ★ (${c.rating.reviews.toLocaleString("en-IN")})` : (c.googleStatusHi ?? "—"),
+        c.noteHi ? `${c.branchesHi}। ${c.noteHi}` : c.branchesHi,
+      ]),
+      note: `स्रोत: JEECUP 2026 ओपनिंग-क्लोज़िंग रैंक रिपोर्ट (jeecup.admissions.nic.in), ${CHECKED_ON_HI} को पढ़ी गई। Google रेटिंग (कोष्ठक में रिव्यू की संख्या) और लिस्टिंग की स्थिति ${RATINGS_CHECKED_ON_HI} को Google पर जैसी दिखी। BTEUP की वाराणसी सूची में ${joinHi(NOT_IN_2026_REPORT.map((c) => `${c.nameHi} (${c.code})`))} के नाम भी हैं, जो JEECUP की 2026 रिपोर्ट में नहीं आए — उनकी मौजूदा ब्रांच सीधे उनसे पूछें। ज़िले के फ़ार्मेसी (D.Pharm) कॉलेज इस सूची में नहीं हैं।`,
+    },
+    {
+      kind: "cards",
+      eyebrow: "फ़ीस",
+      title: "एक साल का",
+      accent: "खर्च।",
+      cards: [
+        { meta: "सरकारी पॉलिटेक्निक", title: "₹12,000–22,000", body: "प्रति वर्ष, राज्य सरकार तय करती है।" },
+        { meta: "निजी पॉलिटेक्निक", title: "AFRC से तय", body: "हर कॉलेज की अलग स्वीकृत फ़ीस — लिखित में माँगें।" },
+        { meta: "BIPE", title: `₹${FEE}`, body: `प्रति वर्ष (${CLOSED_SESSION}), हर ब्रांच में एक जैसी। तीन साल की ट्यूशन ₹${inr(FEE_NUM * 3)}।`, link: { label: "BIPE की पूरी फ़ीस", href: "/hi/fees" } },
+      ],
+      links: [{ label: "स्कॉलरशिप (अंग्रेज़ी में)", href: "/scholarships" }, { label: "निजी बनाम सरकारी पॉलिटेक्निक (अंग्रेज़ी में)", href: "/private-vs-government-polytechnic" }],
+    },
+    {
+      kind: "steps",
+      eyebrow: "कॉलेज कैसे चुनें",
+      title: "चॉइस फ़िलिंग से पहले",
+      accent: "छह जाँच।",
+      steps: [
+        { title: "पहले अपनी ब्रांच देखें", body: "यहाँ के दोनों सरकारी पॉलिटेक्निक में सिर्फ़ दो-दो इंजीनियरिंग ब्रांच हैं, और कंप्यूटर साइंस किसी में नहीं। जो ब्रांच आप चाहते हैं वह किसी कॉलेज की पंक्ति में नहीं है, तो कोई भी रैंक वहाँ वह सीट नहीं दिलाएगी।" },
+        { title: "अपनी रैंक को लेकर ईमानदार रहें", body: "सरकारी सीटें जल्दी भर जाती हैं। JEECUP 2026 में राजकीय पॉलिटेक्निक कुरु पिंडरा की इलेक्ट्रिकल ब्रांच राउंड 1 में ओपन श्रेणी (UP के अभ्यर्थी) के लिए रैंक 1,691 पर बंद हुई, और राउंड 7 तक 7,782 पर। निजी सीटें बाद के राउंड तक मिलती रहती हैं।" },
+        { title: "रोज़ के आने-जाने का हिसाब लगाएँ", body: "इनमें से कई कॉलेज शहर से बाहर हैं — फूलपुर, बाबतपुर, कैथी और पिंडरा में। घर से बस या ट्रेन का रास्ता देखें, या यह कि कॉलेज के हॉस्टल में सच में कमरा मिलेगा या नहीं।" },
+        { title: "फ़ीस लिखित में लें", body: "हर निजी पॉलिटेक्निक की ट्यूशन राज्य की फ़ीस समिति (AFRC) से स्वीकृत होती है। अपने सत्र की स्वीकृत राशि लिखित में माँगें, और तुलना से पहले UP पोस्ट-मैट्रिक स्कॉलरशिप की अपनी पात्रता देख लें।" },
+        { title: "प्लेसमेंट का सबूत माँगें", body: "पूछें कि पिछले साल आपकी ब्रांच से किन कंपनियों ने कितने छात्र लिए — ऐसे नाम जिन्हें आप जाँच सकें, प्रतिशत नहीं।" },
+        { title: "सूची में डालने से पहले जाकर देखें", body: "वर्कशॉप और लैब घूमें, एक क्लास में बैठें, और पढ़ रहे छात्रों से बात करें। आधे दिन के दौरे से ज़्यादातर शंकाएँ मिट जाती हैं।" },
+      ],
+    },
+    {
+      kind: "text",
+      eyebrow: "BIPE कहाँ है",
+      title: "BIPE, फूलपुर —",
+      accent: `कोड ${INSTITUTE_CODE}।`,
+      paras: [
+        `${BRANCH_COUNT} ब्रांच, ${PUBLIC_SEATS} सीटें: ${joinHi(PUBLIC_BRANCHES.map((b) => `${branchShortHi(b.hi)} (${b.seats})`))}।`,
+        ...(BIPE_RATING_HI ? [BIPE_RATING_HI] : []),
+        `AFRC से स्वीकृत ट्यूशन ₹${FEE} प्रति वर्ष (${CLOSED_SESSION}), हर ब्रांच में एक जैसी। AICTE से मान्यता, BTEUP से संबद्ध, कैंपस में लड़कों का हॉस्टल।`,
+      ],
+      links: [
+        { label: "एडमिशन की तारीखें और स्टेप", href: "/hi/admission" },
+        { label: "पिछले साल की क्लोज़िंग रैंक: BIPE बनाम सरकारी (अंग्रेज़ी में)", href: "/jeecup-cutoff-2026-bipe-vs-government" },
+        { label: "कैंपस देखने आएँ (अंग्रेज़ी में)", href: "/visit" },
+      ],
+    },
+  ],
+  faqs: [
+    { q: "वाराणसी में कितने पॉलिटेक्निक कॉलेज हैं?", a: `JEECUP 2026 की काउंसलिंग में वाराणसी ज़िले के ${COLLEGES.length} पॉलिटेक्निक ने इंजीनियरिंग डिप्लोमा में एडमिशन दिया: ${GOVT_COUNT} सरकारी और ${PRIVATE_COUNT} निजी, जिनमें BIPE (कोड ${INSTITUTE_CODE}) शामिल है। बोर्ड की सूची में इंजीनियरिंग कोर्स वाले तीन और संस्थान हैं जो JEECUP की 2026 रैंक रिपोर्ट में नहीं आए, और ज़िले में कई फ़ार्मेसी (D.Pharm) कॉलेज भी हैं।` },
+    { q: "वाराणसी में सरकारी पॉलिटेक्निक कौन से हैं?", a: "दो: राजकीय पॉलिटेक्निक, कुरु पिंडरा (JEECUP कोड 4478 — इलेक्ट्रिकल इंजीनियरिंग और टेक्सटाइल टेक्नोलॉजी) और राजकीय महिला पॉलिटेक्निक, वाराणसी (कोड 4401 — इलेक्ट्रॉनिक्स इंजीनियरिंग और इन्फ़ॉर्मेशन टेक्नोलॉजी, केवल छात्राओं के लिए)।" },
+    { q: "क्या वाराणसी में कंप्यूटर साइंस के लिए कोई सरकारी पॉलिटेक्निक है?", a: "JEECUP 2026 में वाराणसी ज़िले के किसी सरकारी पॉलिटेक्निक ने कंप्यूटर साइंस एंड इंजीनियरिंग में एडमिशन नहीं दिया; महिला पॉलिटेक्निक में इन्फ़ॉर्मेशन टेक्नोलॉजी है। कंप्यूटर साइंस कई निजी पॉलिटेक्निक में है, BIPE में भी।" },
+    { q: "वाराणसी के पॉलिटेक्निक में एडमिशन कैसे लें?", a: `${ENTRANCE_EXAM} से: ${REG_CLOSES} तक फ़ॉर्म भरें, परीक्षा दें (${EXAM}), फिर काउंसलिंग में कॉलेज और ब्रांच उनके कोड से चुनें। BIPE का कोड ${INSTITUTE_CODE} है।` },
+    { q: "वाराणसी के पॉलिटेक्निक कॉलेजों की फ़ीस कितनी है?", a: `सरकारी पॉलिटेक्निक में लगभग ₹12,000–22,000 प्रति वर्ष। हर निजी पॉलिटेक्निक की ट्यूशन राज्य की फ़ीस समिति (AFRC) से स्वीकृत होती है; BIPE की ₹${FEE} प्रति वर्ष (${CLOSED_SESSION}) है, हर ब्रांच में एक जैसी।` },
+    { q: "वाराणसी का सबसे अच्छा पॉलिटेक्निक कॉलेज कौन सा है?", a: "वाराणसी के पॉलिटेक्निक की कोई आधिकारिक रैंकिंग नहीं है। अपनी ब्रांच, अपनी JEECUP रैंक, स्वीकृत फ़ीस, आने-जाने या हॉस्टल, और जाँचे जा सकने वाले प्लेसमेंट रिकॉर्ड के हिसाब से चुनें — और चॉइस भरने से पहले कॉलेज जाकर देखें।" },
+  ],
+};
+
 const courses: HindiPageData = {
   key: "hiCourses",
   crumb: "कोर्स",
@@ -527,4 +625,5 @@ export const HI_PAGES: Record<HindiPageKey, HindiPageData> = {
   hiFees: fees,
   hiCourses: courses,
   hiContact: contact,
+  hiVaranasiColleges: varanasiColleges,
 };
