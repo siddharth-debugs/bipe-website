@@ -12,7 +12,17 @@
  * board's institute data is out of date (2 Dec 2026) — BIPE's own record
  * there lists branches it no longer admits to, and its "TOTAL SEATS" column
  * does not match the sanctioned intake. See project memory
- * "BTEUP website data is out of date".
+ * "BTEUP website data is out of date". So no other college's seat count is
+ * shown, and the three engineering institutes that appear on BTEUP's list
+ * but not in the 2026 report are only named, without branches.
+ *
+ * BIPE's row comes from lib/data.ts (PUBLIC_BRANCHES), i.e. the 2027-28
+ * offering, not from the 2026 report. Neither JEECUP nor BTEUP publishes
+ * per-institute fees, so both pages give the government band already used
+ * across the site and BIPE's own AFRC fee — never another college's fee.
+ *
+ * Refresh the list after JEECUP 2027 counselling (the rank report is usually
+ * out by August).
  *
  * Google ratings: each college's Google Maps listing, read 3 Dec 2026 (SHEAT
  * and SAMS: their polytechnic/main listing, not the smaller second

@@ -426,7 +426,7 @@ const varanasiColleges: HindiPageData = {
   lead: `वाराणसी ज़िले के ${COLLEGES.length} पॉलिटेक्निक में JEECUP 2026 की काउंसलिंग से इंजीनियरिंग डिप्लोमा में एडमिशन हुआ: ${GOVT_COUNT} सरकारी (राजकीय पॉलिटेक्निक कुरु पिंडरा और राजकीय महिला पॉलिटेक्निक) और ${PRIVATE_COUNT} निजी, जिनमें BIPE (कोड ${INSTITUTE_CODE}) शामिल है। नीचे हर कॉलेज का JEECUP कोड, उसकी असली ब्रांच, फ़ीस का हिसाब और कॉलेज चुनने का तरीका है। सत्र ${OPEN_SESSION} का एडमिशन ${ENTRANCE_EXAM} से होगा; फ़ॉर्म ${REG_CLOSES} तक खुला है।`,
   facts: [
     { label: "पॉलिटेक्निक", value: String(COLLEGES.length), sub: "JEECUP 2026 काउंसलिंग में" },
-    { label: "सरकारी", value: String(GOVT_COUNT), sub: "दोनों में सिर्फ़ दो-दो ब्रांच" },
+    { label: "सरकारी", value: String(GOVT_COUNT), sub: "दोनों में सिर्फ़ दो-दो इंजीनियरिंग ब्रांच" },
     { label: "निजी", value: String(PRIVATE_COUNT), sub: "हर एक की AFRC से तय फ़ीस" },
     { label: "BIPE का कोड", value: INSTITUTE_CODE, sub: `${BRANCH_COUNT} ब्रांच · ${PUBLIC_SEATS} सीटें`, href: "/hi/admission" },
   ],
