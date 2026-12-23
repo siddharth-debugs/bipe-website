@@ -3,6 +3,7 @@ import Link from "next/link";
 import { metadataFor, breadcrumbJsonLd } from "@/lib/seo";
 import { ArrowIcon } from "@/components/shell/Icons";
 import { PUBLIC_BRANCHES, PUBLIC_SEATS } from "@/lib/data";
+import { CHECKED_ON, COLLEGES, GOVT_COUNT, NOT_IN_2026_REPORT, PRIVATE_COUNT, RATINGS_CHECKED_ON, bipeRating } from "@/lib/varanasiColleges";
 import {
   ENTRANCE_EXAM,
   JEECUP_EXAM_WINDOW,
@@ -20,150 +21,23 @@ export async function generateMetadata(): Promise<Metadata> {
  * "engineering colleges in varanasi" 720, "polytechnic college in varanasi"
  * 590 searches a month).
  *
- * Source of the list and the branches: JEECUP's 2026 opening & closing rank
- * report (jeecup.admissions.nic.in), which shows every Group A (after-10th)
- * branch each institute actually allotted in 2026 counselling. Read and
- * cross-checked on 2 Dec 2026.
- *
- * Deliberately NOT used: the BTEUP institute search. The owner says the
- * board's institute data is out of date (2 Dec 2026) — BIPE's own record
- * there lists branches it no longer admits to, and its "TOTAL SEATS"
- * column has no year or definition. So no other college's seat count is
- * shown, and the three engineering institutes that appear on BTEUP's list
- * but not in the 2026 report are only named, without branches.
- *
- * BIPE's row comes from lib/data.ts (PUBLIC_BRANCHES), i.e. the 2027-28
- * offering, not from the 2026 report. Neither JEECUP nor BTEUP publishes
- * per-institute fees, so the page gives the government band already used
- * across the site and BIPE's own AFRC fee — never another college's fee.
- *
- * Refresh after JEECUP 2027 counselling (rank report usually out by Aug).
+ * The list, its sources and the Google ratings live in
+ * lib/varanasiColleges.ts, shared with the Hindi twin
+ * /hi/polytechnic-college-varanasi (Dec 2026).
  */
-
-const CHECKED_ON = "2 December 2026";
-/** When the Google ratings and listing statuses in the table were read. */
-const RATINGS_CHECKED_ON = "3 December 2026";
-
-interface College {
-  code: string;
-  name: string;
-  area: string;
-  type: string;
-  branches: string;
-  note?: string;
-  /** Google Maps rating as shown on 3 Dec 2026 (stars, number of reviews). */
-  rating?: { stars: number; reviews: number };
-  /** Shown instead of a rating when Google shows the listing's status (owner: show it). */
-  googleStatus?: string;
-}
-
-// Google ratings: each college's Google Maps listing, read 3 Dec 2026 (SHEAT and
-// SAMS: their polytechnic/main listing, not the smaller second listings). Ratings
-// move daily — refresh them with the JEECUP 2027 update, and keep the date in the
-// caption in step. Sri Bhagwat: no listing could be confirmed, so no rating.
-const BIPE_BRANCHES = PUBLIC_BRANCHES.map((b) => b.name).join(" · ");
-
-const COLLEGES: College[] = [
-  {
-    code: "4478",
-    rating: { stars: 3.9, reviews: 21 },
-    name: "Government Polytechnic, Kuru Pindra",
-    area: "Pindra",
-    type: "Government",
-    branches: "Electrical Engineering · Textile Technology",
-  },
-  {
-    code: "4401",
-    rating: { stars: 4.1, reviews: 374 },
-    name: "Government Girls Polytechnic, Varanasi",
-    area: "Varanasi",
-    type: "Government · girls only",
-    branches: "Electronics Engineering · Information Technology",
-    note: "Also admits to Fashion Designing & Garment Technology and Textile Design (non-engineering diplomas).",
-  },
-  {
-    code: "4455",
-    rating: { stars: 4.5, reviews: 447 },
-    name: "Banaras Institute of Polytechnic & Engineering (BIPE)",
-    area: "Gajokhar, Phoolpur",
-    type: "Private",
-    branches: BIPE_BRANCHES,
-    note: `BIPE's ${OPEN_SESSION} branches — ${PUBLIC_SEATS} seats in all.`,
-  },
-  {
-    code: "4439",
-    rating: { stars: 3.8, reviews: 560 },
-    name: "Ambition Institute of Technology",
-    area: "G.T. Road, Padao",
-    type: "Private",
-    branches:
-      "Civil · Electrical · Electronics · Mechanical (Production) · Mechanical (Automobile) · Chemical · Computer Science & Engineering · Information Technology",
-  },
-  {
-    code: "4496",
-    googleStatus: "Shown as temporarily closed on Google",
-    name: "Dr. Vijay Institute of Education & Technology",
-    area: "Bhandaha Kala, Kaithi",
-    type: "Private · minority",
-    branches: "Civil · Electrical · Mechanical (Production)",
-  },
-  {
-    code: "4841",
-    googleStatus: "Shown as temporarily closed on Google",
-    name: "Raj Polytechnic",
-    area: "Siswa, Babatpur",
-    type: "Private",
-    branches:
-      "Civil · Electrical · Electronics & Communication · Mechanical (Production) · Mechanical (Automobile)",
-  },
-  {
-    code: "4426",
-    rating: { stars: 3.7, reviews: 6 },
-    name: "SAMS Institute of Technology",
-    area: "Shivpur Tarna, Babatpur Airport Road",
-    type: "Private",
-    branches: "Civil · Electrical · Mechanical (Production) · Computer Science & Engineering",
-  },
-  {
-    code: "4468",
-    rating: { stars: 3.8, reviews: 517 },
-    name: "Saraswati Higher Education & Technical College of Engineering and Management (SHEAT)",
-    area: "Airport Road, Babatpur",
-    type: "Private",
-    branches:
-      "Civil · Electrical · Mechanical (Production) · Mechanical (Automobile) · Computer Science & Engineering",
-  },
-  {
-    code: "4488",
-    name: "Sri Bhagwat Institute of Technology",
-    area: "Delhana, Mohan Sarai bypass",
-    type: "Private",
-    branches: "Civil · Electrical · Mechanical · Mechanical (Production)",
-  },
-];
 
 /** "Rated 4.5 from 447 Google reviews — the highest …" only while the rows say so. */
 const BIPE_RATING_LINE = (() => {
-  const bipe = COLLEGES.find((c) => c.code === "4455");
-  if (!bipe?.rating) return null;
-  const base = `Rated ${bipe.rating.stars.toFixed(1)} from ${bipe.rating.reviews.toLocaleString("en-IN")} Google reviews`;
-  const wellReviewed = COLLEGES.filter((c) => c.rating && c.rating.reviews > 30);
-  const topStars = Math.max(...wellReviewed.map((c) => c.rating!.stars));
-  const soleTop = wellReviewed.filter((c) => c.rating!.stars === topStars).length === 1;
-  return bipe.rating.reviews > 30 && bipe.rating.stars === topStars && soleTop
+  const r = bipeRating();
+  if (!r) return null;
+  const base = `Rated ${r.stars} from ${r.reviews} Google reviews`;
+  return r.soleTop
     ? `${base} — the highest rating among the colleges above with more than 30 reviews (${RATINGS_CHECKED_ON}).`
     : `${base} (${RATINGS_CHECKED_ON}).`;
 })();
 
-const GOVT = COLLEGES.filter((c) => c.type.startsWith("Government")).length;
-const PRIVATE = COLLEGES.length - GOVT;
-
-/** On BTEUP's list with engineering courses, but not in JEECUP's 2026 rank report. */
-const NOT_IN_2026_REPORT = [
-  { code: "4041", name: "Kashi Institute of Technology, Mirzamurad" },
-  { code: "4442", name: "Baba Bindeshwari Singh Institute of Technology & Management, Murdaha" },
-  { code: "4474", name: "M P School of Engineering, Bhagtua (lateral entry)" },
-];
+const GOVT = GOVT_COUNT;
+const PRIVATE = PRIVATE_COUNT;
 
 const CHOOSE = [
   {

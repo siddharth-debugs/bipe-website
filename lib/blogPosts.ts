@@ -729,7 +729,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "Banaras Institute of Polytechnic &amp; Engineering (BIPE), Phoolpur, Varanasi — AICTE-approved और BTEUP-affiliated private polytechnic — में भी admission JEECUP counselling से ही होता है; choice filling में institute code <strong>4455</strong> भरें। चार branches में कुल <strong>420 सीटें</strong> हैं: <a href=\"/courses/civil-engineering\">Civil</a> (120), <a href=\"/courses/electrical-engineering\">Electrical</a> (120), <a href=\"/courses/mechanical-engineering-production\">Mechanical Engineering (Production)</a> (120) और <a href=\"/courses/computer-science-engineering\">Computer Science &amp; Engineering</a> (60)। 2026-27 session की सीटें भर चुकी हैं; अभी की सारी enquiries 2027-28 session के लिए हैं। Google पर BIPE की rating 4.5 stars है (447 reviews) — 30 से ज़्यादा reviews वाले Varanasi polytechnics में सबसे ऊँची (3 दिसंबर 2026 को देखा गया)। सभी Varanasi polytechnics की तुलना: <a href=\"/polytechnic-colleges-in-varanasi\">Varanasi के polytechnic colleges</a>।",
+          "Banaras Institute of Polytechnic &amp; Engineering (BIPE), Phoolpur, Varanasi — AICTE-approved और BTEUP-affiliated private polytechnic — में भी admission JEECUP counselling से ही होता है; choice filling में institute code <strong>4455</strong> भरें। चार branches में कुल <strong>420 सीटें</strong> हैं: <a href=\"/courses/civil-engineering\">Civil</a> (120), <a href=\"/courses/electrical-engineering\">Electrical</a> (120), <a href=\"/courses/mechanical-engineering-production\">Mechanical Engineering (Production)</a> (120) और <a href=\"/courses/computer-science-engineering\">Computer Science &amp; Engineering</a> (60)। 2026-27 session की सीटें भर चुकी हैं; अभी की सारी enquiries 2027-28 session के लिए हैं। Google पर BIPE की rating 4.5 stars है (447 reviews) — 30 से ज़्यादा reviews वाले Varanasi polytechnics में सबसे ऊँची (3 दिसंबर 2026 को देखा गया)। सभी Varanasi polytechnics की तुलना: <a href=\"/hi/polytechnic-college-varanasi\">Varanasi के polytechnic colleges</a>।",
       },
       { type: "h2", text: "अक्सर पूछे जाने वाले सवाल (FAQ)" },
       { type: "h3", text: "Government polytechnic me admission kaise le?" },
@@ -933,7 +933,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "Google पर BIPE की rating 4.5 stars है (447 reviews) — 30 से ज़्यादा reviews वाले Varanasi polytechnics में सबसे ऊँची (3 दिसंबर 2026 को देखा गया)। सभी Varanasi polytechnics की तुलना: <a href=\"/polytechnic-colleges-in-varanasi\">Varanasi के polytechnic colleges</a>।",
+          "Google पर BIPE की rating 4.5 stars है (447 reviews) — 30 से ज़्यादा reviews वाले Varanasi polytechnics में सबसे ऊँची (3 दिसंबर 2026 को देखा गया)। सभी Varanasi polytechnics की तुलना: <a href=\"/hi/polytechnic-college-varanasi\">Varanasi के polytechnic colleges</a>।",
       },
       { type: "h2", text: "अक्सर पूछे जाने वाले सवाल (FAQ)" },
       { type: "h3", text: "Polytechnic me admission kaise le?" },
@@ -3658,6 +3658,7 @@ export const BLOG_POSTS: BlogPost[] = [
         type: "ul",
         items: [
           "<a href=\"/courses\">बीआईपीई की शाखाएँ</a> — विस्तृत curriculum + recruiter list (4 branches में admission)",
+          "<a href=\"/hi/polytechnic-college-varanasi\">वाराणसी के सभी पॉलिटेक्निक कॉलेज</a> — 9 कॉलेज, कोड, ब्रांच, रेटिंग और फीस आमने-सामने (हिन्दी में)",
           "<a href=\"/jeecup\">JEECUP — 6-step counselling guide</a> — आवेदन से कक्षा तक",
           "<a href=\"/blog/jeecup-rank-vs-bipe-4455-cutoffs-2024-2025\">JEECUP rank vs BIPE 4455 cutoffs</a> — पिछले 2 साल का असली रैंक data",
           "<a href=\"/fees\">पूरी फीस संरचना</a> — AFRC-approved, transparent",

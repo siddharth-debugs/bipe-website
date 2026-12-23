@@ -19,6 +19,7 @@ export const LANG_TWINS: ReadonlyArray<{ en: string; hi: string }> = [
   { en: "/contact", hi: "/hi/contact" },
   { en: "/apply", hi: "/hi/apply" },
   { en: "/notices", hi: "/hi/notices" },
+  { en: "/polytechnic-colleges-in-varanasi", hi: "/hi/polytechnic-college-varanasi" },
   // Blog posts that exist in both languages.
   { en: "/blog/how-to-fill-jeecup-2026-application-form-step-by-step", hi: "/blog/jeecup-form-kaise-bharein-2026-step-by-step" },
   { en: "/blog/diploma-to-btech-lateral-entry-up-aktu", hi: "/blog/diploma-ke-baad-btech-aktu-lateral-entry-2026" },
