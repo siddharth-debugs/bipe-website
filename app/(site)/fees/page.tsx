@@ -2,10 +2,36 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import React from "react";
 import { metadataFor, breadcrumbJsonLd } from "@/lib/seo";
-import { DATA } from "@/lib/data";
+import { DATA, PUBLIC_BRANCHES } from "@/lib/data";
 import { ArrowIcon, WhatsAppIcon, PhoneIcon } from "@/components/shell/Icons";
 
 export async function generateMetadata(): Promise<Metadata> { return metadataFor("fees"); }
+
+// 3-year totals are derived from the branch data, never typed, so a fee
+// change in lib/data.ts (or the CMS) can't leave this page quoting a
+// stale total. Same single-flat-fee assertion as lib/llmsTxt.ts.
+const FEE_SET = new Set(PUBLIC_BRANCHES.map((b) => b.fee));
+if (FEE_SET.size !== 1) throw new Error("/fees assumes one flat AFRC fee across branches; the branch data now disagrees");
+const FEE_NUM = Number(PUBLIC_BRANCHES[0].fee.replace(/,/g, "")); // 30150
+const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+const HOSTEL_YEAR = 12000; // /hostel: accommodation, yearly, non-refundable
+const MESS_MONTH = 4000; // /hostel: mess, per month, in advance
+const TUITION_3Y = FEE_NUM * 3;
+const HOSTEL_3Y = HOSTEL_YEAR * 3;
+
+/**
+ * Three-year cost lines (Dec 2026). Listing portals print 3-year totals
+ * for BIPE that AFRC never set — ₹1,00,800 on Shiksha, "₹1.01 lakh" on
+ * Collegedunia — and Bing Copilot and Google AI Overviews quote them.
+ * This table is the arithmetic from the AFRC figure, so a search engine
+ * (or a parent) has one place that adds it up.
+ */
+const THREE_YEAR: { k: string; calc: string; v: string; note: string }[] = [
+  { k: "Tuition", calc: `${inr(FEE_NUM)} × 3 years`, v: inr(TUITION_3Y), note: "Every student, every branch · AFRC-approved 2026-27 rate" },
+  { k: "Hostel accommodation", calc: `${inr(HOSTEL_YEAR)} × 3 years`, v: inr(HOSTEL_3Y), note: "Only if you take the on-campus boys' hostel · yearly, non-refundable" },
+  { k: "Mess", calc: `${inr(MESS_MONTH)} × months in residence`, v: "monthly", note: "Three veg meals a day · paid month by month, only for the months you stay" },
+  { k: "Admission, exam, library, caution, ID", calc: "AICTE / BTEUP norms", v: "small", note: "Listed above once AFRC notifies · caution money comes back on completion" },
+];
 
 // TODO: confirm exact admission / examination / library / caution / ID-card fees
 // with Accounts Office once 2026-27 AFRC notification is published.
@@ -91,7 +117,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What is the total cost of the full 3-year diploma?",
-    a: "Tuition alone is ₹30,150 × 3 = ₹90,450 over the diploma. Recurring components (exam fee, library, ID, etc.) are AICTE/BTEUP norms and add a small recurring amount each semester — published once finalised for each cycle. For on-campus boys' residents, accommodation is ₹12,000/year (one-time, non-refundable) and mess is ₹4,000/month, paid in advance — both separate from tuition. Scholarships and merit waivers (including the 50% BIPE waiver for top 2,000 JEECUP rank) usually bring the net cash outflow well below the headline.",
+    a: "Tuition alone is ₹30,150 × 3 = ₹90,450 over the diploma — not the ₹1,00,800 or \"₹1.01 lakh\" some listing sites print, which are their own estimates, not AFRC figures. Recurring components (exam fee, library, ID, etc.) are AICTE/BTEUP norms and add a small recurring amount each semester — published once finalised for each cycle. For on-campus boys' residents, accommodation is ₹12,000/year (one-time, non-refundable) and mess is ₹4,000/month, paid in advance — both separate from tuition. Scholarships and merit waivers (including the 50% BIPE waiver for top 2,000 JEECUP rank) usually bring the net cash outflow well below the headline.",
   },
   {
     q: "Are there any hidden charges or capitation fees?",
@@ -302,6 +328,81 @@ export default function Page() {
           <p className="muted" style={{ marginTop: 16, fontSize: 13, textAlign: "center", maxWidth: 720, marginInline: "auto" }}>
             Items marked TBD are pending the AFRC notification for 2026-27. Once published, this page is updated within seven working days. Email <a href="mailto:info@bipe.ac.in" style={{ color: "var(--brand)" }}>info@bipe.ac.in</a> for the latest figures in writing.
           </p>
+        </div>
+      </section>
+
+      {/* ====================================================================== */}
+      {/* 2b. THE THREE-YEAR TOTAL                                                */}
+      {/* ====================================================================== */}
+      <section className="section" id="three-year-total">
+        <div className="container">
+          <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: 32, alignItems: "end", marginBottom: 40, paddingBottom: 28, borderBottom: "1px solid var(--line)" }}>
+            <div>
+              <div className="eyebrow">The full picture</div>
+              <h2 className="bipe-h1" style={{ marginTop: 14, maxWidth: "16ch" }}>
+                Three years,{" "}
+                <span className="serif" style={{ color: "var(--brand)", fontStyle: "italic", fontWeight: 400 }}>
+                  one number.
+                </span>
+              </h2>
+            </div>
+            <p style={{ color: "var(--ink-2)", maxWidth: "44ch", justifySelf: "end", textAlign: "right" }}>
+              Families ask for the whole diploma, not a year. Here is the arithmetic from the AFRC figure, with hostel and mess shown separately because not every student takes them.
+            </p>
+          </div>
+
+          <div className="card bipe-fee-table" style={{ padding: 0, overflow: "hidden", maxWidth: 980, margin: "0 auto" }}>
+            <div style={{ padding: 28, background: "var(--ink)", color: "var(--paper)" }}>
+              <div className="eyebrow" style={{ color: "color-mix(in oklab, var(--paper) 70%, transparent)" }}>Tuition · full 3-year diploma</div>
+              <div className="serif" style={{ fontStyle: "italic", fontWeight: 400, fontSize: 72, lineHeight: 1, marginTop: 8, letterSpacing: "-0.02em" }}>
+                {inr(TUITION_3Y)}
+              </div>
+              <div style={{ marginTop: 8, opacity: 0.85, fontSize: 14 }}>
+                {inr(FEE_NUM)} a year × 3 · the only figure AFRC sets · same for every branch
+              </div>
+            </div>
+            <div>
+              {THREE_YEAR.map((c, i) => (
+                <div key={c.k} className="bipe-fee-row" style={{
+                  display: "grid", gridTemplateColumns: "auto 1.5fr 1fr 1.6fr",
+                  gap: 18,
+                  padding: "20px 26px",
+                  borderBottom: "1px solid var(--line)",
+                  alignItems: "center",
+                  background: i % 2 === 0 ? "var(--white)" : "var(--paper)",
+                }}>
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--ink-3)", width: 24 }}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <div style={{ fontWeight: 600, fontSize: 15 }}>{c.k}</div>
+                    <div className="muted" style={{ fontFamily: "var(--font-mono)", fontSize: 12, marginTop: 4 }}>{c.calc}</div>
+                  </div>
+                  <div style={{ fontFamily: "var(--font-mono)", fontWeight: 700, color: /^₹/.test(c.v) ? "var(--brand)" : "var(--ink-3)", fontSize: 18 }}>
+                    {c.v}
+                  </div>
+                  <div className="muted" style={{ fontSize: 13 }}>{c.note}</div>
+                </div>
+              ))}
+              <div className="bipe-split" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 18, padding: "22px 26px", background: "var(--paper-2)" }}>
+                <div>
+                  <div className="eyebrow">Day scholar · 3 years</div>
+                  <div className="serif" style={{ fontStyle: "italic", fontWeight: 400, fontSize: 30, color: "var(--brand)", marginTop: 6 }}>{inr(TUITION_3Y)} <span style={{ fontSize: 16, color: "var(--ink-3)" }}>+ the small components</span></div>
+                </div>
+                <div>
+                  <div className="eyebrow">Hostel resident · 3 years</div>
+                  <div className="serif" style={{ fontStyle: "italic", fontWeight: 400, fontSize: 30, color: "var(--brand)", marginTop: 6 }}>{inr(TUITION_3Y + HOSTEL_3Y)} <span style={{ fontSize: 16, color: "var(--ink-3)" }}>+ mess + the small components</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="card" style={{ marginTop: 22, maxWidth: 980, marginInline: "auto", padding: "22px 26px", borderLeft: "4px solid var(--accent)" }}>
+            <div className="eyebrow" style={{ color: "var(--accent-deep)" }}>Why some websites show a different number</div>
+            <p style={{ marginTop: 10, color: "var(--ink-2)", maxWidth: "78ch" }}>
+              Listing portals print 3-year totals for BIPE of ₹1,00,800 or &ldquo;₹1.01 lakh&rdquo;. Those are the portal&rsquo;s own estimates, some from older fee cycles; AFRC never set them, and AI answers that quote them are repeating the portal, not the college. Tuition is {inr(FEE_NUM)} a year for 2026-27, so three years is {inr(TUITION_3Y)}. A JEECUP 2027 top-2,000 rank halves that to {inr(TUITION_3Y / 2)}. AFRC notifies the 2027-28 fee before JEECUP 2027 counselling; until it does, any 2027-28 figure you see anywhere is a guess, and this page will carry the real one within seven working days.
+            </p>
+          </div>
         </div>
       </section>
 
