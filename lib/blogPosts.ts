@@ -3472,7 +3472,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "संक्षेप में — <strong>JEECUP का मतलब है पॉलिटेक्निक में admission का रास्ता।</strong> पूरी प्रक्रिया (रजिस्ट्रेशन → admit card → परीक्षा → रिज़ल्ट → counselling) के लिए देखें हमारी <a href=\"/jeecup\">JEECUP गाइड</a>, और BIPE में सीट कैसे पक्की करें इसके लिए <a href=\"/jeecup-counselling\">JEECUP counselling गाइड — कोड 4455</a>। JEECUP का full form, सभी groups, fees और 2027 की तारीख़ें एक जगह: <a href=\"/blog/jeecup-kya-hai\">JEECUP kya hai — पूरी जानकारी</a>।",
+          "संक्षेप में — <strong>JEECUP का मतलब है पॉलिटेक्निक में admission का रास्ता।</strong> पूरी प्रक्रिया (रजिस्ट्रेशन → admit card → परीक्षा → रिज़ल्ट → counselling) के लिए देखें हमारी <a href=\"/jeecup\">JEECUP गाइड</a>, और BIPE में सीट कैसे पक्की करें इसके लिए <a href=\"/jeecup-counselling\">JEECUP counselling गाइड — कोड 4455</a>। JEECUP का full form, सभी groups, fees और 2027 की तारीख़ें एक जगह: <a href=\"/blog/jeecup-kya-hai\">JEECUP kya hai — पूरी जानकारी</a>। एडमिशन का हर कदम क्रम से: <a href=\"/blog/polytechnic-me-admission-kaise-le\">Polytechnic me admission kaise le</a>।",
       },
       {
         type: "h2",

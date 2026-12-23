@@ -14,6 +14,7 @@ import { Recruiters } from "@/components/home/Recruiters";
 import { ScholarshipStrip } from "@/components/home/ScholarshipStrip";
 import { WhyBipe } from "@/components/home/WhyBipe";
 import { JeecupSteps } from "@/components/home/JeecupSteps";
+import { AdmissionGuides } from "@/components/home/AdmissionGuides";
 import { CampusLife } from "@/components/home/CampusLife";
 import { Testimonials } from "@/components/home/Testimonials";
 import ReviewsCarousel from "@/components/home/ReviewsCarousel";
@@ -180,6 +181,7 @@ export default async function HomePage() {
       <BelowFold h={1930} hLg={1660}><WhyBipe /></BelowFold>
       <BelowFold h={1020} hLg={790}><Branches branches={branches} /></BelowFold>
       <BelowFold h={1500} hLg={840}><JeecupSteps items={itemsFromSection<JeecupStep>(sSteps)} /></BelowFold>
+      <BelowFold h={1180} hLg={620}><AdmissionGuides /></BelowFold>
       <BelowFold h={2430} hLg={1090}><CampusLife items={itemsFromSection<Facility>(sFacilities)} /></BelowFold>
       <BelowFold h={770} hLg={890}><Testimonials /></BelowFold>
       <BelowFold h={930} hLg={710}><InlineApply /></BelowFold>
