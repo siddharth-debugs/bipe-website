@@ -8,6 +8,8 @@
  * Keep it short, and only list pages written for someone deciding whether
  * and how to apply. lib/homeGuides.test.ts checks every path is live.
  */
+import { ENTRANCE_EXAM } from "./admissionSeason";
+
 export type HomeGuide = { path: string; label: string; hint: string };
 export type HomeGuideGroup = { title: string; lang?: "hi"; guides: HomeGuide[] };
 
@@ -16,17 +18,17 @@ export const HOME_GUIDES: HomeGuideGroup[] = [
     title: "Choosing a college",
     guides: [
       { path: "/polytechnic-colleges-in-varanasi", label: "Polytechnic colleges in Varanasi", hint: "The full list, side by side" },
-      { path: "/up-polytechnic", label: "UP Polytechnic 2027", hint: "Admission, courses and colleges" },
-      { path: "/government-polytechnic-in-eastern-up", label: "Government polytechnics in Eastern UP", hint: "The complete list" },
+      { path: "/up-polytechnic", label: "UP Polytechnic admission", hint: "Courses, colleges and how it works" },
+      { path: "/government-polytechnic-in-eastern-up", label: "Government polytechnics in Eastern\u00a0UP", hint: "The complete list" },
       { path: "/polytechnic-in-eastern-up", label: "Coming from Eastern UP", hint: "How far BIPE is from your district" },
     ],
   },
   {
-    title: "JEECUP 2027",
+    title: ENTRANCE_EXAM,
     guides: [
       { path: "/jeecup-eligibility-criteria", label: "Who can apply", hint: "After 10th, 12th or ITI" },
       { path: "/jeecup-registration", label: "Filling the form", hint: "Step by step, from form to fee" },
-      { path: "/jeecup-rank-predictor", label: "What your rank opens", hint: "Rank and college, compared" },
+      { path: "/jeecup-rank-predictor", label: "What your rank opens", hint: "With BIPE's real closing ranks" },
       { path: "/jeecup-seat-allotment", label: "Seat allotment", hint: "Freeze, float or withdraw" },
     ],
   },
