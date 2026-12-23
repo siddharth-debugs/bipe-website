@@ -194,6 +194,184 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   // ─────────────────────────────────────────────────────────────────
+  // 23 Dec 2026 · Hindi · weekly article (written on Praveen's request)
+  // Target: "jeecup kya hai" (+ "jeecup kya hota hai", "up polytechnic jeecup
+  // kya hai", "up polytechnic jeecup kya hota hai") — Search Console, 24 Nov –
+  // 21 Dec 2026: about 1,170 impressions together at positions 4–7 and 0
+  // clicks, all landing on the short "JEECUP क्या है?" section of
+  // polytechnic-kya-hai-aur-kaise-kare (queries containing "jeecup kya":
+  // 1,366 impressions, position 5.7). Also "jeecup ka form kab aayega 2027"
+  // (98 impressions, position 1.5, 0 clicks). Semrush not used.
+  // Facts: JEECUP 2027 Information Brochure (Kruti Dev PDF, decoded) —
+  // Table 1 (Group A: 3-year diploma, Class 10 with at least 35%; exam half
+  // maths, half physics + chemistry), section 9 (form 1 Dec 2026 – 20 Apr 2027,
+  // fee ₹300 / SC-ST ₹200, age 14 on 1 July, CBT of 2½ hours, 100 questions,
+  // 4 marks each, Hindi + English, mock test 2 days before, biometric 2 hours
+  // before, four exam districts in UP); the portal's instructions page (three
+  // groups at most, fee per group + bank charges); the portal checked
+  // 23 Dec 2026 (no date change). Group names as verified on /jeecup-syllabus
+  // (2 Dec 2026).
+  {
+    slug: "jeecup-kya-hai",
+    lang: "hi-IN",
+    title: "JEECUP Kya Hai? — UP polytechnic प्रवेश परीक्षा की पूरी जानकारी: groups, fees, exam और counselling (2027)",
+    category: "Admission · Hindi",
+    date: "23 December 2026",
+    publishedISO: "2026-12-23",
+    readTime: "7 min read",
+    excerpt:
+      "JEECUP kya hai? उत्तर प्रदेश की polytechnic प्रवेश परीक्षा (UPJEE) का full form, कौन कराता है, 11 groups में से 10वीं वालों के लिए कौन सा, JEECUP 2027 की तारीख़ें और fees, exam pattern और counselling — आसान हिंदी में।",
+    metaTitle: "JEECUP Kya Hai? फॉर्म, फीस, exam और counselling (2027)",
+    metaDescription:
+      "JEECUP kya hai और कौन कराता है? 10वीं वालों के लिए कौन सा group, 2027 फॉर्म की last date, fees, exam pattern और counselling — आसान हिंदी में पूरी जानकारी।",
+    sections: [
+      {
+        type: "callout",
+        title: "छोटा जवाब",
+        html:
+          "<p style=\"margin: 0;\"><strong>JEECUP उत्तर प्रदेश की polytechnic प्रवेश परीक्षा है।</strong> इसका पूरा नाम Joint Entrance Examination Council, Uttar Pradesh है, और परीक्षा का official नाम UPJEE (Polytechnic) है। यह परीक्षा संयुक्त प्रवेश परीक्षा परिषद (पॉलिटेक्निक), उत्तर प्रदेश, लखनऊ कराती है, और इसकी rank से UP के सरकारी, aided और private polytechnic में diploma की सीट मिलती है। <strong>JEECUP 2027 का फ़ॉर्म 1 दिसंबर 2026 से 20 अप्रैल 2027 तक</strong> jeecup.admissions.nic.in पर खुला है, और परीक्षा 7 से 15 मई 2027 के बीच होगी।</p>",
+      },
+      {
+        type: "p",
+        html:
+          "10वीं के बाद polytechnic की बात शुरू होते ही एक शब्द बार-बार सुनाई देता है — <strong>JEECUP</strong>। Google पर लोग सबसे ज़्यादा यही पूछते हैं: <strong>JEECUP kya hai</strong>, JEECUP kya hota hai, इसका form कब आता है और इसमें कौन सा group भरें? इस गाइड में हर सवाल का सीधा जवाब है, JEECUP 2027 की official Information Brochure और portal से मिलाकर (23 दिसंबर 2026 को जाँचा गया)।",
+      },
+      { type: "h2", text: "JEECUP kya hai? — full form और कौन कराता है" },
+      {
+        type: "ul",
+        items: [
+          "<strong>Full form:</strong> JEECUP = Joint Entrance Examination Council, Uttar Pradesh। परीक्षा का official नाम <strong>UPJEE (Polytechnic)</strong> है — Uttar Pradesh Joint Entrance Examination (Polytechnic)।",
+          "<strong>कौन कराता है:</strong> संयुक्त प्रवेश परीक्षा परिषद (पॉलिटेक्निक), उत्तर प्रदेश — दफ़्तर 1, गुरु गोविन्द सिंह मार्ग, चारबाग, लखनऊ।",
+          "<strong>Official website:</strong> <a href=\"https://jeecup.admissions.nic.in\" target=\"_blank\" rel=\"noopener\">jeecup.admissions.nic.in</a> — form, admit card, result और counselling सब यहीं होते हैं।",
+          "<strong>किसके लिए:</strong> UP के polytechnic में diploma पढ़ना चाहने वाले छात्र — 10वीं पास से लेकर 12वीं, ITI और graduates तक, अलग-अलग groups में।",
+          "<strong>दूसरे राज्यों के छात्र:</strong> Bihar और दूसरे राज्यों के छात्र भी आवेदन कर सकते हैं; counselling में उनके लिए open/general category के नियम लागू होते हैं।",
+        ],
+      },
+      {
+        type: "p",
+        html:
+          "JEECUP की पूरी प्रक्रिया अंग्रेज़ी में, एक जगह: <a href=\"/jeecup\">JEECUP guide</a>।",
+      },
+      { type: "h2", text: "JEECUP से किन courses में admission मिलता है? (11 groups)" },
+      {
+        type: "p",
+        html:
+          "JEECUP 2027 में 11 groups हैं — A से L तक (Group J नहीं है)। हर group एक तरह के course के लिए है:",
+      },
+      {
+        type: "table",
+        headers: ["Group", "Course (और कौन दे सकता है)"],
+        rows: [
+          ["A", "Engineering / Technology diploma, 3 साल — 10वीं पास, कम से कम 35% अंक। BIPE के चारों branches इसी group में हैं।"],
+          ["B", "Agriculture Engineering diploma, 3 साल — 10वीं पास, कम से कम 35% अंक"],
+          ["C", "Fashion Designing & Garment Technology, Home Science, Textile Design"],
+          ["D", "Modern Office Management & Secretarial Practice, Library & Information Science"],
+          ["E1 / E2", "Diploma in Pharmacy (D.Pharm) — 12वीं के बाद"],
+          ["F", "PG Diploma in Biotechnology (Tissue Culture)"],
+          ["G", "PG Diplomas — graduates के लिए"],
+          ["H", "Hotel Management & Catering Technology — 12वीं के बाद"],
+          ["I", "Aircraft Maintenance Engineering"],
+          ["K1–K8", "Engineering diploma के दूसरे साल में lateral entry — 12वीं (science) या ITI के बाद"],
+          ["L", "Post Diploma in Industrial Safety — engineering diploma वालों के लिए"],
+        ],
+        caption: "Source: JEECUP 2027 Information Brochure. हर group की पूरी योग्यता brochure की तालिका में देखें।",
+      },
+      {
+        type: "p",
+        html:
+          "एक छात्र ज़्यादा से ज़्यादा 3 groups में apply कर सकता है — एक Group A में, एक Group E1/E2 में और एक बाकी groups में से — और हर group की fee अलग लगती है। <strong>10वीं के बाद engineering diploma (जैसे BIPE) के लिए Group A चुनें।</strong>",
+      },
+      { type: "h2", text: "JEECUP 2027 की ज़रूरी तारीख़ें और fees" },
+      {
+        type: "table",
+        headers: ["क्या", "JEECUP 2027"],
+        rows: [
+          ["Online form", "1 दिसंबर 2026 से 20 अप्रैल 2027 तक"],
+          ["प्रवेश परीक्षा", "7 से 15 मई 2027 के बीच (shift बाद में घोषित होगी)"],
+          ["Admit card, result, counselling", "अभी घोषित नहीं — jeecup.admissions.nic.in पर सूचना आएगी"],
+          ["Form fee", "सामान्य/OBC ₹300, SC/ST ₹200 — हर group के लिए, साथ में bank charges"],
+          ["न्यूनतम आयु", "1 जुलाई 2027 को कम से कम 14 साल (Group I के लिए 16 साल)"],
+        ],
+        caption: "Source: JEECUP 2027 Information Brochure और portal, 23 दिसंबर 2026 को जाँचा गया।",
+      },
+      {
+        type: "p",
+        html:
+          "Form भरने का पूरा तरीका, 2027 portal के screenshots के साथ: <a href=\"/blog/jeecup-form-kaise-bharein-2026-step-by-step\">JEECUP form kaise bharein</a>। Admit card, result और counselling की नई सूचना आते ही <a href=\"/hi/notices\">BIPE के सूचना page</a> पर डाली जाती है।",
+      },
+      { type: "h2", text: "JEECUP का exam pattern (Group A)" },
+      {
+        type: "ul",
+        items: [
+          "Computer-based test (CBT), <strong>2½ घंटे</strong> का।",
+          "<strong>100 बहुविकल्पीय प्रश्न</strong>, हर प्रश्न के 4 विकल्प; हर सही उत्तर पर 4 अंक।",
+          "प्रश्न हिंदी और अंग्रेज़ी दोनों में दिखते हैं।",
+          "Group A में आधे अंक गणित के और आधे भौतिक विज्ञान व रसायन के होते हैं — Class 10 स्तर पर।",
+          "Form में UP के 4 exam districts preference के क्रम में चुनने होते हैं; centre परिषद allot करती है और बाद में बदला नहीं जाता।",
+          "Exam से 2 दिन पहले portal पर mock test मिलता है, और exam centre पर biometric registration के लिए 2 घंटे पहले पहुँचना होता है।",
+        ],
+      },
+      { type: "h2", text: "JEECUP के बाद admission कैसे मिलता है? (counselling)" },
+      {
+        type: "ol",
+        items: [
+          "Result में आपकी JEECUP rank आती है।",
+          "Online counselling में registration और choice filling — जिन colleges और branches में पढ़ना है, उन्हें पसंद के क्रम में भरें। BIPE Varanasi का institute code <strong>4455</strong> है।",
+          "Rank और choices के हिसाब से seat allot होती है; seat पक्की करने के लिए तय fee जमा करें और documents verify कराएँ।",
+          "तय तारीख़ तक allot हुए college में reporting करें।",
+        ],
+      },
+      {
+        type: "p",
+        html:
+          "UP के polytechnic में admission सिर्फ़ JEECUP counselling से होता है — \"direct admission\" के नाम पर किसी को पैसे न दें। Round-wise पूरी जानकारी: <a href=\"/jeecup-counselling\">JEECUP counselling guide</a>।",
+      },
+      { type: "h2", text: "JEECUP और BIPE Varanasi (code 4455)" },
+      {
+        type: "p",
+        html:
+          "BIPE (Banaras Institute of Polytechnic & Engineering), फूलपुर, वाराणसी — AICTE से approved और BTEUP से affiliated private polytechnic है। यहाँ के चारों diploma branches — Computer Science & Engineering, Civil, Electrical और Mechanical (Production) — JEECUP <strong>Group A</strong> से भरे जाते हैं, इसलिए counselling में <strong>code 4455</strong> चुनें। Tuition ₹30,150 प्रति साल है (2026-27 की AFRC-approved fee); पूरा हिसाब: <a href=\"/fees\">BIPE fees</a>।",
+      },
+      { type: "h2", text: "अक्सर पूछे जाने वाले सवाल (FAQ)" },
+      { type: "h3", text: "JEECUP का full form क्या है?" },
+      {
+        type: "p",
+        html:
+          "JEECUP का full form है Joint Entrance Examination Council, Uttar Pradesh — यानी संयुक्त प्रवेश परीक्षा परिषद, उत्तर प्रदेश। यही परिषद हर साल polytechnic प्रवेश परीक्षा कराती है, जिसका official नाम UPJEE (Polytechnic) है। इसी परीक्षा की rank से UP के सरकारी, aided और private polytechnic में diploma admission मिलता है। Official website jeecup.admissions.nic.in है।",
+      },
+      { type: "h3", text: "JEECUP का form कब आता है?" },
+      {
+        type: "p",
+        html:
+          "JEECUP 2027 का online form 1 दिसंबर 2026 को शुरू हो चुका है और 20 अप्रैल 2027 तक भरा जा सकता है। Form सिर्फ़ jeecup.admissions.nic.in पर भरें। Fee हर group के लिए सामान्य/OBC ₹300 और SC/ST ₹200 है, साथ में bank charges। Fee जमा होने के बाद form की जानकारी बदली नहीं जा सकती, इसलिए submit से पहले सब जाँच लें।",
+      },
+      { type: "h3", text: "JEECUP में कितने groups होते हैं?" },
+      {
+        type: "p",
+        html:
+          "JEECUP 2027 में 11 groups हैं: A, B, C, D, E1/E2, F, G, H, I, K1–K8 और L (Group J नहीं है)। 10वीं के बाद engineering diploma के लिए Group A है। एक छात्र ज़्यादा से ज़्यादा 3 groups में apply कर सकता है — एक A में, एक E1/E2 में और एक बाकी groups में से — और हर group की fee अलग लगती है।",
+      },
+      { type: "h3", text: "JEECUP के लिए 10वीं में कितने percent चाहिए?" },
+      {
+        type: "p",
+        html:
+          "Group A (engineering diploma) के लिए 10वीं कक्षा कम से कम 35% अंकों के साथ पास होनी चाहिए — यह JEECUP 2027 की Information Brochure में लिखा है। 10वीं की परीक्षा दे रहे छात्र भी आवेदन कर सकते हैं, लेकिन counselling के समय पास होने का original प्रमाण-पत्र दिखाना होगा। आयु 1 जुलाई 2027 को कम से कम 14 साल होनी चाहिए।",
+      },
+      { type: "h3", text: "JEECUP का exam कब होगा और कैसा होता है?" },
+      {
+        type: "p",
+        html:
+          "JEECUP 2027 की परीक्षा सभी groups के लिए 7 से 15 मई 2027 के बीच होगी; shift और admit card की तारीख़ बाद में portal पर बताई जाएगी। यह 2½ घंटे का computer-based test है: 100 बहुविकल्पीय प्रश्न, हर सही उत्तर पर 4 अंक, और प्रश्न हिंदी व अंग्रेज़ी दोनों में। Group A में आधे अंक गणित के होते हैं।",
+      },
+      { type: "h2", text: "अगला कदम" },
+      {
+        type: "p",
+        html:
+          "JEECUP 2027 का form 20 अप्रैल 2027 तक खुला है — Group A चुनकर आज ही भरें। Form, group या counselling में कोई भी सवाल हो तो <a href=\"/apply\">enquiry form भरें</a>, या WhatsApp करें <strong>+91-7310077788</strong> पर, या call करें <strong>+91-9415202879</strong> पर। BIPE की admission team हिंदी में बात करती है — यह मदद मुफ़्त है, और इसके लिए BIPE में admission लेना ज़रूरी नहीं।",
+      },
+    ],
+  },
+  // ─────────────────────────────────────────────────────────────────
   // 15 Dec 2026 · Hindi · weekly article
   // Target: "polytechnic ki fees kitni hai" (+ "polytechnic ki first year ki
   // fee kitni", "polytechnic per semester fees kitna hai", "polytechnic
@@ -1845,7 +2023,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "JEECUP 2027 mein 11 groups hain (A se L तक — Group J nahi hai)। Har group different programmes ke liye hai। BIPE ka 3-year diploma <strong>Group A</strong> mein aata hai — Class-10-pass students ke liye। Agar aapne Class 10 के baad diploma karना hai, aap Group A choose karenge।",
+          "JEECUP 2027 mein 11 groups hain (A se L तक — Group J nahi hai)। Har group different programmes ke liye hai। BIPE ka 3-year diploma <strong>Group A</strong> mein aata hai — Class-10-pass students ke liye। Agar aapne Class 10 के baad diploma karना hai, aap Group A choose karenge। Sabhi groups ki list aur JEECUP ki basic jankari: <a href=\"/blog/jeecup-kya-hai\">JEECUP kya hai</a>।",
       },
       {
         type: "p",
@@ -3294,7 +3472,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "संक्षेप में — <strong>JEECUP का मतलब है पॉलिटेक्निक में admission का रास्ता।</strong> पूरी प्रक्रिया (रजिस्ट्रेशन → admit card → परीक्षा → रिज़ल्ट → counselling) के लिए देखें हमारी <a href=\"/jeecup\">JEECUP गाइड</a>, और BIPE में सीट कैसे पक्की करें इसके लिए <a href=\"/jeecup-counselling\">JEECUP counselling गाइड — कोड 4455</a>।",
+          "संक्षेप में — <strong>JEECUP का मतलब है पॉलिटेक्निक में admission का रास्ता।</strong> पूरी प्रक्रिया (रजिस्ट्रेशन → admit card → परीक्षा → रिज़ल्ट → counselling) के लिए देखें हमारी <a href=\"/jeecup\">JEECUP गाइड</a>, और BIPE में सीट कैसे पक्की करें इसके लिए <a href=\"/jeecup-counselling\">JEECUP counselling गाइड — कोड 4455</a>। JEECUP का full form, सभी groups, fees और 2027 की तारीख़ें एक जगह: <a href=\"/blog/jeecup-kya-hai\">JEECUP kya hai — पूरी जानकारी</a>।",
       },
       {
         type: "h2",
