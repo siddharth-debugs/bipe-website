@@ -236,6 +236,7 @@ export const BLOG_FAQS: Record<string, BlogFaq[]> = {
  * JSON-LD built from that block (see faqsFromBody) and no second list.
  */
 export const BODY_FAQ_SLUGS: readonly string[] = [
+  "jeecup-kya-hai",
   "polytechnic-ki-fees",
   "polytechnic-syllabus-2026",
   "government-jobs-after-polytechnic-diploma-2026",
