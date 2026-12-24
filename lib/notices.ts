@@ -135,7 +135,7 @@ export const NOTICES: Notice[] = [
   // Added 22 Dec 2026 by the notices watch. Sources verified that day: JEECUP
   // Help Center List 2027 (scanned PDF, read page by page), AICTE Yashasvi
   // notification + guidelines, AICTE 19 Jun / 2 Nov 2026 notices + NSP scheme
-  // list, UP Scholarship GO of 20 Jul 2026 (scanned, read page by page).
+  // list. The UP Scholarship entry was replaced on 24 Dec; see its note.
   {
     id: "2026-12-01-jeecup-2027-help-centre-list",
     category: "admission",
@@ -221,28 +221,34 @@ export const NOTICES: Notice[] = [
       labelHi: "BIPE में छात्रवृत्तियाँ",
     },
   },
+  // Replaced 24 Dec 2026. The first version (live 22 Dec) quoted the government
+  // order of 20 Jul 2026, which the Social Welfare Department had already
+  // amended six times. scholarship.up.gov.in still shows the July dates and does
+  // not carry the amendments: look for them in AKTU's circular list
+  // (erp.aktu.ac.in) before quoting any UP scholarship date. Source: letter
+  // C-3019 of 10 Dec 2026, all 9 pages of AKTU's copy read (scanned).
   {
-    id: "2026-07-20-up-post-matric-scholarship-2026-27-timetable",
+    id: "2026-12-10-up-post-matric-scholarship-2026-27-amended-timetable",
     category: "scholarship",
     source: "UP Scholarship",
-    issuedISO: "2026-07-20",
-    publishedISO: "2026-12-22",
+    issuedISO: "2026-12-10",
+    publishedISO: "2026-12-24",
     expiresISO: "2027-01-31",
-    title: "UP post-matric scholarship 2026-27: payment to fresh applicants scheduled 21 to 31 December 2026, next round by 31 January 2027",
-    titleHi: "UP दशमोत्तर छात्रवृत्ति 2026-27: नए आवेदकों को भुगतान 21 से 31 दिसंबर 2026 के बीच, अगला दौर 31 जनवरी 2027 तक",
+    title: "UP post-matric scholarship 2026-27: defective applications can be corrected until 26 December (renewal) or 31 December (fresh); payments start 31 December 2026",
+    titleHi: "UP दशमोत्तर छात्रवृत्ति 2026-27: त्रुटिपूर्ण आवेदन 26 दिसंबर (नवीनीकरण) या 31 दिसंबर (नए आवेदन) तक ठीक हो सकते हैं; भुगतान 31 दिसंबर 2026 से",
     body: [
-      "The Uttar Pradesh government's order of 20 July 2026 sets the timetable for the 2026-27 post-matric scholarship and fee reimbursement for diploma students (classes above 12). Fresh applications closed on 31 October 2026 and renewals on 15 October 2026.",
-      "Under this timetable, money for verified fresh applicants is transferred to Aadhaar-seeded bank accounts between 21 and 31 December 2026, and for renewal students between 1 and 10 December 2026. Applications held back as doubtful or defective are corrected until 31 December 2026 and paid in the next round: by 25 January 2027 for renewals and by 31 January 2027 for fresh applicants.",
-      "Check your application status on scholarship.up.gov.in. If your application was marked defective, contact the BIPE office at once.",
+      "Check your application status on scholarship.up.gov.in. If it has been held back as doubtful or defective, contact the BIPE office at once: corrections run until 26 December 2026 for renewal students and until 31 December 2026 for fresh applicants. Payment after correction is due between 16 and 25 January 2027 for renewals and between 27 and 31 January 2027 for fresh applicants.",
+      "Applications without errors are due for payment to Aadhaar-seeded bank accounts between 31 December 2026 and 2 January 2027 for renewals, and between 3 and 5 January 2027 for fresh applicants.",
+      "These dates come from the Uttar Pradesh Social Welfare Department's sixth amended timetable for diploma students (classes above 12), letter C-3019 of 10 December 2026, circulated by AKTU. It replaces the dates in the government order of 20 July 2026. Fresh and renewal applications both closed on 13 November 2026.",
     ],
     bodyHi: [
-      "उत्तर प्रदेश शासन के 20 जुलाई 2026 के आदेश में डिप्लोमा छात्रों (कक्षा 12 से ऊपर) की 2026-27 की दशमोत्तर छात्रवृत्ति और शुल्क प्रतिपूर्ति की समय-सारिणी तय है। नए आवेदन 31 अक्टूबर 2026 को और नवीनीकरण 15 अक्टूबर 2026 को बंद हो चुके हैं।",
-      "इस समय-सारिणी के अनुसार सत्यापित नए आवेदकों की राशि 21 से 31 दिसंबर 2026 के बीच और नवीनीकरण वाले छात्रों की 1 से 10 दिसंबर 2026 के बीच आधार से जुड़े बैंक खातों में भेजी जाती है। संदेहास्पद या त्रुटिपूर्ण आवेदन 31 दिसंबर 2026 तक सुधारे जाते हैं और अगले दौर में भुगतान होता है: नवीनीकरण के लिए 25 जनवरी 2027 तक और नए आवेदकों के लिए 31 जनवरी 2027 तक।",
-      "अपने आवेदन की स्थिति scholarship.up.gov.in पर देखें। अगर आवेदन त्रुटिपूर्ण दिखे, तो तुरंत BIPE कार्यालय से संपर्क करें।",
+      "अपने आवेदन की स्थिति scholarship.up.gov.in पर देखें। अगर आवेदन संदेहास्पद या त्रुटिपूर्ण बताकर रोका गया है, तो तुरंत BIPE कार्यालय से संपर्क करें: सुधार नवीनीकरण वाले छात्रों के लिए 26 दिसंबर 2026 तक और नए आवेदकों के लिए 31 दिसंबर 2026 तक होंगे। सुधार के बाद भुगतान नवीनीकरण के लिए 16 से 25 जनवरी 2027 के बीच और नए आवेदकों के लिए 27 से 31 जनवरी 2027 के बीच होना है।",
+      "जिन आवेदनों में कोई त्रुटि नहीं है, उनका भुगतान आधार से जुड़े बैंक खातों में नवीनीकरण के लिए 31 दिसंबर 2026 से 2 जनवरी 2027 के बीच और नए आवेदकों के लिए 3 से 5 जनवरी 2027 के बीच होना है।",
+      "ये तिथियाँ डिप्लोमा छात्रों (कक्षा 12 से ऊपर) के लिए उत्तर प्रदेश समाज कल्याण विभाग की छठी संशोधित समय-सारिणी से हैं (पत्र C-3019, 10 दिसंबर 2026; AKTU द्वारा परिचालित)। इसने 20 जुलाई 2026 के शासनादेश की तिथियाँ बदल दी हैं। नए और नवीनीकरण, दोनों आवेदन 13 नवंबर 2026 को बंद हो चुके हैं।",
     ],
-    officialUrl: "https://scholarship.up.gov.in/pdfs/91-2026-1941-26-3-2026-1741061%20Mail.pdf",
-    officialLabel: "Government order of 20 July 2026 (PDF, Hindi)",
-    officialLabelHi: "20 जुलाई 2026 का शासनादेश (PDF)",
+    officialUrl: "https://fms.aktu.ac.in/Resources/Attachments/Circular/211320qhribiu2.pdf",
+    officialLabel: "Amended timetable, 10 December 2026 (PDF, Hindi)",
+    officialLabelHi: "10 दिसंबर 2026 की संशोधित समय-सारिणी (PDF)",
     guide: {
       path: "/scholarships",
       label: "Scholarships at BIPE",
