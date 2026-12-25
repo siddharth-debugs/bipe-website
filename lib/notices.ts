@@ -255,6 +255,40 @@ export const NOTICES: Notice[] = [
       labelHi: "BIPE में छात्रवृत्तियाँ",
     },
   },
+  // Verified 25 Dec 2026 against NTA's public notice (4 pages, dated 24.12.2026).
+  // NTA replaced the PDF at 19:55 on 25 Dec with the same text under a new file
+  // name; the first link (Notice_20261224185152.pdf) now gives 404. NTA's list
+  // carried no CUET (UG) 2027 notice that evening. The expiry date is BIPE's own:
+  // the notice gives no last date.
+  {
+    id: "2026-12-24-nta-my-nta-profile",
+    category: "circular",
+    source: "NTA",
+    issuedISO: "2026-12-24",
+    publishedISO: "2026-12-25",
+    expiresISO: "2027-03-31",
+    title: "Planning B.Tech through CUET-UG? NTA now has one registration for all its exams: My NTA Profile (notice of 24 December 2026)",
+    titleHi: "CUET-UG से B.Tech की तैयारी? NTA की सभी परीक्षाओं के लिए अब एक ही पंजीकरण: My NTA Profile (24 दिसंबर 2026 का नोटिस)",
+    body: [
+      "The National Testing Agency (NTA), which conducts CUET-UG, introduced \"My NTA Profile\" in its public notice of 24 December 2026. You create the profile once on exams.nta.gov.in and can then use it for various NTA exams, without entering the same personal and identity details each time.",
+      "NTA advises candidates to register and complete the primary profile exactly as per their government-issued identity documents. The notice gives no last date.",
+      "This is useful for final-year diploma students planning B.Tech lateral entry through UPTAC counselling, where CUET-UG scores are used. The CUET-UG 2027 application form had not been announced as of 25 December 2026, and creating a profile is not an application for the exam.",
+    ],
+    bodyHi: [
+      "CUET-UG कराने वाली राष्ट्रीय परीक्षा एजेंसी (NTA) ने 24 दिसंबर 2026 के सार्वजनिक नोटिस में \"My NTA Profile\" शुरू किया है। exams.nta.gov.in पर प्रोफ़ाइल एक बार बनानी है। फिर वही प्रोफ़ाइल NTA की अलग-अलग परीक्षाओं में काम आएगी और हर बार वही व्यक्तिगत और पहचान की जानकारी नहीं भरनी होगी।",
+      "NTA की सलाह है कि उम्मीदवार पंजीकरण करें और मुख्य प्रोफ़ाइल ठीक अपने सरकारी पहचान पत्र के अनुसार भरें। नोटिस में कोई अंतिम तिथि नहीं दी गई है।",
+      "यह डिप्लोमा के अंतिम वर्ष के उन छात्रों के काम का है जो UPTAC काउंसलिंग से B.Tech लेटरल एंट्री लेना चाहते हैं, जहाँ CUET-UG के अंक काम आते हैं। 25 दिसंबर 2026 तक CUET-UG 2027 का आवेदन फ़ॉर्म घोषित नहीं हुआ था, और प्रोफ़ाइल बनाना परीक्षा का आवेदन नहीं है।",
+    ],
+    officialUrl: "https://nta.ac.in/Download/Notice/Notice_20261225195503.pdf",
+    officialLabel: "NTA public notice, 24 December 2026 (PDF)",
+    officialLabelHi: "NTA का सार्वजनिक नोटिस, 24 दिसंबर 2026 (PDF)",
+    guide: {
+      path: "/blog/diploma-to-btech-lateral-entry-up-aktu",
+      label: "Diploma to B.Tech lateral entry in UP",
+      pathHi: "/blog/diploma-ke-baad-btech-aktu-lateral-entry-2026",
+      labelHi: "डिप्लोमा के बाद B.Tech लेटरल एंट्री",
+    },
+  },
 ];
 
 /** Today's date in India (YYYY-MM-DD). */
