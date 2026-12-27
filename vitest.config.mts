@@ -2,7 +2,7 @@ import { defineConfig } from "vitest/config";
 import { fileURLToPath } from "node:url";
 
 /**
- * Unit tests for the pure logic in lib/.
+ * Unit tests for the pure logic in lib/ and scripts/.
  *
  * Scope is deliberate: these cover functions that take inputs and return
  * outputs with no network, no browser and no React. That is where this
@@ -19,6 +19,6 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["lib/**/*.test.ts", "app/**/*.test.ts"],
+    include: ["lib/**/*.test.ts", "app/**/*.test.ts", "scripts/**/*.test.ts"],
   },
 });

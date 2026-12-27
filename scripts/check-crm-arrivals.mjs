@@ -4,10 +4,10 @@
  * WHAT THIS IS
  *   A one-sided ANOMALY check, not a two-sided reconciliation, and the
  *   difference matters. It reads how many leads ARRIVED (the CRM's own count)
- *   and compares today against the trailing week. It cannot compare that with
- *   how many were SENT, because the BIPE backend's submission counts sit behind
- *   an OTP-to-a-phone login that no scheduled job can complete. See the note at
- *   the bottom for what would make it two-sided.
+ *   and compares the last 24 hours against the week before. It cannot compare
+ *   that with how many were SENT, because the BIPE backend's submission counts
+ *   sit behind an OTP-to-a-phone login that no scheduled job can complete. See
+ *   the note at the bottom for what would make it two-sided.
  *
  * WHY IT EXISTS
  *   Until 2026-09-06 the CRM webhook was write-only, so nothing anywhere could
@@ -17,23 +17,35 @@
  *   saw them. This is the alarm that would have caught it going quiet.
  *
  * WHAT IT CATCHES
- *   - Nothing arrived today, while the trailing week had traffic  → outage
- *   - Today collapsed against the trailing average                → partial loss
+ *   - Nothing arrived in 24 hours, after a week with traffic      → outage
+ *   - Two days running far below the week before                  → partial loss
  *   Both are the shape the 91-bug had: not an error, just fewer than there
- *   should be, with nothing complaining.
+ *   should be, with nothing complaining. The rules and their numbers live in
+ *   crm-arrivals-verdict.mjs.
+ *
+ * WHY "THE LAST 24 HOURS" AND NOT "TODAY"
+ *   Until 27 Dec 2026 it compared today so far with full days. GitHub starts
+ *   the run hours after the time asked for (usually about six, once twenty), so
+ *   "today" was about half a day, and 49 of the first 112 runs went red. The
+ *   last 24 hours are a full day whenever the run starts, and they still sit
+ *   inside the day or so that Vercel keeps the logs which explain a red run.
  *
  * WHAT IT DOES NOT CATCH
+ *   Repeat enquirers. The CRM counts new people only: someone it already holds
+ *   who sends a form again is delivered (created=false) but adds nothing here,
+ *   so a day of repeats alone reads as empty.
+ *
  *   A genuinely quiet day. Enquiry volume is seasonal and weekday-shaped, so a
  *   real drop and a slow Sunday look identical from one side. The thresholds
- *   below are deliberately loose: this is a smoke alarm, not an audit, and a
- *   check that cries wolf gets muted and then ignored — which is exactly how
- *   the original bug survived.
+ *   are deliberately loose: this is a smoke alarm, not an audit, and a check
+ *   that cries wolf gets muted and then ignored — which is exactly how the
+ *   original bug survived. The price is that a partial loss usually shows on
+ *   the second day, and at a few enquiries a day may not show at all.
  *
- *   Nor a pipeline that is ALREADY dark when the week begins: with the trailing
- *   week at zero there is no baseline to fall from, so silence reads the same
- *   as no traffic. This catches the transition into failure, not a failure it
- *   was never running for. First run after a long quiet spell is uninformative
- *   by nature.
+ *   Nor a pipeline that has ALREADY been dark for two weeks: there is no
+ *   baseline left to fall from, so silence reads the same as no traffic. This
+ *   catches the transition into failure, not a failure it was never running
+ *   for. First run after a long quiet spell is uninformative by nature.
  *
  * ENV
  *   BIPE_CRM_COUNT_URL   full URL of the count endpoint, e.g.
@@ -42,19 +54,15 @@
  *   BIPE_CRM_COLLEGE     defaults to "BIPE"
  *
  * Exits 1 on an anomaly or a hard failure, so the workflow goes red and GitHub
- * emails whoever is watching. Exit 0 means checked and healthy.
+ * emails whoever last edited its schedule. Exit 0 means nothing to act on; the
+ * log says whether that is healthy, one thin day, or too quiet to judge.
  */
+
+import { blocksBack, judgeArrivals } from "./crm-arrivals-verdict.mjs";
 
 const COUNT_URL = (process.env.BIPE_CRM_COUNT_URL || "").trim();
 const API_KEY = (process.env.BIPE_CRM_API_KEY || "").trim();
 const COLLEGE = (process.env.BIPE_CRM_COLLEGE || "BIPE").trim();
-
-/** Days of history to compare today against. */
-const TRAILING_DAYS = 7;
-/** Below this many leads a day, ratios are noise — skip the drop test. */
-const MIN_BASELINE = 3;
-/** Today must reach this share of the trailing average. */
-const DROP_RATIO = 0.4;
 
 if (!COUNT_URL || !API_KEY) {
   console.error(
@@ -62,14 +70,6 @@ if (!COUNT_URL || !API_KEY) {
       `BIPE_CRM_API_KEY=${API_KEY ? "set" : "MISSING"}`,
   );
   process.exit(1);
-}
-
-/** Midnight UTC, `daysAgo` days back. Day boundaries keep buckets comparable. */
-function dayStart(daysAgo) {
-  const d = new Date();
-  d.setUTCHours(0, 0, 0, 0);
-  d.setUTCDate(d.getUTCDate() - daysAgo);
-  return d;
 }
 
 async function countBetween(since, until) {
@@ -92,63 +92,40 @@ async function countBetween(since, until) {
   return body.count;
 }
 
-const label = (d) => d.toISOString().slice(0, 10);
+/** "2026-12-26 16:53" on an Indian clock, which has no daylight saving. */
+const ist = (d) =>
+  new Date(d.getTime() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 16).replace("T", " ");
 
 try {
-  // Buckets: index 0 = today so far, 1 = yesterday, … TRAILING_DAYS = oldest.
-  const days = [];
-  for (let i = 0; i <= TRAILING_DAYS; i++) {
-    const since = dayStart(i);
-    const until = dayStart(i - 1);
-    days.push({ day: label(since), count: await countBetween(since, until) });
-  }
+  const blocks = blocksBack(new Date());
+  const counts = [];
+  for (const { since, until } of blocks) counts.push(await countBetween(since, until));
 
-  const [today, ...trailing] = days;
-  const total = trailing.reduce((n, d) => n + d.count, 0);
-  const average = total / trailing.length;
-
-  console.log(`Sampark arrivals — ${COLLEGE} website leads\n`);
-  for (const d of [...days].reverse()) {
-    const bar = "▇".repeat(Math.min(40, d.count));
+  console.log(`Sampark arrivals — NEW ${COLLEGE} website enquirers in the 24 hours up to each time (IST)`);
+  console.log("Repeat enquirers are not counted: a form from someone already in the CRM adds nothing here.\n");
+  for (let i = blocks.length - 1; i >= 0; i--) {
+    const bar = "▇".repeat(Math.min(40, counts[i]));
     console.log(
-      `  ${d.day}  ${String(d.count).padStart(4)}  ${bar}${d === today ? "   <- today" : ""}`,
-    );
-  }
-  console.log(
-    `\n  trailing ${trailing.length}-day total ${total}, average ${average.toFixed(1)}/day`,
-  );
-
-  // A zero day only means something where zero days are NOT the usual shape.
-  // On a quiet week — a handful of leads spread across seven days — zeros are
-  // normal, and alarming on one teaches everyone to mute the alarm. That is
-  // exactly how the bug this check exists for survived: a signal nobody trusts
-  // is worth less than no signal, because it also buries the true one.
-  const trailingHasZeroDay = trailing.some((d) => d.count === 0);
-  const problems = [];
-  if (today.count === 0 && average >= MIN_BASELINE && !trailingHasZeroDay) {
-    problems.push(
-      `nothing arrived today — the first zero day in ${trailing.length}, ` +
-        `which carried ${total} leads (${average.toFixed(1)}/day)`,
-    );
-  } else if (average >= MIN_BASELINE && today.count < average * DROP_RATIO) {
-    problems.push(
-      `today is ${today.count} against a trailing average of ${average.toFixed(1)} ` +
-        `(under ${Math.round(DROP_RATIO * 100)}% of normal)`,
+      `  ${ist(blocks[i].until)}  ${String(counts[i]).padStart(4)}  ${bar}${i === 0 ? "   <- last 24 hours" : ""}`,
     );
   }
 
-  if (problems.length) {
-    console.error(`\nANOMALY  ${problems.join("; ")}`);
+  const { verdict, reason } = judgeArrivals(counts);
+  if (verdict === "alarm") {
+    console.error(`\nANOMALY  ${reason}.`);
     console.error(
-      "\nThis measures what ARRIVED, so it cannot say where a lead was lost. Check, in order:",
+      "\nThis measures what ARRIVED, so it cannot say where a lead was lost. Repeat enquirers are" +
+        "\nnot counted, so it may be no loss at all. Vercel keeps logs for about a day: check soon, in order:",
     );
     console.error("  1. Vercel logs for [crm-forward] LEAD NOT DELIVERED — the site knows it failed");
-    console.error("  2. Vercel logs for [crm-forward] DELIVERED — confirms the site is still sending");
+    console.error("  2. Vercel logs for [crm-forward] DELIVERED — the site is still sending;");
+    console.error("     created=false on a line is a repeat enquirer, delivered but not counted above");
     console.error("  3. Whether it is simply a quiet day (holiday, off-season, weekend)");
     process.exit(1);
   }
 
-  console.log("\nOK  arrivals are within normal range.");
+  const heading = { ok: "OK", thin: "OK, WATCH", "too-few": "NOT JUDGED" }[verdict];
+  console.log(`\n${heading}  ${reason}.`);
   process.exit(0);
 } catch (err) {
   // A failure to CHECK is not a failure of the pipeline, and saying so stops
