@@ -202,6 +202,7 @@ const FLAGSHIP_GUIDES: { slug: string; label: string; desc: string }[] = [
   { slug: "polytechnic-ke-baad-kya-karein-career-options-2026", label: "पॉलिटेक्निक के बाद क्या करें", desc: "Career paths after the diploma (Hindi/Hinglish)" },
   { slug: "diploma-ke-baad-btech-aktu-lateral-entry-2026", label: "Diploma ke baad B.Tech (Hinglish)", desc: "AKTU lateral entry through UPTAC counselling" },
   { slug: "polytechnic-ki-fees", label: "Polytechnic की fees कितनी है?", desc: "Hindi guide: UP government vs private polytechnic fees, who sets them, JEECUP form and counselling fees, hostel, scholarships, 3-year cost" },
+  { slug: "polytechnic-karne-ke-fayde", label: "Polytechnic करने के फायदे और नुकसान", desc: "Hindi guide: benefits and drawbacks of a polytechnic diploma after Class 10 — JE jobs, salary, B.Tech lateral entry, cost, and who should choose Class 11-12 instead" },
   { slug: "jeecup-kya-hai", label: "JEECUP क्या है?", desc: "Hindi explainer: JEECUP / UPJEE full form, the conducting council, the 11 groups (Group A for Class 10), 2027 dates and fee, exam pattern, counselling and BIPE code 4455" },
 ];
 

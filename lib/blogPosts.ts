@@ -194,6 +194,214 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   // ─────────────────────────────────────────────────────────────────
+  // 26 Dec 2026 · Hindi · weekly article
+  // Target: "polytechnic karne ke fayde" — 1,600 searches/month in India,
+  // difficulty 29 (Semrush, 26 Dec 2026), with "diploma karne ke fayde" 880 /
+  // 13. Google autocomplete adds "... fayde salary", "... fayde aur nuksan"
+  // and "... fayde fees". Search Console, 28 days to about 24 Dec 2026: this
+  // family had ~430 impressions at position 8.7 and 0 clicks (the "salary"
+  // variant 2.1), all on polytechnic-kya-hai-aur-kaise-kare, which has no
+  // benefits section.
+  // Facts: SSC JE 2026 notice (ssc.gov.in: Level-6, ₹35,400–1,12,400; diploma
+  // posts); apprentice stipend ₹10,900 from the gazette table of the
+  // Apprenticeship (Amendment) Rules, 2025, as reproduced by NITI Aayog
+  // (Feb 2026), and training length from nats.education.gov.in; UPTAC 2026-27
+  // brochure 2.2 and Table I (lateral entry, 45% / 40%, 10% cap). Salary bands
+  // are the 2026 bands on polytechnic-salary-2026-hindi. JEECUP dates also
+  // live in lib/admissionSeason.ts — if they change, change both.
+  {
+    slug: "polytechnic-karne-ke-fayde",
+    lang: "hi-IN",
+    title: "Polytechnic Karne Ke Fayde Aur Nuksan — 10वीं के बाद diploma करना सही है या नहीं? (2027)",
+    category: "Career · Hindi",
+    date: "26 December 2026",
+    publishedISO: "2026-12-26",
+    readTime: "8 min read",
+    excerpt:
+      "Polytechnic karne ke fayde क्या हैं और नुकसान क्या? 3 साल में engineering diploma, Junior Engineer की भर्तियाँ, salary, B.Tech के दूसरे साल में entry, कुल खर्च — और किसे polytechnic नहीं करना चाहिए, आसान हिंदी में।",
+    metaTitle: "Polytechnic Karne Ke Fayde Aur Nuksan: सैलरी, नौकरी 2027",
+    metaDescription:
+      "Polytechnic karne ke fayde: 8 फायदे, 5 नुकसान, 11वीं-12वीं से तुलना, सरकारी JE की सैलरी, 3 साल का खर्च — और किसे diploma नहीं करना चाहिए। 10वीं पास के लिए गाइड।",
+    sections: [
+      {
+        type: "callout",
+        title: "छोटा जवाब",
+        html:
+          "<p style=\"margin: 0;\"><strong>Polytechnic करने का सबसे बड़ा फायदा यह है कि 10वीं के बाद सिर्फ़ 3 साल में engineering diploma मिल जाता है</strong>, जिससे Junior Engineer (JE) की सरकारी भर्तियों, private नौकरी और B.Tech के दूसरे साल में सीधे प्रवेश — तीनों के रास्ते खुलते हैं, और खर्च 4 साल की degree से आम तौर पर कम होता है। नुकसान यह है कि degree माँगने वाली नौकरियों के लिए diploma अकेला काफ़ी नहीं होता और शुरुआती private salary अक्सर कम रहती है।</p>",
+      },
+      {
+        type: "p",
+        html:
+          "10वीं के बाद घर में एक ही बहस होती है: 11वीं में नाम लिखाएँ या diploma करें? इस गाइड में <strong>polytechnic karne ke fayde</strong> और नुकसान दोनों ईमानदारी से लिखे हैं, ताकि आप और आपके माता-पिता साथ बैठकर फ़ैसला ले सकें। सरकारी नियम हमने 26 दिसंबर 2026 को official documents से जाँचे हैं। Polytechnic क्या है, यह शुरू से समझना हो तो पहले <a href=\"/blog/polytechnic-kya-hai-aur-kaise-kare\">polytechnic क्या है और कैसे करें</a> पढ़ें।",
+      },
+      { type: "h2", text: "Polytechnic karne ke fayde aur nuksan — एक नज़र में" },
+      {
+        type: "table",
+        headers: ["बात", "फायदा", "ध्यान रखें"],
+        rows: [
+          ["समय", "10वीं के बाद 3 साल में diploma", "पढ़ाई 6 semester की है, हर semester में exam"],
+          ["सरकारी नौकरी", "JE भर्तियों में diploma मान्य", "Competitive exam पास करना पड़ता है"],
+          ["Private नौकरी", "18–19 साल की उम्र में काम शुरू हो सकता है", "शुरुआती salary branch, शहर और company पर निर्भर"],
+          ["आगे की पढ़ाई", "B.Tech में सीधे दूसरे साल में प्रवेश", "Lateral entry की सीटें सीमित हैं"],
+          ["खर्च", "3 साल की fees, scholarship भी मिल सकती है", "Hostel, mess और exam fee अलग"],
+        ],
+        caption: "हर बात का पूरा ब्योरा नीचे है।",
+      },
+      { type: "h2", text: "Polytechnic करने के 8 फायदे" },
+      { type: "h3", text: "1. 10वीं के बाद सीधे engineering" },
+      {
+        type: "p",
+        html:
+          "Polytechnic के लिए 12वीं का इंतज़ार नहीं करना पड़ता। 10वीं कम से कम 35% अंकों से पास छात्र JEECUP के Group A से 3 साल के engineering diploma में आ सकते हैं। 11वीं-12वीं और फिर B.Tech में 2 + 4 = 6 साल लगते हैं; diploma उसके आधे समय में पूरा हो जाता है।",
+      },
+      { type: "h3", text: "2. सरकारी Junior Engineer भर्ती का रास्ता" },
+      {
+        type: "p",
+        html:
+          "SSC की Junior Engineer परीक्षा 2026 के notice में CPWD जैसे विभागों के JE पदों के लिए Civil, Electrical या Mechanical का <strong>diploma</strong> मान्य योग्यता है। ये Level-6 के पद हैं, जिनका pay scale <strong>₹35,400–1,12,400</strong> है। Railway (RRB JE) और UP के विभाग भी JE की भर्ती निकालते हैं। योग्यता और उम्र की सीमा हर पद की अलग होती है, इसलिए notice ज़रूर पढ़ें। पूरी सूची: <a href=\"/blog/government-jobs-after-polytechnic-diploma-2026\">diploma के बाद सरकारी नौकरियाँ</a>।",
+      },
+      { type: "h3", text: "3. किताब से ज़्यादा हाथ का काम" },
+      {
+        type: "p",
+        html:
+          "Diploma की पढ़ाई में theory के साथ workshop, lab और industrial training होती है। Machine चलाना, wiring करना, survey करना या program लिखना — छात्र काम करते हुए सीखता है। जिन बच्चों को रटने से ज़्यादा बनाना और सुधारना पसंद है, उनके लिए यह तरीका अच्छा बैठता है।",
+      },
+      { type: "h3", text: "4. कम उम्र में कमाई शुरू" },
+      {
+        type: "p",
+        html:
+          "ज़्यादातर छात्र 10वीं लगभग 15–16 साल की उम्र में पास करते हैं, यानी diploma 18–19 साल की उम्र तक पूरा हो सकता है। B.Tech वाला साथी तब भी पढ़ रहा होता है। जिस परिवार को जल्दी सहारे की ज़रूरत है, उसके लिए यह बड़ा फ़र्क़ है।",
+      },
+      { type: "h3", text: "5. B.Tech का रास्ता बंद नहीं होता" },
+      {
+        type: "p",
+        html:
+          "Diploma के बाद B.Tech में <strong>सीधे दूसरे साल</strong> में प्रवेश (lateral entry) मिल सकता है। UPTAC 2026-27 की brochure के अनुसार diploma में कम से कम 45% अंक (SC/ST के लिए 40%) चाहिए। यानी 3 साल diploma + 3 साल B.Tech = 6 साल — उतना ही समय जितना 12वीं के रास्ते में, लेकिन हाथ में दो qualification। पूरा तरीका: <a href=\"/blog/diploma-ke-baad-btech-aktu-lateral-entry-2026\">diploma के बाद B.Tech</a>।",
+      },
+      { type: "h3", text: "6. Fees कम, और scholarship की मदद" },
+      {
+        type: "p",
+        html:
+          "UP में सरकारी polytechnic की tuition लगभग ₹12,000–22,000 और AFRC-approved private polytechnic की लगभग ₹25,000–60,000 प्रति साल है। पात्र SC/ST छात्रों को UP सरकार की <a href=\"/scholarships\">post-matric scholarship</a> से पूरी tuition fee वापस मिल सकती है और OBC/EWS छात्रों को उसका एक हिस्सा, आय-सीमा के अंदर। 3 साल का पूरा हिसाब: <a href=\"/blog/polytechnic-ki-fees\">polytechnic की fees</a>।",
+      },
+      { type: "h3", text: "7. Apprenticeship में सीखते हुए stipend" },
+      {
+        type: "p",
+        html:
+          "Diploma के बाद बड़ी companies और सरकारी उपक्रमों में apprenticeship की जा सकती है। सरकार की NATS योजना में training 6 महीने से 1 साल की होती है। Apprenticeship (Amendment) Rules, 2025 में technician apprentice / diploma holder का न्यूनतम stipend <strong>₹10,900 प्रति माह</strong> रखा गया है। यह पक्की नौकरी नहीं है, पर पहला अनुभव यहीं से मिलता है।",
+      },
+      { type: "h3", text: "8. अपना काम शुरू करने का हुनर" },
+      {
+        type: "p",
+        html:
+          "Electrical वाला wiring और solar का काम, Civil वाला site supervision और छोटे ठेके, Mechanical वाला workshop, और Computer Science वाला software या repair का काम शुरू कर सकता है। Licence और registration के नियम काम के हिसाब से अलग होते हैं, पर तकनीकी समझ diploma से आ जाती है।",
+      },
+      { type: "h2", text: "Polytechnic करने के बाद salary कितनी मिलती है?" },
+      {
+        type: "table",
+        headers: ["रास्ता", "शुरुआती salary (लगभग, प्रति माह)"],
+        rows: [
+          ["सरकारी JE (SSC, RRB, UPPCL)", "₹35,000–44,000"],
+          ["बड़ी private companies", "₹18,000–25,000"],
+          ["क्षेत्रीय factories और suppliers", "₹12,000–22,000"],
+        ],
+        caption: "2026 के अनुमानित आँकड़े, हमारी salary गाइड से। असली salary branch, शहर, company और interview पर निर्भर करती है।",
+      },
+      {
+        type: "p",
+        html:
+          "फ़र्क़ साफ़ है: सरकारी JE में शुरुआत बेहतर है, लेकिन वहाँ पहुँचने के लिए exam निकालना पड़ता है। Branch और अनुभव के हिसाब से पूरा ब्योरा: <a href=\"/blog/polytechnic-salary-2026-hindi\">polytechnic के बाद salary</a>।",
+      },
+      { type: "h2", text: "Polytechnic करने के 5 नुकसान" },
+      {
+        type: "ol",
+        items: [
+          "<strong>Degree वाली नौकरियाँ छूट जाती हैं।</strong> जिन भर्तियों में graduation माँगी जाती है, जैसे UPSC की civil services परीक्षा, वहाँ सिर्फ़ diploma से आवेदन नहीं होता। उसके लिए आगे degree करनी होगी।",
+          "<strong>B.Tech की lateral entry पक्की नहीं है।</strong> UPTAC की brochure के अनुसार ये सीटें पिछले साल की first-year सीटों के अधिकतम 10% तक ही होती हैं।",
+          "<strong>शुरुआती private salary कम हो सकती है।</strong> पहले एक-दो साल अनुभव कमाने के होते हैं।",
+          "<strong>Maths और science से छुटकारा नहीं मिलता।</strong> पहले साल में ये विषय होते हैं और हर semester में BTEUP का exam। Maths से डर है तो पहले दिन से मेहनत करनी होगी।",
+          "<strong>10वीं के बाद ही line चुननी पड़ती है।</strong> Doctor, वकील या शिक्षक बनने का मन हो, तो 11वीं-12वीं ज़्यादा खुला रास्ता है।",
+        ],
+      },
+      { type: "h2", text: "11वीं-12वीं या polytechnic: किसके लिए क्या सही?" },
+      {
+        type: "table",
+        headers: ["अगर आप…", "बेहतर रास्ता"],
+        rows: [
+          ["3 साल में engineering का काम सीखकर नौकरी चाहते हैं", "Polytechnic diploma"],
+          ["Junior Engineer बनना चाहते हैं", "Polytechnic diploma, साथ में JE exam की तैयारी"],
+          ["B.Tech करना है, पर बीच में एक सुरक्षित qualification भी चाहिए", "Diploma, फिर lateral entry"],
+          ["Doctor बनना है या research में जाना है", "11वीं-12वीं (science)"],
+          ["अभी तय नहीं कि engineering पसंद है या नहीं", "11वीं-12वीं, और इस बीच सोचने का समय"],
+          ["सिर्फ़ एक trade जल्दी सीखना है", "ITI"],
+        ],
+      },
+      {
+        type: "p",
+        html:
+          "ITI से तुलना विस्तार में: <a href=\"/blog/polytechnic-vs-iti\">Polytechnic vs ITI</a>। तीनों रास्तों की पूरी तस्वीर: <a href=\"/blog/10th-ke-baad-kya-kare-polytechnic-2026\">10वीं के बाद क्या करें</a>।",
+      },
+      { type: "h2", text: "फायदा पूरा तभी मिलेगा जब ये 4 काम करेंगे" },
+      {
+        type: "ol",
+        items: [
+          "<strong>मान्यता जाँचें</strong> — college AICTE-approved और BTEUP से affiliated हो, और JEECUP की counselling में शामिल हो।",
+          "<strong>Branch सोचकर चुनें</strong> — दोस्त को देखकर नहीं, अपनी रुचि देखकर। मदद: <a href=\"/blog/polytechnic-me-kaun-si-branch-best-hai-2026\">कौन सी branch आपके लिए सही है</a>।",
+          "<strong>Lab और workshop ख़ुद देखें</strong> — diploma की असली क़ीमत वहीं बनती है। Admission से पहले campus ज़रूर जाएँ।",
+          "<strong>JE exam की तैयारी साथ-साथ करें</strong> — reasoning और general awareness को आख़िरी साल पर न छोड़ें।",
+        ],
+      },
+      { type: "h2", text: "Polytechnic में admission कैसे लें? (JEECUP 2027)" },
+      {
+        type: "p",
+        html:
+          "UP के polytechnic में admission JEECUP की परीक्षा और counselling से होता है। JEECUP 2027 का form <strong>20 अप्रैल 2027</strong> तक खुला है (fee ₹300, SC/ST ₹200) और परीक्षा 7–15 मई 2027 के बीच होगी। Form भरने का तरीका: <a href=\"/jeecup-registration\">JEECUP registration गाइड</a>।",
+      },
+      {
+        type: "p",
+        html:
+          "BIPE (Banaras Institute of Polytechnic &amp; Engineering), Phoolpur, Varanasi का JEECUP code <strong>4455</strong> है। यहाँ <a href=\"/courses/civil-engineering\">Civil</a>, <a href=\"/courses/electrical-engineering\">Electrical</a>, <a href=\"/courses/mechanical-engineering-production\">Mechanical (Production)</a> और <a href=\"/courses/computer-science-engineering\">Computer Science</a> में कुल 420 सीटें हैं। <a href=\"/fees\">Tuition fee</a> ₹30,150 प्रति साल है (2026-27 की AFRC-approved fee); 2027-28 की fee अभी घोषित नहीं हुई है। 2016 से 2026 के बीच 1,363 placement selections और 46 recruiters का record <a href=\"/placements\">placements page</a> पर है।",
+      },
+      { type: "h2", text: "अक्सर पूछे जाने वाले सवाल (FAQ)" },
+      { type: "h3", text: "Polytechnic karne se kya fayda hota hai?" },
+      {
+        type: "p",
+        html:
+          "सबसे बड़ा फायदा समय का है: 10वीं के बाद 3 साल में engineering diploma मिल जाता है। इसके बाद Junior Engineer की सरकारी भर्तियों में आवेदन कर सकते हैं, private company में नौकरी कर सकते हैं, या B.Tech के दूसरे साल में lateral entry ले सकते हैं। पढ़ाई practical होती है और खर्च 4 साल की degree से आम तौर पर कम रहता है।",
+      },
+      { type: "h3", text: "Polytechnic करने के नुकसान क्या हैं?" },
+      {
+        type: "p",
+        html:
+          "मुख्य नुकसान यह है कि graduation माँगने वाली नौकरियों में सिर्फ़ diploma से आवेदन नहीं होता। शुरुआती private salary कम हो सकती है, B.Tech lateral entry की सीटें सीमित हैं (UPTAC में अधिकतम 10%), और 10वीं के बाद ही engineering की line चुननी पड़ती है। Maths और science पहले साल में पढ़नी ही होती है।",
+      },
+      { type: "h3", text: "Polytechnic करने के बाद कौन सी सरकारी नौकरी मिलती है?" },
+      {
+        type: "p",
+        html:
+          "Diploma के बाद मुख्य सरकारी पद Junior Engineer (JE) का है। SSC JE, RRB JE और UP के विभागों की JE भर्तियों में अपनी branch के हिसाब से आवेदन होता है। SSC JE 2026 के पद Level-6 (₹35,400–1,12,400) के हैं। नौकरी अपने आप नहीं मिलती, competitive exam पास करना होता है।",
+      },
+      { type: "h3", text: "12वीं करें या polytechnic, कौन सा बेहतर है?" },
+      {
+        type: "p",
+        html:
+          "अगर engineering पसंद है और जल्दी काम शुरू करना है, तो polytechnic बेहतर है, क्योंकि 3 साल में diploma मिल जाता है। Doctor, research या दूसरी line के लिए 12वीं सही है। B.Tech दोनों रास्तों से लगभग 6 साल में हो सकता है; diploma वाले रास्ते में बीच में एक qualification मिल जाती है, पर lateral entry की सीटें सीमित हैं।",
+      },
+      { type: "h3", text: "क्या लड़कियों के लिए polytechnic करना सही है?" },
+      {
+        type: "p",
+        html:
+          "हाँ। JEECUP में लड़कियाँ हर branch के लिए आवेदन कर सकती हैं, और diploma के बाद JE भर्ती, private नौकरी और B.Tech के वही रास्ते उनके लिए भी खुले हैं। Branch रुचि से चुनें। College चुनते समय घर से दूरी, आने-जाने का साधन और girls hostel की सुविधा पहले पूछ लें, क्योंकि यह हर college में नहीं होती — BIPE में अभी hostel सिर्फ़ लड़कों का है।",
+      },
+      { type: "h2", text: "अगला कदम" },
+      {
+        type: "p",
+        html:
+          "अगर फायदे और नुकसान पढ़कर polytechnic सही लग रहा है, तो JEECUP 2027 का form समय रहते भर दें। Branch, fees या 2027-28 के admission पर बात करनी हो तो <a href=\"/apply\">enquiry form भरें</a>, WhatsApp करें <strong>+91-7310077788</strong> पर, या call करें <strong>+91-9415202879</strong> पर। हमारी admission team हिंदी में बात करती है — और अगर आपके लिए कोई दूसरा रास्ता बेहतर हो, तो वह भी पूछिए।",
+      },
+    ],
+  },
+  // ─────────────────────────────────────────────────────────────────
   // 23 Dec 2026 · Hindi · weekly article (written on Praveen's request)
   // Target: "jeecup kya hai" (+ "jeecup kya hota hai", "up polytechnic jeecup
   // kya hai", "up polytechnic jeecup kya hota hai") — Search Console, 24 Nov –
@@ -1232,7 +1440,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "और सबसे बड़ी बात — diploma एक dead end नहीं है। इसके बाद तीन रास्ते खुलते हैं:",
+          "और सबसे बड़ी बात — diploma एक dead end नहीं है (<a href=\"/blog/polytechnic-karne-ke-fayde\">polytechnic के फायदे और नुकसान</a>)। इसके बाद तीन रास्ते खुलते हैं:",
       },
       {
         type: "ul",
@@ -3618,7 +3826,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "3 साल का डिप्लोमा पूरा करने के बाद चार मुख्य रास्ते खुलते हैं:",
+          "3 साल का डिप्लोमा पूरा करने के बाद चार मुख्य रास्ते खुलते हैं (फ़ैसले से पहले दोनों पहलू देखें: <a href=\"/blog/polytechnic-karne-ke-fayde\">polytechnic करने के फायदे और नुकसान</a>):",
       },
       {
         type: "ol",
