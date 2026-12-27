@@ -4,7 +4,7 @@ Two suites, both in CI:
 
 | Command | What it is | Speed |
 | --- | --- | --- |
-| `npm test` | Unit tests (Vitest) over pure logic in `lib/` | ~0.5s |
+| `npm test` | Unit tests (Vitest) over pure logic in `lib/` and `scripts/` | ~0.5s |
 | `npm run test:e2e` | Browser tests (Playwright) driving the two lead forms | ~25s incl. build |
 
 ```bash
@@ -22,7 +22,7 @@ deliberately broken code while this suite was being written.
 
 ## What is covered today
 
-Pure logic in `lib/` — functions that take inputs and return outputs, with no
+Pure logic in `lib/` and `scripts/` — functions that take inputs and return outputs, with no
 network, no browser and no React. That is deliberate: it is where this repo's
 expensive bugs have actually lived, and it runs in under a second, so nobody
 is tempted to skip it.
@@ -34,6 +34,7 @@ is tempted to skip it.
 | `lib/validation.test.ts` | The gate on every enquiry the site takes. Too strict loses a real prospect, too loose lets junk into the inbox — both fail quietly. |
 | `lib/jeecupBannerRounds.test.ts` | The homepage counselling banner rolls on fixed IST dates and hides itself after the last round. Clock-driven, so a wrong threshold shows the wrong thing to everyone. |
 | `lib/blogFaqs.test.ts` | Blog FAQ text is published twice — on the page and as FAQPage JSON-LD that AI answers quote word for word. Pins that every FAQ'd post keeps 4–6 questions (a reworded in-body FAQ block would otherwise drop its JSON-LD silently), never gets a second FAQ block, and never repeats a retired claim (a UPCET/UPSEE lateral exam, Dairy Engineering, an unlabelled ₹30,150). |
+| `scripts/crm-arrivals-verdict.test.ts` | When the daily "are enquiries reaching the CRM?" check goes red. It compared half a day with full ones and went red on 49 of its first 112 runs, and an alarm nobody trusts is how the phone bug above survived. Pins both sides: the quiet days it must leave alone, and the outages it must keep ringing for. |
 
 ## Browser tests (`e2e/`)
 
@@ -173,7 +174,7 @@ Worth knowing before trusting a green run:
 
 ## Adding a test
 
-Put it next to the code as `*.test.ts` under `lib/` or `app/`. Prefer testing
+Put it next to the code as `*.test.ts` under `lib/`, `app/` or `scripts/`. Prefer testing
 a function over a component while there is no DOM environment configured.
 
 If the thing you want to test is buried inside a React component or an async

@@ -8,8 +8,8 @@ name: CRM arrivals check
 # silently, and they saw a success screen while no counsellor ever saw them.
 #
 # This runs the one-sided anomaly check in scripts/check-crm-arrivals.mjs. It
-# reads how many leads ARRIVED and compares today against the trailing week. It
-# is not a two-sided reconciliation — the SENT number lives behind an
+# reads how many leads ARRIVED and compares the last 24 hours against the week
+# before. It is not a two-sided reconciliation — the SENT number lives behind an
 # OTP-to-a-phone login no scheduled job can complete. The script's closing note
 # says what would change that.
 #
@@ -22,7 +22,10 @@ name: CRM arrivals check
 
 on:
   schedule:
-    - cron: "0 5 * * *" # daily at 05:00 UTC / 10:30 IST — after the morning intake
+    # Asked for 05:00 UTC / 10:30 IST. GitHub usually starts it hours later, which
+    # is fine: the script looks back 24 hours from whenever it runs. GitHub emails
+    # a red run only to whoever last edited the cron line below.
+    - cron: "0 5 * * *"
   workflow_dispatch: # run by hand from the Actions tab any time
 
 jobs:
