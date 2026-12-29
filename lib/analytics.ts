@@ -123,8 +123,8 @@ export function track(eventName: string, params: AnalyticsParams = {}): void {
   if (typeof window === "undefined") return;
 
   // Every event carries the admission session it counts toward (30 Nov
-  // 2026). The GA beacon also 'set's it globally; this covers events fired
-  // before that script runs. An explicit param still wins.
+  // 2026). The GA beacon also passes it in gtag's config, which covers page
+  // views and automatic events. An explicit param still wins.
   params = { admission_session: ANALYTICS_SESSION, ...params };
 
   // GA4 — short-circuits if gtag isn't loaded.
