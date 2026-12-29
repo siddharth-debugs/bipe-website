@@ -141,15 +141,18 @@ export default function GoogleAnalyticsBeacon() {
         default). Initialised BEFORE gtag.js so the GA4 loader reads
         the consent state correctly on first event dispatch.
 
-        The 'set' line (30 Nov 2026) stamps every hit — page views
-        included — with admission_session, the session each visit now
-        counts toward (2027-28). Register it in GA4 as an event-scoped
-        custom dimension to report on it.
+        admission_session (the session each visit counts toward, e.g.
+        2027-28) is passed as a `config` parameter so that every hit
+        carries it — page views and automatic events included. It must
+        stay there: from 30 Nov to Dec 2026 it was a separate
+        gtag('set', …) line, which gtag.js did not put on any hit, so GA4
+        showed "(not set)" on every page_view (checked 29 Dec 2026).
+        Registered in GA4 as an event-scoped custom dimension.
 
         `js` + `config` (Dec 2026) are the two commands the standard
         gtag snippet queues next — the same ones @next/third-parties'
         <GoogleAnalytics> used to push when it mounted. Queuing them here,
-        right after consent + set, means the config (and the page_view
+        right after consent, means the config (and the page_view
         it sends) always precedes any event in the queue, however late
         gtag.js itself is loaded below.
       */}
@@ -170,9 +173,8 @@ export default function GoogleAnalyticsBeacon() {
             analytics_storage: 'granted',
             wait_for_update: 500,
           });
-          gtag('set', { admission_session: ${JSON.stringify(ANALYTICS_SESSION)} });
           gtag('js', new Date());
-          gtag('config', ${JSON.stringify(GA_ID)});
+          gtag('config', ${JSON.stringify(GA_ID)}, { admission_session: ${JSON.stringify(ANALYTICS_SESSION)} });
         `}
       </Script>
       {/* gtag.js itself loads only after the page has loaded and gone
