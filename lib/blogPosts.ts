@@ -194,6 +194,241 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   // ─────────────────────────────────────────────────────────────────
+  // 29 Dec 2026 · Hindi · weekly article
+  // Target: "iti aur polytechnic me kya antar hai" and the ITI-vs-polytechnic
+  // family. Search Console, 28 days read 29 Dec 2026: 39 queries containing
+  // "iti", 2,759 impressions, position 7.0, 7 clicks, with no Hindi page of
+  // ours comparing the two ("iti ke baad polytechnic kitne saal ka hota hai"
+  // alone: 454 impressions, 0 clicks). Semrush India, 29 Dec 2026: "iti vs
+  // polytechnic" 390/month, difficulty 8; "iti or polytechnic which is best"
+  // 320 / 9; "difference between iti and polytechnic" 210 / 14.
+  // The English comparison stays at polytechnic-vs-iti.
+  // Facts: JEECUP 2027 Information Brochure (Kruti Dev PDF, decoded), Table 1
+  // (Group K: Class 10 + a two-year ITI, or Class 12 science; exam 40% maths,
+  // physics and chemistry + 60% engineering) and Table 2 (which ITI trades
+  // lead to which diploma; first-year subjects must be passed; seats at most
+  // 10% of intake); DGT CTS curricula (Electrician and Fitter two years,
+  // Welder one year, 8th pass); Railway Board RBE No. 13/19 (Technician
+  // Grade III: ITI / Act Apprenticeship only, a diploma is not an
+  // alternative); SSC JE 2026 (Level-6). JEECUP dates also live in
+  // lib/admissionSeason.ts — if they change, change both.
+  {
+    slug: "iti-aur-polytechnic-me-antar",
+    lang: "hi-IN",
+    title: "ITI Aur Polytechnic Me Kya Antar Hai? — 10वीं के बाद कौन सा बेहतर, और ITI के बाद diploma कैसे करें (2027)",
+    category: "Career · Hindi",
+    date: "29 December 2026",
+    publishedISO: "2026-12-29",
+    readTime: "8 min read",
+    excerpt:
+      "ITI aur polytechnic me kya antar hai? समय, योग्यता, admission, नौकरी और salary की सीधी तुलना, किसके लिए क्या सही है, और ITI के बाद polytechnic के दूसरे साल में सीधे प्रवेश का नियम — आसान हिंदी में।",
+    metaTitle: "ITI Aur Polytechnic Me Kya Antar Hai? कौन बेहतर 2027",
+    metaDescription:
+      "ITI aur polytechnic me kya antar hai: समय, नौकरी, salary की तुलना, किस ITI trade से diploma के दूसरे साल में सीधे प्रवेश मिलता है, और आपके लिए क्या सही है।",
+    sections: [
+      {
+        type: "callout",
+        title: "छोटा जवाब",
+        html:
+          "<p style=\"margin: 0;\"><strong>ITI एक trade (जैसे Electrician, Fitter, Welder) का certificate course है, जो ज़्यादातर 1 या 2 साल का होता है; polytechnic 3 साल का engineering diploma है।</strong> ITI से technician की नौकरी का रास्ता खुलता है, polytechnic से Junior Engineer (JE) और B.Tech का। जल्दी एक हुनर सीखकर कमाना है तो ITI, engineering में आगे बढ़ना है तो polytechnic बेहतर है।</p>",
+      },
+      {
+        type: "p",
+        html:
+          "10वीं के बाद बहुत से घरों में यही सवाल उठता है: <strong>ITI aur polytechnic me kya antar hai</strong>, और बच्चे को किसमें भेजें? दोनों अच्छे रास्ते हैं, पर मंज़िल अलग है। नीचे सीधी तुलना है, और वह नियम भी जो ITI के बाद diploma करने वालों को पहले से पता होना चाहिए। JEECUP के नियम हमने 29 दिसंबर 2026 को official brochure से जाँचे हैं।",
+      },
+      { type: "h2", text: "ITI aur polytechnic me antar — एक नज़र में" },
+      {
+        type: "table",
+        headers: ["बात", "ITI", "Polytechnic"],
+        rows: [
+          ["क्या मिलता है", "एक trade का certificate (National Trade Certificate)", "Engineering diploma"],
+          ["समय", "Trade के हिसाब से 6 महीने, 1 साल या 2 साल", "3 साल (6 semester)"],
+          ["योग्यता", "ज़्यादातर trade में 10वीं पास, कुछ में 8वीं पास", "10वीं पास, कम से कम 35% अंक (Group A)"],
+          ["UP में admission", "ITI की अलग प्रक्रिया, merit से", "JEECUP परीक्षा और counselling से"],
+          ["पढ़ाई", "एक काम की गहरी practical training", "Maths, science, engineering theory और lab-workshop"],
+          ["पहला पद", "Technician, operator, craftsman", "Junior Engineer, supervisor, diploma trainee"],
+          ["आगे की पढ़ाई", "Polytechnic के दूसरे साल में प्रवेश (शर्तों के साथ)", "B.Tech के दूसरे साल में lateral entry"],
+        ],
+        caption: "ITI की अवधि और योग्यता trade के हिसाब से बदलती है; admission से पहले उस ITI से पूछ लें।",
+      },
+      { type: "h2", text: "ITI क्या है और किसके लिए सही है?" },
+      {
+        type: "p",
+        html:
+          "ITI यानी Industrial Training Institute। यहाँ आप एक काम सीखते हैं और उसी में माहिर बनते हैं। केंद्र सरकार के प्रशिक्षण महानिदेशालय (DGT) के syllabus में Electrician और Fitter <strong>2 साल</strong> के course हैं, जबकि Welder <strong>1 साल</strong> का है और उसमें 8वीं पास भी जा सकते हैं।",
+      },
+      {
+        type: "p",
+        html: "ITI इन छात्रों के लिए सही है:",
+      },
+      {
+        type: "ul",
+        items: [
+          "जिन्हें साफ़ पता है कि कौन सा काम सीखना है — wiring, welding, machine या गाड़ी का काम।",
+          "जिन्हें 1–2 साल में कमाना शुरू करना है।",
+          "जिन्हें maths और theory से ज़्यादा हाथ का काम पसंद है।",
+          "जो आगे अपनी दुकान या workshop खोलना चाहते हैं।",
+        ],
+      },
+      { type: "h2", text: "Polytechnic क्या है और किसके लिए सही है?" },
+      {
+        type: "p",
+        html:
+          "Polytechnic में 3 साल का engineering diploma होता है। UP में इसकी परीक्षा और diploma <strong>BTEUP</strong> देता है और admission JEECUP से होता है। यहाँ सिर्फ़ मशीन चलाना नहीं, यह भी पढ़ाया जाता है कि मशीन वैसे क्यों चलती है: drawing, हिसाब, design और जाँच। पूरी जानकारी: <a href=\"/blog/polytechnic-kya-hai-aur-kaise-kare\">polytechnic क्या है और कैसे करें</a>।",
+      },
+      {
+        type: "p",
+        html: "Polytechnic इन छात्रों के लिए सही है:",
+      },
+      {
+        type: "ul",
+        items: [
+          "जो Junior Engineer बनना चाहते हैं।",
+          "जो आगे B.Tech का रास्ता खुला रखना चाहते हैं।",
+          "जो 3 साल पढ़ने और maths-science में मेहनत करने को तैयार हैं।",
+          "जो एक trade में बँधने के बजाय पूरी branch समझना चाहते हैं।",
+        ],
+      },
+      { type: "h2", text: "नौकरी और salary में क्या फ़र्क़ है?" },
+      {
+        type: "table",
+        headers: ["", "ITI के बाद", "Polytechnic के बाद"],
+        rows: [
+          ["Railway / केंद्र की भर्ती का उदाहरण", "RRB Technician Grade III", "SSC Junior Engineer (JE)"],
+          ["Pay level", "Level-2", "Level-6"],
+          ["शुरुआती basic pay", "₹19,900 प्रति माह", "₹35,400 प्रति माह"],
+          ["Private में शुरुआत", "Technician, operator, helper", "Diploma trainee, supervisor, site engineer"],
+        ],
+        caption: "Basic pay के ऊपर भत्ते अलग मिलते हैं। नौकरी अपने आप नहीं मिलती, भर्ती परीक्षा पास करनी होती है।",
+      },
+      {
+        type: "p",
+        html:
+          "एक ग़लतफ़हमी यहीं दूर कर लें: <strong>diploma वाला हर ITI वाली नौकरी में आवेदन नहीं कर सकता।</strong> Railway Board के 2019 के आदेश (RBE No. 13/19) में Technician Grade III के लिए सिर्फ़ ITI या Act Apprenticeship मान्य है; diploma को उसका विकल्प नहीं माना गया। इसी तरह JE के पदों के लिए अकेली ITI काफ़ी नहीं होती। योग्यता हर भर्ती के notice में अलग लिखी होती है, इसलिए form भरने से पहले वही पढ़ें।",
+      },
+      {
+        type: "p",
+        html:
+          "Private नौकरी में salary शहर, company और हुनर पर निर्भर करती है। अच्छा welder या electrician अपना काम करके नए diploma holder से ज़्यादा भी कमा सकता है। Diploma का फ़ायदा आगे दिखता है, जब supervisor और engineer के पद सामने आते हैं। आँकड़े यहाँ देखें: <a href=\"/blog/polytechnic-salary-2026-hindi\">polytechnic के बाद salary</a>।",
+      },
+      { type: "h2", text: "ITI ke baad polytechnic kitne saal ka hota hai?" },
+      {
+        type: "p",
+        html:
+          "<strong>ITI के बाद polytechnic 2 साल में पूरा हो सकता है</strong>, क्योंकि JEECUP के <strong>Group K (lateral entry)</strong> से सीधे दूसरे साल में प्रवेश मिलता है। लेकिन यह हर ITI वाले के लिए नहीं है। JEECUP 2027 की brochure में ये शर्तें हैं:",
+      },
+      {
+        type: "ol",
+        items: [
+          "<strong>10वीं पास + 2 साल की ITI।</strong> 1 साल की ITI से Group K में आवेदन नहीं होता।",
+          "<strong>ITI की trade उसी branch से मेल खानी चाहिए।</strong> सूची नीचे है।",
+          "<strong>JEECUP की परीक्षा देनी होगी।</strong> 40% सवाल 10वीं स्तर की maths, physics और chemistry से, और 60% आपकी trade से जुड़ी engineering से।",
+          "<strong>सीटें कम हैं</strong> — उस course की सीटों का अधिकतम 10%।",
+          "<strong>पहले साल के तय विषय पास करने होंगे।</strong> दूसरे साल में बैठने के बाद भी ITI वाले छात्र को diploma के पहले साल के निर्धारित विषय निकालने होते हैं।",
+        ],
+      },
+      { type: "h3", text: "कौन सी ITI trade से कौन सी branch?" },
+      {
+        type: "table",
+        headers: ["Diploma branch", "JEECUP group", "मान्य ITI trade (मुख्य)"],
+        rows: [
+          ["Civil Engineering", "K1", "Draughtsman (Civil), Painter (General)*"],
+          ["Electrical Engineering", "K2", "Electrician, Wireman*, Electroplater, Electrician (Power Distribution)"],
+          ["Mechanical Engineering (Production)", "K4", "Fitter, Turner, Machinist, Mechanic (Motor Vehicle), Draughtsman (Mechanical), Refrigeration & AC और अन्य"],
+          ["Computer Science & Engineering", "K5", "Information Technology, ICT System Maintenance"],
+        ],
+        caption: "स्रोत: JEECUP Information Brochure 2027, सारणी 2। * सिर्फ़ 10वीं पास उम्मीदवार। पूरी सूची brochure में देखें।",
+      },
+      {
+        type: "p",
+        html:
+          "Welder और COPA जैसी 1 साल की trades इस सूची में अलग से नहीं हैं। अगर आपकी ITI 1 साल की है, तब भी रास्ता बंद नहीं: 10वीं के अंकों पर <strong>Group A</strong> से 3 साल का diploma कर सकते हैं। योग्यता का पूरा ब्योरा: <a href=\"/jeecup-eligibility-criteria\">JEECUP eligibility</a>।",
+      },
+      { type: "h2", text: "पहले ITI करें या सीधे polytechnic?" },
+      {
+        type: "table",
+        headers: ["रास्ता", "कुल समय (10वीं के बाद)", "आख़िर में हाथ में"],
+        rows: [
+          ["सीधे polytechnic", "3 साल", "Diploma"],
+          ["2 साल की ITI + Group K से polytechnic", "4 साल", "ITI certificate + diploma"],
+          ["सिर्फ़ ITI", "1–2 साल", "ITI certificate"],
+        ],
+      },
+      {
+        type: "p",
+        html:
+          "अगर मंज़िल diploma ही है, तो <strong>सीधे polytechnic में एक साल बचता है</strong> और 10% सीटों वाली सीमा भी सामने नहीं आती। ITI पहले तब करें जब जल्दी कमाई ज़रूरी हो, या trade का हुनर भी चाहिए। Diploma के बाद B.Tech में lateral entry मिल सकती है: <a href=\"/blog/diploma-ke-baad-btech-aktu-lateral-entry-2026\">diploma के बाद B.Tech</a>।",
+      },
+      { type: "h2", text: "ITI ya polytechnic: आपके लिए क्या सही?" },
+      {
+        type: "table",
+        headers: ["अगर आप…", "बेहतर रास्ता"],
+        rows: [
+          ["1–2 साल में काम शुरू करना चाहते हैं", "ITI"],
+          ["Electrician, fitter या welder बनना चाहते हैं", "ITI"],
+          ["Junior Engineer बनना चाहते हैं", "Polytechnic"],
+          ["आगे B.Tech करना चाहते हैं", "Polytechnic"],
+          ["Railway में technician बनना चाहते हैं", "ITI"],
+          ["2 साल की ITI कर चुके हैं और आगे बढ़ना है", "Polytechnic, Group K से दूसरे साल में"],
+        ],
+      },
+      {
+        type: "p",
+        html:
+          "खर्च भी देखें। ITI की पढ़ाई छोटी है, इसलिए कुल खर्च आम तौर पर कम होता है। Polytechnic की 3 साल की fees और scholarship का हिसाब <a href=\"/blog/polytechnic-ki-fees\">इस गाइड</a> में है।",
+      },
+      { type: "h2", text: "Polytechnic चुना है? JEECUP 2027 का form खुला है" },
+      {
+        type: "p",
+        html:
+          "JEECUP 2027 का form <strong>20 अप्रैल 2027</strong> तक भरा जा सकता है। Fee ₹300 है (SC/ST ₹200) और परीक्षा 7–15 मई 2027 के बीच होगी। 10वीं वाले Group A चुनें, और 2 साल की ITI वाले अपनी trade के हिसाब से K1–K8 में से सही group। Form भरने का तरीका: <a href=\"/jeecup-registration\">JEECUP registration गाइड</a>।",
+      },
+      {
+        type: "p",
+        html:
+          "BIPE (Banaras Institute of Polytechnic &amp; Engineering), Phoolpur, Varanasi एक polytechnic है, ITI नहीं; JEECUP code <strong>4455</strong>। यहाँ <a href=\"/courses/civil-engineering\">Civil</a>, <a href=\"/courses/electrical-engineering\">Electrical</a>, <a href=\"/courses/mechanical-engineering-production\">Mechanical (Production)</a> और <a href=\"/courses/computer-science-engineering\">Computer Science</a> के diploma हैं। <a href=\"/fees\">Tuition fee</a> ₹30,150 प्रति साल है (2026-27 की AFRC-approved fee); 2027-28 की fee अभी घोषित नहीं हुई है।",
+      },
+      { type: "h2", text: "अक्सर पूछे जाने वाले सवाल (FAQ)" },
+      { type: "h3", text: "ITI aur polytechnic mein kya antar hai?" },
+      {
+        type: "p",
+        html:
+          "ITI एक trade का certificate course है, जो 1 या 2 साल में technician बनाता है। Polytechnic 3 साल का engineering diploma है, जिससे Junior Engineer की भर्ती और B.Tech के दूसरे साल का रास्ता खुलता है। UP में polytechnic का admission JEECUP परीक्षा से होता है, जबकि ITI का admission अलग प्रक्रिया से merit पर होता है।",
+      },
+      { type: "h3", text: "ITI or polytechnic, which is best — 10वीं के बाद कौन सा बेहतर है?" },
+      {
+        type: "p",
+        html:
+          "यह आपके लक्ष्य पर निर्भर है। एक हुनर सीखकर 1–2 साल में कमाना है तो ITI बेहतर है। Junior Engineer बनना है या आगे B.Tech करना है तो polytechnic बेहतर है। अगर अंत में diploma ही चाहिए, तो सीधे polytechnic करने से ITI वाले रास्ते के मुक़ाबले एक साल बचता है।",
+      },
+      { type: "h3", text: "ITI ke baad polytechnic kitne saal ka hota hai?" },
+      {
+        type: "p",
+        html:
+          "2 साल का, अगर आपने 10वीं के बाद 2 साल की ITI मान्य trade में की है और JEECUP के Group K से दूसरे साल में प्रवेश मिल जाता है। पहले साल के निर्धारित विषय भी पास करने होते हैं। 1 साल की ITI वाले Group A से पहले साल में प्रवेश लेते हैं, यानी उनके लिए diploma पूरे 3 साल का है।",
+      },
+      { type: "h3", text: "ITI degree hai ya diploma?" },
+      {
+        type: "p",
+        html:
+          "ITI न degree है, न diploma। यह एक trade certificate है, जिसे National Trade Certificate (NTC) कहते हैं। Polytechnic से engineering diploma मिलता है और B.Tech से degree। इसलिए जिस भर्ती के notice में diploma माँगा गया हो, वहाँ सिर्फ़ ITI से काम नहीं चलता।",
+      },
+      { type: "h3", text: "ITI और polytechnic में किसकी salary ज़्यादा है?" },
+      {
+        type: "p",
+        html:
+          "सरकारी नौकरी की शुरुआत में polytechnic की। RRB Technician Grade III (ITI) Level-2 का पद है, basic ₹19,900; SSC Junior Engineer (diploma) Level-6 का है, basic ₹35,400। Private में यह हुनर, शहर और company पर निर्भर करता है, और अपना काम करने वाला अच्छा ITI technician भी अच्छी कमाई कर सकता है।",
+      },
+      { type: "h2", text: "अगला कदम" },
+      {
+        type: "p",
+        html:
+          "अगर polytechnic सही लग रहा है, तो JEECUP 2027 का form समय रहते भर दें। अपनी ITI trade या branch को लेकर शक हो तो <a href=\"/apply\">enquiry form भरें</a>, WhatsApp करें <strong>+91-7310077788</strong> पर, या call करें <strong>+91-9415202879</strong> पर। हमारी admission team हिंदी में बात करती है, और अगर आपके लिए ITI बेहतर है तो वह भी साफ़ बताएगी।",
+      },
+    ],
+  },
+  // ─────────────────────────────────────────────────────────────────
   // 26 Dec 2026 · Hindi · weekly article
   // Target: "polytechnic karne ke fayde" — 1,600 searches/month in India,
   // difficulty 29 (Semrush, 26 Dec 2026), with "diploma karne ke fayde" 880 /
@@ -339,7 +574,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "ITI से तुलना विस्तार में: <a href=\"/blog/polytechnic-vs-iti\">Polytechnic vs ITI</a>। तीनों रास्तों की पूरी तस्वीर: <a href=\"/blog/10th-ke-baad-kya-kare-polytechnic-2026\">10वीं के बाद क्या करें</a>।",
+          "ITI से तुलना विस्तार में: <a href=\"/blog/iti-aur-polytechnic-me-antar\">ITI और polytechnic में क्या अंतर है</a>। तीनों रास्तों की पूरी तस्वीर: <a href=\"/blog/10th-ke-baad-kya-kare-polytechnic-2026\">10वीं के बाद क्या करें</a>।",
       },
       { type: "h2", text: "फायदा पूरा तभी मिलेगा जब ये 4 काम करेंगे" },
       {
@@ -4163,7 +4398,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "ul",
         items: [
-          "Read the <a href=\"/blog/polytechnic-kya-hai-aur-kaise-kare\">Hindi guide to polytechnic admission</a> — पूरी प्रक्रिया हिन्दी में",
+          "Read this comparison in Hindi: <a href=\"/blog/iti-aur-polytechnic-me-antar\">ITI और polytechnic में क्या अंतर है</a> — or the <a href=\"/blog/polytechnic-kya-hai-aur-kaise-kare\">Hindi guide to polytechnic admission</a>",
           "See <a href=\"/blog/career-options-after-12th-polytechnic-up\">all 12 career paths after polytechnic</a> with named recruiters and pay scales",
           "Read the <a href=\"/blog/junior-engineer-eligibility-after-diploma\">Junior Engineer pathway guide</a> for diploma holders",
           "Compare BIPE against other Varanasi polytechnics: <a href=\"/why-bipe\">/why-bipe</a>",

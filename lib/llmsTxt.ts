@@ -194,6 +194,7 @@ const FLAGSHIP_GUIDES: { slug: string; label: string; desc: string }[] = [
   { slug: "10th-ke-baad-kya-kare-polytechnic-2026", label: "10वीं के बाद क्या करें?", desc: "Hindi guide: Class 11-12 vs ITI vs polytechnic after Class 10" },
   { slug: "polytechnic-me-kaun-si-branch-best-hai-2026", label: "Polytechnic की कौन सी branch best है?", desc: "Hindi comparison of Civil, Electrical, Mechanical and CSE" },
   { slug: "mechanical-ya-computer-science-kaunsi-branch-chunein", label: "Mechanical ya Computer Science?", desc: "Hinglish guide to choosing between the two branches" },
+  { slug: "iti-aur-polytechnic-me-antar", label: "ITI और polytechnic में क्या अंतर है?", desc: "Hindi comparison of ITI and polytechnic: duration, jobs, pay, and which ITI trades allow direct 2nd-year diploma entry (JEECUP Group K)" },
   { slug: "polytechnic-vs-iti", label: "Polytechnic vs ITI", desc: "Which to choose after Class 10, with UP pay scales" },
   { slug: "career-options-after-12th-polytechnic-up", label: "Career options after Class 12", desc: "Where a polytechnic diploma fits after Class 12 in UP" },
   { slug: "polytechnic-syllabus-2026", label: "Polytechnic Syllabus 2027", desc: "Semester-wise BTEUP subjects for the four branches" },
