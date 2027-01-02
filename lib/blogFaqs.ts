@@ -218,7 +218,7 @@ export const BLOG_FAQS: Record<string, BlogFaq[]> = {
     },
     {
       q: "Can I join polytechnic after ITI?",
-      a: "Yes. ITI graduates can join polytechnic directly in Year 2 through JEECUP Group K (lateral entry).",
+      a: "Yes. With a 2-year ITI after Class 10, in a trade that matches the branch, you can join directly in Year 2 through JEECUP Group K (lateral entry). After a 1-year ITI, you apply through Group A and start from Year 1.",
     },
     {
       q: "Can I do B.Tech after polytechnic or ITI?",
