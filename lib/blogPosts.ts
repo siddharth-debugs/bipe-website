@@ -4273,7 +4273,7 @@ export const BLOG_POSTS: BlogPost[] = [
         html:
           "<ul style=\"margin: 0; padding-left: 22px;\">" +
           "<li><strong>ITI</strong> = 1-2 year trade certificate. Cheaper, faster, narrower. Best for hands-on trades — welding, fitter, electrician, mechanic. Government and private industry both hire ITI-passes at the technician / craftsman grade.</li>" +
-          "<li><strong>Polytechnic</strong> = 3-year diploma. Longer, costs more, broader. Engineering-grade with theory + practice. Government jobs that take ITI also take polytechnic — usually at higher pay scale. Polytechnic also opens AKTU lateral entry to B.Tech.</li>" +
+          "<li><strong>Polytechnic</strong> = 3-year diploma. Longer, costs more, broader. Engineering-grade with theory + practice. Opens Junior Engineer posts, at a higher pay level than technician posts. It does not replace ITI for every technician job. Polytechnic also opens AKTU lateral entry to B.Tech.</li>" +
           "<li><strong>The right choice depends</strong> on what you optimise for. ITI for the fastest possible salary in a specific trade. Polytechnic for a wider career ceiling (engineer roles, supervisory positions, B.Tech option) at the cost of one extra year and ~₹50,000 in extra tuition.</li>" +
           "</ul>",
       },
@@ -4298,7 +4298,7 @@ export const BLOG_POSTS: BlogPost[] = [
           ["Starting govt-job role", "Junior Engineer (JE)", "Craftsman / Technician"],
           ["Starting pay (govt)", "₹35,000-44,000 + DA + allowances", "₹19,900-29,200 + DA + allowances"],
           ["Lateral entry to B.Tech", "YES — AKTU UPTAC counselling into B.Tech Year 2", "NO direct route (would need diploma first)"],
-          ["Lateral entry to polytechnic", "n/a (already a polytechnic)", "YES — ITI graduates can join polytechnic Year 2 via JEECUP Group K"],
+          ["Lateral entry to polytechnic", "n/a (already a polytechnic)", "YES, with a 2-year ITI in a matching trade — Year 2 via JEECUP Group K"],
         ],
       },
       {
@@ -4308,7 +4308,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "Both qualifications are recognised across government and private hiring. The key difference is the <strong>grade level</strong> — ITI passes typically enter at Craftsman / Technician roles; polytechnic diploma holders enter as Junior Engineer (one grade above).",
+          "Both qualifications are recognised across government and private hiring. The key difference is the <strong>grade level</strong> — ITI passes typically enter at Craftsman / Technician roles; polytechnic diploma holders can enter as Junior Engineer, at a higher pay level (Level-6 for SSC JE, against Level-2 for Railway Technician Grade III).",
       },
       { type: "h3", text: "For polytechnic diploma" },
       {
@@ -4319,7 +4319,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "<strong>UPSSSC / UPPCL JE</strong> — UP state PSUs.",
           "<strong>State PWD / Irrigation JE</strong> — district-level engineering postings.",
           "<strong>DRDO / MES / Defence engineering</strong> — JE-grade roles.",
-          "<strong>Plus all ITI-eligible roles</strong> — diploma holders can apply to anything ITI passes can.",
+          "<strong>Some technician posts, not all</strong> — a diploma does not stand in for ITI everywhere. For Railway Technician Grade III, a 2019 Railway Board order (RBE No. 13/19) accepts only ITI or an Act Apprenticeship, not a diploma. Check the qualification line in each recruitment notice before you apply.",
         ],
       },
       { type: "h3", text: "For ITI certificate" },
@@ -4370,7 +4370,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "ul",
         items: [
-          "You did ITI first (after Class 10 or 12) and now want the engineer-grade qualification. JEECUP Group K (lateral entry) lets ITI passes join polytechnic directly in Year 2.",
+          "You did ITI first (after Class 10 or 12) and now want the engineer-grade qualification. JEECUP Group K (lateral entry) lets you join polytechnic directly in Year 2 if your ITI was a 2-year course after Class 10, in a trade that matches the branch. After a 1-year ITI, you apply through Group A and start from Year 1.",
           "You've already started a trade career via ITI and want to upgrade for promotion eligibility.",
         ],
       },
@@ -4408,7 +4408,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "p",
         html:
-          "<em>This post focuses on polytechnic vs ITI specifically. For a wider comparison including B.Tech, see <a href=\"/blog/diploma-vs-iti-vs-btech-after-class-10\">Diploma vs ITI vs B.Tech after Class 10</a> — the three-way version. Updated 20 May 2026.</em>",
+          "<em>This post focuses on polytechnic vs ITI specifically. For a wider comparison including B.Tech, see <a href=\"/blog/diploma-vs-iti-vs-btech-after-class-10\">Diploma vs ITI vs B.Tech after Class 10</a> — the three-way version. Updated 2 January 2027.</em>",
       },
     ],
   },
